@@ -43,9 +43,14 @@ HOLDER_TYPES = {"fund", "company", "person"}          # S2 (holder_type); to be 
 AS_OF_ORIGINS = {"proxy", "testo", "deposito"}         # S5
 HISTORY_KEYS = {"date", "release", "source_ref", "field", "old", "new"}  # S5, new types only
 # `role` relationships (S7, revised 2026-11-17): one relationship per (person, company), the roles inside `roles`.
-# Vocabulary provisional (built from the 95 role rows of Release 1; to be reviewed with Release 2).
-ROLE_CODES = {"director", "chair", "executive_chair", "lead_independent_director", "ceo", "co_ceo", "president",
-              "cto", "founder", "secretary", "senior_advisor", "committee_member", "other"}
+# Vocabulary of 19 codes approved by Nelson on 2026-11-29 (S7 rules 10-16, reference/SCHEMA.md).
+ROLE_CODES = {"director", "chair", "executive_chair", "vice_chair", "lead_independent_director", "committee_member",
+              "ceo", "co_ceo", "president", "cfo", "coo", "cto", "general_counsel", "secretary", "vice_president",
+              "executive_officer", "founder", "advisor", "other"}
+# Old codes still accepted until the role relationships are remapped (S7 rule 4), and only on relationships created
+# before the decision: a relationship created from 2026-11-29 on must use the new code. Remove after the remapping.
+ROLE_CODES_OLD = {"senior_advisor": "advisor"}
+ROLE_CODES_OLD_BEFORE = "2026-11-29"
 ROLE_FORBIDDEN_KEYS = {"eta", "age"}   # minimisation (S7): age is not imported
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 WIKIDATA_RE = re.compile(r"^Q\d+$")
@@ -339,6 +344,7 @@ def main():
     retired_ids = {e["id"] for e in entities if any(h.get("action") == "entity_retired" for h in e.get("history", []))}
 
     seen_rel_ids: set[str] = set()
+    old_codes: list[str] = []   # old role codes, accepted until the remapping (not an error)
     n_new = 0
     for r in relationships:
         t = r.get("type")
@@ -407,7 +413,11 @@ def main():
                 bad(r, "roles is required: a non-empty object {role_code: details} with only the roles that are present")
                 roles = {}
             for code, d in roles.items():
-                if code not in ROLE_CODES:
+                if code in ROLE_CODES_OLD and str(r.get("created_at") or "") < ROLE_CODES_OLD_BEFORE:
+                    old_codes.append(f"{r.get('id','?')}: roles.{code} -> {ROLE_CODES_OLD[code]}")
+                elif code in ROLE_CODES_OLD:
+                    bad(r, f"roles: '{code}' was renamed '{ROLE_CODES_OLD[code]}' on 2026-11-29 (accepted only on older relationships)")
+                elif code not in ROLE_CODES:
                     bad(r, f"roles: '{code}' is not in the vocabulary {sorted(ROLE_CODES)}")
                 if not isinstance(d, dict):
                     bad(r, f"roles.{code} must be an object")
@@ -491,6 +501,8 @@ def main():
             print(f"  ... and {len(new_errors) - 30} more")
     else:
         ok(f"{n_new} ownership/role/parte_di relationships checked, all valid")
+    if old_codes:
+        print(f"  ! {len(old_codes)} role code(s) of the old vocabulary, accepted until the remapping: {'; '.join(old_codes)}")
 
     # sources.sec (S4): reference to the source only, never addresses
     FORBIDDEN_SEC_KEYS = {"indirizzo", "address", "indirizzi", "addresses"}

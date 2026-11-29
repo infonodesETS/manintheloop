@@ -93,7 +93,7 @@ def main():
         note[(ruolo, dett)] = nota
         return cods, implicito
 
-    rels, usi, manc, lette = imp.costruisci_ruoli(raw, a.release, per, scheda,
+    rels, usi, manc, lette, _vuote = imp.costruisci_ruoli(raw, a.release, per, scheda,
                                                   lambda t: (aziende.get(t) or {}).get("quote_al") or None, regola)
     with open(dest, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
