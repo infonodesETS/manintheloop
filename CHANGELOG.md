@@ -1,0 +1,108 @@
+# Changelog
+
+Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più recente. Il titolo è quello della PR.
+
+- Dettagli di ogni lavoro: registro di [`reference/PIANO-RIORGANIZZAZIONE.md`](reference/PIANO-RIORGANIZZAZIONE.md) e [`reference/LOG-RIORGANIZZAZIONE.md`](reference/LOG-RIORGANIZZAZIONE.md).
+- Lavori fino a ottobre 2026, prima delle pull request: [`reference/STORIA-LAVORI.md`](reference/STORIA-LAVORI.md).
+- Si aggiorna a fine sessione, con la checklist di chiusura del piano (§0.5): una riga per ogni PR fusa che manca. Le PR chiuse senza merge non entrano.
+
+## 2026-11
+
+- 2026-11-28 · #130 · Chiusura sessione 2026-11-28: registro #129, ripartenza con F6.3
+- 2026-11-28 · #129 · Controlli PR: azioni a Node.js 24 (checkout@v7, setup-python@v7)
+- 2026-11-28 · #128 · F5.4 e F5.6: controllo dell'indice MARLA e della copia di edf_calls.json
+- 2026-11-28 · #127 · F6.5: l'hook di avvio dice il vero su main e sul piano
+- 2026-11-28 · #126 · Chiusura sessione 2026-11-27: registro #125, commento su #124, ripartenza da F5.4
+- 2026-11-27 · #124 · Sito: pulsanti dei riquadri SEC e Portfolio cliccabili
+- 2026-11-27 · #125 · F5.3: controllo automatico di segreti e percorsi personali su tutte le PR
+- 2026-11-27 · #123 · F5.2: controllo automatico, solo file del sito in docs/
+- 2026-11-27 · #122 · F5.1: controllo automatico dei riferimenti del sito
+- 2026-11-27 · #120 · F5: validate.py automatico sulle PR che toccano dati o script
+- 2026-11-27 · #119 · B5: chiusura dopo il re-import di Andrea, indice MARLA rigenerato
+- 2026-11-22 · #117 · docs: registro PR #113-#116, B5 re-import della release 2026-11-21
+- 2026-11-22 · #116 · Re-import della release SEC 2026-11-21 nel database
+- 2026-11-22 · #115 · Controlli C144-C148 (release 2026-11-21): esiti
+- 2026-11-22 · #114 · B5: correzioni per il re-import della release 2026-11-21
+- 2026-11-21 · #113 · docs: chiusura sessione 2026-11-21, dry-run del re-import SEC
+- 2026-11-21 · #112 · docs: lint dei documenti di progetto e registro delle PR #87, #107-#111
+- 2026-11-21 · #111 · data: transazioni degli insider nella release SEC del 21 novembre (#25)
+- 2026-11-21 · #110 · data: CIK delle persone nella release SEC del 21 novembre (#33)
+- 2026-11-21 · #109 · docs: release SEC 21 novembre, come si importa
+- 2026-11-21 · #108 · data: release SEC del 21 novembre (correzioni #80)
+- 2026-11-21 · #107 · STATUS.md: the AI writes the plan summary at start, then prints the restart block
+- 2026-11-21 · #106 · Helsing: Crunchbase block back on the right card; session restart in two parts
+- 2026-11-21 · #105 · Mark the 8 share-class and listing pairs with share_class_variant (S3 R5)
+- 2026-11-21 · #104 · Fourteenth QID round: Helsing, QID removed from IN-0724 and confirmed on IN-0723
+- 2026-11-21 · #103 · B3 batch 6: merge four duplicate cards (Hellenic Aerospace, Ma'aden, Applied Materials, Cisco)
+- 2026-11-21 · #102 · Register PR #101 in plan, log and STATUS.md
+- 2026-11-21 · #101 · Thirteenth QID round: remove Q551068 from IN-1150 TKMS GmbH (QID stays on IN-1335)
+- 2026-11-20 · #100 · data: twelfth QID round, MBDA Italia (IN-0865)
+- 2026-11-20 · #99 · docs: close of session 2026-11-20 (PR #98 registered)
+- 2026-11-20 · #98 · data: eleventh QID round, KNDS Ammo France (IN-0818)
+- 2026-11-20 · #97 · data: tenth QID round, UMS x2 (IN-1167, IN-1168)
+- 2026-11-19 · #96 · docs(refactoringDB): chiusura sessione 2026-11-19, STATUS.md pronto per ripartire (PR #92-#95 registrate)
+- 2026-11-19 · #95 · data: nono giro dei QID, Integrasys ×2 (IN-0783 tiene il QID, IN-0784 no), PIC della SA e relazioni EDF corrette
+- 2026-11-19 · #94 · data: ottavo giro dei QID, ArianeGroup ×2 (IN-0501 tiene il QID, IN-0502 no), PIC della SAS e doppione EDF-0050
+- 2026-11-19 · #93 · data: settimo giro dei QID, Airbus Operations ×2 (IN-0472, IN-0473) e PIC della SAS in edf_orgs.json
+- 2026-11-19 · #92 · data: Airbus Defence and Space, PIC sulle schede giuste in edf_orgs.json e relazioni EDF corrette (IN-0464, IN-0465, IN-0466, IN-0467)
+- 2026-11-19 · #91 · Sesto giro del metodo dei QID, gruppo D (QID condivisi).
+- 2026-11-19 · #90 · docs: chiusura sessione 2026-11-19, ripartenza in STATUS.md
+- 2026-11-19 · #89 · data: Ericsson, la capogruppo ha una scheda sola (IN-0123), IN-0655 diventa Ericsson AB
+- 2026-11-19 · #88 · data: Ericsson, tolto il QID di Ericsson (Q52618) a tre società controllate
+- 2026-11-19 · #87 · Documentazione: misura di pct_voti, chiusura punto TE, nuova regola di lettura del log
+- 2026-11-18 · #86 · docs(refactoringDB): record Andrea's answer on issue #76 and close the session
+- 2026-11-18 · #85 · docs(refactoringDB): record TE and Standard Aero QID checks
+- 2026-11-18 · #84 · data: merge duplicate IN-1324 ← IN-1357 (RTX)
+- 2026-11-18 · #83 · data: clear wrong Crunchbase blocks on IN-0224 (Materion) and IN-0415 (WBD)
+- 2026-11-18 · #82 · docs(refactoringDB): record PRs #79 and #81 and MARLA issue #78
+- 2026-11-18 · #81 · data: merge duplicate IN-1304 ← IN-1377 (Kratos, KTOS)
+- 2026-11-18 · #79 · docs(refactoringDB): registro della PR #77, pending di B5 e rimozione della nota di ripartenza
+- 2026-11-18 · #77 · data+site: import SEC Release 1 (quote 5% e ruoli) e adattamento del sito (B5)
+- 2026-11-18 · #75 · docs(refactoringDB): domanda ad Andrea sui valori NULL e sulle righe sotto soglia (B5)
+- 2026-11-17 · #74 · Registro della PR #73 e della prova della patch del sito su copia (solo documentazione)
+- 2026-11-17 · #73 · B5 Release 1 SEC: script di import, tabelle riviste, documenti per Davide e Andrea (nessun dato e nessuna modifica al sito)
+- 2026-11-16 · #72 · docs(refactoringDB): register PR #70 and #71, update STATUS.md
+- 2026-11-16 · #71 · data(refactoringDB): remove parent-group QID from IN-0752 (Indra Espacio)
+- 2026-11-16 · #70 · data: remove parent-group QID from 4 Group A cards (third agent pilot round), record evidence and weak point
+- 2026-11-16 · #69 · data: remove parent-group QID from 6 Group A cards (second agent pilot round)
+- 2026-11-16 · #68 · docs(refactoringDB): ripartenza per il pilota agentico e registrazione della #67
+- 2026-11-16 · #67 · docs(refactoringDB): registra la PR #66 nel piano e nel log
+- 2026-11-16 · #66 · data: set tax_id — IN-1312 Nammo (2026-11-16)
+- 2026-11-16 · #65 · feat(infonodes): patch_set_infonodes.py scrive un tax_id vuoto da fonte primaria
+- 2026-11-16 · #64 · docs(refactoringDB): registra la PR #63 nel piano e nel log
+- 2026-11-16 · #63 · Fissa e rende utilizzabile il modello del legame di gruppo parte_di (figlia verso capogruppo legale). Nessun dato cambia: nel database non ci sono legami parte_di e questa PR non ne scrive.
+- 2026-11-16 · #62 · data: correct tax_id — IN-1312 Nammo
+- 2026-11-16 · #61 · Documentazione: piano e registro allineati, check_docs.py, chiusura del foglio di controllo B3
+- 2026-11-16 · #60 · Piano rimesso in pari (PR #45-#59) e checklist di chiusura della sessione
+- 2026-11-16 · #59 · Registrato l'esito della PR #58 (Apple, solo KB Securities)
+- 2026-11-16 · #58 · Apple IN-0032: solo KB Securities come investitore
+- 2026-11-16 · #57 · Registrato l'esito della PR #56 (profilo Crunchbase di Apple)
+- 2026-11-16 · #56 · Apple IN-0032: tolto il profilo Crunchbase sbagliato e inserito quello giusto
+- 2026-11-15 · #55 · Sede di 5 società: conflitti Wikidata/Crunchbase esaminati (IBM, SoftBank, Tencent, Vodafone, Samsung)
+- 2026-11-15 · #54 · Import investitori Crunchbase: anche le società ritirate si risolvono nel vincitore (correzione della PR #52)
+- 2026-11-15 · #53 · Release 1: i 4 controlli a mano firmati (tutte «stessa persona»)
+- 2026-11-15 · #52 · Import investitori Crunchbase: segue le schede ritirate, niente anelli, segnala i doppi ruoli
+- 2026-11-15 · #51 · B3 lotto 5: otto coppie investitore/società omonime con lo stesso QID unite (Microsoft, Samsung Electronics, Tencent, SoftBank, South32, Vodafone, Telefonica, Tianqi Lithium)
+- 2026-11-15 · #50 · B3 lotto 4: undici coppie investitore/società omonime unite (NVIDIA, Apple, Intel, Oracle, Glencore, IBM, Zijin, Agnico-Eagle, Amazon, Ma'aden, Kaitseministeerium)
+- 2026-11-15 · #49 · B3 lotto 3: unione di Vale, tax_id di IN-1335 tolto, «lapide» sostituita con «scheda ritirata»
+- 2026-11-15 · #48 · B3 lotto 2, unite 4 coppie di duplicati (Saab, Indra, Arafura, PLS) e correzioni collegate
+- 2026-11-15 · #47 · tolto il QID della casa madre a 6 schede di controllate (pilota agentico)
+- 2026-11-14 · #46 · docs: ripartenza eseguita, metodo agentico provvisorio, log del 2026-11-14
+- 2026-11-14 · #45 · QID di Damen Group tolto a Damen Naval e Damen R&D&I, nota di verifica su Alcoa Warrick
+- 2026-11-14 · #44 · IN-0863 MBDA España: tolto il codice Wikidata di MBDA Italia
+- 2026-11-14 · #43 · IN-1352 Alcoa Warrick: tolto il codice fiscale (EIN) senza fonte
+- 2026-11-13 · #42 · Documentazione: stato dopo le PR #40 e #41 di B3 e prompt di ripartenza
+- 2026-11-13 · #41 · B3: tolto il QID sbagliato a Alcoa Warrick (IN-1352)
+- 2026-11-13 · #40 · Documentazione: stato dopo la PR #39 di B3
+- 2026-11-13 · #39 · dati(b3): pilota di pulizia dei duplicati (10 casi), con lapidi
+- 2026-11-12 · #38 · B4: percorso del database in tmp/sec-test e stato
+- 2026-11-12 · #37 · Stato dopo B2: dati SEC in main e non sul sito, prossimo B4
+- 2026-11-12 · #36 · B2: merge di v.2026-c in main (dati SEC, sec-test, script di etichettatura)
+- 2026-11-12 · #35 · Stato dopo B1: registro delle PR fuse e prossimo passo B2
+- 2026-11-12 · #34 · B1: decisioni di schema S1-S7, SCHEMA.md e validate.py per le quote SEC
+- 2026-11-10 · #32 · docs: STATUS riparte da qui, log F3.7 e B1/S1
+- 2026-11-10 · #31 · F3 (2b): toglie le copie del sito dalla root, crea work/, aggiorna i percorsi degli script
+- 2026-11-10 · #30 · F3 (2a): docs/ diventa reference/, nuovo docs/ con copia del sito (Pages resta sulla root)
+- 2026-11-10 · #29 · F2: rimuove beta/ e old_version/ (recuperabili dai tag)
+- 2026-11-10 · #28 · Piano di riorganizzazione a repo unico, log e freno locale su main
+- 2026-11-08 · #27 · WORKFLOW.md riscritto in forma didattica, con diagrammi

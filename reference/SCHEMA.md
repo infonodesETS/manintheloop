@@ -455,3 +455,20 @@ All date fields use **ISO 8601**: `YYYY-MM-DD`.
 - `0` is a valid integer
 - `null` means unknown/not available
 - `[]` is a valid empty array (never `null` for arrays)
+
+## Spostato da `STATUS.md` (2026-11-29, F6.3): sintesi delle decisioni di B1 (S1-S7) e memo di schema
+
+> Testo spostato senza modifiche dalla versione di `STATUS.md` precedente a F6.3 (la versione resta nella storia di git). Le date e le misure sono quelle di allora.
+
+- **B1 — decisioni di schema (G7): S1-S7 prese il 2026-11-10/11; diff di schema e `validate.py` applicato il 2026-11-12 (vedi il log del 2026-11-12).** Una riga per decisione; le regole complete stanno nei file indicati e **vanno rispettate**:
+  - **S1** persone: `PER-NNNN` permanente, `P####` della release SEC come riferimento di fonte in `sources.sec` (Andrea, 2026-11-10). Il CIK delle persone non esiste nei proxy/10-K (issue #33); la release 2026-11-21 lo aggiunge in `persone.csv` (colonna `cik`, dai Form 3, 4 e 5): come usarlo nello schema è da decidere.
+  - **S2** tipi di relazione: opzione (a), `ownership` (quote) + `role` (ruoli). Esito riferito da Nelson come «sì»; chi ha risposto e quando non è registrato.
+  - **S3** doppie classi: opzione (c), nessun merge in B1, `classe` nella relazione, tabella ticker+classe → entità, scheda ritirata `entity_retired` se un giorno si unisce → [`reference/S3-CLASSI-AZIONI.md`](reference/S3-CLASSI-AZIONI.md).
+  - **S4** dove vivono i dati: opzione (c), entità e relazioni nel DB, **indirizzi delle persone fuori dal DB**, **soglia «capitale o voti ≥5%», 5,0 incluso (546 righe su 571, 25 scartate con motivo)**, riconciliazione riga per riga, front-end adattato nella stessa PR → [`reference/S4-DATI-SEC.md`](reference/S4-DATI-SEC.md).
+  - **S5** storicità: opzione (c), valori correnti + cambi in `history[]` della relazione, `as_of` con `as_of_origine`, righe scomparse `current: false` mai cancellate, report dei cambi prima di ogni re-import → [`reference/S5-STORICITA.md`](reference/S5-STORICITA.md).
+  - **S6** gestori: opzione (c), un nodo per ogni depositante, legame di gruppo solo dopo verifica di una persona, abbinamenti con tabella rivista a mano, **State Street resta `IN-1468`**; FMR LLC non è Fidelity International `IV-0214` → [`reference/S6-GESTORI.md`](reference/S6-GESTORI.md).
+  - **S7** ruoli e persone (ruoli rivisti il 2026-11-17): una relazione `role` per (persona, scheda) con `roles` dentro (solo i ruoli presenti, `role_text` originale, nessuna riga scartata), già per le 57 persone di Release 1; persone con registro di Andrea e controllo a mano dei casi nei controlli manuali (4 in Release 1: Durban `P0551`, L. Murdoch `P1197`, Blitzer `P1464`, Gundermann `P1690`) → [`reference/S7-RUOLI-E-PERSONE.md`](reference/S7-RUOLI-E-PERSONE.md).
+
+Memo delle scelte di schema di B1 (oltre a S1-S7; testo completo in `reference/SCHEMA.md` e nel log del 2026-11-12): relazioni reali **senza `id`**; `id` proprio (`REL-NNNN`, 4 cifre o più) solo per le nuove `ownership`, `role`, `parte_di`; campi di `ownership` al livello superiore, chiave `(source, target, type, classe)`; **`role_code`** (non `role`) + `role_text`; `sources.sec` senza indirizzi (`validate.py` lo impone); `validate.py [file]` con percorso opzionale.
+
+**Da confermare in B5:** valori di `holder_type` (oggi solo `company` e `person`), vocabolario dei ruoli (13 codici provvisori, `proposta-ruoli.csv` da approvare). I campi di `sources.sec` sono confermati (`release`, `refs`, `person_ids`, `entity_ids`).
