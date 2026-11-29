@@ -65,5 +65,64 @@ def boom(u): raise RuntimeError("403")
 esito, _ = C.check(copy.deepcopy(BASE), ENT, lab, boom)
 ok = esito == "FAIL"; bad += not ok
 print("%s  %-55s atteso %-11s ottenuto %s" % ("ok " if ok else "ERR", "pagina non riaperta (403)", "FAIL", esito))
+
+# --- etichette in piu lingue (label_fn da {lingua: etichetta}, come get_wikidata_labels) --------
+def prova(nome, atteso, r, labels, deve_contenere=None):
+    """atteso e l'esito; deve_contenere, se c'e, e un testo che deve stare in uno dei motivi."""
+    global bad
+    esito, motivi = C.check(r, ENT, lambda q: labels, txt)
+    ok = esito == atteso and (deve_contenere is None or any(deve_contenere in m for m in motivi))
+    bad += not ok
+    print("%s  %-55s atteso %-11s ottenuto %s" % ("ok " if ok else "ERR", nome, atteso, esito))
+    if not ok:
+        for m in motivi: print("      - " + m)
+
+def keep_mbda(label):
+    r = copy.deepcopy(BASE); r.update(entity_id="IN-0865", entity_name="Mbda Italia", qid="Q131887361",
+        wikidata_label=label, verdict="keep_qid", identifiers=[])
+    return r
+
+def base(**kw):
+    r = copy.deepcopy(BASE); r.update(**kw); return r
+
+SOLO_MUL = {"ar": "إم بي دي إيه إيطاليا", "mul": "MBDA Italia SpA"}
+MUL_EN = {"ar": "دامن", "en": "Damen Group", "mul": "Damen Shipyards Group"}
+
+# O1: ordine dell'etichetta scelta (en, mul, poi alfabetico per codice)
+for nome, labels, atteso in [
+        ("pick_label: solo mul (e araba) -> mul", SOLO_MUL, ("mul", "MBDA Italia SpA")),
+        ("pick_label: mul ed en -> en", MUL_EN, ("en", "Damen Group")),
+        ("pick_label: senza en ne mul -> alfabetico", {"fr": "Damen F", "ar": "دامن", "de": "Damen D"}, ("ar", "دامن")),
+        ("pick_label: nessuna etichetta", {}, ("", ""))]:
+    got = C.pick_label(labels); ok = got == atteso; bad += not ok
+    print("%s  %-55s atteso %-11s ottenuto %s" % ("ok " if ok else "ERR", nome, atteso[0] or "-", got[0] or "-"))
+
+# O1: l'etichetta dichiarata va bene se coincide con una qualunque delle etichette vere
+prova("solo mul: dichiarata la mul (keep_qid)", "PASS", keep_mbda("MBDA Italia SpA"), SOLO_MUL)
+prova("solo mul: dichiarata l'araba (keep_qid, nome diverso)", "NEEDS_HUMAN", keep_mbda("إم بي دي إيه إيطاليا"), SOLO_MUL)
+prova("mul ed en: dichiarata la en (remove_qid)", "PASS", base(), MUL_EN)
+prova("mul ed en: dichiarata la mul (remove_qid)", "PASS", base(wikidata_label="Damen Shipyards Group"), MUL_EN)
+prova("nessuna etichetta e dichiarata vuota", "PASS", base(wikidata_label=""), {})
+# O4: prova negativa, l'etichetta dichiarata non e nessuna di quelle vere
+prova("NEG: nessuna coincidenza (mul ed en), motivo con la en", "FAIL",
+      base(wikidata_label="Damen Naval B.V."), MUL_EN, "vera 'Damen Group' (en;")
+prova("NEG: nessuna coincidenza (solo mul), motivo con la mul", "FAIL",
+      keep_mbda("MBDA Italia Srl"), SOLO_MUL, "vera 'MBDA Italia SpA' (mul;")
+prova("NEG: etichetta dichiarata ma l'elemento non ne ha", "FAIL", base(), {}, "nessuna lingua")
+
+# O2: remove_qid con etichetta vera uguale al nome della scheda -> persona, non FAIL
+prova("remove_qid, etichetta = nome scheda: persona", "NEEDS_HUMAN",
+      base(wikidata_label="Damen Naval"), {"en": "Damen Naval"}, "verificare a mano")
+prova("remove_qid, etichetta mul = nome scheda: persona", "NEEDS_HUMAN",
+      base(wikidata_label="Damen Naval BV"), {"mul": "Damen Naval BV", "ar": "دامن"}, "verificare a mano")
+# gli altri FAIL di remove_qid restano FAIL anche col nome uguale
+prova("remove_qid, nome uguale e senza identificativi ne prove", "FAIL",
+      base(wikidata_label="Damen Naval", identifiers=[], evidence=[]), {"en": "Damen Naval"})
+r = base(wikidata_label="Damen Naval"); r["evidence"][0].update(phrase="questa frase non esiste nella pagina")
+prova("remove_qid, nome uguale e frase non trovata", "FAIL", r, {"en": "Damen Naval"})
+# keep_qid invariato: nome uguale passa, nome diverso va a una persona
+prova("keep_qid, etichetta = nome scheda (invariato)", "PASS",
+      base(verdict="keep_qid", wikidata_label="Damen Naval"), {"en": "Damen Naval"})
+prova("keep_qid, etichetta diversa dal nome (invariato)", "NEEDS_HUMAN", base(verdict="keep_qid"), MUL_EN)
 print("\nERRORI NEI TEST: %d" % bad)
 sys.exit(1 if bad else 0)

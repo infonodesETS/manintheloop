@@ -5,10 +5,13 @@ check_risultato.py - controlla il risultato di un agente di ricerca sui QID rime
 Verifica, senza fidarsi dell'agente:
   1. formato del file e campi obbligatori;
   2. la scheda esiste e ha ancora il QID dichiarato;
-  3. l'etichetta Wikidata dichiarata e quella vera (API di Wikidata);
+  3. l'etichetta Wikidata dichiarata e una delle etichette vere dell'elemento (API di Wikidata,
+     tutte le lingue, compresa «mul»);
   4. ogni frase di prova si trova davvero nella pagina citata (Exa /contents, chiave in
      ~/.config/infonodes/exa.env, mai stampata);
-  5. il verdetto e coerente con le prove.
+  5. il verdetto e coerente con le prove. Un remove_qid con l'etichetta Wikidata uguale al nome
+     della scheda va a una persona (NEEDS_HUMAN), non e un FAIL: una societa nazionale e la sua
+     capogruppo hanno spesso lo stesso nome (decisione di Nelson, 2026-11-29).
 
 Non scrive nel database ne altrove. Uso, dalla radice del repo:
     python3 -I work/verifica-qid/check_risultato.py work/verifica-qid/risultati/IN-0599.json [altri...]
@@ -61,17 +64,24 @@ def _is_identifier(phrase, identifiers):
 
 # --- accesso alla rete (sostituibili nei test) ---------------------------------
 
-def get_wikidata_label(qid):
+def get_wikidata_labels(qid):
+    """Tutte le etichette dell'elemento, come {codice lingua: testo}. Nessun filtro `languages`:
+    certe etichette esistono solo in «mul» (multilingue) e un filtro le farebbe sembrare assenti."""
     url = ("https://www.wikidata.org/w/api.php?action=wbgetentities&ids=%s&props=labels&format=json" % qid)
     req = urllib.request.Request(url, headers={"User-Agent": "mitl-check-risultato/0.1 (verifica dati pubblici)"})
     r = json.load(urllib.request.urlopen(req, timeout=60))
     ent = r.get("entities", {}).get(qid, {})
-    labels = ent.get("labels", {})
-    if "en" in labels:
-        return labels["en"]["value"]
-    for v in labels.values():
-        return v["value"]
-    return ""
+    return {lang: v.get("value", "") for lang, v in ent.get("labels", {}).items()}
+
+
+def pick_label(labels):
+    """L'etichetta da mostrare nei motivi: «en», poi «mul», poi le altre lingue in ordine alfabetico
+    del codice (ordine deterministico; prima si prendeva la prima trovata, spesso l'araba).
+    Ritorna (lingua, testo), oppure ("", "") se l'elemento non ha etichette."""
+    for lang in ["en", "mul"] + sorted(k for k in labels if k not in ("en", "mul")):
+        if labels.get(lang):
+            return lang, labels[lang]
+    return "", ""
 
 
 def _exa_key():
@@ -93,8 +103,11 @@ def get_page_text(url):
 
 # --- controllo ------------------------------------------------------------------
 
-def check(result, db_entities, label_fn=get_wikidata_label, text_fn=get_page_text):
-    """Ritorna (esito, motivi). esito in PASS / NEEDS_HUMAN / FAIL."""
+def check(result, db_entities, label_fn=get_wikidata_labels, text_fn=get_page_text):
+    """Ritorna (esito, motivi). esito in PASS / NEEDS_HUMAN / FAIL.
+
+    label_fn(qid) da {lingua: etichetta}; nei test basta anche una stringa sola (vale come «en»).
+    text_fn(url) da il testo della pagina."""
     fails, human = [], []
 
     # 1. formato
@@ -123,14 +136,27 @@ def check(result, db_entities, label_fn=get_wikidata_label, text_fn=get_page_tex
     if norm(e["name"]) != norm(result["entity_name"]):
         fails.append("nome scheda %r diverso da entity_name %r" % (e["name"], result["entity_name"]))
 
-    # 3. etichetta Wikidata vera
+    # 3. etichetta Wikidata vera. L'etichetta dichiarata va bene se coincide (norm) con una qualunque
+    #    delle etichette dell'elemento, in qualunque lingua: l'agente puo aver letto «mul» o un'altra
+    #    lingua quando manca l'inglese. Se non coincide con nessuna e FAIL, e il motivo riporta
+    #    l'etichetta scelta da pick_label (en, mul, poi le altre in ordine alfabetico).
     try:
-        true_label = label_fn(result["qid"])
+        true_labels = label_fn(result["qid"])
     except Exception as ex:  # rete
         human.append("etichetta Wikidata non verificabile (%s)" % ex)
-        true_label = None
-    if true_label is not None and norm(true_label) != norm(result["wikidata_label"]):
-        fails.append("etichetta Wikidata dichiarata %r, vera %r" % (result["wikidata_label"], true_label))
+        true_labels = None
+    if isinstance(true_labels, str):
+        true_labels = {"en": true_labels} if true_labels else {}
+    if true_labels is not None:
+        declared = norm(result["wikidata_label"])
+        if true_labels:
+            ok_label = any(norm(t) == declared for t in true_labels.values())
+        else:
+            ok_label = declared == ""  # nessuna etichetta: l'agente deve dichiarare la stringa vuota
+        if not ok_label:
+            lang, shown = pick_label(true_labels)
+            fails.append("etichetta Wikidata dichiarata %r, vera %r (%s; non coincide con nessuna delle %d etichette)"
+                         % (result["wikidata_label"], shown, lang or "nessuna lingua", len(true_labels)))
 
     # 4. frasi di prova nelle pagine
     verified = []
@@ -161,8 +187,14 @@ def check(result, db_entities, label_fn=get_wikidata_label, text_fn=get_page_tex
     v = result["verdict"]
     same_name = norm_name(result["wikidata_label"]) == norm_name(e["name"]) and result["wikidata_label"] != ""
     if v == "remove_qid":
+        # Nome uguale non vuol dire stessa entita: una societa nazionale e la capogruppo hanno spesso
+        # lo stesso nome. Non e un FAIL, lo guarda una persona. Prima era FAIL, scattava quasi in ogni
+        # giro e spingeva gli agenti a cambiare verdetto o frasi (STATUS.md, punto 4 (c); decisione
+        # di Nelson del 2026-11-29). Gli altri controlli sotto restano come prima.
         if same_name:
-            fails.append("remove_qid ma l'etichetta Wikidata coincide col nome della scheda")
+            human.append("remove_qid con etichetta Wikidata %r uguale al nome della scheda %r: verificare a mano "
+                         "che l'elemento Wikidata sia un'altra societa (per esempio la capogruppo)"
+                         % (result["wikidata_label"], e["name"]))
         if not result["identifiers"] and not verified:
             fails.append("remove_qid senza identificativi ne frasi di prova verificate")
         elif not verified:
