@@ -98,9 +98,18 @@ sequenceDiagram
 Quattro cose da notare:
 
 - la PR si aggiorna da sola a ogni push sul branch: non si apre una PR nuova per ogni correzione;
-- i controlli automatici (gli script di verifica del database e del sito) girano a ogni PR e il risultato si vede nella PR stessa, con un segno verde o rosso;
+- i controlli automatici girano sulla PR e il risultato si vede nella PR stessa, con un segno verde o rosso. Quali controlli partono dipende da cosa tocca la PR (tabella qui sotto);
 - il sito cambia solo all'ultimo passo, il merge. Fino a quel momento niente di quello che faccio è online;
 - quando la PR è mergiata, il branch si cancella: su GitHub c'è il bottone «Delete branch» nella pagina della PR. Il lavoro è già in `main` e la storia resta nella PR, quindi non si perde niente. Così i branch aperti sono solo quelli su cui si sta lavorando.
+
+I controlli automatici sono due GitHub Action, nella cartella `.github/workflows/`:
+
+| Controllo | Quando parte | Cosa verifica |
+|---|---|---|
+| «Segreti e percorsi» (`check-secrets.yml`) | a ogni PR verso `main` | che nei file non ci siano chiavi, token, email personali o percorsi di cartelle del proprio computer |
+| «Controlli PR» (`check-pr.yml`) | solo se la PR tocca `docs/`, `scripts/`, `rawdata/edf_calls.json`, `work/qid-rimessi-noti.json` o il file `check-pr.yml` | il database (`scripts/validate.py`); che i file richiamati dalle pagine esistano; che in `docs/` ci siano solo file del sito; che `docs/data/edf_calls.json` sia uguale a `rawdata/edf_calls.json`; l'indice del chatbot MARLA (se l'indice è solo vecchio dà un avviso, non il rosso) |
+
+Una PR che cambia solo documenti, come questo file, mostra quindi un solo controllo. I controlli non sono obbligatori per il merge: GitHub non blocca una PR rossa. Decide chi la valuta (sezione 5).
 
 ## 5. Chi valuta una pull request
 
@@ -153,6 +162,8 @@ Si dice all'assistente cosa si vuole, in italiano. Frasi che funzionano:
 
 L'ultima frase è la più utile: la cosa da evitare è lavorare su `main` senza accorgersene.
 
+L'assistente segue le stesse regole: non fa mai push su `main` e lavora sempre su un branch.
+
 ### Con Visual Studio Code
 
 1. In basso a sinistra c'è il nome del branch corrente. Se c'è scritto `main`, cliccarci sopra e scegliere «Create new branch» con un nome parlante.
@@ -167,13 +178,17 @@ L'ultima frase è la più utile: la cosa da evitare è lavorare su `main` senza 
 3. Si scrive il messaggio in basso a sinistra e si clicca «Commit to <nome branch>», poi «Push origin».
 4. Compare il bottone «Preview Pull Request» oppure «Create Pull Request»: si apre GitHub nel browser con la PR da confermare.
 
+### Con lo strumento di Davide
+
+Da scrivere quando Davide dice con quale strumento lavora sul repository.
+
 ### Valutare una PR, con qualsiasi strumento
 
 Si fa su GitHub nel browser: nella PR, la scheda «Files changed» mostra riga per riga cosa cambia. Si può commentare una riga precisa. Il bottone «Review changes» permette di approvare o di chiedere modifiche. Il merge è il bottone verde «Merge pull request» in fondo alla scheda «Conversation».
 
 ## 8. Il numero di versione
 
-Sotto il logo, in ogni pagina, compare la versione, oggi `Prototype v.2026-b`. Lo schema è `Prototype v.ANNO-lettera`: a ogni nuova versione pubblicata si passa alla lettera successiva, l'anno cambia con l'anno solare e si riparte da `a`. La stringa è ripetuta nelle sei pagine (`docs/index.html`, `docs/networks.html`, `docs/key-figures.html`, `docs/search.html`, `docs/publications.html`, `docs/about.html`) e va cambiata nella PR che pubblica la nuova versione, non dopo. A ogni versione pubblicata corrisponde anche un tag Git con lo stesso nome, così si può sempre tornare a vedere com'era.
+Sotto il logo, in ogni pagina, compare la versione, oggi `Prototype v.2026-b`. Lo schema è `Prototype v.ANNO-lettera`: a ogni nuova versione pubblicata si passa alla lettera successiva, l'anno cambia con l'anno solare e si riparte da `a`. La stringa è ripetuta nelle sei pagine (`docs/index.html`, `docs/networks.html`, `docs/key-figures.html`, `docs/search.html`, `docs/publications.html`, `docs/about.html`) e va cambiata nella PR che pubblica la nuova versione, non dopo. A ogni versione pubblicata corrisponde anche un tag Git con lo stesso nome, così si può sempre tornare a vedere com'era. La versione di oggi ha già il suo tag, `v.2026-b`.
 
 ## 9. Vedere il sito in locale
 
