@@ -221,3 +221,18 @@ State at 2026-11-17: tried on a clean copy of the database only (150 new cards, 
 
 > **Warning:** Re-running any of these scripts will attempt to create duplicate entities. Never re-run without modifying them to skip existing IDs first.
 
+## Spostato da `STATUS.md` (2026-11-29, F6.3): strumenti, guardia sui QID tolti, trabocchetti e rischi
+
+> Testo spostato senza modifiche dalla versione di `STATUS.md` precedente a F6.3 (la versione resta nella storia di git). Le date e le misure sono quelle di allora.
+
+7. **Strumenti:** `patch_move_relationships.py` (solo `investment`; `--merge-duplicates` per le copie, 2026-11-21), `patch_rename_entity.py` (PR #89); `patch_remove_edf_duplicates.py` (PR #92); `add_validation.py` con `qid_restored` (PR #94) e `share_class_variant` (PR #105); `merge_entities.py` per le unioni di B3 (lotto 6, PR #103).
+
+### QID tolti e rimessi: la guardia
+
+La guardia in `search_missing_qids.py` (`is_retired`, `removed_qid_dates`, `qid_is_blocked`) impedisce che un QID tolto rientri (`--apply` stampa BLOCKED; per ripristinare di proposito serve una validation `status=qid_restored` con `wikidata_id`). Il controllo 12 di `validate.py` fallisce su un caso nuovo; la baseline `work/qid-rimessi-noti.json` (41 casi del 2026-11-13) è tutta risolta. Il controllo non vede i QID tolti senza voce `qid_removed` (caso Helsing; proposta di estensione in «Ripartenza», punto 2).
+
+**Trabocchetti incontrati (2026-11-12):** (a) `tmp/` è in `.gitignore` ma i file di `tmp/sec-test/` sono tracciati (aggiunti con `-f`): `git add <file di tmp/…>` può dare un avviso/errore e, in una catena `&&`, far saltare il commit successivo; controllare sempre con `git status` e `git diff --cached --name-only` cosa è in stage prima di committare. (b) I file di `tmp/sec-test/` sono un banco di prova con il **modello vecchio** (`board_membership`, `executive_officer`, `shareholder_5pct`, senza soglia S4): non sono il modello di B5. (c) Tutti gli script lavorano dalla radice del repo e il database sta in `docs/data/database.json`. (d) I messaggi di commit finiscono con la riga `Co-Authored-By` richiesta dal sistema; i testi per PR e messaggi a terzi si danno in testo semplice, tra «TESTO DA INCOLLARE» e «FINE TESTO DA INCOLLARE» (richiesta di Nelson).
+
+Gli script si lanciano **dalla radice** del repo; `import_crunchbase_csv.py --dry-run` scrive comunque file di report; il sito è `docs/` (server locale: `cd docs && python3 -m http.server 8001`); transcript della call ed email di Andrea sono in `reference/meetings/` (locale, non su git); i dati SEC grezzi sono nel branch `v.2026-c` in `rawdata/sec-edgar/2026-10-17/` (git show origin/v.2026-c:… per leggerli senza fare checkout); i conteggi di S3-S7 sono ricalcolabili dai CSV di quella release.
+
+**Rischio da ricordare:** `search_missing_qids.py` ha rimesso il 2026-06-18 un QID su un'entità già dichiarata duplicata (`IN-0366`), ricreando il QID doppio. Una scheda ritirata non protegge da un nuovo lancio dello script. Non lanciarlo senza prima controllare le schede ritirate.

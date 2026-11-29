@@ -45,3 +45,9 @@ Nel controllo puntuale dei dati (duplicati, QID, codici fiscali, società contro
 - Chiave: `~/.config/infonodes/exa.env` (variabile `EXA_API_KEY`, permessi 600). **Mai nei file del repo, nei log, nei commit, nelle risposte.**
 - Script d'esempio per `/answer`: `work/b3-pilota/pilota_exa.py` (non scrive nel DB). Per `/contents`: richiesta POST a `https://api.exa.ai/contents` con `{"urls": [...], "text": true}`.
 - Pilota B3 e verdetti: `work/b3-pilota/pilota-exa-2026-11-12.csv`; metodo dei duplicati: [`B3-METODO.md`](B3-METODO.md).
+
+## Spostato da `STATUS.md` (2026-11-29, F6.3): chiave Exa
+
+> Testo spostato senza modifiche dalla versione di `STATUS.md` precedente a F6.3 (la versione resta nella storia di git). Le date e le misure sono quelle di allora.
+
+**Chiave Exa:** salvata da Nelson in locale in `~/.config/infonodes/exa.env` (cartella `700`, file `600`, variabile `EXA_API_KEY`); **mai nei file del repo, nei log, nei commit, nelle risposte**; non stamparla. La chiave è stata incollata una volta in chiaro nella chat: Nelson valuti di rigenerarla a B3 finita.
