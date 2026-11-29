@@ -8,6 +8,10 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-11
 
+- 2026-11-29 · #134 · F6.1: WORKFLOW.md con i controlli reali
+- 2026-11-29 · #133 · B3: 42 field_conflict sulla sede chiusi (stesso luogo)
+- 2026-11-29 · #132 · check_risultato: etichette in tutte le lingue (mul), remove_qid con nome uguale a NEEDS_HUMAN
+- 2026-11-29 · #131 · F6.2 e F6.3: README, CHANGELOG, STATUS ridotto; G2 chiuso
 - 2026-11-28 · #130 · Chiusura sessione 2026-11-28: registro #129, ripartenza con F6.3
 - 2026-11-28 · #129 · Controlli PR: azioni a Node.js 24 (checkout@v7, setup-python@v7)
 - 2026-11-28 · #128 · F5.4 e F5.6: controllo dell'indice MARLA e della copia di edf_calls.json
