@@ -49755,58 +49755,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/facebook-for-developers",
-          "stage": "",
-          "description": "Meta for Developers develops content and business tools, AI, AR and VR.",
-          "description_full": null,
-          "website": "https://developers.meta.com/",
-          "cb_rank": 162458,
-          "headquarters": "Menlo Park, California, United States",
-          "headquarters_regions": "San Francisco Bay Area, Silicon Valley, West Coast",
-          "operating_status": "Active",
-          "founded_date": "2004-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Artificial Intelligence (AI)",
-            "Data and Analytics",
-            "Information Technology",
-            "Internet Services",
-            "Media and Entertainment",
-            "Professional Services",
-            "Software"
-          ],
-          "industries": [
-            "Business Development",
-            "Content",
-            "Internet",
-            "Machine Learning",
-            "Management Information Systems"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": "Tech",
@@ -50063,6 +50012,66 @@
               "extracted_at": "2026-03-07"
             }
           }
+        },
+        {
+          "date": "2026-11-30",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/facebook-for-developers",
+            "stage": "",
+            "description": "Meta for Developers develops content and business tools, AI, AR and VR.",
+            "description_full": null,
+            "website": "https://developers.meta.com/",
+            "cb_rank": 162458,
+            "headquarters": "Menlo Park, California, United States",
+            "headquarters_regions": "San Francisco Bay Area, Silicon Valley, West Coast",
+            "operating_status": "Active",
+            "founded_date": "2004-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Artificial Intelligence (AI)",
+              "Data and Analytics",
+              "Information Technology",
+              "Internet Services",
+              "Media and Entertainment",
+              "Professional Services",
+              "Software"
+            ],
+            "industries": [
+              "Business Development",
+              "Content",
+              "Internet",
+              "Machine Learning",
+              "Management Information Systems"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block came from IN-1310 with the merge of 2026-11-30: it is the profile facebook-for-developers (website developers.meta.com), Meta's developer programme, not the company Meta Platforms. Removed so that a future Crunchbase cycle can match the right profile. Approved by Nelson on 2026-11-30."
         }
       ],
       "validation": [
@@ -50148,6 +50157,13 @@
           "status": "merged_from",
           "description": "Entity IN-1310 (Meta for Developers) merged into this one on 2026-11-30 and left as a retired entity.",
           "author": "merge_entities.py",
+          "datestamp": "2026-11-30"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/facebook-for-developers",
+          "description": "The Crunchbase block came from IN-1310 with the merge of 2026-11-30: it is the profile facebook-for-developers (website developers.meta.com), Meta's developer programme, not the company Meta Platforms. Removed so that a future Crunchbase cycle can match the right profile. Approved by Nelson on 2026-11-30.",
+          "author": "patch_clear_crunchbase.py",
           "datestamp": "2026-11-30"
         }
       ],
