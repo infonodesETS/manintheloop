@@ -147,7 +147,10 @@ def main():
         absorbed.append("wikidata_id %s adottato dal perdente (il vincitore non ne aveva)" % lq)
 
     # --- sources ---
-    w_src = w.setdefault("sources", {})
+    # setdefault non basta: una chiave presente con valore null resta None (es. sources.infonodes = null)
+    if w.get("sources") is None:
+        w["sources"] = {}
+    w_src = w["sources"]
     l_src = l.get("sources") or {}
     new_is = [x for x in (l_src.get("ishares") or []) if ishares_id(x) not in {ishares_id(y) for y in (w_src.get("ishares") or [])}]
     if new_is:
@@ -170,7 +173,9 @@ def main():
                             % (wb.get("profile_url"), lb.get("profile_url")))
         merge_block(w_src, l_src, key, preserved, absorbed)
     if l_src.get("infonodes"):
-        wi = w_src.setdefault("infonodes", {})
+        if w_src.get("infonodes") is None:
+            w_src["infonodes"] = {}
+        wi = w_src["infonodes"]
         diff = {}
         for k, v in l_src["infonodes"].items():
             if v is None:
