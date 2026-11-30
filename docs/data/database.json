@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-11-29",
+  "_updated": "2026-11-30",
   "entities": [
     {
       "id": "IN-0001",
@@ -88538,7 +88538,7 @@
       ],
       "name": "Valterra Platinum",
       "sector": null,
-      "wikidata_id": "Q130676098",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -88608,22 +88608,7 @@
           "wikipedia_url": null,
           "website": "https://www.valterraplatinum.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Valterra Platinum",
-          "description": "Global PGM mining company",
-          "aliases": [],
-          "instance_of": [
-            "organization"
-          ],
-          "country": "France",
-          "inception": "2010-10-01",
-          "headquarters": "Tourrettes",
-          "official_website": null,
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": null
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -88697,6 +88682,31 @@
           "old": null,
           "new": "sources.wikidata populated (Q130676098)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q130676098)"
+        },
+        {
+          "date": "2026-11-30",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q130676098",
+          "new": null,
+          "description": "QID Q130676098 removed: on Wikidata it is 'VALTERRA (French company, SIREN 528356546)'. Why the entity had it: QID pipeline false positive (search_missing_qids.py, 2026-04-12): the wikidata_id was set from a name search on the label 'Valterra Platinum'; on 2026-01-30 a Wikidata user had added the English and mul label 'Valterra Platinum' and the description 'Global PGM mining company' to the item of an unrelated French company. The entity is: Valterra Platinum Limited, South African company formerly named Anglo American Platinum (registration 1946/022452/06, LEI 529900RORCZ0E5S5FX81). A correct QID exists: Q620432 (Anglo American Platinum), which carries LEI 529900RORCZ0E5S5FX81 (P1278) and the enwiki article 'Valterra Platinum'; to be applied in a separate step. Decisive evidence: Wikidata Q130676098 (wbgetentities, read 2026-11-30) has French SIREN 528356546 (P1616), official name 'VALTERRA' (P1448), country France (P17), headquarters Tourrettes (P159), inception 2010-10-01, industry 'site preparation industry' (P452, NAF), with Sirene references; the French register (recherche-entreprises.api.gouv.fr, read 2026-11-30) gives SIREN 528356546 VALTERRA, NAF 43.12A, created 2010-10-01, QUARTIER LA LOMBARDIE 1624 RTE DEPARTEMENTALE 562 83440 TOURRETTES. GLEIF LEI 529900RORCZ0E5S5FX81 (read 2026-11-30) is Valterra Platinum Limited, previous legal name Anglo American Platinum, registered as 1946/022452/06, legal and headquarters address 144 Oxford Road, Rosebank, Johannesburg, ZA. Weak point: The South African company register (CIPC) was not read; the rename is taken from GLEIF (data reported by the entity). The Tourrettes headquarters in the entries of 2026-04-24 (field_conflict, compatible_sources) matches this wrong item.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Valterra Platinum",
+            "description": "Global PGM mining company",
+            "aliases": [],
+            "instance_of": [
+              "organization"
+            ],
+            "country": "France",
+            "inception": "2010-10-01",
+            "headquarters": "Tourrettes",
+            "official_website": null,
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": null
+          }
         }
       ],
       "validation": [
@@ -88765,6 +88775,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q130676098). label='Valterra Platinum'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q130676098",
+          "wikidata_label": "VALTERRA (French company, SIREN 528356546)",
+          "description": "QID Q130676098 removed: on Wikidata it is 'VALTERRA (French company, SIREN 528356546)'. Why the entity had it: QID pipeline false positive (search_missing_qids.py, 2026-04-12): the wikidata_id was set from a name search on the label 'Valterra Platinum'; on 2026-01-30 a Wikidata user had added the English and mul label 'Valterra Platinum' and the description 'Global PGM mining company' to the item of an unrelated French company. The entity is: Valterra Platinum Limited, South African company formerly named Anglo American Platinum (registration 1946/022452/06, LEI 529900RORCZ0E5S5FX81). A correct QID exists: Q620432 (Anglo American Platinum), which carries LEI 529900RORCZ0E5S5FX81 (P1278) and the enwiki article 'Valterra Platinum'; to be applied in a separate step. Decisive evidence: Wikidata Q130676098 (wbgetentities, read 2026-11-30) has French SIREN 528356546 (P1616), official name 'VALTERRA' (P1448), country France (P17), headquarters Tourrettes (P159), inception 2010-10-01, industry 'site preparation industry' (P452, NAF), with Sirene references; the French register (recherche-entreprises.api.gouv.fr, read 2026-11-30) gives SIREN 528356546 VALTERRA, NAF 43.12A, created 2010-10-01, QUARTIER LA LOMBARDIE 1624 RTE DEPARTEMENTALE 562 83440 TOURRETTES. GLEIF LEI 529900RORCZ0E5S5FX81 (read 2026-11-30) is Valterra Platinum Limited, previous legal name Anglo American Platinum, registered as 1946/022452/06, legal and headquarters address 144 Oxford Road, Rosebank, Johannesburg, ZA. Weak point: The South African company register (CIPC) was not read; the rename is taken from GLEIF (data reported by the entity). The Tourrettes headquarters in the entries of 2026-04-24 (field_conflict, compatible_sources) matches this wrong item.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-11-30"
         }
       ],
       "tags": []
