@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-11-29",
+  "_updated": "2026-11-30",
   "entities": [
     {
       "id": "IN-0001",
@@ -31749,6 +31749,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1511043). label='Gerdau'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'São Paulo, Sao Paulo, Brazil' matches GLEIF LEI record 254900YDV6SEQQPZVG24 (Gerdau S.A., the issuer of this preferred share listing; registration ISSUED, last updated 2025-12-19, retrieved 2026-11-29), which gives \"AVENIDA DOUTORA RUTH CARDOSO, 8.501 ANDAR 8 CONJ 2 PINHEIROS, SAO PAULO, BR\" as both legal and headquarters address. Wikidata 'Porto Alegre' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-11-30)",
+          "datestamp": "2026-11-30"
         }
       ],
       "tags": []
