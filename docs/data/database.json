@@ -49760,7 +49760,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Tech",
           "country": "United States",
-          "tax_id": null,
+          "tax_id": "20-1665019 (EIN)",
           "main_focus": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/Meta_Platforms",
           "website": "https://www.meta.com"
@@ -50081,6 +50081,15 @@
           "old": "20-0075152 (EIN)",
           "new": null,
           "description": "tax_id '20-0075152 (EIN)' came from IN-1310 with the merge of 2026-11-30 and has no source on either card. Removed until the IRS number of Meta Platforms is read on an SEC filing; old value kept in history. Approved by Nelson on 2026-11-30."
+        },
+        {
+          "date": "2026-11-30",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "20-1665019 (EIN)",
+          "description": "Meta Platforms, Inc. (SEC CIK 0001326801), I.R.S. Employer Identification Number 20-1665019, read on the cover page of the Form 10-K for fiscal year 2025 (filed 2026-01-29, accession 0001628280-26-003942); the SEC submissions API gives the same EIN (201665019). The previous value 20-0075152 (EIN), cleared on 2026-11-30, has no source and differs from the SEC filing. Source: https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
         }
       ],
       "validation": [
@@ -50182,6 +50191,16 @@
           ],
           "description": "tax_id '20-0075152 (EIN)' came from IN-1310 with the merge of 2026-11-30 and has no source on either card. Removed until the IRS number of Meta Platforms is read on an SEC filing; old value kept in history. Approved by Nelson on 2026-11-30.",
           "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-11-30"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Meta Platforms, Inc. (SEC CIK 0001326801), I.R.S. Employer Identification Number 20-1665019, read on the cover page of the Form 10-K for fiscal year 2025 (filed 2026-01-29, accession 0001628280-26-003942); the SEC submissions API gives the same EIN (201665019). The previous value 20-0075152 (EIN), cleared on 2026-11-30, has no source and differs from the SEC filing.",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "author": "patch_set_infonodes.py",
           "datestamp": "2026-11-30"
         }
       ],
