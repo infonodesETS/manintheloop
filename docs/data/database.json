@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-11-29",
+  "_updated": "2026-11-30",
   "entities": [
     {
       "id": "IN-0001",
@@ -280934,6 +280934,13 @@
           "old": null,
           "new": "Canada",
           "description": "Country curated: Government of Canada — Ottawa ON Canada"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IV-0617 (Government of Canada). Unita il 2026-11-30: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same entity, the Government of Canada. IV-0240 was marked for retirement on 2026-04-23 with action 'retire' (not entity_retired), so scripts and site still treat it as active; the Crunchbase investor import of 2026-06-18 (99d5a8b) recreated its investment in IN-0307, identical to the one held by IV-0617. Winner renamed to 'Government of Canada', the label of its own QID Q422404 and the name Crunchbase uses for the investor of IN-0307. Proposed by agent Claude (Brontolo), checked by the coordinator, approved by Nelson on 2026-11-30.",
+          "canonical": "IV-0617",
+          "author": "merge_entities.py",
+          "datestamp": "2026-11-30"
         }
       ],
       "validation": [
@@ -280949,6 +280956,13 @@
           "note": "Duplicate of IV-0617 Canadian Government (same entity: Government of Canada Q422404). Relationship IV-0240→IN-0307 migrated to IV-0617. wikidata_id nulled.",
           "author": "patch_country_quality.py",
           "datestamp": "2026-04-23"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IV-0617 (Government of Canada). Unita il 2026-11-30: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same entity, the Government of Canada. IV-0240 was marked for retirement on 2026-04-23 with action 'retire' (not entity_retired), so scripts and site still treat it as active; the Crunchbase investor import of 2026-06-18 (99d5a8b) recreated its investment in IN-0307, identical to the one held by IV-0617. Winner renamed to 'Government of Canada', the label of its own QID Q422404 and the name Crunchbase uses for the investor of IN-0307. Proposed by agent Claude (Brontolo), checked by the coordinator, approved by Nelson on 2026-11-30.",
+          "canonical": "IV-0617",
+          "author": "merge_entities.py",
+          "datestamp": "2026-11-30"
         }
       ],
       "tags": []
@@ -308529,7 +308543,7 @@
       "roles": [
         "investor"
       ],
-      "name": "Canadian Government",
+      "name": "Government of Canada",
       "sector": null,
       "wikidata_id": "Q422404",
       "sources": {
@@ -308614,6 +308628,78 @@
           "old": null,
           "new": "sources.wikidata populated (Q422404)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q422404)"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0240"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "wikidata",
+          "author": "import_investors_crunchbase.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "QID Q422404, country=Canada",
+          "description": "Wikidata enrichment via SPARQL label search",
+          "from_entity": "IV-0240"
+        },
+        {
+          "date": "2026-04-23",
+          "action": "retire",
+          "merged_into": "IV-0617",
+          "note": "Merged into IV-0617 (Canadian Government). wikidata_id Q422404 moved to IV-0617.",
+          "script": "manual patch 2026-04-23",
+          "from_entity": "IV-0240"
+        },
+        {
+          "date": "2026-04-23",
+          "source": "infonodes",
+          "author": "patch_iv_countries_batch2.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Canada",
+          "description": "Country curated: Government of Canada — Ottawa ON Canada",
+          "from_entity": "IV-0240"
+        },
+        {
+          "date": "2026-11-30",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Canadian Government",
+          "new_value": "Government of Canada",
+          "author": "merge_entities.py",
+          "note": "Nome aggiornato in occasione dell'unione con IV-0240 (Government of Canada)."
+        },
+        {
+          "date": "2026-11-30",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0240",
+          "note": "Unita IV-0240 (Government of Canada) in questa entita. Motivo: Same entity, the Government of Canada. IV-0240 was marked for retirement on 2026-04-23 with action 'retire' (not entity_retired), so scripts and site still treat it as active; the Crunchbase investor import of 2026-06-18 (99d5a8b) recreated its investment in IN-0307, identical to the one held by IV-0617. Winner renamed to 'Government of Canada', the label of its own QID Q422404 and the name Crunchbase uses for the investor of IN-0307. Proposed by agent Claude (Brontolo), checked by the coordinator, approved by Nelson on 2026-11-30.",
+          "absorbed": [
+            "nome del vincitore: 'Canadian Government' -> 'Government of Canada'",
+            "relazioni: 1 identiche a quelle del vincitore, tolte e conservate in history"
+          ],
+          "loser_name": "Government of Canada",
+          "preserved": {
+            "relationships_dropped": [
+              {
+                "source": "IV-0240",
+                "target": "IN-0307",
+                "type": "investment",
+                "source_ref": "crunchbase_top_investors",
+                "created_at": "2026-06-18"
+              }
+            ]
+          }
         }
       ],
       "validation": [
@@ -308634,6 +308720,20 @@
           "description": "sources.wikidata populated from Wikidata API (Q422404). label='Government of Canada'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "retired",
+          "merged_into": "IV-0617",
+          "note": "Duplicate of IV-0617 Canadian Government (same entity: Government of Canada Q422404). Relationship IV-0240→IN-0307 migrated to IV-0617. wikidata_id nulled.",
+          "author": "patch_country_quality.py",
+          "datestamp": "2026-04-23",
+          "from_entity": "IV-0240"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0240 (Government of Canada) merged into this one on 2026-11-30 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-11-30"
         }
       ],
       "tags": []
@@ -373742,13 +373842,6 @@
     {
       "source": "IV-0582",
       "target": "IN-0270",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0240",
-      "target": "IN-0307",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-06-18"
