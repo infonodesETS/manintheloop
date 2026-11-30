@@ -178,9 +178,7 @@ L'assistente segue le stesse regole: non fa mai push su `main` e lavora sempre s
 3. Si scrive il messaggio in basso a sinistra e si clicca «Commit to <nome branch>», poi «Push origin».
 4. Compare il bottone «Preview Pull Request» oppure «Create Pull Request»: si apre GitHub nel browser con la PR da confermare.
 
-### Con lo strumento di Davide
-
-Da scrivere quando Davide dice con quale strumento lavora sul repository.
+<!-- Sezione «Con lo strumento di Davide»: da scrivere quando Davide dice con quale strumento lavora sul repository. -->
 
 ### Valutare una PR, con qualsiasi strumento
 
