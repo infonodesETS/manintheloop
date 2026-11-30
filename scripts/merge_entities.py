@@ -9,6 +9,8 @@ Differenze rispetto a dedup_entities.py:
   - ogni dato del perdente che non puo entrare nel vincitore (blocchi crunchbase/edf/wikidata diversi,
     campi infonodes diversi, relazioni doppie) viene conservato in 'preserved' nella voce di history del vincitore;
   - due relazioni 'uguali' per (source, target, type, classe, role_code) con contenuto diverso FERMANO l'operazione;
+  - le voci del perdente che lo dichiarano ritirato (validation 'retired', history 'entity_retired') non passano
+    al vincitore come voci attive: finiscono in 'preserved' (il vincitore non eredita lo stato di scheda ritirata);
   - i blocchi iShares si deduplicano per (ETF, ticker, file) e non solo per ticker;
   - docs/data/edf_orgs.json viene aggiornato (db_id del perdente -> vincitore).
 
@@ -269,9 +271,18 @@ def main():
 
     # --- history e validation del vincitore ---
     why = a.why.strip() or "(motivo non indicato: dry-run)"
-    w_hist_add = [dict(h, from_entity=a.loser) for h in (l.get("history") or [])]
+    # Le voci che dichiarano ritirato il perdente (history 'entity_retired', validation 'retired') non vanno
+    # tra le voci attive del vincitore, che ne erediterebbe lo stato: restano sul perdente e, in copia,
+    # in 'preserved' della dedup_decision (nessuna perdita di informazioni).
+    retire_marks = [h for h in (l.get("history") or []) if h.get("action") == "entity_retired"] \
+        + [v for v in (l.get("validation") or []) if v.get("status") == "retired"]
+    w_hist_add = [dict(h, from_entity=a.loser) for h in (l.get("history") or []) if h.get("action") != "entity_retired"]
     w_statuses = {v.get("status") for v in (w.get("validation") or [])}
-    w_val_add = [dict(v, from_entity=a.loser) for v in (l.get("validation") or []) if v.get("status") not in w_statuses]
+    w_val_add = [dict(v, from_entity=a.loser) for v in (l.get("validation") or [])
+                 if v.get("status") not in w_statuses and v.get("status") != "retired"]
+    if retire_marks:
+        preserved["loser_retirement_entries"] = copy.deepcopy(retire_marks)
+        absorbed.append("voci che dichiarano ritirato il perdente: %d non copiate tra history/validation del vincitore, conservate in history" % len(retire_marks))
     decision = {
         "date": TODAY, "action": "dedup_decision", "author": AUTHOR, "field": "entity",
         "old": None, "new": "merged from %s" % a.loser,
