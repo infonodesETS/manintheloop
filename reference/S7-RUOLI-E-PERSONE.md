@@ -9,12 +9,23 @@
 1. **Una sola relazione `role` per (persona, scheda azienda)**: se una persona ha un legame con un'organizzazione, la connessione c'è, e i suoi ruoli stanno dentro, non in relazioni separate. Campi e esempio in `reference/SCHEMA.md` (*Relationships*, `role`).
 2. Dentro la relazione, `roles` è un oggetto con **solo i ruoli presenti** (assente = falso; la tabella con vero/falso per ogni codice si produce all'esportazione). Ogni ruolo porta `role_text` (dicitura originale, invariata) e i dettagli estratti: `since_year`/`since_month`, `independent`, `fonte`, `committees`.
 3. Una stringa con più ruoli («President and Chief Executive Officer; Director») dà **più chiavi in `roles`**, tutte con lo stesso `role_text`. Nessuna riga si scarta: ciò che non si classifica prende `other` ed è elencato nel report.
-4. **Vocabolario provvisorio** (13 codici) ricavato dalle 95 righe, **da approvare da Nelson prima di scrivere il codice di import**: tabella di mappatura `work/b5-release1/proposta-ruoli.csv`. Si rivede con la Release 2 (2.298 persone): un cambio di vocabolario è una rimappatura, perché `role_text` resta.
+4. **Vocabolario provvisorio** (13 codici) ricavato dalle 95 righe, **da approvare da Nelson prima di scrivere il codice di import**: tabella di mappatura `work/b5-release1/proposta-ruoli.csv`. Si rivede con la Release 2 (2.298 persone): un cambio di vocabolario è una rimappatura, perché `role_text` resta. Sostituito dal vocabolario a 19 codici della regola 10 (2026-11-29).
 5. **Doppioni:** lo stesso ruolo in due righe (per esempio CEO in `consiglieri.csv` e in `dirigenti.csv`) è **una** chiave in `roles`; le altre diciture in `role_text_alt` e tutte le righe in `source_ref` (lista).
 6. **Su quale scheda:** per le società con più schede di classe (Fox, News Corp) il ruolo va sulla scheda di classe con più quote, e la scelta resta rivedibile da B3.
 7. **L'età non si importa** (minimizzazione, come gli indirizzi). `since_year`/`since_month` sono interi: la fonte dà anno o anno-mese, mai il giorno.
 8. Campi `current`, `as_of`: come `ownership` (S5), `as_of` = `quote_al` del proxy; storia in `history[]`, mai cancellare.
 9. **Scelte del 2026-11-17 sui punti aperti** (raccomandazioni di Claude, adottate con la delega di Nelson «ricontrolla tu, se modifiche proponi, sennò andiamo avanti»; Nelson può ancora correggerle): il ruolo di `director` implicito si registra (16 casi); il ruolo di Silver Lake è `other`; i comitati senza ruolo proprio sono `other`; `roles` dell'entità persona è `["investor"]`.
+
+**Revisione del 2026-11-29** (Nelson, prerequisito della Release 2, B6-B11; proposta di Brontolo 2 sulle 1.543 diciture della release 2026-11-21): regole 10-17. Generatore `work/b5-release2/proponi_ruoli.py`, tabella `work/b5-release2/proposta-ruoli.csv`.
+
+10. **Vocabolario di 19 codici.** Restano `director`, `chair`, `executive_chair`, `lead_independent_director` (anche «Lead Director» e «Presiding Director»), `committee_member`, `ceo`, `co_ceo`, `president` (non Vice President, non President di una divisione), `cto`, `founder`, `secretary`, `other`. `senior_advisor` diventa `advisor`. Nuovi: `vice_chair`, `cfo`, `coo`, `general_counsel`, `vice_president`, `executive_officer`. Il cambio è una rimappatura (regola 4): le relazioni già nel database si ricalcolano dalla tabella nuova con il valore vecchio in `history[]`; fino ad allora `validate.py` accetta `senior_advisor` sulle relazioni create prima del 2026-11-29.
+11. `executive_officer` è implicito per ogni riga di `dirigenti.csv`, come `director` per `consiglieri.csv`, con `implied_by` «row listed as executive officer in dirigenti.csv». Lo aggiunge l'import anche quando la tabella non lo nomina.
+12. Ruoli in altre società e ruoli passati («Former», «Retired», «Emeritus», titoli in altri enti nella riga del consigliere): `other`.
+13. `co_ceo` resta un codice a parte; il co-presidente del consiglio va in `chair`.
+14. Ruoli futuri («Future», «-Elect») o con decorrenza da verificare («effective as of the Meeting», «to succeed»): `other` finché non sono in carica; nessun campo di stato. Chi lascia all'assemblea («retiring effective ...») è ancora in carica e tiene il codice.
+15. Titolo qualificato da una divisione o da una controllata nella riga del dirigente: nessun codice apicale per la scheda (`ceo`, `president`, `cfo`...), solo `executive_officer` e, se c'è, `vice_president`. Le 179 diciture qualificate si rivedono a mano.
+16. Dicitura vuota: `role_text` fisso «(no wording in source)», con gli impliciti delle regole 9 e 11, e la riga elencata nell'output dell'import.
+17. Firma: per regola, e riga per riga sulle diciture con la colonna `marcatura` piena (qualificato, ex, futuro, decorrenza, vuota, other). `since_year`/`since_month` non si ricavano dai titoli.
 
 ## Persone
 
