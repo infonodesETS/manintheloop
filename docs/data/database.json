@@ -49760,7 +49760,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Tech",
           "country": "United States",
-          "tax_id": "20-0075152 (EIN)",
+          "tax_id": null,
           "main_focus": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/Meta_Platforms",
           "website": "https://www.meta.com"
@@ -50072,6 +50072,15 @@
           },
           "new": null,
           "description": "The Crunchbase block came from IN-1310 with the merge of 2026-11-30: it is the profile facebook-for-developers (website developers.meta.com), Meta's developer programme, not the company Meta Platforms. Removed so that a future Crunchbase cycle can match the right profile. Approved by Nelson on 2026-11-30."
+        },
+        {
+          "date": "2026-11-30",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "20-0075152 (EIN)",
+          "new": null,
+          "description": "tax_id '20-0075152 (EIN)' came from IN-1310 with the merge of 2026-11-30 and has no source on either card. Removed until the IRS number of Meta Platforms is read on an SEC filing; old value kept in history. Approved by Nelson on 2026-11-30."
         }
       ],
       "validation": [
@@ -50164,6 +50173,15 @@
           "cb_url_removed": "https://www.crunchbase.com/organization/facebook-for-developers",
           "description": "The Crunchbase block came from IN-1310 with the merge of 2026-11-30: it is the profile facebook-for-developers (website developers.meta.com), Meta's developer programme, not the company Meta Platforms. Removed so that a future Crunchbase cycle can match the right profile. Approved by Nelson on 2026-11-30.",
           "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-11-30"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "tax_id '20-0075152 (EIN)' came from IN-1310 with the merge of 2026-11-30 and has no source on either card. Removed until the IRS number of Meta Platforms is read on an SEC filing; old value kept in history. Approved by Nelson on 2026-11-30.",
+          "author": "patch_clear_infonodes.py",
           "datestamp": "2026-11-30"
         }
       ],
