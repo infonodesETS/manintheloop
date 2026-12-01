@@ -6,6 +6,19 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 - Lavori fino a ottobre 2026, prima delle pull request: [`reference/STORIA-LAVORI.md`](reference/STORIA-LAVORI.md).
 - Si aggiorna a fine sessione, con la checklist di chiusura del piano (§0.5): una riga per ogni PR fusa che manca. Le PR chiuse senza merge non entrano.
 
+## 2026-12
+
+- 2026-12-01 · #150 · B3: 13 field_conflict sulla sede chiusi (gruppo 2)
+- 2026-12-01 · #149 · B3: governo USA, IV-0840 (U.S. government) unita in IV-0242
+- 2026-12-01 · #148 · B3: governo del Canada, IV-0240 unita in IV-0617 (rifà la #140 con lo script corretto)
+- 2026-12-01 · #145 · B3: Valterra IN-0403, tolto il QID di una società francese (Q130676098)
+- 2026-12-01 · #144 · B3: merge_entities.py senza voce retired ereditata e senza crash su sources nulli; check_risultato.py con le forme societarie puntate
+- 2026-12-01 · #141 · B3: 11 field_conflict sulla sede chiusi con il record GLEIF
+- 2026-12-01 · #139 · B3: Meta, IN-1310 unita in IN-0228 (Meta Platforms)
+- 2026-12-01 · #143 · Release SEC 2026-11-21: ID delle persone uniti (C144-C148)
+- 2026-12-01 · #147 · Avvio della sessione: chiusura non fusa, PR e issue aperte, misura in un comando
+- 2026-12-01 · #142 · Chiusura della sessione del 2026-11-30: STATUS ripulito, regole, log, piano
+
 ## 2026-11
 
 - 2026-11-30 · #136 · Chiusura della sessione del 2026-11-29: STATUS, CHANGELOG, piano, log
