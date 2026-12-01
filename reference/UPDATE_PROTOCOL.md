@@ -150,7 +150,9 @@ Model and rules: `reference/SCHEMA.md` and `reference/S6-GESTORI.md`. One link p
    | `merged_from` | Set on the **winner** entity: records which loser ID was absorbed (set by `dedup_entities.py`) |
    | `merged_duplicate` | Legacy alias for `merged_from` — do not use for new merges |
    | `reconciliation_documented` | Cross-dataset match basis documented (set by `audit_quality.py` Audit B) |
-   | `field_conflict` | Field value differs across sources — manual review required (set by `audit_quality.py` Audit C) |
+   | `field_conflict` | Field value differs across sources — manual review required (set by `audit_quality.py` Audit C). Closed by appending a `confirmed` entry that names the source value matching a primary record (`add_validation.py`); rules for headquarters in `reference/B3-METODO.md` |
+   | `field_conflict_resolved` | Legacy (April 2026, `patch_hq_conflicts.py`): a headquarters conflict explained without a cited source. Not used for new entries; use `confirmed` |
+   | `compatible_sources` | Legacy (April 2026): two different headquarters values declared both valid, without a cited source. Not used for new entries; such notes are not evidence (see `IN-0403`, 2026-11-30) |
    | `duplicate_wikidata_id` | Two or more entities share the same `wikidata_id` — set by `audit_quality.py` Audit D; resolved by merge, `share_class_variant`, or `qid_removed` |
    | `share_class_variant` | Entity is an intentional separate listing of the same company (different share class, exchange, or depositary receipt); `duplicate_wikidata_id` expected and correct |
    | `qid_removed` | A previously assigned `wikidata_id` was removed because it belonged to a different entity (parent, sibling subsidiary, or mismatched CB profile); entry must state the old QID, its Wikidata label, and the reason for removal; when the removal follows an agent check it also states `Decisive evidence` and `Weak point` (`--evidence`, `--weak-point`; see `reference/METODO-AGENTICO.md`) |
@@ -378,6 +380,8 @@ Validation: all checks passed.
 ---
 
 ## Merging a duplicate entity
+
+> **Note (2026-11-30): since 2026-11-12 merges are done with `scripts/merge_entities.py`, not with `dedup_entities.py --merge`** (which deletes the loser and drops blocks and relationships). `merge_entities.py` keeps the loser as a retired card (`entity_retired` in its history, `canonical` = winner), moves the relationships, keeps identical duplicates in history, updates `edf_orgs.json`, requires `--history-letta`, and writes the `dedup_decision` entry on the winner from `--why`. Known limit: it also copies the loser's validation entries to the winner, including a `retired` entry if the loser has one (`IV-0617`, PR #140). The procedure below is kept as history and has not been rewritten yet; the steps that still apply are the choice of winner and the decision types. Usage and examples: `reference/B3-METODO.md`, `reference/SCRIPTS.md`.
 
 Use `scripts/dedup_entities.py`, which handles all merge mechanics automatically.
 

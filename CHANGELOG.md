@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-11
 
+- 2026-11-30 · #136 · Chiusura della sessione del 2026-11-29: STATUS, CHANGELOG, piano, log
 - 2026-11-29 · #134 · F6.1: WORKFLOW.md con i controlli reali
 - 2026-11-29 · #133 · B3: 42 field_conflict sulla sede chiusi (stesso luogo)
 - 2026-11-29 · #132 · check_risultato: etichette in tutte le lingue (mul), remove_qid con nome uguale a NEEDS_HUMAN
