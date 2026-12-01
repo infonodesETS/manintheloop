@@ -5625,6 +5625,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q541451). label='Anglo American plc'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'London' matches GLEIF LEI record 549300S9XF92D1X8ME43 (ANGLO AMERICAN PLC, the LEI given on Wikidata; registration ISSUED, last updated 2025-12-09, retrieved 2026-11-30), which gives \"17 CHARTERHOUSE STREET, LONDON, GB\" as both legal and headquarters address. Crunchbase 'Johannesburg, NA - South Africa, South Africa' is not the address in that record; the compatible_sources entry of 2026-04-24, which calls Johannesburg the operational headquarters, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-01)",
+          "datestamp": "2026-12-01"
         }
       ],
       "tags": []
