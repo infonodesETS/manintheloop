@@ -281513,7 +281513,19 @@
           "wikipedia_url": null,
           "website": null
         },
-        "wikidata": null
+        "wikidata": null,
+        "sec": {
+          "release": "2026-10-17",
+          "refs": [
+            {
+              "file": "detentori-oltre-5.csv",
+              "row": 254
+            }
+          ],
+          "entity_ids": [
+            "E0099"
+          ]
+        }
       },
       "history": [
         {
@@ -281533,6 +281545,30 @@
           "old": null,
           "new": "United States",
           "description": "Country curated: Government of United States of America — Washington DC"
+        },
+        {
+          "date": "2026-11-18",
+          "source": "sec",
+          "author": "import_sec_ownership.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link",
+          "from_entity": "IV-0840"
+        },
+        {
+          "date": "2026-12-01",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0840",
+          "note": "Unita IV-0840 (U.S. government) in questa entita. Motivo: Same entity, the federal government of the United States. IV-0840 'U.S. government' was created on 2026-11-18 by the SEC import (B5, release 2026-10-17): it is holder E0099 in the 5% owners table of Intel's 2026 proxy (information basis 'Company stock registry', 8.4%). The B5 managers table proposed a new IV because no card had an equal or similar name, so IV-0242 'Government of United States of America' (Crunchbase top_investors of MP Materials, 2026-04-22, country United States) was not matched. No QID on either card; no duplicate relationships (IV-0242 -> IN-1311 investment, IV-0840 -> IN-0175 ownership). Winner IV-0242: older card. Name kept as the Crunchbase string so that import_investors_crunchbase.py still matches it by name. The proxy footnote says the shareholding is in the name of the United States Department of Commerce (IV-0566); that is a note on the relationship, not a reason to merge into IV-0566. Proposed by agent Claude (Brontolo), reviewed by agent Claude (Eolo), approved by Nelson on 2026-12-01.",
+          "absorbed": [
+            "sources.sec copiato dal perdente",
+            "relazioni: 1 spostate sul vincitore"
+          ],
+          "loser_name": "U.S. government"
         }
       ],
       "validation": [
@@ -281541,6 +281577,12 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0840 (U.S. government) merged into this one on 2026-12-01 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-01"
         }
       ],
       "tags": []
@@ -348819,6 +348861,13 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IV-0242 (Government of United States of America). Unita il 2026-12-01: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same entity, the federal government of the United States. IV-0840 'U.S. government' was created on 2026-11-18 by the SEC import (B5, release 2026-10-17): it is holder E0099 in the 5% owners table of Intel's 2026 proxy (information basis 'Company stock registry', 8.4%). The B5 managers table proposed a new IV because no card had an equal or similar name, so IV-0242 'Government of United States of America' (Crunchbase top_investors of MP Materials, 2026-04-22, country United States) was not matched. No QID on either card; no duplicate relationships (IV-0242 -> IN-1311 investment, IV-0840 -> IN-0175 ownership). Winner IV-0242: older card. Name kept as the Crunchbase string so that import_investors_crunchbase.py still matches it by name. The proxy footnote says the shareholding is in the name of the United States Department of Commerce (IV-0566); that is a note on the relationship, not a reason to merge into IV-0566. Proposed by agent Claude (Brontolo), reviewed by agent Claude (Eolo), approved by Nelson on 2026-12-01.",
+          "canonical": "IV-0242",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-01"
         }
       ],
       "validation": [
@@ -348827,6 +348876,13 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IV-0242 (Government of United States of America). Unita il 2026-12-01: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same entity, the federal government of the United States. IV-0840 'U.S. government' was created on 2026-11-18 by the SEC import (B5, release 2026-10-17): it is holder E0099 in the 5% owners table of Intel's 2026 proxy (information basis 'Company stock registry', 8.4%). The B5 managers table proposed a new IV because no card had an equal or similar name, so IV-0242 'Government of United States of America' (Crunchbase top_investors of MP Materials, 2026-04-22, country United States) was not matched. No QID on either card; no duplicate relationships (IV-0242 -> IN-1311 investment, IV-0840 -> IN-0175 ownership). Winner IV-0242: older card. Name kept as the Crunchbase string so that import_investors_crunchbase.py still matches it by name. The proxy footnote says the shareholding is in the name of the United States Department of Commerce (IV-0566); that is a note on the relationship, not a reason to merge into IV-0566. Proposed by agent Claude (Brontolo), reviewed by agent Claude (Eolo), approved by Nelson on 2026-12-01.",
+          "canonical": "IV-0242",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-01"
         }
       ],
       "tags": []
@@ -384477,7 +384533,7 @@
     {
       "id": "REL-0243",
       "type": "ownership",
-      "source": "IV-0840",
+      "source": "IV-0242",
       "target": "IN-0175",
       "classe": "Common Stock",
       "holder_type": "company",
@@ -384491,7 +384547,18 @@
       "current": true,
       "source_ref": "2026-10-17/detentori-oltre-5.csv#254",
       "created_at": "2026-11-18",
-      "history": []
+      "history": [
+        {
+          "date": "2026-12-01",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0840 -> IV-0242 (merge)",
+          "release": null,
+          "source_ref": "scripts/merge_entities.py",
+          "field": "source",
+          "old": "IV-0840",
+          "new": "IV-0242"
+        }
+      ]
     },
     {
       "id": "REL-0244",
