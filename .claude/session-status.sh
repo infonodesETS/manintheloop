@@ -78,6 +78,33 @@ if [ "$ALLINEATO" = si ]; then
 fi
 echo
 
+# Chiusure di sessione pushate ma non ancora fuse (regola del 2026-12-01): la «Ripartenza»
+# aggiornata sta lì, non nello STATUS.md di main. Si cerca la più recente per nome.
+if git rev-parse --verify --quiet refs/remotes/origin/main >/dev/null; then
+  CHIUSURA=""
+  for REF in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/docs/chiusura-sessione-*'); do
+    if ! git merge-base --is-ancestor "$REF" refs/remotes/origin/main 2>/dev/null; then
+      CHIUSURA="$REF"
+    fi
+  done
+  if [ -n "$CHIUSURA" ]; then
+    echo "!! CHIUSURA DI SESSIONE NON FUSA: $CHIUSURA"
+    echo "   La «Ripartenza» da usare è quella del branch, non quella di main:"
+    echo "   git show $CHIUSURA:STATUS.md"
+    echo
+  fi
+fi
+
+# PR e issue aperte su GitHub (API pubblica, sola lettura; `gh` non c'è). Serve python3:
+# se manca si salta, l'hook resta senza dipendenze obbligatorie.
+RADICE_GH=$(git rev-parse --show-toplevel 2>/dev/null)
+if command -v python3 >/dev/null 2>&1 && [ -f "${RADICE_GH:-.}/scripts/github_aperti.py" ]; then
+  python3 -I "${RADICE_GH:-.}/scripts/github_aperti.py" 2>&1
+else
+  echo "PR e issue aperte non lette (manca python3 o scripts/github_aperti.py)."
+fi
+echo
+
 # Dove si riparte: il piano, tutte le righe in corso (◐) e la prima da fare (☐)
 # della tabella «Stato di avanzamento» (scelta di Nelson, 2026-11-28: la sola
 # prima riga non chiusa era spesso un task fermo da settimane).
