@@ -12,6 +12,10 @@ e segnala le PR fuse mai citate (l'arretrato). Non scrive nulla, non usa la rete
 
 Limite noto: la PR che contiene l'aggiornamento dei documenti non puo citare il proprio numero
 (non esiste ancora): dopo il merge risultera l'ultima PR non citata; si cita nella PR successiva.
+Per la PR di chiusura della sessione (branch docs/chiusura-sessione-*) questo e il caso normale:
+se non e citata ed e piu recente dell'ultima PR citata nel file, si stampa come «prevista» e non
+fa fallire il controllo (regola del 2026-12-01). Se una PR successiva viene citata e la chiusura
+no, torna un arretrato vero.
 
 Uso (dalla radice del repo):
     python3 scripts/check_docs.py [--base origin/main]
@@ -25,6 +29,7 @@ FILES = {
     "log": "reference/LOG-RIORGANIZZAZIONE.md",
     "STATUS": "STATUS.md",
 }
+CHIUSURA = re.compile(r"/docs/chiusura-sessione-")
 
 
 def git(*args):
@@ -73,12 +78,18 @@ def main():
     fail = False
     for key, path in FILES.items():
         c = cited(path)
-        missing = sorted(relevant - c)
         top = max((n for n in c if n in prs), default=None)
+        # la chiusura di sessione piu recente, non ancora citata: caso previsto, non arretrato
+        expected = {n for n in relevant - c
+                    if CHIUSURA.search(prs[n][2]) and (top is None or n > top)}
+        missing = sorted(relevant - c - expected)
         print(f"\n{key} ({path}): ultima PR citata #{top}; PR fuse non citate: {len(missing)}")
         for n in (missing if key != "STATUS" else []):
             h, d, br = prs[n]
             print(f"  #{n}  {h}  {d}  {br}")
+        for n in (sorted(expected) if key != "STATUS" else []):
+            h, d, br = prs[n]
+            print(f"  prevista (chiusura di sessione, si registra nella prossima): #{n}  {h}  {d}  {br}")
         if missing and key != "STATUS":
             fail = True
 
