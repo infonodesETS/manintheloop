@@ -43,8 +43,10 @@ LEGAL = {"spa", "sl", "slu", "srl", "sa", "sas", "sasu", "bv", "nv", "gmbh", "ag
 
 
 def norm_name(s):
-    """Per confrontare nomi di societa: solo lettere e cifre, senza forma giuridica finale."""
-    parole = re.sub(r"[^0-9a-z]+", " ", norm(s)).split()
+    """Per confrontare nomi di societa: solo lettere e cifre, senza forma giuridica finale.
+    Le sigle puntate di lettere singole si uniscono prima (B.V. -> bv, S.p.A. -> spa, S.A.S. -> sas)."""
+    s = re.sub(r"\b(?:[a-z]\.)+[a-z]\b\.?", lambda m: m.group(0).replace(".", ""), norm(s))
+    parole = re.sub(r"[^0-9a-z]+", " ", s).split()
     while parole and parole[-1] in LEGAL:
         parole.pop()
     return " ".join(parole)

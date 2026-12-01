@@ -124,5 +124,23 @@ prova("remove_qid, nome uguale e frase non trovata", "FAIL", r, {"en": "Damen Na
 prova("keep_qid, etichetta = nome scheda (invariato)", "PASS",
       base(verdict="keep_qid", wikidata_label="Damen Naval"), {"en": "Damen Naval"})
 prova("keep_qid, etichetta diversa dal nome (invariato)", "NEEDS_HUMAN", base(verdict="keep_qid"), MUL_EN)
+
+# forme giuridiche puntate (B.V., S.p.A. e varianti): norm_name le toglie come BV, SpA, GmbH
+for nome, a_, b_, atteso in [
+        ("forma: B.V. = senza forma", "Damen Naval B.V.", "Damen Naval", True),
+        ("forma: BV = B.V.", "Damen Naval BV", "Damen Naval B.V.", True),
+        ("forma: S.p.A. = SpA", "MBDA Italia S.p.A.", "MBDA Italia SpA", True),
+        ("forma: S.P.A. e S.p.A (senza punto finale)", "Leonardo S.P.A.", "Leonardo S.p.A", True),
+        ("forma: S.A. e S.A.S. = senza forma", "Thales S.A.", "Thales S.A.S.", True),
+        ("forma: N.V. = NV", "Airbus N.V.", "Airbus NV", True),
+        ("NEG forma: nome diverso con B.V.", "Damen Naval B.V.", "Damen Shipyards B.V.", False),
+        ("NEG forma: nome diverso con S.p.A.", "MBDA Italia S.p.A.", "MBDA France S.p.A.", False),
+        ("NEG forma: sigla puntata nel mezzo resta", "A.B.C. Defence", "Defence", False)]:
+    got = C.norm_name(a_) == C.norm_name(b_); ok = got == atteso; bad += not ok
+    print("%s  %-55s atteso %-11s ottenuto %s" % ("ok " if ok else "ERR", nome, atteso, got))
+prova("remove_qid, etichetta 'Damen Naval B.V.' = nome scheda: persona", "NEEDS_HUMAN",
+      base(wikidata_label="Damen Naval B.V."), {"en": "Damen Naval B.V."}, "verificare a mano")
+prova("keep_qid, etichetta 'MBDA Italia S.p.A.' = nome scheda: PASS", "PASS",
+      keep_mbda("MBDA Italia S.p.A."), {"en": "MBDA Italia S.p.A."})
 print("\nERRORI NEI TEST: %d" % bad)
 sys.exit(1 if bad else 0)
