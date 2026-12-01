@@ -1,6 +1,6 @@
 # Piano operativo — riorganizzazione in un solo repo e action points
 
-> **Destinatario: l'AI che apre questa sessione.** Questo file è la fonte di verità per guidare Nelson, passo per passo, nella riorganizzazione. Leggilo per intero a inizio sessione, poi segui la sezione 0.
+> **Destinatario: l'AI che apre questa sessione.** Questo file è la fonte di verità per guidare Nelson, passo per passo, nella riorganizzazione. All'avvio se ne leggono solo la tabella «Stato di avanzamento» e la §2 (sezione «Avvio della sessione» di `STATUS.md`); per intero quando si lavora a una sua fase.
 >
 > Redatto il 2026-11-10. **Sostituisce** la versione del 2026-11-05 a due repo (privato `manintheloop-lab` + pubblico ripulito), abbandonata dopo la mail di Andrea Borruso del 2026-11-08: la vecchia versione resta recuperabile dal commit locale `c69aa9a` e dal backup di F0.
 >
@@ -16,11 +16,10 @@
 
 ### 0.1 All'avvio della sessione
 
-1. Leggi questo file, poi la tabella «Stato di avanzamento» in fondo.
-2. Trova il **primo task non completato** (colonna Stato ☐ o ◐), in ordine di fase. Non saltare task, non anticipare task distruttivi o verso l'esterno.
-3. Segui la sezione «Avvio della sessione» di `STATUS.md` (regola di Nelson, 2026-11-21): (1) scrivi il riepilogo del piano di riorganizzazione leggendo le fonti che quella sezione indica (questo file, le ultime voci del log, git); (2) stampa la «Ripartenza» di `STATUS.md` con l'esito delle misure. Poi **fermati e aspetta**.
-4. Il hook di avvio (`.claude/session-status.sh`) fa `git fetch` e `git pull --ff-only`. Se segnala un branch divergente, **non risolverlo da solo**: riferiscilo e proponi.
-5. Se `inbox/` contiene file, proponi dove spostarli (non spostare prima dell'ok).
+L'avvio è descritto in un solo posto: la sezione «Avvio della sessione» di `STATUS.md` (hook, `scripts/misura_stato.py`, letture d'avvio, risposta a Nelson, poi ci si ferma in attesa; regole di Nelson del 2026-11-21, riviste il 2026-12-01). Due regole restano qui perché valgono per ogni task:
+
+1. Il primo task da proporre è il primo non completato (☐ o ◐) in ordine di fase, salvo diversa indicazione della «Ripartenza». Non si saltano task e non si anticipano task distruttivi o verso l'esterno.
+2. Se l'hook di avvio segnala un branch divergente, **non risolverlo da solo**: riferiscilo e proponi.
 
 ### 0.2 Come si conduce un task
 
@@ -71,11 +70,11 @@ Si esegue **prima di `/clear`, prima di uscire e prima di cambiare lavoro**, olt
 1. **Log** (`reference/LOG-RIORGANIZZAZIONE.md`): l'ultimo task c'è, con branch, commit, controlli e aperti.
 2. **Piano**: «Stato di avanzamento» e «Registro» riportano ogni PR fusa dall'ultima voce (confronto: `git log --merges --format='%h %ad %s' --date=short`); la riga della fase corrente ha data e stato veri.
 3. **`CHANGELOG.md`**: una riga per ogni PR fusa che manca (data, numero, titolo della PR; aggiunto con F6.3, 2026-11-29).
-4. **`STATUS.md`**: «Ripartenza» riscritta (si stampa all'avvio successivo; il riepilogo del piano non si salva, l'AI lo scrive all'avvio); la «Ripartenza» si riscrive, non si accumula (dal 2026-11-29, F6.3, è l'unica sezione di stato: «Dove siamo» e «Prossimi lavori» non ci sono più); le voci finite sono sparite da lì e sono nel log e in `CHANGELOG.md`.
+4. **`STATUS.md`**: «Ripartenza» riscritta, con il blocco `valori-attesi` in testa (chiavi di `scripts/misura_stato.py`; lo script si lancia per ricavarle; regola del 2026-12-01) (si stampa all'avvio successivo; il riepilogo del piano non si salva, l'AI lo scrive all'avvio); la «Ripartenza» si riscrive, non si accumula (dal 2026-11-29, F6.3, è l'unica sezione di stato: «Dove siamo» e «Prossimi lavori» non ci sono più); le voci finite sono sparite da lì e sono nel log e in `CHANGELOG.md`.
 5. **Git**: working tree pulito; `main` locale uguale a `origin/main`; nessun branch creato dall'AI con commit non pushati senza averlo detto a Nelson.
 6. **Aperti**: l'elenco di ciò che resta (decisioni di Nelson, casi aperti) è in `STATUS.md`, non solo in chat.
 
-Perché esiste: dopo una compattazione il ciclo di lavoro si perde e il passaggio (b) di §0.2 è stato saltato per 14 PR (2026-11-14/16). Controllo automatico: `scripts/check_docs.py` (sola lettura, PR #61; confronta le PR fuse con quelle citate nel piano, nel log e in `STATUS.md`); si lancia a inizio e a fine sessione.
+Perché esiste: dopo una compattazione il ciclo di lavoro si perde e il passaggio (b) di §0.2 è stato saltato per 14 PR (2026-11-14/16). Controllo automatico: `scripts/check_docs.py` (sola lettura, PR #61; confronta le PR fuse con quelle citate nel piano, nel log e in `STATUS.md`); si lancia a inizio e a fine sessione, anche dentro `scripts/misura_stato.py`. Dal 2026-12-01 la chiusura di sessione più recente, se nessuno la cita ancora, risulta «prevista» e non fa fallire il controllo: la registra la sessione successiva.
 
 ---
 
@@ -573,3 +572,4 @@ Legenda: ☐ da fare · ◐ in corso · ☑ fatto · ✖ bloccato (motivo nelle 
 | 2026-11-30 | **Chiusura sessione** (branch `docs/chiusura-sessione-2026-11-30`, solo documentazione): log, piano, `CHANGELOG.md`, `STATUS.md`, `B3-METODO.md`, `UPDATE_PROTOCOL.md`, `WORKFLOW.md`. | `docs/chiusura-sessione-2026-11-30` |
 | 2026-11-30 | **Seconda sessione, metodo agentico** (6 agenti; contesto misurato 15% all'avvio, 20% alla fine): commit `13885d8` sulla #139 (EIN di Meta); **PR aperte dall'AI con Claude in Chrome:** #144 codice (`code/merge-retired-check-risultato`, Mammolo), #145 Valterra (`dati/b3-valterra`, Dotto). **PR #143 aperta da Andrea** (release SEC con gli ID uniti). Nessuna PR fusa. Decisioni aperte: governo USA (A o B), sedi del gruppo 2, POSCO su Crunchbase. | #143-#145 |
 | 2026-11-30 | **Chiusura della seconda sessione:** commit aggiunto al branch `docs/chiusura-sessione-2026-11-30` (PR #142). | #142 |
+| 2026-12-01 | **Avvio della sessione rivisto** (branch `chore/ripartenza-snella`, da sopra la #142; F6.5 esteso): l'hook avvisa se una chiusura di sessione è pushata ma non fusa e stampa PR e issue aperte (`scripts/github_aperti.py`, API pubblica); `scripts/misura_stato.py` misura e confronta con il blocco `valori-attesi` di `STATUS.md`; `check_docs.py` non conta come arretrata la chiusura più recente; avvio descritto solo in `STATUS.md` (§0.1 rimanda lì), all'avvio del piano si leggono solo tabella e §2. Causa: il 2026-12-01 la Ripartenza in `main` era vecchia di due sessioni (#142 non fusa). | `chore/ripartenza-snella` |
