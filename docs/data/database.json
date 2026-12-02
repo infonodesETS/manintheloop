@@ -15391,6 +15391,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1023155). label='CDW'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Wijk Bij Duurstede, Utrecht, The Netherlands' of the profile cdw, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'Vernon Hills, Illinois, United States' (Crunchbase import of 2026-04-24, profile cdw-corporation, the Crunchbase ID given on Wikidata) and sources.wikidata.headquarters is 'Vernon Hills'. Both match GLEIF LEI record 9845001B052ABF0B6755 (CDW CORPORATION, the LEI given on Wikidata and found by the ISIN US12514G1085; registration ISSUED, last updated 2025-12-23, retrieved 2026-12-02), which gives the headquarters address \"200 N. Milwaukee Ave, Vernon Hills, US\"; its legal address is \"251 LITTLE FALLS DRIVE, WILMINGTON, US\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
