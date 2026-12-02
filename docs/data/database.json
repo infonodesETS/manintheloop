@@ -42500,6 +42500,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q6348410). label='Kaiser Aluminum'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Franklin' matches the company's contact page (https://www.kaiseraluminum.com/contact-us/, read 2026-12-02), which gives \"Corporate Office Kaiser Aluminum Corporation 1550 West McEwen Drive, Suite 500 Franklin, TN 37067\", and the cover of the annual report on Form 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/811596/000119312526059575/kalu-20251231.htm, read through a search engine copy, not reopened), which gives \"1550 West McEwen Drive, Suite 500 Franklin, Tennessee\" as address of principal executive offices. Crunchbase 'Foothill Ranch, California, United States' is not the address in those sources. No GLEIF LEI record of Kaiser Aluminum Corporation was found by the ISIN US4830077040 or by legal name (retrieved 2026-12-02). No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
