@@ -62047,6 +62047,12 @@
           "cb_url_removed": "https://www.crunchbase.com/organization/orange-ac33",
           "author": "patch_orange_cb.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Akasaka, Tokyo, Japan' of the profile orange-ac33 (Orange Inc., Tokyo), which was replaced on 2026-10-19 as a wrong match by the profile orange (cb_wrong_entity entry); the new Crunchbase block has no headquarters value. sources.wikidata.headquarters 'Issy-les-Moulineaux' matches GLEIF LEI record 969500MCOONR8990S771 (ORANGE, SIREN 380129866, the LEI given on Wikidata and found by the ISIN FR0000133308; registration ISSUED, last updated 2026-11-18, retrieved 2026-12-02), which gives \"111 QUAI DU PRESIDENT ROOSEVELT, ISSY-LES-MOULINEAUX, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=380129866, read 2026-12-02), which gives the head office address \"111 QUAI DU PRESIDENT ROOSEVELT 92130 ISSY-LES-MOULINEAUX\". The cb_hq_mismatch_subsidiary entry of 2026-04-24, which calls the Tokyo profile a subsidiary, is not supported: the profile was another company. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
