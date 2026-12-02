@@ -1694,6 +1694,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q403696). label='Aichi Steel'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Tōkai-shi' matches GLEIF LEI record 353800P9OWOVHHY4ML18 (愛知製鋼株式会社, alternative-language legal name Aichi Steel Corporation, the LEI given on Wikidata and found by the ISIN JP3103600007; registration ISSUED, last updated 2026-03-06, retrieved 2026-12-02), which gives \"荒尾町ワノ割1番地, 愛知県 東海市, JP\" as both legal and headquarters address. Crunchbase 'Tokai, Tokyo, Japan' has the region Tokyo, which is not the prefecture in that record (愛知県, Aichi); Wikidata describes Tōkai-shi (Q622620) as a city in Aichi Prefecture. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
