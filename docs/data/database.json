@@ -53176,6 +53176,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q22058448). label='Monolithic Power Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'West Palm Beach, Florida, United States' matches the cover of the annual report on Form 10-K for 2025 (company copy https://media.monolithicpower.com/investor-relations/filings/MPS_2025_Form_10-K.pdf, read 2026-12-02), which gives \"1555 Palm Beach Lakes Blvd., West Palm Beach, Florida 33401\" as address of principal executive offices, with the note \"We have operations in multiple locations in the U.S., Europe and Asia and have not identified a single location as the Company's headquarters.\" Wikidata 'San Jose' is not that address; it matches GLEIF LEI record 529900TB7O85LSZ1XU31 (Monolithic Power Systems, Inc., the LEI given on Wikidata and found by the ISIN US6098391054; registration LAPSED, renewal due 2019-11-02, last updated 2021-07-19, retrieved 2026-12-02), which gives the headquarters address \"79 Great Oaks Blvd., San Jose, US\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
