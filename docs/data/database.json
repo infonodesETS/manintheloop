@@ -241116,6 +241116,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q24708162). label='Czechoslovak Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-13 quotes the Crunchbase value 'Karlin, Stredocesky kraj, Czech Republic', which is not the current value: the Crunchbase import of 2026-04-13 changed profile_url and headquarters. sources.crunchbase.headquarters is now 'Prague, Hlavni mesto Praha, Czech Republic' (profile czechoslovak-group-4028, whose website redirects to csg.com, the website given on Wikidata) and sources.wikidata.headquarters is 'Prague'. Both match GLEIF LEI record 315700SWFD7G70AVG768 (CZECHOSLOVAK GROUP a.s., registration number 03472302, the LEI and ID given on Wikidata; registration ISSUED, last updated 2026-05-13, retrieved 2026-12-02), which gives the legal address \"U Rustonky 714/1, Praha, CZ\" and the headquarters address \"Pernerova 691/42, Praha 8, CZ\", and the Czech business register ARES (https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/03472302, read 2026-12-02), which gives \"U Rustonky 714/1, Karlín, 18600 Praha 8\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
