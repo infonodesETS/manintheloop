@@ -181975,6 +181975,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q613116). label='Patria'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Bratislava, Bratislava, Slovakia (Slovak Republic)' of the profile patria, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'Helsinki, Southern Finland, Finland' (Crunchbase import of 2026-04-24, profile patria-industries) and sources.wikidata.headquarters is 'Kluuvi', which Wikidata (Q1393571) describes as a neighbourhood of Helsinki. GLEIF LEI record 743700KF8TI2LP65FX53 (Patria Oyj, business ID 2334159-6, found by name; registration ISSUED, last updated 2025-12-18, retrieved 2026-12-02) gives the headquarters address \"Arkadiankatu 2, 00100 HELSINKI, FI\" and the legal address \"PL 182, 00100 HELSINKI, FI\"; the Finnish trade register (PRH open data, https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=2334159-6, read 2026-12-02) gives the street address \"Arkadiankatu 2\", postcode 00100. On Wikidata (Q613116) the headquarters statement has the street address \"Kaivokatu 10 A\", which is not the address in those sources. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
