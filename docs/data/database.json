@@ -49203,6 +49203,12 @@
           "description": "Crunchbase block removed: profile materio-020f is Materio (project management app, materio.co, Nashville, founded 2020), not Materion Corporation (materion.com, Mayfield Heights, Ohio). Card website and Wikidata Q4979671 point to Materion. Old block kept in this history entry; correct profile not re-matched. History and validation read.",
           "author": "patch_clear_crunchbase.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Nashville, Tennessee, United States' of the profile materio-020f, whose block was removed on 2026-11-18 as a wrong match (cb_wrong_entity entry). The card has no Crunchbase block now. sources.wikidata.headquarters 'Mayfield Heights' matches the cover of the annual report on Form 10-K of Materion Corporation for 2025, filed with the SEC on 2026-02-12 (https://www.sec.gov/Archives/edgar/data/1104657/000110465726000011/mtrn-20251231.htm, read 2026-12-02 through a search engine copy, not reopened; filing date from the EDGAR header of the same filing, also read through a search engine copy), which gives \"6070 Parkland Blvd., Mayfield Heights, Ohio 44124\" as address of principal executive offices. GLEIF LEI record 549300CJ5RI351SUYT02 (Materion Corporation, found by name; registration LAPSED, renewal due 2013-12-31, last updated 2026-05-19, retrieved 2026-12-02) gives only an address in Columbus in care of CT Corporation System. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
