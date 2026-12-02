@@ -29826,6 +29826,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1438957). label='Fortescue Metals Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Kidlington, Oxfordshire, United Kingdom' of the profile fortescue-zero (Fortescue Zero), which was removed on 2026-04-24 as a wrong match (two cb_wrong_entity entries of that day). The card has no Crunchbase block now. sources.wikidata.headquarters 'Perth' matches GLEIF LEI record 529900VEJFORCO6I4826 (Fortescue Ltd, the LEI given on Wikidata and found by the ISIN AU000000FMG4; registration ISSUED, last updated 2026-04-09, retrieved 2026-12-02), which gives \"Ground Floor, 256 St Georges Terrace, Perth, AU\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
