@@ -214310,6 +214310,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1161666). label='Thales Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: the entry quotes the Crunchbase value 'Austin, Texas, United States'; sources.crunchbase was replaced by a later Crunchbase import of 2026-04-24 (profile thales-group) and is now 'Paris, Ile-de-France, France'. Wikidata 'Meudon' matches GLEIF LEI record 529900FNDVTQJOVVPZ19 (THALES, the LEI given on Wikidata and found by the ISIN FR0000121329; registration ISSUED, last updated 2026-03-13, retrieved 2026-12-02), which gives \"4 Rue de la Verrerie, Meudon, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=552059024, read 2026-12-02), which for THALES, SIREN 552059024 (the SIREN given on Wikidata), gives the head office address \"4 RUE DE LA VERRERIE 92190 MEUDON\". Crunchbase 'Paris, Ile-de-France, France' matches at metropolitan level: Meudon is a commune of the \"Métropole du Grand Paris\" (https://geo.api.gouv.fr/communes/92048?fields=nom,codeEpci,epci,codeDepartement, read 2026-12-02). The cb_hq_mismatch_subsidiary entry of 2026-04-24 refers to the earlier Austin value. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
