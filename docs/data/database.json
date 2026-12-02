@@ -194806,6 +194806,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1770349). label='Safran Landing Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Vélizy-Villacoublay' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=712019538, read 2026-12-02), which for SAFRAN LANDING SYSTEMS, SIREN 712019538 (the SIREN given on Wikidata), gives the head office address \"INOVEL PARC SUD 7 RUE GENERAL VALERIE ANDRE 78140 VELIZY-VILLACOUBLAY\", and GLEIF LEI record 894500WDVQ5HSC520I07 (SAFRAN LANDING SYSTEMS, registration number 712019538, found by name; registration ISSUED, last updated 2026-02-10, retrieved 2026-12-02), which gives \"7 RUE GENERAL VALERIE ANDRE, INOVEL PARC SUD, VELIZY-VILLACOUBLAY, FR\" as both legal and headquarters address. Crunchbase 'Paris, Ile-de-France, France' is not the address in those records; Vélizy-Villacoublay is not a commune of the Métropole du Grand Paris (https://geo.api.gouv.fr/communes/78640?fields=nom,codeEpci,epci,codeDepartement, read 2026-12-02, gives the intercommunality \"CA Versailles Grand Parc (CAVGP)\"). No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
