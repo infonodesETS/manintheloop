@@ -8,6 +8,10 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-02 · #154 · B3: 24 conflitti sulla sede chiusi (gruppo 3, righe di Dotto 2, Lasertec e Patria)
+- 2026-12-02 · #153 · B3: Valterra Platinum IN-0403, QID Q620432 e conflitto sulla sede chiuso
+- 2026-12-02 · #152 · docs: UPDATE_PROTOCOL, procedura di unione riscritta per merge_entities.py
+- 2026-12-01 · #151 · Chiusura della sessione del 2026-12-01: registro, log, CHANGELOG, Ripartenza
 - 2026-12-01 · #150 · B3: 13 field_conflict sulla sede chiusi (gruppo 2)
 - 2026-12-01 · #149 · B3: governo USA, IV-0840 (U.S. government) unita in IV-0242
 - 2026-12-01 · #148 · B3: governo del Canada, IV-0240 unita in IV-0617 (rifà la #140 con lo script corretto)
