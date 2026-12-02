@@ -83041,6 +83041,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q862303). label='Telia Company'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Athens, Attiki, Greece' of the profile telia-08f5, which was removed on 2026-04-24 as a wrong match (two cb_wrong_entity entries of that day). The card has no Crunchbase block now. sources.wikidata.headquarters 'Stockholm' matches the registered office given in the company's annual report for 2025 (https://www.teliacompany.com/downloads/u5c1v3pt22v8/5rdR72LuLgRQ5Ge4bOprhJ/1d446df8ad766c19090613b162b24952/Telia_Annual_report_2025.pdf, read 2026-12-02): \"Corporate Reg. No.: 556103-4249 Registered office: Stockholm\", with \"Visiting address: Stjärntorget 1, Solna, Sweden\". GLEIF LEI record 213800FSR9RNDUOTXO25 (TELIA COMPANY AB, the LEI given on Wikidata and found by the ISIN SE0000667925; registration ISSUED, last updated 2026-11-25, retrieved 2026-12-02) gives \"STOCKHOLM KOMMUN, SOLNA, SE\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
