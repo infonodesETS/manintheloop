@@ -241278,6 +241278,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q16973267). label='DAQO'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Shanghai' matches the cover of the annual report on Form 20-F of Daqo New Energy Corp. for 2025, filed with the SEC on 2026-04-20 (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/dq-20251231x20f.htm, read 2026-12-02 through a search engine copy), which gives \"Unit 29, Huadu Mansion, 838 Zhangyang Road, Pudong New District, Shanghai\" as address of principal executive offices. Crunchbase 'Wanzhou, Guangdong, China' is not that address; the EDGAR header of the same filing (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/0001104659-26-045134.txt, read 2026-12-02 through a search engine copy) gives a business address with street \"666 LONGDU AVENUE\" and city \"WANZHOU, CHONGQING\", which places Wanzhou in Chongqing, not Guangdong. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
