@@ -75792,6 +75792,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q7569806). label='Southern Copper Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Phoenix' matches GLEIF LEI record 2549007U6NAP46Q9TU15 (Southern Copper Corporation, the LEI given on Wikidata and found by the ISIN US84265V1052; registration ISSUED, last updated 2026-11-06, retrieved 2026-12-02), which gives the headquarters address \"1440 East Missouri Avenue, Suite 160, Phoenix, US\", and the cover of the annual report on Form 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm, read through a search engine copy, not reopened), which gives \"7310 North 16th St, Suite 135 Phoenix, AZ\" as address of principal executive offices. Crunchbase 'Mexico City, Distrito Federal, Mexico' is not the address in those sources; the compatible_sources entry of 2026-04-24, which links Mexico City to the main mining operations, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
