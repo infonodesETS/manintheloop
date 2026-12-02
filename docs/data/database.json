@@ -38126,6 +38126,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q680946). label='Informa'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Gütersloh, Nordrhein-Westfalen, Germany' of the profile informa-f84c, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'London, England, United Kingdom' (Crunchbase import of 2026-04-24, profile informa-plc, the Crunchbase ID given on Wikidata) and sources.wikidata.headquarters is 'London'. Both match GLEIF LEI record 5493006VM2LKUPSEDU20 (INFORMA PLC, company number 08860726, the LEI given on Wikidata; registration ISSUED, last updated 2025-12-10, renewal due 2026-12-24, retrieved 2026-12-02), which gives \"5 HOWICK PLACE, LONDON, GB\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
