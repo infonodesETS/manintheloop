@@ -260202,6 +260202,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1136226). label='United Aircraft Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Shenzhen, Guangdong, China' of the profile united-aircraft-68e4, which was removed on 2026-04-24 as a wrong match (two cb_wrong_entity entries of that day). The card has no Crunchbase block now. sources.wikidata.headquarters 'Moscow' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the public joint-stock company ОБЪЕДИНЕННАЯ АВИАСТРОИТЕЛЬНАЯ КОРПОРАЦИЯ (INN 7708619320, the tax ID on the card; OGRN 1067759884598) gives the legal address \"125424, Г.МОСКВА, ВН.ТЕР.Г. МУНИЦИПАЛЬНЫЙ ОКРУГ ПОКРОВСКОЕ-СТРЕШНЕВО, Ш. ВОЛОКОЛАМСКОЕ, Д. 75А\", recorded on 2026-05-15. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
