@@ -208842,6 +208842,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q131634175). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'Toulouse, Midi-Pyrenees, France' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=429164478, read 2026-12-02), which for SYNERGIE CAD PSC, SIREN 429164478 (the SIREN given on Wikidata), gives the head office address \"12 PLACE MARCEL DASSAULT 31700 BLAGNAC\", an establishment created on 2026-03-03; Blagnac is a commune of \"Toulouse Métropole\" (https://geo.api.gouv.fr/communes/31069, read 2026-12-02). Wikidata 'Carros' is not the address in that record; Sirene lists the company's establishment at Carros (SIRET 42916447800019), open since 2000-01-04, as closed on 2026-03-03, the day the Blagnac head office establishment was created. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
