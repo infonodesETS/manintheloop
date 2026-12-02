@@ -236260,6 +236260,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q739416). label='BAE Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'London, England, United Kingdom' matches GLEIF LEI record 8SVCSVKSGDWMW2QHOH83 (BAE SYSTEMS PLC, the LEI given on Wikidata and found by the ISIN GB0002634946; registration ISSUED, last updated 2026-04-16, retrieved 2026-12-02), which gives \"6 Carlton Gardens, London, GB\" as both legal and headquarters address, and Companies House (https://find-and-update.company-information.service.gov.uk/company/01470151, read 2026-12-02), which gives the registered office address \"6 Carlton Gardens, London, SW1Y 5AD\" for company 01470151. Wikidata 'Farnborough' is not the address in those records; the field_conflict_resolved entry of 2026-04-23, which calls Crunchbase 'London' incorrect, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
