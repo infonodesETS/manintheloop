@@ -45962,6 +45962,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q97310182). label='Lasertec Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Tychy, Slaskie, Poland' of the profile lasertec-d212, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'Yokohama, Kanagawa, Japan' (Crunchbase import of 2026-04-24, profile lasertec-corporation) and sources.wikidata.headquarters is 'Shin-Yokohama', which Wikidata (Q5359480) describes as a district in Kohoku-ku, Yokohama. Both match GLEIF LEI record 5299008UY0JUHZ3SAQ87 (レーザーテック株式会社, found by name; its registration number 1020001022180 is the Japanese corporate number given on Wikidata; registration ISSUED, last updated 2026-05-20, retrieved 2026-12-02), which gives \"港北区新横浜２丁目１０番地１, 横浜市, JP\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
