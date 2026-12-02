@@ -15875,6 +15875,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q21081923). label='Cellnex Telecom'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: the two values describe different offices of the same company. Wikidata 'Madrid' matches GLEIF LEI record 5493008T4YG3AQUI7P67 (CELLNEX TELECOM SA, the LEI given on Wikidata and found by the ISIN ES0105066007; registration ISSUED, last updated 2026-10-30, retrieved 2026-12-02), which gives \"CALLE JUAN ESPLANDIU 11-13, MADRID, ES\" as both legal and headquarters address. Crunchbase 'Barcelona, Catalonia, Spain' matches the company's contact page (https://www.cellnex.com/contact/, read 2026-12-02), which lists Barcelona as \"Headquarters\" at \"Passeig Zona Franca, 105\" and Madrid as \"Head office\" at \"Calle Juan Esplandiú, 11-13\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -42494,6 +42500,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q6348410). label='Kaiser Aluminum'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Franklin' matches the company's contact page (https://www.kaiseraluminum.com/contact-us/, read 2026-12-02), which gives \"Corporate Office Kaiser Aluminum Corporation 1550 West McEwen Drive, Suite 500 Franklin, TN 37067\", and the cover of the annual report on Form 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/811596/000119312526059575/kalu-20251231.htm, read through a search engine copy, not reopened), which gives \"1550 West McEwen Drive, Suite 500 Franklin, Tennessee\" as address of principal executive offices. Crunchbase 'Foothill Ranch, California, United States' is not the address in those sources. No GLEIF LEI record of Kaiser Aluminum Corporation was found by the ISIN US4830077040 or by legal name (retrieved 2026-12-02). No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -45950,6 +45962,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q97310182). label='Lasertec Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Tychy, Slaskie, Poland' of the profile lasertec-d212, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'Yokohama, Kanagawa, Japan' (Crunchbase import of 2026-04-24, profile lasertec-corporation) and sources.wikidata.headquarters is 'Shin-Yokohama', which Wikidata (Q5359480) describes as a district in Kohoku-ku, Yokohama. Both match GLEIF LEI record 5299008UY0JUHZ3SAQ87 (レーザーテック株式会社, found by name; its registration number 1020001022180 is the Japanese corporate number given on Wikidata; registration ISSUED, last updated 2026-05-20, retrieved 2026-12-02), which gives \"港北区新横浜２丁目１０番地１, 横浜市, JP\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -53164,6 +53182,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q22058448). label='Monolithic Power Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'West Palm Beach, Florida, United States' matches the cover of the annual report on Form 10-K for 2025 (company copy https://media.monolithicpower.com/investor-relations/filings/MPS_2025_Form_10-K.pdf, read 2026-12-02), which gives \"1555 Palm Beach Lakes Blvd., West Palm Beach, Florida 33401\" as address of principal executive offices, with the note \"We have operations in multiple locations in the U.S., Europe and Asia and have not identified a single location as the Company's headquarters.\" Wikidata 'San Jose' is not that address; it matches GLEIF LEI record 529900TB7O85LSZ1XU31 (Monolithic Power Systems, Inc., the LEI given on Wikidata and found by the ISIN US6098391054; registration LAPSED, renewal due 2019-11-02, last updated 2021-07-19, retrieved 2026-12-02), which gives the headquarters address \"79 Great Oaks Blvd., San Jose, US\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -63467,6 +63491,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q19730845). label='Petrosea'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Slipi' matches the head office given on the company's contact page (https://petrosea.com/contact/, read 2026-12-02): \"Head Office Wisma Barito Pacific Jl. Let. Jend. S. Parman Kav. 62-63 Kelurahan Slipi, Kecamatan Palmerah West Jakarta\". The company's press release of 2025-06-19 (https://petrosea.com/wp-content/uploads/2025/06/Press-Release-Change-of-PTRO-Head-Office-Address-Announcement.pdf, read 2026-12-02) announces the change of the head office address \"effective on Wednesday, 2 July 2025\": the new address is Wisma Barito Pacific in Kelurahan Slipi, and the previous address is \"Indy Bintaro Office Park, Gedung B\" in \"Tangerang Selatan, Banten 15224\". GLEIF LEI record 254900FVV2ENXMCVUE96 (PT Petrosea Tbk, found by name; registration LAPSED, renewal due 2024-05-02, last updated 2024-05-02, retrieved 2026-12-02) gives the previous address, \"Indy Bintaro Office Park, Building B, Jl. Boulevard Bintaro Jaya blok B7/A6, Sektor VII, CBD Bintaro Jaya, Tangerang Selatan, ID\", as both legal and headquarters address. Crunchbase 'Tangerang, Jawa Barat, Indonesia' is not the head office address given on the contact page. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -73437,6 +73467,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q21639712). label='Sibanye-Stillwater'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Johannesburg' matches GLEIF LEI record 378900F238434B74D281 (Sibanye Stillwater Limited, registration number 2014/243852/06, found by the ISIN US82575P1075 given on Wikidata; registration ISSUED, last updated 2026-03-27, retrieved 2026-12-02), which gives \"Constantia Office Park, Bridgeview H, 14th Avenue and Hendrik Potgieter Street, Ground Floor, Roodepoort, ZA\" as both legal and headquarters address; on Wikidata, Roodepoort (Q2166182) is located in the City of Johannesburg Metropolitan Municipality. Crunchbase 'Westonaria, NA - South Africa, South Africa' is not the address in that record; the company's contacts page (https://www.sibanyestillwater.com/contacts/, read through a search engine copy, not reopened) lists \"Libanon Business Park\" in Westonaria as \"SA regional office\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -75762,6 +75798,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q7569806). label='Southern Copper Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Phoenix' matches GLEIF LEI record 2549007U6NAP46Q9TU15 (Southern Copper Corporation, the LEI given on Wikidata and found by the ISIN US84265V1052; registration ISSUED, last updated 2026-11-06, retrieved 2026-12-02), which gives the headquarters address \"1440 East Missouri Avenue, Suite 160, Phoenix, US\", and the cover of the annual report on Form 10-K for 2025 (https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm, read through a search engine copy, not reopened), which gives \"7310 North 16th St, Suite 135 Phoenix, AZ\" as address of principal executive offices. Crunchbase 'Mexico City, Distrito Federal, Mexico' is not the address in those sources; the compatible_sources entry of 2026-04-24, which links Mexico City to the main mining operations, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -81497,6 +81539,12 @@
           "description": "Entita IN-0366 (Telecom Italia S.p.a) unita in questa il 2026-11-12 e lasciata come lapide.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: the two values describe the registered office and the general management office of the same company. Wikidata 'Milan' matches GLEIF LEI record 549300W384M3RI3VXU42 (TELECOM ITALIA SPA O TIM S.P.A., the LEI given on Wikidata; registration ISSUED, last updated 2025-12-29, retrieved 2026-12-02), which gives \"VIA GAETANO NEGRI, 1, MILANO, IT\" as both legal and headquarters address. Crunchbase 'Roma, Lazio, Italy' matches the company's legal notice page (https://www.gruppotim.it/it/footer/note-legali.html, read 2026-12-02), which gives \"Sede Legale: Via Gaetano Negri, 1 - 20123 Milano\" and \"Sede Secondaria e Direzione Generale: Via di Val Cannuta, 182 – 00166 Roma\". Wikidata lists both Milan and Rome as headquarters (one Rome statement at deprecated rank). No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -88104,6 +88152,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q38903). label='Universal Music Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Santa Monica' matches the operational headquarters given on the company's contact page (https://www.universalmusic.com/contact/, read 2026-12-02): \"Universal Music Group N.V.'s corporate headquarters are located at 's-Gravelandseweg 80, 1217 EW in Hilversum, Netherlands and its operational headquarters are located at 2220 Colorado Avenue in Santa Monica, California.\" GLEIF LEI record 724500GJBUL3D9TW9Y18 (Universal Music Group N.V., the LEI given on Wikidata and found by the ISIN NL0015000IY2; registration ISSUED, last updated 2026-07-28, retrieved 2026-12-02) gives \"'s-Gravelandseweg 80, Hilversum, NL\" as both legal and headquarters address. Crunchbase 'New York, New York, United States' is not an address in those sources. Wikidata also lists Broadway (New York City), California and New York State as headquarters. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -92679,6 +92733,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q738770). label='Western Digital'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'San Jose' matches the cover page of the annual report on Form 10-K of WESTERN DIGITAL CORPORATION for the fiscal year ended 2026-07-03, filed with the SEC on 2026-08-14 (https://www.sec.gov/Archives/edgar/data/106040/000162828026057139/R1.htm, read 2026-12-02 through a search engine copy), which gives the address \"5601 Great Oaks Parkway\", San Jose, CA 95119. Crunchbase 'Milpitas, California, United States' is not the address in that filing. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -181982,6 +182042,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q613116). label='Patria'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Bratislava, Bratislava, Slovakia (Slovak Republic)' of the profile patria, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'Helsinki, Southern Finland, Finland' (Crunchbase import of 2026-04-24, profile patria-industries) and sources.wikidata.headquarters is 'Kluuvi', which Wikidata (Q1393571) describes as a neighbourhood of Helsinki. GLEIF LEI record 743700KF8TI2LP65FX53 (Patria Oyj, business ID 2334159-6, found by name; registration ISSUED, last updated 2025-12-18, retrieved 2026-12-02) gives the headquarters address \"Arkadiankatu 2, 00100 HELSINKI, FI\" and the legal address \"PL 182, 00100 HELSINKI, FI\"; the Finnish trade register (PRH open data, https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=2334159-6, read 2026-12-02) gives the street address \"Arkadiankatu 2\", postcode 00100. On Wikidata (Q613116) the headquarters statement has the street address \"Kaivokatu 10 A\", which is not the address in those sources. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -194942,6 +195008,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q2828264). label='Safran Nacelles'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Gonfreville-l'Orcher' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=352050512, read 2026-12-02), which for SAFRAN NACELLES, SIREN 352050512 (the SIREN given on Wikidata), gives the head office address \"RTE DU PONT VIII 76700 GONFREVILLE L'ORCHER\". Crunchbase 'Paris, Ile-de-France, France' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -208831,6 +208903,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q131634175). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'Toulouse, Midi-Pyrenees, France' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=429164478, read 2026-12-02), which for SYNERGIE CAD PSC, SIREN 429164478 (the SIREN given on Wikidata), gives the head office address \"12 PLACE MARCEL DASSAULT 31700 BLAGNAC\", an establishment created on 2026-03-03; Blagnac is a commune of \"Toulouse Métropole\" (https://geo.api.gouv.fr/communes/31069, read 2026-12-02). Wikidata 'Carros' is not the address in that record; Sirene lists the company's establishment at Carros (SIRET 42916447800019), open since 2000-01-04, as closed on 2026-03-03, the day the Blagnac head office establishment was created. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -221077,6 +221155,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q3920489). label='ULPower Aero Engines'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'Ieper, West-Vlaanderen, Belgium' matches the Belgian Crossroads Bank for Enterprises (https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=880044475, read 2026-12-02), which for ULPOWER AERO ENGINES, enterprise number 0880.044.475, gives the registered office address \"Zonnebeekseweg 379 8900 Ieper\", in force since 2015-07-01. Wikidata 'Zonnebeke' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -232546,6 +232630,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q919300). label='AeroVironment'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Arlington, Virginia, United States' matches the annual report on Form 10-K of AeroVironment, Inc. for the fiscal year ended 2026-04-30, filed with the SEC on 2026-06-29 (https://www.sec.gov/Archives/edgar/data/1368622/000110465926078906/avav-20260430x10k.htm, read 2026-12-02 through a search engine copy), which gives \"241 18th Street South, Suite 650\", Arlington, VA 22202 as address of principal executive offices and says \"Our corporate headquarters are located in Arlington, Virginia\". Wikidata 'Simi Valley' matches the headquarters address \"900 Innovators Way, Simi Valley, US\" in GLEIF LEI record 529900PGHVI29YLZ6221 (AEROVIRONMENT, INC., the LEI given on Wikidata and found by the ISIN US0080731088; registration ISSUED, last updated 2026-11-30, retrieved 2026-12-02); the same 10-K lists leased space in Simi Valley among the company's facilities. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -233089,6 +233179,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q127074). label='Albemarle Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Charlotte, North Carolina, United States' matches GLEIF LEI record HDBLS2Q6GV1LSKQPBS54 (Albemarle Corporation, the LEI given on Wikidata and found by the ISIN US0126531013; registration ISSUED, last updated 2026-07-06, retrieved 2026-12-02), which gives the headquarters address \"4250 Congress St, Ste 900, Charlotte, US\". Wikidata 'Baton Rouge' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -234401,6 +234497,12 @@
           "description": "Entita IN-0006 (Advanced Micro Devices) unita in questa il 2026-11-12 e lasciata come lapide.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Santa Clara, California, United States' matches the cover of the annual report on Form 10-K of Advanced Micro Devices, Inc. for the fiscal year ended 2025-12-27, filed with the SEC on 2026-02-04 (https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm, read 2026-12-02 through a search engine copy), which gives \"2485 Augustine Drive Santa Clara, California 95054\" as address of principal executive offices. Wikidata 'Sunnyvale' is not that address; on Wikidata (Q128896, read 2026-12-02) the Sunnyvale headquarters statement has an end time of August 2016, and Santa Clara, with a start time of August 2016, is the preferred value. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -236219,6 +236321,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q739416). label='BAE Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'London, England, United Kingdom' matches GLEIF LEI record 8SVCSVKSGDWMW2QHOH83 (BAE SYSTEMS PLC, the LEI given on Wikidata and found by the ISIN GB0002634946; registration ISSUED, last updated 2026-04-16, retrieved 2026-12-02), which gives \"6 Carlton Gardens, London, GB\" as both legal and headquarters address, and Companies House (https://find-and-update.company-information.service.gov.uk/company/01470151, read 2026-12-02), which gives the registered office address \"6 Carlton Gardens, London, SW1Y 5AD\" for company 01470151. Wikidata 'Farnborough' is not the address in those records; the field_conflict_resolved entry of 2026-04-23, which calls Crunchbase 'London' incorrect, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -241231,6 +241339,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q16973267). label='DAQO'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Shanghai' matches the cover of the annual report on Form 20-F of Daqo New Energy Corp. for 2025, filed with the SEC on 2026-04-20 (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/dq-20251231x20f.htm, read 2026-12-02 through a search engine copy), which gives \"Unit 29, Huadu Mansion, 838 Zhangyang Road, Pudong New District, Shanghai\" as address of principal executive offices. Crunchbase 'Wanzhou, Guangdong, China' is not that address; the EDGAR header of the same filing (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/0001104659-26-045134.txt, read 2026-12-02 through a search engine copy) gives a business address with street \"666 LONGDU AVENUE\" and city \"WANZHOU, CHONGQING\", which places Wanzhou in Chongqing, not Guangdong. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -243564,6 +243678,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q124670561). label='GCL Technology Holdings Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Hong Kong' matches the 2025 annual report of GCL Technology Holdings Limited (stock code 3800, https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903515.pdf, read 2026-12-02), which places the registered office in Grand Cayman and says that \"the principal place of business is at Units 1703B–1706, Level 17, International Commerce Centre, 1 Austin Road West, Kowloon, Hong Kong\". Crunchbase 'Suzhou, Jiangsu, China' is not an address in that report's corporate information. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -243838,6 +243958,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q502940). label='General Dynamics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Reston' matches GLEIF LEI record 9C1X8XOOTYY2FNYTVH06 (GENERAL DYNAMICS CORPORATION, the LEI given on Wikidata and found by the ISIN US3695501086; registration ISSUED, last updated 2026-08-28, retrieved 2026-12-02), which gives the headquarters address \"11011 Sunset Hills Drive, Reston, US\". Crunchbase 'Falls Church, Virginia, United States' is not the address in that record; on Wikidata (Q502940, read 2026-12-02) the Falls Church headquarters statement has deprecated rank. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -248450,6 +248576,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q61982942). label='Kobold Metals'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Berkeley, California, United States' matches the amended Form D of KoBold Metals Co (CIK 1907824), filed with the SEC on 2026-01-02 (https://www.sec.gov/Archives/edgar/data/1907824/000114036126000173/0001140361-26-000173.txt, read 2026-12-02 through a search engine copy), which gives as principal place of business \"2021 Shattuck Avenue\", \"Suite 210\", Berkeley, CA 94704. Wikidata 'Silicon Valley' is not the address in that filing. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -260267,6 +260399,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q4330413). label='United Shipbuilding Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Saint Petersburg' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the joint-stock company Объединенная судостроительная корпорация (INN 7838395215, OGRN 1079847085966) gives the legal address \"191119, Г.САНКТ-ПЕТЕРБУРГ, УЛ. МАРАТА, Д.90\". Crunchbase 'Moscow, Moscow City, Russian Federation' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -260523,6 +260661,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1762250). label='Uralvagonzavod'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Nizhny Tagil' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the joint-stock company Научно-производственная корпорация Уралвагонзавод имени Ф.Э. Дзержинского (INN 6623029538, OGRN 1086623002190) gives the legal address \"622007, СВЕРДЛОВСКАЯ ОБЛАСТЬ, Г. НИЖНИЙ ТАГИЛ, Ш. ВОСТОЧНОЕ, Д.28\". Crunchbase 'Moscow, Moscow City, Russian Federation' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
