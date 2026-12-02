@@ -147,7 +147,7 @@ Model and rules: `reference/SCHEMA.md` and `reference/S6-GESTORI.md`. One link p
    | `crunchbase_enriched` | Crunchbase CSV import applied to this entity |
    | `wikidata_enriched` | Wikidata QID or `sources.wikidata` block written |
    | `confirmed` | Human review confirmed a specific field (e.g., QID, merge) |
-   | `merged_from` | Set on the **winner** entity: records which loser ID was absorbed (set by `dedup_entities.py`) |
+   | `merged_from` | Set on the **winner** entity: records which loser ID was absorbed (set by `merge_entities.py`; before 2026-11-12 by `dedup_entities.py`) |
    | `merged_duplicate` | Legacy alias for `merged_from` — do not use for new merges |
    | `reconciliation_documented` | Cross-dataset match basis documented (set by `audit_quality.py` Audit B) |
    | `field_conflict` | Field value differs across sources — manual review required (set by `audit_quality.py` Audit C). Closed by appending a `confirmed` entry that names the source value matching a primary record (`add_validation.py`); rules for headquarters in `reference/B3-METODO.md` |
@@ -266,7 +266,7 @@ The following scripts support `--dry-run` and should always be previewed that wa
 | `import_edf_websites.py` | `--dry-run` | Prints website assignments without writing |
 | `fetch_wikidata_websites.py` | `--dry-run` | Prints P856 lookups without writing |
 | `audit_quality.py` | `--dry-run` | Prints audit report without writing |
-| `dedup_entities.py --merge` | `--dry-run` | Previews merge result (absorbed fields, redirected rels) without writing |
+| `merge_entities.py` | default (no `--apply`) | Previews the merge (history and validation of both cards, absorbed blocks, redirected relationships, PICs); `--apply` also requires `--why` and `--history-letta`. `dedup_entities.py --merge` is legacy: do not use it (see *Merging a duplicate entity*) |
 | `import_crunchbase_csv.py` | `--dry-run` | Prints field-level diff without writing |
 
 Workflow for `--dry-run` scripts:
@@ -381,62 +381,95 @@ Validation: all checks passed.
 
 ## Merging a duplicate entity
 
-> **Note (2026-11-30): since 2026-11-12 merges are done with `scripts/merge_entities.py`, not with `dedup_entities.py --merge`** (which deletes the loser and drops blocks and relationships). `merge_entities.py` keeps the loser as a retired card (`entity_retired` in its history, `canonical` = winner), moves the relationships, keeps identical duplicates in history, updates `edf_orgs.json`, requires `--history-letta`, and writes the `dedup_decision` entry on the winner from `--why`. Known limit: it also copies the loser's validation entries to the winner, including a `retired` entry if the loser has one (`IV-0617`, PR #140). The procedure below is kept as history and has not been rewritten yet; the steps that still apply are the choice of winner and the decision types. Usage and examples: `reference/B3-METODO.md`, `reference/SCRIPTS.md`.
+Since 2026-11-12 merges are done with `scripts/merge_entities.py`. Do not use `dedup_entities.py --merge`: it deletes the loser card (see *Legacy (before 2026-11-12)* at the end of this section). Method and B3 cases: `reference/B3-METODO.md`. Command list: `reference/SCRIPTS.md`.
 
-Use `scripts/dedup_entities.py`, which handles all merge mechanics automatically.
+### When to merge, and when not
 
-### Choosing winner vs loser
+Merge two cards only when they describe **the same legal entity**: a name alias (ticker, former name, legal suffix), the same company imported twice from two sources, or the same body created once as a company (`IN-`) and once as an investor (`IV-`). Real examples: `IV-0617` ← `IV-0240` (Government of Canada, commit `356c25a`, PR #148) and `IV-0242` ← `IV-0840` (federal government of the United States, commit `f90ce79`, PR #149).
 
-**Do not use the lower ID as the rule.** The winner is the entity with the higher data-richness score (computed by `dedup_entities.py --list`): more source blocks, Crunchbase data, Wikidata data, history entries, and relationships each add weight. Run `--list` to see scores before deciding.
-
-Tiebreakers (in order):
-1. Higher relationship count (`rels=`)
-2. More source blocks present
-3. Entity that came from the primary enrichment pipeline (not a bare iShares ticker entry)
-
-### Decision types
-
-Before merging, classify the duplicate pair:
-
-| Type | Action | Tool |
+| Case | Action | Tool |
 |---|---|---|
-| Same legal entity, name alias (ticker, old name, legal suffix) | `--merge WINNER LOSER` | `dedup_entities.py` |
-| Share class / different exchange listing (A/B shares, GDR, A-share/H-share) | Set `share_class_variant` on both; remove `duplicate_wikidata_id` | manual patch |
-| Subsidiary or division with parent's QID | Set `wikidata_id = null` on subsidiary; add `qid_removed` validation | manual patch |
+| Same legal entity: name alias (ticker, old name, legal suffix), or the same body as `IN-` and `IV-` | Merge | `merge_entities.py` |
+| Share class, listing on another exchange, depositary receipt (A/B shares, GDR, A-share/H-share) | Keep separate and mark `share_class_variant`, unless **all** conditions of the share-class rule in `reference/B3-METODO.md` hold (approved by Nelson on 2026-11-12) | `add_validation.py --status share_class_variant` |
+| Subsidiary or division, even if wholly owned | Keep separate. If it carries the parent's QID, remove it (`qid_removed`, see below); the group link is a `parte_di` relationship | `patch_qid_removed.py`, `add_parte_di.py` |
+| A government and one of its ministries or agencies | Keep separate. A merge states that two cards are one entity; it is not the way to record who holds a stake (US government case, 2026-12-01) | none |
 
-### Procedure
+The script refuses some pairs by itself: two different `wikidata_id` values, a card that is already retired (`entity_retired` in its history), the same ID given twice.
+
+### Choosing the winner
+
+**Do not use the lower ID as the rule.** The winner is the card whose data already belong to the legal entity: its QID, its Crunchbase profile and its EDF PIC are those of that entity. Case 3 of the B3 pilot (IBM) shows why: the winner of the April 2026 patch was inverted because its Crunchbase profile was a wrong match (`reference/B3-METODO.md`). The score printed by `dedup_entities.py --list` counts how much data a card has; it does not say whether the data are right.
+
+If the winner's name is wrong or less precise, correct it in the same merge with `--rename "New name"`. The script writes a `field_corrected` history entry with the old and the new name (Canada case: "Canadian Government" to "Government of Canada").
+
+> **Dual-role note (IV-* loser merged into IN-* winner):** after this merge the IN-* card is the source of investment relationships; the script gives it the union of the two `roles` lists. As of 2026-05-14 the frontend (map, networks, search) handles this: `docs/index.html` renders both investors and portfolio in the detail panel; `docs/networks.html` assigns `kind='entity'` styling to IN-* investment sources; `docs/web/app.js` shows a Portfolio card and stat in the entity profile. Say in `--why` that the card has both roles.
+
+### Procedure (one merge at a time)
 
 ```bash
-# 1. List all duplicate QID groups (safe, read-only)
-python3 scripts/dedup_entities.py --list
+# 1. Dry-run (the default: nothing is written)
+python3 -I scripts/merge_entities.py WINNER LOSER --why "reason, in English"
 
-# 2. Preview a specific merge (safe, no writes)
-python3 scripts/dedup_entities.py --merge WINNER_ID LOSER_ID --dry-run
+# 2. Apply, after reading the dry-run
+python3 -I scripts/merge_entities.py WINNER LOSER --why "reason, in English" [--rename "New name"] --history-letta --apply
 
-# 3. Apply
-python3 scripts/dedup_entities.py --merge WINNER_ID LOSER_ID
-
-# 4. If the loser had a sources.edf block, update edf_orgs.json:
-#    Find all entries in docs/data/edf_orgs.json where db_id == LOSER_ID and set db_id = WINNER_ID
-python3 -c "
-import json
-LOSER, WINNER = 'LOSER_ID', 'WINNER_ID'
-with open('docs/data/edf_orgs.json') as f: d = json.load(f)
-fixed = [pic for pic, o in d['orgs'].items() if o.get('db_id') == LOSER]
-for pic in fixed: d['orgs'][pic]['db_id'] = WINNER
-with open('docs/data/edf_orgs.json', 'w') as f: json.dump(d, f, indent=2, ensure_ascii=False)
-print(f'Updated {len(fixed)} edf_orgs.json entries: {LOSER} → {WINNER}')
-"
-
-# 5. Validate
+# 3. Checks
 python3 scripts/validate.py
+python3 -I scripts/check_b3_branch.py
 ```
 
-> **Rule:** `dedup_entities.py` only updates `database.json`. If the loser entity had a `sources.edf` block, its PIC will still point to the loser ID in `docs/data/edf_orgs.json`. Always run step 4 after any merge involving an EDF entity — skipping it leaves stale `db_id` references that break the web UI registry.
+1. **Dry-run.** It prints every `history[]` and `validation[]` entry of both cards. Validation entries with one of these statuses are marked `<-- SEGNALE`: `qid_removed`, `cb_wrong_entity`, `accepted_duplicate`, `share_class_variant`, `retired`, `qid_nulled_duplicate`, `duplicate_wikidata_id`, `field_conflict`, `merged_from`. Then it prints what would be absorbed, how many history and validation entries would be copied to the winner, and the PICs of `docs/data/edf_orgs.json` to reassign.
+2. **Read the history and validation of both cards in full** (rule of Nelson, 2026-11-12). A signal does not stop the merge, but `--why` must explain it.
+3. **Write `--why` in English** with what was read: why the two cards are the same entity, which primary source was reopened, what the history and validation show. The text goes into the `dedup_decision` entry of the winner and into the `entity_retired` and `retired` entries of the loser.
+4. **Conflicts.** The script stops with exit code 2 and lists them. Solve them and run the dry-run again:
+   - two relationships with the same key after the redirect (source, target, type, `classe`, `role_code`) but different content: for each pair give `--prefer-winner SOURCE:TARGET` (keeps the winner's relationship; the loser's goes to `preserved.relationships_conflicting_dropped`) or `--prefer-loser SOURCE:TARGET` (the winner's relationship takes the loser's content; the old content goes to `preserved.relationships_conflicting_replaced` and to the relationship's own history). Use the IDs after the merge (the winner's ID). Both options can be repeated. The same pair in both options, or a pair that is not in conflict, is an error;
+   - a relationship between loser and winner, which would point from the winner to itself: `--drop-self-loop SOURCE:TARGET`, with the IDs before the merge. The relationship is removed and kept in `preserved.self_loop_dropped`. A pair that would not become a self-loop is an error;
+   - current `parte_di` links that would form a cycle after the merge: no option; close one of the links first.
 
-> **⚠ Dual-role note (IV-* loser merged into IN-* winner):** After this merge, the winning IN-* entity becomes the source of investment relationships. As of 2026-05-14 the frontend (map, networks, search) handles this correctly: `docs/index.html` renders both investors and portfolio in the detail panel; `docs/networks.html` assigns `kind='entity'` styling to IN-* investment sources; `docs/web/app.js` shows a Portfolio card and stat in the entity profile. Document the dual-role nature in the `dedup_decision` history entry.
+   Relationships identical to one of the winner (same key, same content apart from `id`, `created_at` and `history`) need no option: they are removed and kept in `preserved.relationships_dropped`.
+5. **Apply** with `--history-letta --apply`. The script refuses `--apply` without `--why` or without `--history-letta`.
+6. **Check:** `validate.py` must pass. `check_b3_branch.py` compares the working tree with `origin/main` (`--base` for another reference): every changed card must be a new retired card, its canonical card, or a card with a new `qid_removed` entry; history and validation are append-only; no relationship points to a retired card; no `edf_orgs.json` PIC points to a retired card.
+7. **SEC tables (B5).** If the loser is named in the matching tables of `work/b5-release1/` (for example `proposta-gestori.csv`), point the row to the winner in a separate commit and run the dry-run of `import_sec_ownership.py`: the import blocks a row whose holder or company is a retired card. Example: commit `0990f84` (row E0099 moved from `IV-0840` to `IV-0242`).
+8. **Commit:** one commit per merge, with `database.json` (and `edf_orgs.json` if the script changed it).
 
-After applying a merge, add a `dedup_decision` history entry on the winner explaining **why** the pair was identified as the same entity (name pattern, Wikidata label match, iShares ticker-as-name, etc.). The script's auto-generated history entry records *what* was absorbed; the manual annotation records *why* the decision was made.
+To try a merge on copies, give `--db PATH` and `--edf-orgs PATH` (`check_b3_branch.py` accepts the same two options).
+
+### What the script writes
+
+On the **winner**:
+- `wikidata_id`: the loser's QID, if the winner has none;
+- `sources.ishares`: the loser's entries that are not already there (same ETF, ticker and source file);
+- other `sources` blocks: a block the winner lacks is copied; a different block stays on the winner and the loser's is kept in `preserved`. Two exceptions: an EDF block with the same PIC keeps the version with the later `extracted_at`; two Crunchbase blocks with different `profile_url` keep the winner's, and the dry-run prints a warning ("ATTENZIONE crunchbase … DA DECIDERE a mano") to decide by hand;
+- `sources.infonodes`: field by field; an empty field takes the loser's value, a different value is kept in `preserved`;
+- `roles`: union of both cards;
+- `history[]`: the loser's entries, except `entity_retired`, each with `from_entity`; then the `field_corrected` entry if `--rename` was given; then one `dedup_decision` entry (`note` with `--why`, `absorbed`, `loser_name`, `preserved`);
+- `validation[]`: the loser's entries whose status the winner does not have yet, except `retired`, each with `from_entity`; then one `merged_from` entry;
+- relationships: those of the loser are redirected to the winner, each with a new entry in its own `history`.
+
+On the **loser**, which stays in the database as a retired card: name, `wikidata_id`, `sources` and old entries are unchanged. The script appends a history entry `action: entity_retired` and a validation entry `status: retired`, both with `canonical` = winner and the reason. After the merge no relationship points to the loser.
+
+In `docs/data/edf_orgs.json` every PIC whose `db_id` is the loser is set to the winner. No manual step is needed. If the file does not exist at the given path, this step is skipped without a message.
+
+The script also sets `_updated` to the day of the run.
+
+> **Known limits (checked in the code of `merge_entities.py` on 2026-12-02):**
+> - Retirement entries: since PR #144 (commit `0975178`) the loser's `retired` validation entries and `entity_retired` history entries are no longer copied to the winner; copies are kept in `preserved.loser_retirement_entries`. The case of `IV-0617` (PR #140, closed unmerged) does not happen again.
+> - The older April 2026 marker `action: retire` is not a retirement for the script. A card with only that marker counts as active, and the entry is copied into the winner's history with `from_entity` (example: `IV-0617`, commit `356c25a`). A filter for it was not added (2026-11-30).
+> - A loser validation entry whose status the winner already has is not copied: it stays only on the retired card.
+> - The fixed texts written by the script are in Italian (the `dedup_decision` note "Unita … Motivo:", the `entity_retired` note, the `field_corrected` note, the `absorbed` list), while principle 8 asks for English. Only the `--why` part is in English. Entries are append-only and are not rewritten.
+
+### Commit message
+
+Title as in *Commit message formats* (Entity deduplication, merge). Body as in commits `356c25a` and `f90ce79`:
+
+```
+Reason: <why the two cards are the same entity; source reopened; what history and validation showed>
+Absorbed: <from the dry-run report: blocks, history entries, relationships moved or removed, PICs>
+Validation: validate.py PASSED (N entities, N relationships);
+check_b3_branch.py passed (N retired card, N canonical).
+```
+
+### Removing a wrong QID instead of merging
 
 For `qid_removed` actions (subsidiaries with wrong parent QID), the `wikidata_id` history entry must state:
 - The old QID and its Wikidata label
@@ -444,6 +477,14 @@ For `qid_removed` actions (subsidiaries with wrong parent QID), the `wikidata_id
 - What the entity actually is (national subsidiary, product division, etc.)
 - Whether a correct QID may exist (run QID pipeline to find it)
 - **Parent / group (rule of 2026-11-15):** when the entity is a subsidiary, the text names the legal parent as found in the source (name and registry number). The ID of a database card is written as the parent only if that card is the legal parent; if the card that keeps the QID is something else (a sibling, a division, another country), the text says only "the QID stays on IN-NNNN". The structured form (`parte_di` relationship, S6, model fixed on 2026-11-16) is added case by case with `scripts/add_parte_di.py` (see *Group links* above); until a link is written there, the group link exists only in this text. A subsidiary is **not** a duplicate: do not merge it into its parent.
+
+### Legacy (before 2026-11-12)
+
+Until 2026-11-12 merges were done with `scripts/dedup_entities.py --merge WINNER LOSER [--dry-run]`. That script removes the loser from `entities`, copies only the blocks the winner lacks, does not update `edf_orgs.json` (a manual step did it) and does not ask for the history to be read. The April 2026 rows of the *Retired IDs* table below date from that period (read the warning on that table). Do not use `--merge` any more.
+
+`python3 scripts/dedup_entities.py --list` is read-only and still lists the QIDs shared by two or more cards, with a data score and a tag for each group. It also lists retired cards, and the commands it prints use `--merge`: do not run them.
+
+The full text of this section before 2026-12-02 (winner by data score with tiebreakers, the old procedure with the manual `edf_orgs.json` step, the manual `dedup_decision` entry) is in git: `git show aeed9fd:reference/UPDATE_PROTOCOL.md`, lines 382-446.
 
 ---
 
