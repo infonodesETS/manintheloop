@@ -241737,6 +241737,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q460487). label='Dassault Aviation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Saint-cloud, Ile-de-France, France' matches GLEIF LEI record 969500CVFTUT88V8QN95 (DASSAULT AVIATION, the LEI given on Wikidata; registration ISSUED, last updated 2026-09-26, retrieved 2026-12-02), which gives \"78 QUAI MARCEL DASSAULT, SAINT-CLOUD, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=712042456, read 2026-12-02), which for DASSAULT AVIATION, SIREN 712042456 (the SIREN given on Wikidata), gives the head office address \"78 QUAI MARCEL DASSAULT 92210 SAINT-CLOUD\". Wikidata 'Paris' is not the address in those records; on Wikidata (Q460487, read 2026-12-02) one Paris headquarters statement has the street address \"9 rond point des Champs Elysées- Marcel Dassault\". The compatible_sources entry of 2026-04-23, which calls Paris the official registered address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
