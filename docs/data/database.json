@@ -205793,6 +205793,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q30285516). label='Spinverse (Finland)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Espoo' matches the Finnish trade register (PRH open data, https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=1877769-4, read 2026-12-02), which for Spinverse Oy, business ID 1877769-4, gives the street address Keilasatama 5, postcode 02150, Espoo (fields street, building number, postcode and post office), registered on 2021-03-01, and the company's website (https://www.spinverse.com/, read 2026-12-02), which lists \"Spinverse headquarters\" at \"Keilasatama 5, 02150 Espoo, Finland\". Crunchbase 'Stockholm, Stockholms Lan, Sweden' is not the address in those sources; the same website lists a Swedish office in Gothenburg. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
