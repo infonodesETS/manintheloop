@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-01",
+  "_updated": "2026-12-02",
   "entities": [
     {
       "id": "IN-0001",
@@ -15875,6 +15875,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q21081923). label='Cellnex Telecom'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: the two values describe different offices of the same company. Wikidata 'Madrid' matches GLEIF LEI record 5493008T4YG3AQUI7P67 (CELLNEX TELECOM SA, the LEI given on Wikidata and found by the ISIN ES0105066007; registration ISSUED, last updated 2026-10-30, retrieved 2026-12-02), which gives \"CALLE JUAN ESPLANDIU 11-13, MADRID, ES\" as both legal and headquarters address. Crunchbase 'Barcelona, Catalonia, Spain' matches the company's contact page (https://www.cellnex.com/contact/, read 2026-12-02), which lists Barcelona as \"Headquarters\" at \"Passeig Zona Franca, 105\" and Madrid as \"Head office\" at \"Calle Juan Esplandiú, 11-13\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
