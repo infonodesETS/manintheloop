@@ -252308,6 +252308,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1785405). label='Newmont Mining Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Denver' matches the cover of the annual report on Form 10-K of NEWMONT CORPORATION for 2025, filed with the SEC on 2026-02-19 (https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm, read 2026-12-02 through a search engine copy; filing date from the EDGAR header of the same filing, also read through a search engine copy), which gives \"6900 E Layton Ave\" and \"Denver, Colorado\" as address of principal executive offices. Crunchbase 'Greenwood Village, Colorado, United States' is not that address. GLEIF LEI record 549300VSP3RIX7FGDZ51 (NEWMONT CORPORATION, the LEI given on Wikidata and found by the ISIN US6516391066; registration ISSUED, last updated 2026-03-27, retrieved 2026-12-02) gives only addresses in Wilmington. The field_conflict_resolved entry of 2026-04-23, which calls Greenwood Village the corporate address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
