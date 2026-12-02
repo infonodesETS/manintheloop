@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-01",
+  "_updated": "2026-12-02",
   "entities": [
     {
       "id": "IN-0001",
@@ -88942,7 +88942,7 @@
       ],
       "name": "Valterra Platinum",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q620432",
       "sources": {
         "ishares": [
           {
@@ -89012,7 +89012,26 @@
           "wikipedia_url": null,
           "website": "https://www.valterraplatinum.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-02",
+          "label": "Anglo American Platinum",
+          "description": "company",
+          "aliases": [
+            "Anglo American Platinum Limited",
+            "Amplats"
+          ],
+          "instance_of": [
+            "business",
+            "public company"
+          ],
+          "country": "South Africa",
+          "inception": "1955",
+          "headquarters": null,
+          "official_website": "https://www.angloamericanplatinum.com/",
+          "isin": "ZAE000013181",
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Valterra%20Platinum"
+        }
       },
       "history": [
         {
@@ -89111,6 +89130,24 @@
             "employees": null,
             "wikipedia_url": null
           }
+        },
+        {
+          "date": "2026-12-02",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q620432",
+          "description": "wikidata_id set via search: label='Anglo American Platinum', description='company'. Search name used: 'Valterra Platinum'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-02",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q620432)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q620432)"
         }
       ],
       "validation": [
@@ -89187,6 +89224,24 @@
           "description": "QID Q130676098 removed: on Wikidata it is 'VALTERRA (French company, SIREN 528356546)'. Why the entity had it: QID pipeline false positive (search_missing_qids.py, 2026-04-12): the wikidata_id was set from a name search on the label 'Valterra Platinum'; on 2026-01-30 a Wikidata user had added the English and mul label 'Valterra Platinum' and the description 'Global PGM mining company' to the item of an unrelated French company. The entity is: Valterra Platinum Limited, South African company formerly named Anglo American Platinum (registration 1946/022452/06, LEI 529900RORCZ0E5S5FX81). A correct QID exists: Q620432 (Anglo American Platinum), which carries LEI 529900RORCZ0E5S5FX81 (P1278) and the enwiki article 'Valterra Platinum'; to be applied in a separate step. Decisive evidence: Wikidata Q130676098 (wbgetentities, read 2026-11-30) has French SIREN 528356546 (P1616), official name 'VALTERRA' (P1448), country France (P17), headquarters Tourrettes (P159), inception 2010-10-01, industry 'site preparation industry' (P452, NAF), with Sirene references; the French register (recherche-entreprises.api.gouv.fr, read 2026-11-30) gives SIREN 528356546 VALTERRA, NAF 43.12A, created 2010-10-01, QUARTIER LA LOMBARDIE 1624 RTE DEPARTEMENTALE 562 83440 TOURRETTES. GLEIF LEI 529900RORCZ0E5S5FX81 (read 2026-11-30) is Valterra Platinum Limited, previous legal name Anglo American Platinum, registered as 1946/022452/06, legal and headquarters address 144 Oxford Road, Rosebank, Johannesburg, ZA. Weak point: The South African company register (CIPC) was not read; the rename is taken from GLEIF (data reported by the entity). The Tourrettes headquarters in the entries of 2026-04-24 (field_conflict, compatible_sources) matches this wrong item.",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-30"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q620432 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-02"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q620432). label='Anglo American Platinum'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-02"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q620432 (Wikidata label 'Anglo American Platinum') checked: it is this company, Valterra Platinum Limited, under its former name. Decisive evidence: the GLEIF record of LEI 529900RORCZ0E5S5FX81 (api.gleif.org, read 2026-12-02) has legal name 'Valterra Platinum Limited', other name 'Anglo American Platinum' of type PREVIOUS_LEGAL_NAME, jurisdiction ZA, registered as 1946/022452/06, entity status ACTIVE, registration ISSUED, last update 2025-12-18; Wikidata Q620432 (wbgetentities, read 2026-12-02) carries the same LEI (P1278), ISIN ZAE000013181 (P946), country South Africa (P17) and Crunchbase ID 'anglo-american-platinum' (P2088), the profile in sources.crunchbase, and its English Wikipedia article is 'Valterra Platinum'. No other Wikidata item carries this LEI or this ISIN (query.wikidata.org, read 2026-12-02). The card comes from the iShares row 'VALTERRA PLATINUM LTD', ticker VAL, Johannesburg Stock Exchange, South Africa (ishares_metals_mining_gics151040.csv). Weak point: the link between the card and the LEI rests on the legal name and the country, because the iShares row has no ISIN or LEI; the South African company register (CIPC) was not read, so the rename and the registration number come from GLEIF, whose record is validated against that register (RA000531, corroboration level FULLY_CORROBORATED); the Wikidata item has no registration number and no headquarters (P159), and its English label, its JSE ticker (AMS) and its official website (P856, angloamericanplatinum.com, which redirects to www.valterraplatinum.com, checked 2026-12-02) still use the former name. The history entry of 2026-12-02 written by search_missing_qids.py says 'set via search': the QID was not found by a name search but by the LEI match above, and was written by hand into qid_candidates.json.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
