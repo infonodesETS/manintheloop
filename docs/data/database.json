@@ -255578,6 +255578,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q30292359). label='Recylex (France)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Paris, Ile-de-France, France' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=542097704, read 2026-12-02), which for RECYLEX SA, SIREN 542097704, gives the head office address \"6 PLACE DE LA MADELEINE 75008 PARIS\" (head office establishment created on 2004-01-19), and GLEIF LEI record 969500N70Q1WX29Z2675 (RECYLEX SA, registration number 542097704, found by name; registration LAPSED, renewal due 2023-01-06, last updated 2024-05-22, retrieved 2026-12-02), which gives \"6 PLACE DE LA MADELEINE, PARIS, FR\" as both legal and headquarters address. Wikidata 'Suresnes' is not the address in those records; the Wikidata item (Q30292359) gives no company identifier. The field_conflict_resolved entry of 2026-04-23, which says the company is registered in Suresnes, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
