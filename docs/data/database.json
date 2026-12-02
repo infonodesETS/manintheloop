@@ -212805,6 +212805,12 @@
           "description": "QID Q662824 removed: on Wikidata it is 'Telespazio'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Telespazio France' to the item of the Italian Telespazio; removed before by manual patch on 2026-04-23. The QID stays on IN-1125. The entity is: Telespazio France, a French SAS with registered office in Toulouse, RCS Toulouse 439 969 569 (telespazio.fr legal notice), part of the Telespazio group, a joint venture of Leonardo (67%) and Thales (33%); not the Italian Telespazio. A correct QID may not exist: to be searched with the QID pipeline",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Wikidata value 'Rome' of Q662824 (the Italian Telespazio), which was removed with its sources.wikidata block on 2026-11-16 (qid_removed entry). The card has no Wikidata block now. sources.crunchbase.headquarters 'Toulouse, Midi-Pyrenees, France' (profile telespazio-france) matches GLEIF LEI record 9695004UB9J93LK74477 (TELESPAZIO FRANCE, SIREN 439969569, found by name; registration ISSUED, last updated 2026-10-06, retrieved 2026-12-02), which gives \"5 RUE PAULIN TALABOT, TOULOUSE, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=439969569, read 2026-12-02), which gives the head office address \"5 RUE PAULIN TALABOT 31100 TOULOUSE\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
