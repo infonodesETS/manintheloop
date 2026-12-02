@@ -88146,6 +88146,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q38903). label='Universal Music Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Santa Monica' matches the operational headquarters given on the company's contact page (https://www.universalmusic.com/contact/, read 2026-12-02): \"Universal Music Group N.V.'s corporate headquarters are located at 's-Gravelandseweg 80, 1217 EW in Hilversum, Netherlands and its operational headquarters are located at 2220 Colorado Avenue in Santa Monica, California.\" GLEIF LEI record 724500GJBUL3D9TW9Y18 (Universal Music Group N.V., the LEI given on Wikidata and found by the ISIN NL0015000IY2; registration ISSUED, last updated 2026-07-28, retrieved 2026-12-02) gives \"'s-Gravelandseweg 80, Hilversum, NL\" as both legal and headquarters address. Crunchbase 'New York, New York, United States' is not an address in those sources. Wikidata also lists Broadway (New York City), California and New York State as headquarters. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
