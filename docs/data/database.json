@@ -255021,6 +255021,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q154610). label='Rafael Advanced Defense Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: the entry quotes the Wikidata value 'Kiryat Bialik'; sources.wikidata.headquarters is now 'Kiryat Yam' (block retrieved 2026-06-03). Crunchbase 'Haifa, Hefa, Israel' matches GLEIF LEI record 549300GTHDKIZL3XIO17 (alternative-language legal name RAFAEL ADVANCED DEFENSE SYSTEMS LTD, registration number 520042185, the LEI given on Wikidata; registration ISSUED, last updated 2026-03-25, retrieved 2026-12-02), which gives \"דרך עכו, חיפה, IL\" (Haifa) as both legal and headquarters address. Wikidata 'Kiryat Yam' is not the address in that record; on Wikidata (Q154610, read 2026-12-02) the headquarters statements are Kiryat Yam, Israel and Haifa. The compatible_sources entry of 2026-04-23 refers to the earlier Kiryat Bialik value and was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
