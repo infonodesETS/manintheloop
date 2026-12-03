@@ -240839,50 +240839,7 @@
       "sources": {
         "ishares": null,
         "edf": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/cssc",
-          "stage": "",
-          "description": "CSSC is a company that focuses on the field of ship navigation automation services.",
-          "description_full": null,
-          "website": "https://www.cssc-cmc.com ",
-          "cb_rank": 1400223,
-          "headquarters": "Shanghai, Shanghai, China",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "2004-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Marine Technology",
-            "Marine Transportation"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": "Defence",
@@ -241047,6 +241004,58 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/cssc",
+            "stage": "",
+            "description": "CSSC is a company that focuses on the field of ship navigation automation services.",
+            "description_full": null,
+            "website": "https://www.cssc-cmc.com ",
+            "cb_rank": 1400223,
+            "headquarters": "Shanghai, Shanghai, China",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "2004-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Marine Technology",
+              "Marine Transportation"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile cssc) is not China State Shipbuilding Corporation (QID Q1073512, website cssc.net.cn), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"CSSC MARINE TECHNOLOGY CO.,LTD.\" (中船航海科技有限责任公司), Shanghai, 501-1000 employees, contact @cssc-cmc.com; the saved block has website cssc-cmc.com. A company of the group, not the group itself. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -241117,6 +241126,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1073512). label='China State Shipbuilding Corporation Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/cssc",
+          "description": "The Crunchbase block (profile cssc) is not China State Shipbuilding Corporation (QID Q1073512, website cssc.net.cn), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"CSSC MARINE TECHNOLOGY CO.,LTD.\" (中船航海科技有限责任公司), Shanghai, 501-1000 employees, contact @cssc-cmc.com; the saved block has website cssc-cmc.com. A company of the group, not the group itself. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
