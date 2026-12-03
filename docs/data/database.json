@@ -207735,6 +207735,25 @@
             "employees": 51370,
             "wikipedia_url": "https://en.wikipedia.org/wiki/STMicroelectronics"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1097",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from IV-0195 (European Investment Bank) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the group profile stmicroelectronics (crunchbase-export-matches-csv-4-13-2026.csv), whose block was on this card. It is the group's relationship and the same relationship stays on IN-0347 (Stmicroelectronics). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -207818,6 +207837,16 @@
           "wikidata_label": "STMicroelectronics",
           "description": "QID Q661845 removed: on Wikidata it is 'STMicroelectronics'. Why the entity had it: set on 2026-04-13 by search_missing_qids.py with the search name 'Stmicroelectronics Grenoble 2', which returned the item of the listed group STMicroelectronics N.V. (headquarters Plan-les-Ouates); its Crunchbase ID on Wikidata is stmicroelectronics, the group profile removed from this card on 2026-12-03. The entity is: STMICROELECTRONICS (GRENOBLE 2) SAS, a French SAS, SIREN 504941337, head office in Grenoble. No Wikidata item with SIREN 504941337 was found (haswbstatement:P1616=504941337, 0 results, 2026-12-02). Decisive evidence: Sirene (https://recherche-entreprises.api.gouv.fr/search?q=stmicroelectronics%20grenoble%202, read 2026-12-02): STMICROELECTRONICS (GRENOBLE 2) SAS, SIREN 504941337, created 2008-06-17, head office 12 RUE JULES HOROWITZ 38000 GRENOBLE; EDF PIC 997962094 is named STMICROELECTRONICS GRENOBLE 2 SAS (docs/data/edf_orgs.json). Weak point: The parent of the SAS is not shown in Sirene; the group link to STMicroelectronics N.V. is not proven by a reopened source. The QID Q661845 is not on another card (IN-0347 Stmicroelectronics carries Q29123664, which is itself under review).",
           "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from IV-0195 (European Investment Bank) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the group profile stmicroelectronics (crunchbase-export-matches-csv-4-13-2026.csv), whose block was on this card. It is the group's relationship and the same relationship stays on IN-0347 (Stmicroelectronics). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_remove_relationships.py",
           "datestamp": "2026-12-03"
         }
       ],
@@ -358668,13 +358697,6 @@
     {
       "source": "IV-0173",
       "target": "IN-1092",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1097",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
