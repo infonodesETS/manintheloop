@@ -24251,56 +24251,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/dentsu-2e5d",
-          "stage": "",
-          "description": "Dentsu is a Japanese international advertising and public relations company that provides a wide range of services in the global business.",
-          "description_full": "Dentsu is a Japanese international advertising and public relations company. The company provides a wide range of services in eight business domains: Marketing, Digital Marketing, Creative Sphere, Promotions, Media, Content, PR, and Global Business. Dentsu was originally established as Japan Advertising Ltd. (日本広告株式会社, Nihon Kōkoku Kabushiki-gaisha) and Telegraphic Service Co. (電報通信社, Denpō Tsūshin-sha) by Hoshiro Mitsunaga. In 1906, Telegraphic Service Co. became Japan Telegraphic Communication Co., Ltd. (株式会社日本電報通信社, Kabushiki-gaisha Nihon Denpō Tsūshin-sha).",
-          "website": "https://www.dentsu.co.jp/en/",
-          "cb_rank": 273279,
-          "headquarters": "New York, New York, United States",
-          "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
-          "operating_status": "Active",
-          "founded_date": "1906-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Advertising",
-            "Hardware",
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Advertising",
-            "Brand Marketing",
-            "Marketing",
-            "Public Relations",
-            "Satellite Communication"
-          ],
-          "founders": [
-            "Hoshiro Mitsunaga"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -24404,6 +24355,64 @@
           "old": null,
           "new": "sources.wikidata populated (Q1189945)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1189945)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/dentsu-2e5d",
+            "stage": "",
+            "description": "Dentsu is a Japanese international advertising and public relations company that provides a wide range of services in the global business.",
+            "description_full": "Dentsu is a Japanese international advertising and public relations company. The company provides a wide range of services in eight business domains: Marketing, Digital Marketing, Creative Sphere, Promotions, Media, Content, PR, and Global Business. Dentsu was originally established as Japan Advertising Ltd. (日本広告株式会社, Nihon Kōkoku Kabushiki-gaisha) and Telegraphic Service Co. (電報通信社, Denpō Tsūshin-sha) by Hoshiro Mitsunaga. In 1906, Telegraphic Service Co. became Japan Telegraphic Communication Co., Ltd. (株式会社日本電報通信社, Kabushiki-gaisha Nihon Denpō Tsūshin-sha).",
+            "website": "https://www.dentsu.co.jp/en/",
+            "cb_rank": 273279,
+            "headquarters": "New York, New York, United States",
+            "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
+            "operating_status": "Active",
+            "founded_date": "1906-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Advertising",
+              "Hardware",
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Advertising",
+              "Brand Marketing",
+              "Marketing",
+              "Public Relations",
+              "Satellite Communication"
+            ],
+            "founders": [
+              "Hoshiro Mitsunaga"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile dentsu-2e5d) is not the listed company of this card, Dentsu Group Inc. (QID Q1189945, Tokyo Stock Exchange 4324, from iShares). Opened live on 2026-12-03 (Claude in Chrome): dentsu-2e5d shows legal name \"Dentsu Inc.\", a New York phone number and one sub-organization; the profile dentsu shows Stock Symbol TYO:4324, 14 exits and the group's sub-organizations (Dentsu Japan, Dentsu Global Services, Dentsu Aegis Network). dentsu-2e5d is a duplicate profile next to the listed company's profile; the saved block has headquarters New York. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded by this removal. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -24472,6 +24481,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1189945). label='Dentsu'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/dentsu-2e5d",
+          "description": "The Crunchbase block (profile dentsu-2e5d) is not the listed company of this card, Dentsu Group Inc. (QID Q1189945, Tokyo Stock Exchange 4324, from iShares). Opened live on 2026-12-03 (Claude in Chrome): dentsu-2e5d shows legal name \"Dentsu Inc.\", a New York phone number and one sub-organization; the profile dentsu shows Stock Symbol TYO:4324, 14 exits and the group's sub-organizations (Dentsu Japan, Dentsu Global Services, Dentsu Aegis Network). dentsu-2e5d is a duplicate profile next to the listed company's profile; the saved block has headquarters New York. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded by this removal. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -56691,58 +56707,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nintendo",
-          "stage": "",
-          "description": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles.",
-          "description_full": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles. The company is engaged in developing, manufacturing, and distributing desktop and portable consoles and other related hardware and software components. It also offers entertainment products such as Family Computer (NES), Super Famicom (SNES), Nintendo 64, Nintendo GameCube, Wii, and Wii U. Nintendo was founded on September 23, 1889 by Fusajiro Yamauchi. It began as a card game company and evolved into one of the largest Japanese companies.",
-          "website": "http://nintendo.com",
-          "cb_rank": 2165,
-          "headquarters": "Los Angeles, California, United States",
-          "headquarters_regions": "Greater Los Angeles Area, West Coast, Western US",
-          "operating_status": "Active",
-          "founded_date": "1980-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Gaming",
-            "Hardware",
-            "Mobile"
-          ],
-          "industries": [
-            "Consumer Electronics",
-            "Gaming",
-            "Mobile",
-            "Video Games"
-          ],
-          "founders": [
-            "Carlos Maldonado",
-            "Fusajiro Yamauchi",
-            "Robin Wang"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -56844,6 +56809,66 @@
           "old": null,
           "new": "sources.wikidata populated (Q8093)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q8093)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nintendo",
+            "stage": "",
+            "description": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles.",
+            "description_full": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles. The company is engaged in developing, manufacturing, and distributing desktop and portable consoles and other related hardware and software components. It also offers entertainment products such as Family Computer (NES), Super Famicom (SNES), Nintendo 64, Nintendo GameCube, Wii, and Wii U. Nintendo was founded on September 23, 1889 by Fusajiro Yamauchi. It began as a card game company and evolved into one of the largest Japanese companies.",
+            "website": "http://nintendo.com",
+            "cb_rank": 2165,
+            "headquarters": "Los Angeles, California, United States",
+            "headquarters_regions": "Greater Los Angeles Area, West Coast, Western US",
+            "operating_status": "Active",
+            "founded_date": "1980-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Gaming",
+              "Hardware",
+              "Mobile"
+            ],
+            "industries": [
+              "Consumer Electronics",
+              "Gaming",
+              "Mobile",
+              "Video Games"
+            ],
+            "founders": [
+              "Carlos Maldonado",
+              "Fusajiro Yamauchi",
+              "Robin Wang"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nintendo) is not Nintendo Co., Ltd., the company of this card (QID Q8093, Kyoto). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nintendo of America Inc.\", \"Sub-Organization of Nintendo Japan\", location Redmond, Washington; the group profile is nintendo-japan (also known as Nintendo Co., Ltd., Kyoto). The saved block has headquarters Los Angeles and founding date 1980-01-01. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"matches the real company\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -56912,6 +56937,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q8093). label='Nintendo'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nintendo",
+          "description": "The Crunchbase block (profile nintendo) is not Nintendo Co., Ltd., the company of this card (QID Q8093, Kyoto). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nintendo of America Inc.\", \"Sub-Organization of Nintendo Japan\", location Redmond, Washington; the group profile is nintendo-japan (also known as Nintendo Co., Ltd., Kyoto). The saved block has headquarters Los Angeles and founding date 1980-01-01. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"matches the real company\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -82315,44 +82347,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/telefonica-panama",
-          "stage": "",
-          "description": "the leading mobile operator in the country.",
-          "description_full": null,
-          "website": "https://www.telefonica.com/es/",
-          "cb_rank": 3798920,
-          "headquarters": "Madrid, Madrid, Spain",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": null,
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [],
-          "industries": [],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": "M&A",
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -82495,6 +82490,52 @@
               "extracted_at": "2026-06-18"
             }
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/telefonica-panama",
+            "stage": "",
+            "description": "the leading mobile operator in the country.",
+            "description_full": null,
+            "website": "https://www.telefonica.com/es/",
+            "cb_rank": 3798920,
+            "headquarters": "Madrid, Madrid, Spain",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": null,
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [],
+            "industries": [],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": "M&A",
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile telefonica-panama, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) is not Telefónica, S.A., the company of this card (QID Q160229). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Telefónica Móviles Panamá, S.A.\", also known as Movistar Panama, \"Sub-Organization of Millicom (Tigo)\"; the group profile is telefonica (legal name Telefónica, S.A., BME:TEF.MC, Madrid). The 4 investment relationships of this card (IV-0486, IV-0058, IV-0062, IV-0266, created 2026-04-22 in commit 0049df3) come from the profile telefonica, which was on this card from 2026-04-13 to 2026-04-24 (its Top 5 Investors in crunchbase-export-matches-csv-4-13-2026.csv are the same four): they belong to the group and stay. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -82569,6 +82610,13 @@
           "description": "Entity IV-0747 (Telefonica) merged into this one on 2026-11-15 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/telefonica-panama",
+          "description": "The Crunchbase block (profile telefonica-panama, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) is not Telefónica, S.A., the company of this card (QID Q160229). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Telefónica Móviles Panamá, S.A.\", also known as Movistar Panama, \"Sub-Organization of Millicom (Tigo)\"; the group profile is telefonica (legal name Telefónica, S.A., BME:TEF.MC, Madrid). The 4 investment relationships of this card (IV-0486, IV-0058, IV-0062, IV-0266, created 2026-04-22 in commit 0049df3) come from the profile telefonica, which was on this card from 2026-04-13 to 2026-04-24 (its Top 5 Investors in crunchbase-export-matches-csv-4-13-2026.csv are the same four): they belong to the group and stay. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -110015,54 +110063,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/avl-list-7ac9",
-          "stage": "",
-          "description": "AVL List is a technical center that specializes in virtualization and test automation for product development and vehicle software.",
-          "description_full": null,
-          "website": "https://www.avl.com",
-          "cb_rank": 528624,
-          "headquarters": "Neuss, Nordrhein-Westfalen, Germany",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1992-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Design",
-            "Software",
-            "Transportation"
-          ],
-          "industries": [
-            "Autonomous Vehicles",
-            "Product Design",
-            "Software"
-          ],
-          "founders": [
-            "H.C. Hans"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -110203,6 +110204,62 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999952243, 4 projects, €3,878,668 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/avl-list-7ac9",
+            "stage": "",
+            "description": "AVL List is a technical center that specializes in virtualization and test automation for product development and vehicle software.",
+            "description_full": null,
+            "website": "https://www.avl.com",
+            "cb_rank": 528624,
+            "headquarters": "Neuss, Nordrhein-Westfalen, Germany",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1992-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Design",
+              "Software",
+              "Transportation"
+            ],
+            "industries": [
+              "Autonomous Vehicles",
+              "Product Design",
+              "Software"
+            ],
+            "founders": [
+              "H.C. Hans"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile avl-list-7ac9) is not AVL List GmbH of Graz, the company of this card (QID Q300157). The saved block has headquarters Neuss, founding date 1992-01-01 and the description \"AVL List is a technical center that specializes in virtualization and test automation\": a site of the group. Opened live on 2026-12-03 (Claude in Chrome): avl-list-7ac9 shows legal name AVL List GmbH but a Neuss phone number, 101-250 employees and location Torino, a duplicate profile mixing fields of the group; the profile avl shows AVL List GmbH, founder Hans List, Graz, 10001+ employees. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -110271,6 +110328,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q300157). label='AVL'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/avl-list-7ac9",
+          "description": "The Crunchbase block (profile avl-list-7ac9) is not AVL List GmbH of Graz, the company of this card (QID Q300157). The saved block has headquarters Neuss, founding date 1992-01-01 and the description \"AVL List is a technical center that specializes in virtualization and test automation\": a site of the group. Opened live on 2026-12-03 (Claude in Chrome): avl-list-7ac9 shows legal name AVL List GmbH but a Neuss phone number, 101-250 employees and location Torino, a duplicate profile mixing fields of the group; the profile avl shows AVL List GmbH, founder Hans List, Graz, 10001+ employees. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
