@@ -207512,65 +207512,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/stmicroelectronics",
-          "stage": "",
-          "description": "STMicroelectronics is a semiconductor company that designs and manufactures electronic components and solutions.",
-          "description_full": "STMicroelectronics is an independent semiconductor company that designs, develops, manufactures, and markets a range of semiconductor products used in a variety of microelectronic applications, including automotive products, computer peripherals, telecommunications systems, consumer products, industrial automation, and control systems. Its segments include Automotive, Consumer, Computer and Communication Infrastructure (ACCI); Industrial and Multisegment Sector (IMS), and Wireless. Its products include discretes, microcontrollers, Smartcard products, standard commodity components, micro-electro-mechanical systems (MEMS) and advanced analog products, application-specific standard products (ASICs) and application-specific standard products (ASSPs) for analog, digital, and mixed-signal applications. On May 7, 2010, the Company disposed of its investment in Numonyx Holdings B.V.",
-          "website": "https://www.st.com",
-          "cb_rank": 10033,
-          "headquarters": "Geneva, Geneve, Switzerland",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1987-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Manufacturing",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Automotive",
-            "Electronics",
-            "Industrial",
-            "Industrial Automation",
-            "Industrial Engineering",
-            "Industrial Manufacturing",
-            "Semiconductor"
-          ],
-          "founders": [
-            "Adriano Olivetti"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-12-11",
-          "last_funding_amount_usd": 1174199548,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 1174199548,
-          "total_funding_native": {
-            "amount": 1000000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -207716,6 +207658,73 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 997962094, 1 projects, €2,628,852 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/stmicroelectronics",
+            "stage": "",
+            "description": "STMicroelectronics is a semiconductor company that designs and manufactures electronic components and solutions.",
+            "description_full": "STMicroelectronics is an independent semiconductor company that designs, develops, manufactures, and markets a range of semiconductor products used in a variety of microelectronic applications, including automotive products, computer peripherals, telecommunications systems, consumer products, industrial automation, and control systems. Its segments include Automotive, Consumer, Computer and Communication Infrastructure (ACCI); Industrial and Multisegment Sector (IMS), and Wireless. Its products include discretes, microcontrollers, Smartcard products, standard commodity components, micro-electro-mechanical systems (MEMS) and advanced analog products, application-specific standard products (ASICs) and application-specific standard products (ASSPs) for analog, digital, and mixed-signal applications. On May 7, 2010, the Company disposed of its investment in Numonyx Holdings B.V.",
+            "website": "https://www.st.com",
+            "cb_rank": 10033,
+            "headquarters": "Geneva, Geneve, Switzerland",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1987-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Manufacturing",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Automotive",
+              "Electronics",
+              "Industrial",
+              "Industrial Automation",
+              "Industrial Engineering",
+              "Industrial Manufacturing",
+              "Semiconductor"
+            ],
+            "founders": [
+              "Adriano Olivetti"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-12-11",
+            "last_funding_amount_usd": 1174199548,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 1174199548,
+            "total_funding_native": {
+              "amount": 1000000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile stmicroelectronics) is the profile of the listed group, not of STMICROELECTRONICS (GRENOBLE 2) SAS, the EDF participant of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"STMicroelectronics International N.V.\", NYSE:STM, Plan-les-Ouates. The group profile stays on IN-0347 (Stmicroelectronics). Removed together with the QID Q661845 (the group's item, whose Crunchbase ID on Wikidata is stmicroelectronics) and with the EIB investment relationship, which is the group's and is also on IN-0347. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -207785,6 +207794,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q661845). label='STMicroelectronics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/stmicroelectronics",
+          "description": "The Crunchbase block (profile stmicroelectronics) is the profile of the listed group, not of STMICROELECTRONICS (GRENOBLE 2) SAS, the EDF participant of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"STMicroelectronics International N.V.\", NYSE:STM, Plan-les-Ouates. The group profile stays on IN-0347 (Stmicroelectronics). Removed together with the QID Q661845 (the group's item, whose Crunchbase ID on Wikidata is stmicroelectronics) and with the EIB investment relationship, which is the group's and is also on IN-0347. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
