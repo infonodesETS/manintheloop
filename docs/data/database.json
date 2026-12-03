@@ -52314,54 +52314,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/mitsui-kinzoku-act",
-          "stage": "",
-          "description": "Mitsui Kinzoku ACT provides the development, manufacture, and sale of functional parts for automobiles.",
-          "description_full": "Mitsui Kinzoku Act concentrates on door system goods including door locks and sliding doors and works together to ensure safety and convenience. They create quality, high-value-added car components.",
-          "website": "https://www.act.mitsui-kinzoku.co.jp",
-          "cb_rank": 1306554,
-          "headquarters": "Yokohama, Kanagawa, Japan",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "1966-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Other",
-            "Sales and Marketing",
-            "Transportation"
-          ],
-          "industries": [
-            "Automotive",
-            "Manufacturing",
-            "Sales",
-            "Service Industry"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -52463,6 +52416,62 @@
           "old": null,
           "new": "sources.wikidata populated (Q11354319)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q11354319)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/mitsui-kinzoku-act",
+            "stage": "",
+            "description": "Mitsui Kinzoku ACT provides the development, manufacture, and sale of functional parts for automobiles.",
+            "description_full": "Mitsui Kinzoku Act concentrates on door system goods including door locks and sliding doors and works together to ensure safety and convenience. They create quality, high-value-added car components.",
+            "website": "https://www.act.mitsui-kinzoku.co.jp",
+            "cb_rank": 1306554,
+            "headquarters": "Yokohama, Kanagawa, Japan",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "1966-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Other",
+              "Sales and Marketing",
+              "Transportation"
+            ],
+            "industries": [
+              "Automotive",
+              "Manufacturing",
+              "Sales",
+              "Service Industry"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile mitsui-kinzoku-act) is not Mitsui Kinzoku (MITSUI KINZOKU COMPANY, LIMITED, QID Q11354319, website mitsui-kinzoku.co.jp), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Mitsui Kinzoku ACT Corporation\", Yokohama, door locks and sliding doors for cars, 1-10 employees; the saved block has website act.mitsui-kinzoku.co.jp. That company was a subsidiary and, per its own notice of 2025-11-04 (hilex-act.co.jp, read by the reviewer), has been renamed HI-LEX ACT Corporation after the transfer of all its shares from MITSUI KINZOKU to HI-LEX Corporation. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -52525,6 +52534,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q11354319). label='Mitsui Kinzoku'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/mitsui-kinzoku-act",
+          "description": "The Crunchbase block (profile mitsui-kinzoku-act) is not Mitsui Kinzoku (MITSUI KINZOKU COMPANY, LIMITED, QID Q11354319, website mitsui-kinzoku.co.jp), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Mitsui Kinzoku ACT Corporation\", Yokohama, door locks and sliding doors for cars, 1-10 employees; the saved block has website act.mitsui-kinzoku.co.jp. That company was a subsidiary and, per its own notice of 2025-11-04 (hilex-act.co.jp, read by the reviewer), has been renamed HI-LEX ACT Corporation after the transfer of all its shares from MITSUI KINZOKU to HI-LEX Corporation. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -54428,58 +54444,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nec-e743",
-          "stage": "",
-          "description": "NEC services range from big data analytics, biometric authentication, cloud services, data storage, IP backbone, and wireless services.",
-          "description_full": null,
-          "website": "https://br.nec.com/",
-          "cb_rank": 33237,
-          "headquarters": "São Paulo, Sao Paulo, Brazil",
-          "headquarters_regions": "Latin America",
-          "operating_status": "Active",
-          "founded_date": "1968-11-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Biotechnology",
-            "Consumer Electronics",
-            "Data and Analytics",
-            "Hardware",
-            "Information Technology",
-            "Internet Services",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Analytics",
-            "Big Data",
-            "Biometrics",
-            "Cloud Data Services",
-            "Computer"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -54585,6 +54550,66 @@
           "old": null,
           "new": "sources.wikidata populated (Q219203)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q219203)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nec-e743",
+            "stage": "",
+            "description": "NEC services range from big data analytics, biometric authentication, cloud services, data storage, IP backbone, and wireless services.",
+            "description_full": null,
+            "website": "https://br.nec.com/",
+            "cb_rank": 33237,
+            "headquarters": "São Paulo, Sao Paulo, Brazil",
+            "headquarters_regions": "Latin America",
+            "operating_status": "Active",
+            "founded_date": "1968-11-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Biotechnology",
+              "Consumer Electronics",
+              "Data and Analytics",
+              "Hardware",
+              "Information Technology",
+              "Internet Services",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Analytics",
+              "Big Data",
+              "Biometrics",
+              "Cloud Data Services",
+              "Computer"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nec-e743) is not NEC Corporation (QID Q219203, website nec.com, Tokyo), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): location São Paulo, Brazilian phone number, 501-1000 employees, no legal name shown; the saved block has website br.nec.com and founding date 1968-11-01: a Brazilian entity of NEC. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -54653,6 +54678,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q219203). label='NEC'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nec-e743",
+          "description": "The Crunchbase block (profile nec-e743) is not NEC Corporation (QID Q219203, website nec.com, Tokyo), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): location São Paulo, Brazilian phone number, 501-1000 employees, no legal name shown; the saved block has website br.nec.com and founding date 1968-11-01: a Brazilian entity of NEC. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -58320,51 +58352,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nomura-research-institute-dac8",
-          "stage": "",
-          "description": "Nomura Research Institute is a management consulting firm that specializes in financial and industrial IT solutions.",
-          "description_full": null,
-          "website": "https://nrisg.com",
-          "cb_rank": 816923,
-          "headquarters": "Singapore, Central Region, Singapore",
-          "headquarters_regions": "Asia-Pacific (APAC), Association of Southeast Asian Nations (ASEAN), Southeast Asia",
-          "operating_status": "Active",
-          "founded_date": "2015-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Financial Services",
-            "Professional Services"
-          ],
-          "industries": [
-            "Consulting",
-            "Financial Services",
-            "Management Consulting"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -58465,6 +58453,59 @@
           "old": null,
           "new": "sources.wikidata populated (Q4922632)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q4922632)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nomura-research-institute-dac8",
+            "stage": "",
+            "description": "Nomura Research Institute is a management consulting firm that specializes in financial and industrial IT solutions.",
+            "description_full": null,
+            "website": "https://nrisg.com",
+            "cb_rank": 816923,
+            "headquarters": "Singapore, Central Region, Singapore",
+            "headquarters_regions": "Asia-Pacific (APAC), Association of Southeast Asian Nations (ASEAN), Southeast Asia",
+            "operating_status": "Active",
+            "founded_date": "2015-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Financial Services",
+              "Professional Services"
+            ],
+            "industries": [
+              "Consulting",
+              "Financial Services",
+              "Management Consulting"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nomura-research-institute-dac8) is not Nomura Research Institute, Ltd. (QID Q4922632, website nri.com, Tokyo), the listed company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nomura Research Institute Singapore Pte. Ltd.\", Singapore, 11-50 employees; the saved block has website nrisg.com and founding date 2015. Wikidata gives no Crunchbase ID for Q4922632, so the group profile is not known. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -58533,6 +58574,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q4922632). label='Nomura Research Institute'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nomura-research-institute-dac8",
+          "description": "The Crunchbase block (profile nomura-research-institute-dac8) is not Nomura Research Institute, Ltd. (QID Q4922632, website nri.com, Tokyo), the listed company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nomura Research Institute Singapore Pte. Ltd.\", Singapore, 11-50 employees; the saved block has website nrisg.com and founding date 2015. Wikidata gives no Crunchbase ID for Q4922632, so the group profile is not known. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -60601,52 +60649,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/omnicom",
-          "stage": "",
-          "description": "Omnicom is a telecommunications company that provides VoIP telephony, outsourcing, and digital signage solutions.",
-          "description_full": null,
-          "website": "https://omnicom.fr",
-          "cb_rank": 57886,
-          "headquarters": "Puteaux, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2018-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Hardware",
-            "Professional Services",
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Digital Signage",
-            "Outsourcing",
-            "Telecommunications"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -60750,6 +60753,60 @@
           "old": null,
           "new": "sources.wikidata populated (Q1519267)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1519267)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/omnicom",
+            "stage": "",
+            "description": "Omnicom is a telecommunications company that provides VoIP telephony, outsourcing, and digital signage solutions.",
+            "description_full": null,
+            "website": "https://omnicom.fr",
+            "cb_rank": 57886,
+            "headquarters": "Puteaux, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2018-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Hardware",
+              "Professional Services",
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Digital Signage",
+              "Outsourcing",
+              "Telecommunications"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile omnicom) is not Omnicom Group (QID Q1519267, website omnicomgroup.com), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Omnicom\", Puteaux, 11-50 employees, contact @omnicom.fr; the saved block has website omnicom.fr and founding date 2018-01-01. It is an unrelated French company with the same name: Sirene gives OMNICOM, SAS, SIREN 834822520, created 2018-01-19, Puteaux (read by the reviewer; its shareholders were not read). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"BBDO or Omnicom France entity\") is superseded. The SEC ownership relationships of this card are not affected. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -60818,6 +60875,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1519267). label='Omnicom Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/omnicom",
+          "description": "The Crunchbase block (profile omnicom) is not Omnicom Group (QID Q1519267, website omnicomgroup.com), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Omnicom\", Puteaux, 11-50 employees, contact @omnicom.fr; the saved block has website omnicom.fr and founding date 2018-01-01. It is an unrelated French company with the same name: Sirene gives OMNICOM, SAS, SIREN 834822520, created 2018-01-19, Puteaux (read by the reviewer; its shareholders were not read). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"BBDO or Omnicom France entity\") is superseded. The SEC ownership relationships of this card are not affected. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -61113,52 +61177,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/on-semiconductor-8384",
-          "stage": "",
-          "description": "ON Semiconductor driving energy efficient innovations, empowering design engineers to reduce global energy use.",
-          "description_full": null,
-          "website": "http://www.onsemi.jp/PowerSolutions/home.do",
-          "cb_rank": 289613,
-          "headquarters": "Tokyo, Tokyo, Japan",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "1999-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Energy",
-            "Hardware",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Energy",
-            "Energy Management",
-            "Semiconductor"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -61265,6 +61284,60 @@
           "old": null,
           "new": "sources.wikidata populated (Q1671509)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1671509)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/on-semiconductor-8384",
+            "stage": "",
+            "description": "ON Semiconductor driving energy efficient innovations, empowering design engineers to reduce global energy use.",
+            "description_full": null,
+            "website": "http://www.onsemi.jp/PowerSolutions/home.do",
+            "cb_rank": 289613,
+            "headquarters": "Tokyo, Tokyo, Japan",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "1999-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Energy",
+              "Hardware",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Energy",
+              "Energy Management",
+              "Semiconductor"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile on-semiconductor-8384) is not ON Semiconductor Corporation (QID Q1671509, website onsemi.com), the company of this card. The saved block has headquarters Tokyo and website onsemi.jp (the founding date 1999 is that of ON Semiconductor). Opened live on 2026-12-03 (Claude in Chrome): also known as オン・セミコンダクター, a Tokyo phone number, no legal name, but location Scottsdale and 10001+ employees: a duplicate profile of the Japanese entity, partly filled with group data. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -61333,6 +61406,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1671509). label='onsemi'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/on-semiconductor-8384",
+          "description": "The Crunchbase block (profile on-semiconductor-8384) is not ON Semiconductor Corporation (QID Q1671509, website onsemi.com), the company of this card. The saved block has headquarters Tokyo and website onsemi.jp (the founding date 1999 is that of ON Semiconductor). Opened live on 2026-12-03 (Claude in Chrome): also known as オン・セミコンダクター, a Tokyo phone number, no legal name, but location Scottsdale and 10001+ employees: a duplicate profile of the Japanese entity, partly filled with group data. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -94033,53 +94113,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/wpp-c67c",
-          "stage": "",
-          "description": "WPP specializes in advertising management, marketing, public relations, cross-media realization, press, and media planning.",
-          "description_full": null,
-          "website": "http://www.wpp.fr",
-          "cb_rank": 49109,
-          "headquarters": "Levallois-perret, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1988-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Advertising",
-            "Media and Entertainment",
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Advertising",
-            "Digital Media",
-            "Marketing",
-            "Public Relations"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -94182,6 +94216,61 @@
           "old": null,
           "new": "sources.wikidata populated (Q1318049)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1318049)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/wpp-c67c",
+            "stage": "",
+            "description": "WPP specializes in advertising management, marketing, public relations, cross-media realization, press, and media planning.",
+            "description_full": null,
+            "website": "http://www.wpp.fr",
+            "cb_rank": 49109,
+            "headquarters": "Levallois-perret, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1988-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Advertising",
+              "Media and Entertainment",
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Advertising",
+              "Digital Media",
+              "Marketing",
+              "Public Relations"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile wpp-c67c) is not WPP plc (QID Q1318049, website wpp.com), the company of this card; Wikidata gives the Crunchbase ID wpp for Q1318049. Opened live on 2026-12-03 (Claude in Chrome): Levallois-Perret, 1-10 employees, contact info@wpp.fr, phone 01 47 57 80 00; the saved block has website wpp.fr and founding date 1988. wpp.fr is an independent French advertising sales house \"WPP\" (same phone number; Sirene SIREN 348683913, SAS created 1988-11-07, read by the reviewer); no link to WPP plc was found. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"WPP France entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -94250,6 +94339,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1318049). label='WPP plc'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/wpp-c67c",
+          "description": "The Crunchbase block (profile wpp-c67c) is not WPP plc (QID Q1318049, website wpp.com), the company of this card; Wikidata gives the Crunchbase ID wpp for Q1318049. Opened live on 2026-12-03 (Claude in Chrome): Levallois-Perret, 1-10 employees, contact info@wpp.fr, phone 01 47 57 80 00; the saved block has website wpp.fr and founding date 1988. wpp.fr is an independent French advertising sales house \"WPP\" (same phone number; Sirene SIREN 348683913, SAS created 1988-11-07, read by the reviewer); no link to WPP plc was found. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"WPP France entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -112496,52 +112592,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/beyond-gravity",
-          "stage": "",
-          "description": "Beyond Gravity is a supplier of mechanical ground support equipment for spacecraft.",
-          "description_full": null,
-          "website": "https://www.beyondgravity.com/",
-          "cb_rank": 280030,
-          "headquarters": "Bern, Bern, Switzerland",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2009-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Design",
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Manufacturing",
-            "Product Design"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -112679,6 +112730,60 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Beyond%20Gravity"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/beyond-gravity",
+            "stage": "",
+            "description": "Beyond Gravity is a supplier of mechanical ground support equipment for spacecraft.",
+            "description_full": null,
+            "website": "https://www.beyondgravity.com/",
+            "cb_rank": 280030,
+            "headquarters": "Bern, Bern, Switzerland",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2009-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Design",
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Manufacturing",
+              "Product Design"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile beyond-gravity) is not the company of this card (a national company of Beyond Gravity, EDF participant). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Beyond Gravity Services AG\", also known as RUAG Space, Bern. GLEIF (read by the reviewer) gives RUAG International Holding AG as direct parent of Beyond Gravity Services AG (LEI 529900GBNPJUX22YNU60) and of the companies of IN-0527 and IN-0528: it is a sister company, not the parent. No relationships on this card. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -112750,6 +112855,13 @@
           "description": "QID Q663885 removed: on Wikidata it is 'Beyond Gravity'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Beyond Gravity Austria' to the item of the Swiss group; removed before by manual patch on 2026-04-23. The sister card IN-0528 had the same QID. The entity is: Beyond Gravity Austria GmbH, a Vienna limited liability company registered in the Firmenbuch under 91260g (formerly RUAG Space GmbH); not the Swiss Beyond Gravity group (Firmenbuch extract read through a web page; the parent company is not named because the Firmenbuch and the GLEIF record give different ones). A correct QID may not exist: to be searched with the QID pipeline",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/beyond-gravity",
+          "description": "The Crunchbase block (profile beyond-gravity) is not the company of this card (a national company of Beyond Gravity, EDF participant). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Beyond Gravity Services AG\", also known as RUAG Space, Bern. GLEIF (read by the reviewer) gives RUAG International Holding AG as direct parent of Beyond Gravity Services AG (LEI 529900GBNPJUX22YNU60) and of the companies of IN-0527 and IN-0528: it is a sister company, not the parent. No relationships on this card. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -112782,52 +112894,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/beyond-gravity",
-          "stage": "",
-          "description": "Beyond Gravity is a supplier of mechanical ground support equipment for spacecraft.",
-          "description_full": null,
-          "website": "https://www.beyondgravity.com/",
-          "cb_rank": 280030,
-          "headquarters": "Bern, Bern, Switzerland",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2009-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Design",
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Manufacturing",
-            "Product Design"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -112965,6 +113032,60 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Beyond%20Gravity"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/beyond-gravity",
+            "stage": "",
+            "description": "Beyond Gravity is a supplier of mechanical ground support equipment for spacecraft.",
+            "description_full": null,
+            "website": "https://www.beyondgravity.com/",
+            "cb_rank": 280030,
+            "headquarters": "Bern, Bern, Switzerland",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2009-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Design",
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Manufacturing",
+              "Product Design"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile beyond-gravity) is not the company of this card (a national company of Beyond Gravity, EDF participant). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Beyond Gravity Services AG\", also known as RUAG Space, Bern. GLEIF (read by the reviewer) gives RUAG International Holding AG as direct parent of Beyond Gravity Services AG (LEI 529900GBNPJUX22YNU60) and of the companies of IN-0527 and IN-0528: it is a sister company, not the parent. No relationships on this card. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -113036,6 +113157,13 @@
           "description": "QID Q663885 removed: on Wikidata it is 'Beyond Gravity'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Beyond Gravity Sweden' to the item of the Swiss group; removed before by manual patch on 2026-04-23. The sister card IN-0527 had the same QID. The entity is: Beyond Gravity Sweden AB, a Swedish limited company (aktiebolag), organisation number 556134-2204, Gothenburg (formerly RUAG Space AB); not the Swiss Beyond Gravity group (number from an aggregator and a GLEIF mirror, not from Bolagsverket). A correct QID may not exist: to be searched with the QID pipeline",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/beyond-gravity",
+          "description": "The Crunchbase block (profile beyond-gravity) is not the company of this card (a national company of Beyond Gravity, EDF participant). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Beyond Gravity Services AG\", also known as RUAG Space, Bern. GLEIF (read by the reviewer) gives RUAG International Holding AG as direct parent of Beyond Gravity Services AG (LEI 529900GBNPJUX22YNU60) and of the companies of IN-0527 and IN-0528: it is a sister company, not the parent. No relationships on this card. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -149264,48 +149392,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/iknowhow",
-          "stage": "",
-          "description": "iKnowHow is a consulting firm that provides advisory services to SMEs, umbrella businesses, and institutions on digital technologies.",
-          "description_full": "iKnowHow advises creative businesses on which digital technologies to work with, and how to work with them. iKnowHow's main offerings are consultancy and event production. iKnowHow's clients generally fall into one of three categories: (1) Creative sector start-ups and SMEs, eg: Fulcrum Television, Hailstorm Entertainment, Mainframe, RDF Media. (2) Creative sector umbrella organisations, eg: Pact, Skillset, UK Film Council, Women in Film & Television, New Media Knowledge. (2) Academic institutions, eg: Cass Business School, Kings College London, University College of The Creative Arts",
-          "website": "http://www.interactiveknowhow.com",
-          "cb_rank": 1566916,
-          "headquarters": "London, England, United Kingdom",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2002-03-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Professional Services"
-          ],
-          "industries": [
-            "Consulting"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -149433,6 +149520,56 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 998994077, 6 projects, €6,034,062 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/iknowhow",
+            "stage": "",
+            "description": "iKnowHow is a consulting firm that provides advisory services to SMEs, umbrella businesses, and institutions on digital technologies.",
+            "description_full": "iKnowHow advises creative businesses on which digital technologies to work with, and how to work with them. iKnowHow's main offerings are consultancy and event production. iKnowHow's clients generally fall into one of three categories: (1) Creative sector start-ups and SMEs, eg: Fulcrum Television, Hailstorm Entertainment, Mainframe, RDF Media. (2) Creative sector umbrella organisations, eg: Pact, Skillset, UK Film Council, Women in Film & Television, New Media Knowledge. (2) Academic institutions, eg: Cass Business School, Kings College London, University College of The Creative Arts",
+            "website": "http://www.interactiveknowhow.com",
+            "cb_rank": 1566916,
+            "headquarters": "London, England, United Kingdom",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2002-03-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Professional Services"
+            ],
+            "industries": [
+              "Consulting"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile iknowhow) is not IKNOWHOW, the EDF participant of this card (QID Q30284560, website iknowhow.com). Opened live on 2026-12-03 (Claude in Chrome): a London consultancy for creative businesses, 1-10 employees, contact @interactiveknowhow.com; the saved block has website interactiveknowhow.com and founding date 2002-03-01. It is an unrelated company with the same name: Companies House 04403710, Interactive Knowhow Ltd, London, incorporated 2002-03-26, dissolved 2011-01-11 (read by the reviewer). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"a London branch\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -149501,6 +149638,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q30284560). label='iKnowHow (Greece)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/iknowhow",
+          "description": "The Crunchbase block (profile iknowhow) is not IKNOWHOW, the EDF participant of this card (QID Q30284560, website iknowhow.com). Opened live on 2026-12-03 (Claude in Chrome): a London consultancy for creative businesses, 1-10 employees, contact @interactiveknowhow.com; the saved block has website interactiveknowhow.com and founding date 2002-03-01. It is an unrelated company with the same name: Companies House 04403710, Interactive Knowhow Ltd, London, incorporated 2002-03-26, dissolved 2011-01-11 (read by the reviewer). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"a London branch\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -176008,61 +176152,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nokia-networks",
-          "stage": "",
-          "description": "Nokia Networks is a data networking and telecommunications equipment company that provides voice and video networking solutions.",
-          "description_full": null,
-          "website": "https://networks.nokia.com",
-          "cb_rank": 549128,
-          "headquarters": "Espoo, Southern Finland, Finland",
-          "headquarters_regions": "European Union (EU), Nordic Countries, Scandinavia",
-          "operating_status": "Active",
-          "founded_date": "2006-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Hardware",
-            "Media and Entertainment",
-            "Other",
-            "Professional Services",
-            "Software",
-            "Video"
-          ],
-          "industries": [
-            "Customer Service",
-            "Software",
-            "Telecommunications",
-            "Video"
-          ],
-          "founders": [
-            "Fredrik Idestam",
-            "Leo Mechelin"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": null,
-          "last_funding_date": "2007-11-20",
-          "last_funding_amount_usd": null,
-          "last_funding_type": "Venture - Series Unknown",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [
-            "Sekunjalo Group"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -176202,6 +176292,88 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 950760051, 1 projects, €1,162,438 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nokia-networks",
+            "stage": "",
+            "description": "Nokia Networks is a data networking and telecommunications equipment company that provides voice and video networking solutions.",
+            "description_full": null,
+            "website": "https://networks.nokia.com",
+            "cb_rank": 549128,
+            "headquarters": "Espoo, Southern Finland, Finland",
+            "headquarters_regions": "European Union (EU), Nordic Countries, Scandinavia",
+            "operating_status": "Active",
+            "founded_date": "2006-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Hardware",
+              "Media and Entertainment",
+              "Other",
+              "Professional Services",
+              "Software",
+              "Video"
+            ],
+            "industries": [
+              "Customer Service",
+              "Software",
+              "Telecommunications",
+              "Video"
+            ],
+            "founders": [
+              "Fredrik Idestam",
+              "Leo Mechelin"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": null,
+            "last_funding_date": "2007-11-20",
+            "last_funding_amount_usd": null,
+            "last_funding_type": "Venture - Series Unknown",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [
+              "Sekunjalo Group"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nokia-networks) is not Nokia Networks France, the EDF participant of this card (QID Q96583765). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nokia Networks, B.V.\", \"Sub-Organization of Nokia\", also known as Nokia Siemens Networks, Espoo: another company of the group; the parent Nokia has its own card (IN-0263, profile nokia). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0499",
+              "target": "IN-0911",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0499. Investment relationship from IV-0499 (Sekunjalo Group) removed: it was created on 2026-04-22 (commit 0049df3) from the profile nokia-networks (\"Venture Round - Nokia Networks\"), which is Nokia Networks B.V., not Nokia Networks France. Per ITWeb (2007-11-21, read by the reviewer) Sekunjalo bought 26% of Nokia Siemens Networks Holdings RSA in South Africa, not a stake in this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -176276,6 +176448,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q96583765). label='Nokia France'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nokia-networks",
+          "description": "The Crunchbase block (profile nokia-networks) is not Nokia Networks France, the EDF participant of this card (QID Q96583765). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nokia Networks, B.V.\", \"Sub-Organization of Nokia\", also known as Nokia Siemens Networks, Espoo: another company of the group; the parent Nokia has its own card (IN-0263, profile nokia). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0499"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0499. Investment relationship from IV-0499 (Sekunjalo Group) removed: it was created on 2026-04-22 (commit 0049df3) from the profile nokia-networks (\"Venture Round - Nokia Networks\"), which is Nokia Networks B.V., not Nokia Networks France. Per ITWeb (2007-11-21, read by the reviewer) Sekunjalo bought 26% of Nokia Siemens Networks Holdings RSA in South Africa, not a stake in this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -207396,7 +207585,7 @@
       ],
       "name": "Stmicroelectronics Grenoble 2",
       "sector": null,
-      "wikidata_id": "Q661845",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -207416,65 +207605,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/stmicroelectronics",
-          "stage": "",
-          "description": "STMicroelectronics is a semiconductor company that designs and manufactures electronic components and solutions.",
-          "description_full": "STMicroelectronics is an independent semiconductor company that designs, develops, manufactures, and markets a range of semiconductor products used in a variety of microelectronic applications, including automotive products, computer peripherals, telecommunications systems, consumer products, industrial automation, and control systems. Its segments include Automotive, Consumer, Computer and Communication Infrastructure (ACCI); Industrial and Multisegment Sector (IMS), and Wireless. Its products include discretes, microcontrollers, Smartcard products, standard commodity components, micro-electro-mechanical systems (MEMS) and advanced analog products, application-specific standard products (ASICs) and application-specific standard products (ASSPs) for analog, digital, and mixed-signal applications. On May 7, 2010, the Company disposed of its investment in Numonyx Holdings B.V.",
-          "website": "https://www.st.com",
-          "cb_rank": 10033,
-          "headquarters": "Geneva, Geneve, Switzerland",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1987-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Manufacturing",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Automotive",
-            "Electronics",
-            "Industrial",
-            "Industrial Automation",
-            "Industrial Engineering",
-            "Industrial Manufacturing",
-            "Semiconductor"
-          ],
-          "founders": [
-            "Adriano Olivetti"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-12-11",
-          "last_funding_amount_usd": 1174199548,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 1174199548,
-          "total_funding_native": {
-            "amount": 1000000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -207484,33 +207615,7 @@
           "wikipedia_url": null,
           "website": "https://www.st.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "STMicroelectronics",
-          "description": "multinational electronics and semiconductors manufacturer",
-          "aliases": [
-            "SGS-Thomson",
-            "STM",
-            "ST",
-            "ST Micro",
-            "STMicro",
-            "STMicroelectronics N.V.",
-            "STmicro",
-            "SGS–Thomson"
-          ],
-          "instance_of": [
-            "business",
-            "enterprise",
-            "public company"
-          ],
-          "country": "Netherlands",
-          "inception": "1987-01-01",
-          "headquarters": "Plan-les-Ouates",
-          "official_website": "https://www.st.com/",
-          "isin": "NL0000226223",
-          "employees": 51370,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/STMicroelectronics"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -207620,6 +207725,128 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 997962094, 1 projects, €2,628,852 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/stmicroelectronics",
+            "stage": "",
+            "description": "STMicroelectronics is a semiconductor company that designs and manufactures electronic components and solutions.",
+            "description_full": "STMicroelectronics is an independent semiconductor company that designs, develops, manufactures, and markets a range of semiconductor products used in a variety of microelectronic applications, including automotive products, computer peripherals, telecommunications systems, consumer products, industrial automation, and control systems. Its segments include Automotive, Consumer, Computer and Communication Infrastructure (ACCI); Industrial and Multisegment Sector (IMS), and Wireless. Its products include discretes, microcontrollers, Smartcard products, standard commodity components, micro-electro-mechanical systems (MEMS) and advanced analog products, application-specific standard products (ASICs) and application-specific standard products (ASSPs) for analog, digital, and mixed-signal applications. On May 7, 2010, the Company disposed of its investment in Numonyx Holdings B.V.",
+            "website": "https://www.st.com",
+            "cb_rank": 10033,
+            "headquarters": "Geneva, Geneve, Switzerland",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1987-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Manufacturing",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Automotive",
+              "Electronics",
+              "Industrial",
+              "Industrial Automation",
+              "Industrial Engineering",
+              "Industrial Manufacturing",
+              "Semiconductor"
+            ],
+            "founders": [
+              "Adriano Olivetti"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-12-11",
+            "last_funding_amount_usd": 1174199548,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 1174199548,
+            "total_funding_native": {
+              "amount": 1000000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile stmicroelectronics) is the profile of the listed group, not of STMICROELECTRONICS (GRENOBLE 2) SAS, the EDF participant of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"STMicroelectronics International N.V.\", NYSE:STM, Plan-les-Ouates. The group profile stays on IN-0347 (Stmicroelectronics). Removed together with the QID Q661845 (the group's item, whose Crunchbase ID on Wikidata is stmicroelectronics) and with the EIB investment relationship, which is the group's and is also on IN-0347. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q661845",
+          "new": null,
+          "description": "QID Q661845 removed: on Wikidata it is 'STMicroelectronics'. Why the entity had it: set on 2026-04-13 by search_missing_qids.py with the search name 'Stmicroelectronics Grenoble 2', which returned the item of the listed group STMicroelectronics N.V. (headquarters Plan-les-Ouates); its Crunchbase ID on Wikidata is stmicroelectronics, the group profile removed from this card on 2026-12-03. The entity is: STMICROELECTRONICS (GRENOBLE 2) SAS, a French SAS, SIREN 504941337, head office in Grenoble. No Wikidata item with SIREN 504941337 was found (haswbstatement:P1616=504941337, 0 results, 2026-12-02). Decisive evidence: Sirene (https://recherche-entreprises.api.gouv.fr/search?q=stmicroelectronics%20grenoble%202, read 2026-12-02): STMICROELECTRONICS (GRENOBLE 2) SAS, SIREN 504941337, created 2008-06-17, head office 12 RUE JULES HOROWITZ 38000 GRENOBLE; EDF PIC 997962094 is named STMICROELECTRONICS GRENOBLE 2 SAS (docs/data/edf_orgs.json). Weak point: The parent of the SAS is not shown in Sirene; the group link to STMicroelectronics N.V. is not proven by a reopened source. The QID Q661845 is not on another card (IN-0347 Stmicroelectronics carries Q29123664, which is itself under review).",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "STMicroelectronics",
+            "description": "multinational electronics and semiconductors manufacturer",
+            "aliases": [
+              "SGS-Thomson",
+              "STM",
+              "ST",
+              "ST Micro",
+              "STMicro",
+              "STMicroelectronics N.V.",
+              "STmicro",
+              "SGS–Thomson"
+            ],
+            "instance_of": [
+              "business",
+              "enterprise",
+              "public company"
+            ],
+            "country": "Netherlands",
+            "inception": "1987-01-01",
+            "headquarters": "Plan-les-Ouates",
+            "official_website": "https://www.st.com/",
+            "isin": "NL0000226223",
+            "employees": 51370,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/STMicroelectronics"
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1097",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from IV-0195 (European Investment Bank) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the group profile stmicroelectronics (crunchbase-export-matches-csv-4-13-2026.csv), whose block was on this card. It is the group's relationship and the same relationship stays on IN-0347 (Stmicroelectronics). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -207689,6 +207916,31 @@
           "description": "sources.wikidata populated from Wikidata API (Q661845). label='STMicroelectronics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/stmicroelectronics",
+          "description": "The Crunchbase block (profile stmicroelectronics) is the profile of the listed group, not of STMICROELECTRONICS (GRENOBLE 2) SAS, the EDF participant of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"STMicroelectronics International N.V.\", NYSE:STM, Plan-les-Ouates. The group profile stays on IN-0347 (Stmicroelectronics). Removed together with the QID Q661845 (the group's item, whose Crunchbase ID on Wikidata is stmicroelectronics) and with the EIB investment relationship, which is the group's and is also on IN-0347. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q661845",
+          "wikidata_label": "STMicroelectronics",
+          "description": "QID Q661845 removed: on Wikidata it is 'STMicroelectronics'. Why the entity had it: set on 2026-04-13 by search_missing_qids.py with the search name 'Stmicroelectronics Grenoble 2', which returned the item of the listed group STMicroelectronics N.V. (headquarters Plan-les-Ouates); its Crunchbase ID on Wikidata is stmicroelectronics, the group profile removed from this card on 2026-12-03. The entity is: STMICROELECTRONICS (GRENOBLE 2) SAS, a French SAS, SIREN 504941337, head office in Grenoble. No Wikidata item with SIREN 504941337 was found (haswbstatement:P1616=504941337, 0 results, 2026-12-02). Decisive evidence: Sirene (https://recherche-entreprises.api.gouv.fr/search?q=stmicroelectronics%20grenoble%202, read 2026-12-02): STMICROELECTRONICS (GRENOBLE 2) SAS, SIREN 504941337, created 2008-06-17, head office 12 RUE JULES HOROWITZ 38000 GRENOBLE; EDF PIC 997962094 is named STMICROELECTRONICS GRENOBLE 2 SAS (docs/data/edf_orgs.json). Weak point: The parent of the SAS is not shown in Sirene; the group link to STMicroelectronics N.V. is not proven by a reopened source. The QID Q661845 is not on another card (IN-0347 Stmicroelectronics carries Q29123664, which is itself under review).",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from IV-0195 (European Investment Bank) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the group profile stmicroelectronics (crunchbase-export-matches-csv-4-13-2026.csv), whose block was on this card. It is the group's relationship and the same relationship stays on IN-0347 (Stmicroelectronics). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -220919,6 +221171,25 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 926362126, 2 projects, €710,769 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0113",
+              "target": "IN-1163",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0113. Investment relationship from IV-0113 (Changzhou Gaoxin Tou) removed: it was created on 2026-04-22 (commit 0049df3) from the profile ubitech-ecb1 then on this card, UbiTech of Jintan, Jiangsu, China (crunchbase-export-matches-csv-4-13-2026.csv: Top 5 Investors \"Changzhou Gaoxin Tou\"), which the history of this card already records as \"a Chinese company ... Completely different entity\". Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -220994,6 +221265,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q30260896). label='Ubitech'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0113"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0113. Investment relationship from IV-0113 (Changzhou Gaoxin Tou) removed: it was created on 2026-04-22 (commit 0049df3) from the profile ubitech-ecb1 then on this card, UbiTech of Jintan, Jiangsu, China (crunchbase-export-matches-csv-4-13-2026.csv: Top 5 Investors \"Changzhou Gaoxin Tou\"), which the history of this card already records as \"a Chinese company ... Completely different entity\". Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -240807,50 +241088,7 @@
       "sources": {
         "ishares": null,
         "edf": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/cssc",
-          "stage": "",
-          "description": "CSSC is a company that focuses on the field of ship navigation automation services.",
-          "description_full": null,
-          "website": "https://www.cssc-cmc.com ",
-          "cb_rank": 1400223,
-          "headquarters": "Shanghai, Shanghai, China",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "2004-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Marine Technology",
-            "Marine Transportation"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": "Defence",
@@ -241015,6 +241253,58 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/cssc",
+            "stage": "",
+            "description": "CSSC is a company that focuses on the field of ship navigation automation services.",
+            "description_full": null,
+            "website": "https://www.cssc-cmc.com ",
+            "cb_rank": 1400223,
+            "headquarters": "Shanghai, Shanghai, China",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "2004-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Marine Technology",
+              "Marine Transportation"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile cssc) is not China State Shipbuilding Corporation (QID Q1073512, website cssc.net.cn), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"CSSC MARINE TECHNOLOGY CO.,LTD.\" (中船航海科技有限责任公司), Shanghai, 501-1000 employees, contact @cssc-cmc.com; the saved block has website cssc-cmc.com. A company of the group, not the group itself. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -241085,6 +241375,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1073512). label='China State Shipbuilding Corporation Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/cssc",
+          "description": "The Crunchbase block (profile cssc) is not China State Shipbuilding Corporation (QID Q1073512, website cssc.net.cn), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"CSSC MARINE TECHNOLOGY CO.,LTD.\" (中船航海科技有限责任公司), Shanghai, 501-1000 employees, contact @cssc-cmc.com; the saved block has website cssc-cmc.com. A company of the group, not the group itself. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -358142,13 +358439,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0499",
-      "target": "IN-0911",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0281",
       "target": "IN-0920",
       "type": "investment",
@@ -358527,13 +358817,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0195",
-      "target": "IN-1097",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0187",
       "target": "IN-1107",
       "type": "investment",
@@ -358578,13 +358861,6 @@
     {
       "source": "IV-0184",
       "target": "IN-1161",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0113",
-      "target": "IN-1163",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
