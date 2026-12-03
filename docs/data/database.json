@@ -112528,52 +112528,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/beyond-gravity",
-          "stage": "",
-          "description": "Beyond Gravity is a supplier of mechanical ground support equipment for spacecraft.",
-          "description_full": null,
-          "website": "https://www.beyondgravity.com/",
-          "cb_rank": 280030,
-          "headquarters": "Bern, Bern, Switzerland",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2009-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Design",
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Manufacturing",
-            "Product Design"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -112711,6 +112666,60 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Beyond%20Gravity"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/beyond-gravity",
+            "stage": "",
+            "description": "Beyond Gravity is a supplier of mechanical ground support equipment for spacecraft.",
+            "description_full": null,
+            "website": "https://www.beyondgravity.com/",
+            "cb_rank": 280030,
+            "headquarters": "Bern, Bern, Switzerland",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2009-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Design",
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Manufacturing",
+              "Product Design"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile beyond-gravity) is not the company of this card (a national company of Beyond Gravity, EDF participant). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Beyond Gravity Services AG\", also known as RUAG Space, Bern. GLEIF (read by the reviewer) gives RUAG International Holding AG as direct parent of Beyond Gravity Services AG (LEI 529900GBNPJUX22YNU60) and of the companies of IN-0527 and IN-0528: it is a sister company, not the parent. No relationships on this card. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -112782,6 +112791,13 @@
           "description": "QID Q663885 removed: on Wikidata it is 'Beyond Gravity'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Beyond Gravity Austria' to the item of the Swiss group; removed before by manual patch on 2026-04-23. The sister card IN-0528 had the same QID. The entity is: Beyond Gravity Austria GmbH, a Vienna limited liability company registered in the Firmenbuch under 91260g (formerly RUAG Space GmbH); not the Swiss Beyond Gravity group (Firmenbuch extract read through a web page; the parent company is not named because the Firmenbuch and the GLEIF record give different ones). A correct QID may not exist: to be searched with the QID pipeline",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/beyond-gravity",
+          "description": "The Crunchbase block (profile beyond-gravity) is not the company of this card (a national company of Beyond Gravity, EDF participant). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Beyond Gravity Services AG\", also known as RUAG Space, Bern. GLEIF (read by the reviewer) gives RUAG International Holding AG as direct parent of Beyond Gravity Services AG (LEI 529900GBNPJUX22YNU60) and of the companies of IN-0527 and IN-0528: it is a sister company, not the parent. No relationships on this card. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
