@@ -176291,6 +176291,25 @@
           },
           "new": null,
           "description": "The Crunchbase block (profile nokia-networks) is not Nokia Networks France, the EDF participant of this card (QID Q96583765). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nokia Networks, B.V.\", \"Sub-Organization of Nokia\", also known as Nokia Siemens Networks, Espoo: another company of the group; the parent Nokia has its own card (IN-0263, profile nokia). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0499",
+              "target": "IN-0911",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0499. Investment relationship from IV-0499 (Sekunjalo Group) removed: it was created on 2026-04-22 (commit 0049df3) from the profile nokia-networks (\"Venture Round - Nokia Networks\"), which is Nokia Networks B.V., not Nokia Networks France. Per ITWeb (2007-11-21, read by the reviewer) Sekunjalo bought 26% of Nokia Siemens Networks Holdings RSA in South Africa, not a stake in this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -176371,6 +176390,16 @@
           "cb_url_removed": "https://www.crunchbase.com/organization/nokia-networks",
           "description": "The Crunchbase block (profile nokia-networks) is not Nokia Networks France, the EDF participant of this card (QID Q96583765). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nokia Networks, B.V.\", \"Sub-Organization of Nokia\", also known as Nokia Siemens Networks, Espoo: another company of the group; the parent Nokia has its own card (IN-0263, profile nokia). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
           "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0499"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0499. Investment relationship from IV-0499 (Sekunjalo Group) removed: it was created on 2026-04-22 (commit 0049df3) from the profile nokia-networks (\"Venture Round - Nokia Networks\"), which is Nokia Networks B.V., not Nokia Networks France. Per ITWeb (2007-11-21, read by the reviewer) Sekunjalo bought 26% of Nokia Siemens Networks Holdings RSA in South Africa, not a stake in this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_remove_relationships.py",
           "datestamp": "2026-12-03"
         }
       ],
@@ -358312,13 +358341,6 @@
     {
       "source": "IV-0404",
       "target": "IN-0909",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0499",
-      "target": "IN-0911",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
