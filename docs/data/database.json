@@ -194480,51 +194480,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/safran-holding",
-          "stage": "",
-          "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
-          "description_full": null,
-          "website": "https://www.safran-group.com/",
-          "cb_rank": 3603920,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1896-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Industrial Engineering",
-            "Machinery Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -194590,6 +194546,59 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 988023959, 2 projects, €406,704 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/safran-holding",
+            "stage": "",
+            "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
+            "description_full": null,
+            "website": "https://www.safran-group.com/",
+            "cb_rank": 3603920,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1896-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Industrial Engineering",
+              "Machinery Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -194610,6 +194619,13 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/safran-holding",
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
