@@ -54428,58 +54428,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nec-e743",
-          "stage": "",
-          "description": "NEC services range from big data analytics, biometric authentication, cloud services, data storage, IP backbone, and wireless services.",
-          "description_full": null,
-          "website": "https://br.nec.com/",
-          "cb_rank": 33237,
-          "headquarters": "São Paulo, Sao Paulo, Brazil",
-          "headquarters_regions": "Latin America",
-          "operating_status": "Active",
-          "founded_date": "1968-11-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Biotechnology",
-            "Consumer Electronics",
-            "Data and Analytics",
-            "Hardware",
-            "Information Technology",
-            "Internet Services",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Analytics",
-            "Big Data",
-            "Biometrics",
-            "Cloud Data Services",
-            "Computer"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -54585,6 +54534,66 @@
           "old": null,
           "new": "sources.wikidata populated (Q219203)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q219203)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nec-e743",
+            "stage": "",
+            "description": "NEC services range from big data analytics, biometric authentication, cloud services, data storage, IP backbone, and wireless services.",
+            "description_full": null,
+            "website": "https://br.nec.com/",
+            "cb_rank": 33237,
+            "headquarters": "São Paulo, Sao Paulo, Brazil",
+            "headquarters_regions": "Latin America",
+            "operating_status": "Active",
+            "founded_date": "1968-11-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Biotechnology",
+              "Consumer Electronics",
+              "Data and Analytics",
+              "Hardware",
+              "Information Technology",
+              "Internet Services",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Analytics",
+              "Big Data",
+              "Biometrics",
+              "Cloud Data Services",
+              "Computer"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nec-e743) is not NEC Corporation (QID Q219203, website nec.com, Tokyo), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): location São Paulo, Brazilian phone number, 501-1000 employees, no legal name shown; the saved block has website br.nec.com and founding date 1968-11-01: a Brazilian entity of NEC. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -54653,6 +54662,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q219203). label='NEC'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nec-e743",
+          "description": "The Crunchbase block (profile nec-e743) is not NEC Corporation (QID Q219203, website nec.com, Tokyo), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): location São Paulo, Brazilian phone number, 501-1000 employees, no legal name shown; the saved block has website br.nec.com and founding date 1968-11-01: a Brazilian entity of NEC. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
