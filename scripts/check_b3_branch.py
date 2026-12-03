@@ -5,12 +5,18 @@ check_b3_branch.py - controllo UNICO, in sola lettura, delle unioni/pulizie di B
 Confronta docs/data/database.json del working tree con quello di un riferimento git (default origin/main)
 e verifica che il branch abbia fatto SOLO quello che deve:
   1. nessuna entita aggiunta o rimossa (le schede ritirate restano nel database);
-  2. ogni entita cambiata e o una scheda ritirata nuova, o un suo canonico, o una con qid_removed;
+  2. ogni entita cambiata e o una scheda ritirata nuova, o un suo canonico, o una con una voce qid_removed nuova,
+     o una con una voce relationships_removed nuova (patch_remove_relationships.py, 2026-12-03);
+     le schede attese solo per relationships_removed possono cambiare solo history e validation, quelle per qid_removed
+     anche wikidata_id e sources.wikidata;
   3. per ogni entita cambiata, la history e la validation di prima sono un PREFISSO di quelle di ora (append-only);
   4. ogni scheda ritirata nuova: contenuto originale (nome, wikidata_id, sources) invariato; canonical esistente, attivo e non scheda ritirata;
   5. nessuna relazione punta a una scheda ritirata;
   6. relazioni tolte: ognuna ha una equivalente rimasta (stessi source/target/type dopo il reindirizzamento),
-     oppure e un anello su se stesso tolto con --drop-self-loop e conservato nella history del vincitore;
+     oppure e un anello su se stesso tolto con --drop-self-loop e conservato nella history del vincitore,
+     oppure e conservata INTERA (identica a quella di prima) nel campo old di una voce di history nuova
+     con field "relationships" di una sua estremita (source o target) che ha una voce relationships_removed nuova,
+     e non e piu nel database (una copia di una relazione ancora presente e un errore);
   7. nessun wikidata_id condiviso tra entita ATTIVE che non fosse gia condiviso prima;
   8. edf_orgs.json: nessun db_id punta a una scheda ritirata;
   9. conteggi: entita totali uguali, attive calano del numero di schede ritirate nuove, relazioni calano del numero di tolte.
@@ -56,16 +62,39 @@ def main():
         errs.append("entita aggiunte: %s, rimosse: %s" % (sorted(set(E1) - set(E0)), sorted(set(E0) - set(E1))))
     new_ret = sorted(i for i in E1 if i in E0 and retired(E1[i]) and not retired(E0[i]))
     winners = sorted({canonical(E1[i]) for i in new_ret})
-    qid_rem = sorted(i for i in E1 if i in E0 and any(v.get("status") == "qid_removed" for v in E1[i].get("validation", []))
-                     and not any(v.get("status") == "qid_removed" for v in E0[i].get("validation", [])))
-    expected = set(new_ret) | set(winners) | set(qid_rem)
+    # voce nuova = piu voci con quello stato di prima (la validation e append-only, controllo 3): cosi conta anche
+    # una seconda qid_removed su una scheda che ne aveva gia una (blocco orfano, patch_qid_removed.py --orphan-wikidata-block)
+    nstat = lambda e, st: sum(1 for v in e.get("validation", []) if v.get("status") == st)
+    qid_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "qid_removed") > nstat(E0[i], "qid_removed"))
+    rel_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "relationships_removed") > nstat(E0[i], "relationships_removed"))
+    expected = set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem)
     changed = sorted(i for i in E1 if i in E0 and E1[i] != E0[i])
     for i in changed:
         if i not in expected:
-            errs.append("%s e cambiata ma non e scheda ritirata, canonico o qid_removed" % i)
+            errs.append("%s e cambiata ma non e scheda ritirata, canonico, qid_removed o relationships_removed" % i)
     for i in expected:
         if i in E1 and i not in changed:
             errs.append("%s e attesa cambiata ma e identica a prima" % i)
+    # 2b (2026-12-03, revisione di Brontolo E1): le schede attese SOLO per relationships_removed possono cambiare
+    # soltanto history e validation (le relazioni stanno nella lista globale, controllo 6); quelle attese per
+    # qid_removed anche wikidata_id e sources.wikidata. Schede ritirate nuove e canonici: come prima (controllo 4).
+    for i in changed:
+        if i in new_ret or i in winners or i not in expected:
+            continue
+        ok = {"history", "validation"}
+        ok_src = set()
+        if i in qid_rem:
+            ok.add("wikidata_id")
+            ok_src.add("wikidata")
+        why = "qid_removed" if i in qid_rem else "relationships_removed"
+        for k in sorted(set(E0[i]) | set(E1[i])):
+            if k in ok or k == "sources" or E0[i].get(k) == E1[i].get(k):
+                continue
+            errs.append("%s (%s): campo %s cambiato, non ammesso per questo stato" % (i, why, k))
+        s0, s1 = E0[i].get("sources") or {}, E1[i].get("sources") or {}
+        for k in sorted(set(s0) | set(s1)):
+            if k not in ok_src and s0.get(k) != s1.get(k):
+                errs.append("%s (%s): campo sources.%s cambiato, non ammesso per questo stato" % (i, why, k))
 
     for i in changed:
         for k in ("history", "validation"):
@@ -110,9 +139,32 @@ def main():
         for h in e.get("history", [])[vecchie:]:
             for r in (h.get("preserved") or {}).get("self_loop_dropped", []):
                 loops_ok[(mp(r["source"]), mp(r["target"]), r["type"], r.get("classe"), r.get("role_code"))] += 1
+    # relazioni tolte senza equivalente (patch_remove_relationships.py e simili): valide solo se la copia nella
+    # history nuova della scheda e identica a una relazione di prima
+    old_full = defaultdict(int)
+    for r in old["relationships"]:
+        old_full[json.dumps(r, sort_keys=True)] += 1
+    new_full = {json.dumps(r, sort_keys=True) for r in new["relationships"]}
+    kept_ok = defaultdict(int)
+    for i in rel_rem:
+        for h in E1[i].get("history", [])[len(E0[i].get("history", [])):]:
+            if h.get("field") == "relationships" and isinstance(h.get("old"), list):
+                for r in h["old"]:
+                    j = json.dumps(r, sort_keys=True)
+                    if i not in (r.get("source"), r.get("target")):
+                        errs.append("%s: la history conserva una relazione che non tocca la scheda: %s" % (i, j[:160]))
+                        continue
+                    if j in new_full:
+                        errs.append("%s: la history registra come tolta una relazione ancora presente: %s" % (i, j[:160]))
+                        continue
+                    if old_full.get(j, 0) == 0:
+                        errs.append("%s: relazione nella history non identica a una relazione di prima: %s" % (i, j[:160]))
+                        continue
+                    old_full[j] -= 1
+                    kept_ok[(mp(r["source"]), mp(r["target"]), r["type"], r.get("classe"), r.get("role_code"))] += 1
     for k, n0 in keys_old.items():
         n1 = keys_new.get(k, 0)
-        if n1 == 0 and loops_ok.get(k, 0) >= n0:
+        if n1 == 0 and loops_ok.get(k, 0) + kept_ok.get(k, 0) >= n0:
             pass
         elif n1 == 0:
             errs.append("relazione sparita senza equivalente: %s" % (k,))
@@ -149,7 +201,8 @@ def main():
     print("Base: %s | entita %d -> %d | attive %d -> %d | relazioni %d -> %d"
           % (a.base, len(E0), len(E1), act0, act1, len(old["relationships"]), len(new["relationships"])))
     print("Schede ritirate nuove (%d): %s" % (len(new_ret), ", ".join("%s->%s" % (i, redirect[i]) for i in new_ret)))
-    print("Canonici (%d): %s | qid_removed (%d): %s" % (len(winners), ", ".join(winners), len(qid_rem), ", ".join(qid_rem)))
+    print("Canonici (%d): %s | qid_removed (%d): %s | relationships_removed (%d): %s" % (
+        len(winners), ", ".join(winners), len(qid_rem), ", ".join(qid_rem), len(rel_rem), ", ".join(rel_rem)))
     print("Entita cambiate: %d (attese %d)" % (len(changed), len(expected)))
     for n in notes:
         print("Nota:", n)
