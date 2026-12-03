@@ -82315,44 +82315,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/telefonica-panama",
-          "stage": "",
-          "description": "the leading mobile operator in the country.",
-          "description_full": null,
-          "website": "https://www.telefonica.com/es/",
-          "cb_rank": 3798920,
-          "headquarters": "Madrid, Madrid, Spain",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": null,
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [],
-          "industries": [],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": "M&A",
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -82495,6 +82458,52 @@
               "extracted_at": "2026-06-18"
             }
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/telefonica-panama",
+            "stage": "",
+            "description": "the leading mobile operator in the country.",
+            "description_full": null,
+            "website": "https://www.telefonica.com/es/",
+            "cb_rank": 3798920,
+            "headquarters": "Madrid, Madrid, Spain",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": null,
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [],
+            "industries": [],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": "M&A",
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile telefonica-panama, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) is not Telefónica, S.A., the company of this card (QID Q160229). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Telefónica Móviles Panamá, S.A.\", also known as Movistar Panama, \"Sub-Organization of Millicom (Tigo)\"; the group profile is telefonica (legal name Telefónica, S.A., BME:TEF.MC, Madrid). The 4 investment relationships of this card (IV-0486, IV-0058, IV-0062, IV-0266, created 2026-04-22 in commit 0049df3) come from the profile telefonica, which was on this card from 2026-04-13 to 2026-04-24 (its Top 5 Investors in crunchbase-export-matches-csv-4-13-2026.csv are the same four): they belong to the group and stay. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -82569,6 +82578,13 @@
           "description": "Entity IV-0747 (Telefonica) merged into this one on 2026-11-15 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/telefonica-panama",
+          "description": "The Crunchbase block (profile telefonica-panama, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) is not Telefónica, S.A., the company of this card (QID Q160229). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Telefónica Móviles Panamá, S.A.\", also known as Movistar Panama, \"Sub-Organization of Millicom (Tigo)\"; the group profile is telefonica (legal name Telefónica, S.A., BME:TEF.MC, Madrid). The 4 investment relationships of this card (IV-0486, IV-0058, IV-0062, IV-0266, created 2026-04-22 in commit 0049df3) come from the profile telefonica, which was on this card from 2026-04-13 to 2026-04-24 (its Top 5 Investors in crunchbase-export-matches-csv-4-13-2026.csv are the same four): they belong to the group and stay. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
