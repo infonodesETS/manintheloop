@@ -52298,54 +52298,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/mitsui-kinzoku-act",
-          "stage": "",
-          "description": "Mitsui Kinzoku ACT provides the development, manufacture, and sale of functional parts for automobiles.",
-          "description_full": "Mitsui Kinzoku Act concentrates on door system goods including door locks and sliding doors and works together to ensure safety and convenience. They create quality, high-value-added car components.",
-          "website": "https://www.act.mitsui-kinzoku.co.jp",
-          "cb_rank": 1306554,
-          "headquarters": "Yokohama, Kanagawa, Japan",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "1966-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Other",
-            "Sales and Marketing",
-            "Transportation"
-          ],
-          "industries": [
-            "Automotive",
-            "Manufacturing",
-            "Sales",
-            "Service Industry"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -52447,6 +52400,62 @@
           "old": null,
           "new": "sources.wikidata populated (Q11354319)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q11354319)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/mitsui-kinzoku-act",
+            "stage": "",
+            "description": "Mitsui Kinzoku ACT provides the development, manufacture, and sale of functional parts for automobiles.",
+            "description_full": "Mitsui Kinzoku Act concentrates on door system goods including door locks and sliding doors and works together to ensure safety and convenience. They create quality, high-value-added car components.",
+            "website": "https://www.act.mitsui-kinzoku.co.jp",
+            "cb_rank": 1306554,
+            "headquarters": "Yokohama, Kanagawa, Japan",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "1966-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Other",
+              "Sales and Marketing",
+              "Transportation"
+            ],
+            "industries": [
+              "Automotive",
+              "Manufacturing",
+              "Sales",
+              "Service Industry"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile mitsui-kinzoku-act) is not Mitsui Kinzoku (MITSUI KINZOKU COMPANY, LIMITED, QID Q11354319, website mitsui-kinzoku.co.jp), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Mitsui Kinzoku ACT Corporation\", Yokohama, door locks and sliding doors for cars, 1-10 employees; the saved block has website act.mitsui-kinzoku.co.jp. That company was a subsidiary and, per its own notice of 2025-11-04 (hilex-act.co.jp, read by the reviewer), has been renamed HI-LEX ACT Corporation after the transfer of all its shares from MITSUI KINZOKU to HI-LEX Corporation. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -52509,6 +52518,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q11354319). label='Mitsui Kinzoku'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/mitsui-kinzoku-act",
+          "description": "The Crunchbase block (profile mitsui-kinzoku-act) is not Mitsui Kinzoku (MITSUI KINZOKU COMPANY, LIMITED, QID Q11354319, website mitsui-kinzoku.co.jp), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Mitsui Kinzoku ACT Corporation\", Yokohama, door locks and sliding doors for cars, 1-10 employees; the saved block has website act.mitsui-kinzoku.co.jp. That company was a subsidiary and, per its own notice of 2025-11-04 (hilex-act.co.jp, read by the reviewer), has been renamed HI-LEX ACT Corporation after the transfer of all its shares from MITSUI KINZOKU to HI-LEX Corporation. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
