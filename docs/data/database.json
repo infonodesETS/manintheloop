@@ -176056,61 +176056,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nokia-networks",
-          "stage": "",
-          "description": "Nokia Networks is a data networking and telecommunications equipment company that provides voice and video networking solutions.",
-          "description_full": null,
-          "website": "https://networks.nokia.com",
-          "cb_rank": 549128,
-          "headquarters": "Espoo, Southern Finland, Finland",
-          "headquarters_regions": "European Union (EU), Nordic Countries, Scandinavia",
-          "operating_status": "Active",
-          "founded_date": "2006-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Hardware",
-            "Media and Entertainment",
-            "Other",
-            "Professional Services",
-            "Software",
-            "Video"
-          ],
-          "industries": [
-            "Customer Service",
-            "Software",
-            "Telecommunications",
-            "Video"
-          ],
-          "founders": [
-            "Fredrik Idestam",
-            "Leo Mechelin"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": null,
-          "last_funding_date": "2007-11-20",
-          "last_funding_amount_usd": null,
-          "last_funding_type": "Venture - Series Unknown",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [
-            "Sekunjalo Group"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -176250,6 +176196,69 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 950760051, 1 projects, €1,162,438 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nokia-networks",
+            "stage": "",
+            "description": "Nokia Networks is a data networking and telecommunications equipment company that provides voice and video networking solutions.",
+            "description_full": null,
+            "website": "https://networks.nokia.com",
+            "cb_rank": 549128,
+            "headquarters": "Espoo, Southern Finland, Finland",
+            "headquarters_regions": "European Union (EU), Nordic Countries, Scandinavia",
+            "operating_status": "Active",
+            "founded_date": "2006-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Hardware",
+              "Media and Entertainment",
+              "Other",
+              "Professional Services",
+              "Software",
+              "Video"
+            ],
+            "industries": [
+              "Customer Service",
+              "Software",
+              "Telecommunications",
+              "Video"
+            ],
+            "founders": [
+              "Fredrik Idestam",
+              "Leo Mechelin"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": null,
+            "last_funding_date": "2007-11-20",
+            "last_funding_amount_usd": null,
+            "last_funding_type": "Venture - Series Unknown",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [
+              "Sekunjalo Group"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nokia-networks) is not Nokia Networks France, the EDF participant of this card (QID Q96583765). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nokia Networks, B.V.\", \"Sub-Organization of Nokia\", also known as Nokia Siemens Networks, Espoo: another company of the group; the parent Nokia has its own card (IN-0263, profile nokia). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -176324,6 +176333,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q96583765). label='Nokia France'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nokia-networks",
+          "description": "The Crunchbase block (profile nokia-networks) is not Nokia Networks France, the EDF participant of this card (QID Q96583765). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nokia Networks, B.V.\", \"Sub-Organization of Nokia\", also known as Nokia Siemens Networks, Espoo: another company of the group; the parent Nokia has its own card (IN-0263, profile nokia). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
