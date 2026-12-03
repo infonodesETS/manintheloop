@@ -94065,53 +94065,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/wpp-c67c",
-          "stage": "",
-          "description": "WPP specializes in advertising management, marketing, public relations, cross-media realization, press, and media planning.",
-          "description_full": null,
-          "website": "http://www.wpp.fr",
-          "cb_rank": 49109,
-          "headquarters": "Levallois-perret, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1988-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Advertising",
-            "Media and Entertainment",
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Advertising",
-            "Digital Media",
-            "Marketing",
-            "Public Relations"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -94214,6 +94168,61 @@
           "old": null,
           "new": "sources.wikidata populated (Q1318049)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1318049)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/wpp-c67c",
+            "stage": "",
+            "description": "WPP specializes in advertising management, marketing, public relations, cross-media realization, press, and media planning.",
+            "description_full": null,
+            "website": "http://www.wpp.fr",
+            "cb_rank": 49109,
+            "headquarters": "Levallois-perret, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1988-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Advertising",
+              "Media and Entertainment",
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Advertising",
+              "Digital Media",
+              "Marketing",
+              "Public Relations"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile wpp-c67c) is not WPP plc (QID Q1318049, website wpp.com), the company of this card; Wikidata gives the Crunchbase ID wpp for Q1318049. Opened live on 2026-12-03 (Claude in Chrome): Levallois-Perret, 1-10 employees, contact info@wpp.fr, phone 01 47 57 80 00; the saved block has website wpp.fr and founding date 1988. wpp.fr is an independent French advertising sales house \"WPP\" (same phone number; Sirene SIREN 348683913, SAS created 1988-11-07, read by the reviewer); no link to WPP plc was found. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"WPP France entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -94282,6 +94291,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1318049). label='WPP plc'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/wpp-c67c",
+          "description": "The Crunchbase block (profile wpp-c67c) is not WPP plc (QID Q1318049, website wpp.com), the company of this card; Wikidata gives the Crunchbase ID wpp for Q1318049. Opened live on 2026-12-03 (Claude in Chrome): Levallois-Perret, 1-10 employees, contact info@wpp.fr, phone 01 47 57 80 00; the saved block has website wpp.fr and founding date 1988. wpp.fr is an independent French advertising sales house \"WPP\" (same phone number; Sirene SIREN 348683913, SAS created 1988-11-07, read by the reviewer); no link to WPP plc was found. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"WPP France entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
