@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-02",
+  "_updated": "2026-12-03",
   "entities": [
     {
       "id": "IN-0001",
@@ -255075,50 +255075,7 @@
           }
         ],
         "edf": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/raytheon-missile-systems",
-          "stage": "",
-          "description": "Raytheon Missile Systems Company engages in the development and production of missile systems for the armed forces.",
-          "description_full": null,
-          "website": "https://www.rtx.com/raytheon/",
-          "cb_rank": 1898322,
-          "headquarters": "Tucson, Arizona, United States",
-          "headquarters_regions": "Western US",
-          "operating_status": "Active",
-          "founded_date": "2020-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Manufacturing"
-          ],
-          "industries": [
-            "Manufacturing",
-            "National Security"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": "$10M to $50M",
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-03-07",
           "sector": "Defence",
@@ -255279,6 +255236,58 @@
             "relazioni: 4 spostate sul vincitore"
           ],
           "loser_name": "RTX"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/raytheon-missile-systems",
+            "stage": "",
+            "description": "Raytheon Missile Systems Company engages in the development and production of missile systems for the armed forces.",
+            "description_full": null,
+            "website": "https://www.rtx.com/raytheon/",
+            "cb_rank": 1898322,
+            "headquarters": "Tucson, Arizona, United States",
+            "headquarters_regions": "Western US",
+            "operating_status": "Active",
+            "founded_date": "2020-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Manufacturing"
+            ],
+            "industries": [
+              "Manufacturing",
+              "National Security"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": "$10M to $50M",
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase profile raytheon-missile-systems describes a business of the group, not RTX Corporation, the listed company of this card. Opened live on 2026-12-03 (Claude in Chrome, Nelson's session): the profile says \"Sub-Organization of Raytheon\", headquarters Tucson, Arizona; the group profile is rtx-corp (legal name \"RTX Corporation\", also known as Raytheon Technologies, NYSE:RTX, headquarters Arlington, Virginia, sub-organizations Raytheon, Pratt & Whitney, Collins Aerospace), which is also the Crunchbase ID that Wikidata gives for Q89368734 (read 2026-12-02). The card also carries ISIN US75513E1010 (iShares). The block had been kept on purpose at the merge of 2026-11-18 (IN-1357 into IN-1324) because the group profile had not been found then; decision changed by Nelson on 2026-12-03. Old block kept in this history entry; rtx-corp not attached by hand, to be matched in the next Crunchbase import."
         }
       ],
       "validation": [
@@ -255341,6 +255350,13 @@
           "description": "Entity IN-1357 (RTX) merged into this one on 2026-11-18 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/raytheon-missile-systems",
+          "description": "The Crunchbase profile raytheon-missile-systems describes a business of the group, not RTX Corporation, the listed company of this card. Opened live on 2026-12-03 (Claude in Chrome, Nelson's session): the profile says \"Sub-Organization of Raytheon\", headquarters Tucson, Arizona; the group profile is rtx-corp (legal name \"RTX Corporation\", also known as Raytheon Technologies, NYSE:RTX, headquarters Arlington, Virginia, sub-organizations Raytheon, Pratt & Whitney, Collins Aerospace), which is also the Crunchbase ID that Wikidata gives for Q89368734 (read 2026-12-02). The card also carries ISIN US75513E1010 (iShares). The block had been kept on purpose at the merge of 2026-11-18 (IN-1357 into IN-1324) because the group profile had not been found then; decision changed by Nelson on 2026-12-03. Old block kept in this history entry; rtx-corp not attached by hand, to be matched in the next Crunchbase import.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
