@@ -149296,48 +149296,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/iknowhow",
-          "stage": "",
-          "description": "iKnowHow is a consulting firm that provides advisory services to SMEs, umbrella businesses, and institutions on digital technologies.",
-          "description_full": "iKnowHow advises creative businesses on which digital technologies to work with, and how to work with them. iKnowHow's main offerings are consultancy and event production. iKnowHow's clients generally fall into one of three categories: (1) Creative sector start-ups and SMEs, eg: Fulcrum Television, Hailstorm Entertainment, Mainframe, RDF Media. (2) Creative sector umbrella organisations, eg: Pact, Skillset, UK Film Council, Women in Film & Television, New Media Knowledge. (2) Academic institutions, eg: Cass Business School, Kings College London, University College of The Creative Arts",
-          "website": "http://www.interactiveknowhow.com",
-          "cb_rank": 1566916,
-          "headquarters": "London, England, United Kingdom",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2002-03-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Professional Services"
-          ],
-          "industries": [
-            "Consulting"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -149465,6 +149424,56 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 998994077, 6 projects, €6,034,062 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/iknowhow",
+            "stage": "",
+            "description": "iKnowHow is a consulting firm that provides advisory services to SMEs, umbrella businesses, and institutions on digital technologies.",
+            "description_full": "iKnowHow advises creative businesses on which digital technologies to work with, and how to work with them. iKnowHow's main offerings are consultancy and event production. iKnowHow's clients generally fall into one of three categories: (1) Creative sector start-ups and SMEs, eg: Fulcrum Television, Hailstorm Entertainment, Mainframe, RDF Media. (2) Creative sector umbrella organisations, eg: Pact, Skillset, UK Film Council, Women in Film & Television, New Media Knowledge. (2) Academic institutions, eg: Cass Business School, Kings College London, University College of The Creative Arts",
+            "website": "http://www.interactiveknowhow.com",
+            "cb_rank": 1566916,
+            "headquarters": "London, England, United Kingdom",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2002-03-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Professional Services"
+            ],
+            "industries": [
+              "Consulting"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile iknowhow) is not IKNOWHOW, the EDF participant of this card (QID Q30284560, website iknowhow.com). Opened live on 2026-12-03 (Claude in Chrome): a London consultancy for creative businesses, 1-10 employees, contact @interactiveknowhow.com; the saved block has website interactiveknowhow.com and founding date 2002-03-01. It is an unrelated company with the same name: Companies House 04403710, Interactive Knowhow Ltd, London, incorporated 2002-03-26, dissolved 2011-01-11 (read by the reviewer). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"a London branch\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -149533,6 +149542,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q30284560). label='iKnowHow (Greece)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/iknowhow",
+          "description": "The Crunchbase block (profile iknowhow) is not IKNOWHOW, the EDF participant of this card (QID Q30284560, website iknowhow.com). Opened live on 2026-12-03 (Claude in Chrome): a London consultancy for creative businesses, 1-10 employees, contact @interactiveknowhow.com; the saved block has website interactiveknowhow.com and founding date 2002-03-01. It is an unrelated company with the same name: Companies House 04403710, Interactive Knowhow Ltd, London, incorporated 2002-03-26, dissolved 2011-01-11 (read by the reviewer). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"a London branch\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
