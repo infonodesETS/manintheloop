@@ -77606,55 +77606,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/super-micro-computer-inc",
-          "stage": "",
-          "description": "Super Micro Computer is a provider of advanced server Building Block Solutions for Data Center, Cloud Computing, Enterprise IT, etc.",
-          "description_full": null,
-          "website": "http://www.supermicro.es",
-          "cb_rank": 22821,
-          "headquarters": "'s-hertogenbosch, Noord-Brabant, The Netherlands",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2000-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Hardware",
-            "Internet Services",
-            "Software"
-          ],
-          "industries": [
-            "Data Storage",
-            "Internet of Things",
-            "Network Hardware",
-            "Software"
-          ],
-          "founders": [
-            "Charles Liang"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -77758,6 +77710,63 @@
           "old": null,
           "new": "sources.wikidata populated (Q1817174)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1817174)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/super-micro-computer-inc",
+            "stage": "",
+            "description": "Super Micro Computer is a provider of advanced server Building Block Solutions for Data Center, Cloud Computing, Enterprise IT, etc.",
+            "description_full": null,
+            "website": "http://www.supermicro.es",
+            "cb_rank": 22821,
+            "headquarters": "'s-hertogenbosch, Noord-Brabant, The Netherlands",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2000-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Hardware",
+              "Internet Services",
+              "Software"
+            ],
+            "industries": [
+              "Data Storage",
+              "Internet of Things",
+              "Network Hardware",
+              "Software"
+            ],
+            "founders": [
+              "Charles Liang"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block is not Super Micro Computer, Inc., the company of this card (QID Q1817174, website supermicro.com). The saved block (profile super-micro-computer-inc) has website supermicro.es, headquarters ''s-hertogenbosch, Noord-Brabant, The Netherlands' and founding date 2000-01-01: it describes the European entity of the group. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Super Micro Computer, B.V.\", location Erandio (Spain), Spanish phone number, 11-50 employees; the group profile is super-micro-computer (Supermicro, NASDAQ:SMCI). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -77826,6 +77835,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1817174). label='Supermicro'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/super-micro-computer-inc",
+          "description": "The Crunchbase block is not Super Micro Computer, Inc., the company of this card (QID Q1817174, website supermicro.com). The saved block (profile super-micro-computer-inc) has website supermicro.es, headquarters ''s-hertogenbosch, Noord-Brabant, The Netherlands' and founding date 2000-01-01: it describes the European entity of the group. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Super Micro Computer, B.V.\", location Erandio (Spain), Spanish phone number, 11-50 employees; the group profile is super-micro-computer (Supermicro, NASDAQ:SMCI). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
