@@ -60617,52 +60617,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/omnicom",
-          "stage": "",
-          "description": "Omnicom is a telecommunications company that provides VoIP telephony, outsourcing, and digital signage solutions.",
-          "description_full": null,
-          "website": "https://omnicom.fr",
-          "cb_rank": 57886,
-          "headquarters": "Puteaux, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2018-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Hardware",
-            "Professional Services",
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Digital Signage",
-            "Outsourcing",
-            "Telecommunications"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -60766,6 +60721,60 @@
           "old": null,
           "new": "sources.wikidata populated (Q1519267)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1519267)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/omnicom",
+            "stage": "",
+            "description": "Omnicom is a telecommunications company that provides VoIP telephony, outsourcing, and digital signage solutions.",
+            "description_full": null,
+            "website": "https://omnicom.fr",
+            "cb_rank": 57886,
+            "headquarters": "Puteaux, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2018-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Hardware",
+              "Professional Services",
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Digital Signage",
+              "Outsourcing",
+              "Telecommunications"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile omnicom) is not Omnicom Group (QID Q1519267, website omnicomgroup.com), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Omnicom\", Puteaux, 11-50 employees, contact @omnicom.fr; the saved block has website omnicom.fr and founding date 2018-01-01. It is an unrelated French company with the same name: Sirene gives OMNICOM, SAS, SIREN 834822520, created 2018-01-19, Puteaux (read by the reviewer; its shareholders were not read). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"BBDO or Omnicom France entity\") is superseded. The SEC ownership relationships of this card are not affected. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -60834,6 +60843,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1519267). label='Omnicom Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/omnicom",
+          "description": "The Crunchbase block (profile omnicom) is not Omnicom Group (QID Q1519267, website omnicomgroup.com), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Omnicom\", Puteaux, 11-50 employees, contact @omnicom.fr; the saved block has website omnicom.fr and founding date 2018-01-01. It is an unrelated French company with the same name: Sirene gives OMNICOM, SAS, SIREN 834822520, created 2018-01-19, Puteaux (read by the reviewer; its shareholders were not read). The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"BBDO or Omnicom France entity\") is superseded. The SEC ownership relationships of this card are not affected. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
