@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-02",
+  "_updated": "2026-12-03",
   "entities": [
     {
       "id": "IN-0001",
@@ -60815,55 +60815,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/omron",
-          "stage": "",
-          "description": "OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany that offers medical technology & electronic components.",
-          "description_full": null,
-          "website": "https://industrial.omron.de/",
-          "cb_rank": 357926,
-          "headquarters": "Langenfeld, Rheinland-Pfalz, Germany",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1933-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Health Care",
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Electronics",
-            "Health Care",
-            "Industrial Automation",
-            "Medical"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -60968,6 +60920,63 @@
           "old": null,
           "new": "sources.wikidata populated (Q501376)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q501376)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/omron",
+            "stage": "",
+            "description": "OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany that offers medical technology & electronic components.",
+            "description_full": null,
+            "website": "https://industrial.omron.de/",
+            "cb_rank": 357926,
+            "headquarters": "Langenfeld, Rheinland-Pfalz, Germany",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1933-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Health Care",
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Electronics",
+              "Health Care",
+              "Industrial Automation",
+              "Medical"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block is not OMRON Corporation, the company of this card (QID Q501376, website omron.co.jp, Kyoto). Its description reads 'OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany', its website is industrial.omron.de and its headquarters 'Langenfeld, Rheinland-Pfalz, Germany' (as written by Crunchbase): description, website and headquarters are those of the German subsidiary; the founding date 1933 is that of the parent. Opened live on 2026-12-03 (Claude in Chrome): profile omron shows a German phone number, the contact info.de@eu.omron.com and 101-250 employees; the group profile is omron-electronics (legal name Omron Corporation, Kyoto), which is also the Crunchbase ID that Wikidata gives for Q501376. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -61036,6 +61045,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q501376). label='OMRON'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/omron",
+          "description": "The Crunchbase block is not OMRON Corporation, the company of this card (QID Q501376, website omron.co.jp, Kyoto). Its description reads 'OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany', its website is industrial.omron.de and its headquarters 'Langenfeld, Rheinland-Pfalz, Germany' (as written by Crunchbase): description, website and headquarters are those of the German subsidiary; the founding date 1933 is that of the parent. Opened live on 2026-12-03 (Claude in Chrome): profile omron shows a German phone number, the contact info.de@eu.omron.com and 101-250 employees; the group profile is omron-electronics (legal name Omron Corporation, Kyoto), which is also the Crunchbase ID that Wikidata gives for Q501376. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -61314,54 +61330,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/open-text",
-          "stage": "",
-          "description": "OpenText Corporation is a Canadian company that develops and sells enterprise information management software.",
-          "description_full": null,
-          "website": "http://www.opentext.es",
-          "cb_rank": 328223,
-          "headquarters": "Madrid, Madrid, Spain",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2000-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Information Technology",
-            "Software"
-          ],
-          "industries": [
-            "Information Technology",
-            "Software"
-          ],
-          "founders": [
-            "Frank Tompa",
-            "Gaston Gonnet",
-            "Tim Bray"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -61464,6 +61433,62 @@
           "old": null,
           "new": "sources.wikidata populated (Q2025791)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2025791)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/open-text",
+            "stage": "",
+            "description": "OpenText Corporation is a Canadian company that develops and sells enterprise information management software.",
+            "description_full": null,
+            "website": "http://www.opentext.es",
+            "cb_rank": 328223,
+            "headquarters": "Madrid, Madrid, Spain",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2000-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Information Technology",
+              "Software"
+            ],
+            "industries": [
+              "Information Technology",
+              "Software"
+            ],
+            "founders": [
+              "Frank Tompa",
+              "Gaston Gonnet",
+              "Tim Bray"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block is not Open Text Corporation, the company of this card (QID Q2025791, website opentext.com, Waterloo, Ontario). The saved block (profile open-text) has website opentext.es, headquarters 'Madrid, Madrid, Spain' and founding date 2000-01-01: it describes the Spanish entity of the group. Opened live on 2026-12-03 (Claude in Chrome): the page now shows legal name Open Text Corporation and location Waterloo, but a Spanish phone number, no ticker and no acquisitions; the group profile is opentext (NASDAQ:OTEX), which is also the Crunchbase ID that Wikidata gives for Q2025791. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -61532,6 +61557,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q2025791). label='Open Text Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/open-text",
+          "description": "The Crunchbase block is not Open Text Corporation, the company of this card (QID Q2025791, website opentext.com, Waterloo, Ontario). The saved block (profile open-text) has website opentext.es, headquarters 'Madrid, Madrid, Spain' and founding date 2000-01-01: it describes the Spanish entity of the group. Opened live on 2026-12-03 (Claude in Chrome): the page now shows legal name Open Text Corporation and location Waterloo, but a Spanish phone number, no ticker and no acquisitions; the group profile is opentext (NASDAQ:OTEX), which is also the Crunchbase ID that Wikidata gives for Q2025791. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -77574,55 +77606,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/super-micro-computer-inc",
-          "stage": "",
-          "description": "Super Micro Computer is a provider of advanced server Building Block Solutions for Data Center, Cloud Computing, Enterprise IT, etc.",
-          "description_full": null,
-          "website": "http://www.supermicro.es",
-          "cb_rank": 22821,
-          "headquarters": "'s-hertogenbosch, Noord-Brabant, The Netherlands",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2000-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Hardware",
-            "Internet Services",
-            "Software"
-          ],
-          "industries": [
-            "Data Storage",
-            "Internet of Things",
-            "Network Hardware",
-            "Software"
-          ],
-          "founders": [
-            "Charles Liang"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -77726,6 +77710,63 @@
           "old": null,
           "new": "sources.wikidata populated (Q1817174)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1817174)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/super-micro-computer-inc",
+            "stage": "",
+            "description": "Super Micro Computer is a provider of advanced server Building Block Solutions for Data Center, Cloud Computing, Enterprise IT, etc.",
+            "description_full": null,
+            "website": "http://www.supermicro.es",
+            "cb_rank": 22821,
+            "headquarters": "'s-hertogenbosch, Noord-Brabant, The Netherlands",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2000-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Hardware",
+              "Internet Services",
+              "Software"
+            ],
+            "industries": [
+              "Data Storage",
+              "Internet of Things",
+              "Network Hardware",
+              "Software"
+            ],
+            "founders": [
+              "Charles Liang"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block is not Super Micro Computer, Inc., the company of this card (QID Q1817174, website supermicro.com). The saved block (profile super-micro-computer-inc) has website supermicro.es, headquarters ''s-hertogenbosch, Noord-Brabant, The Netherlands' and founding date 2000-01-01: it describes the European entity of the group. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Super Micro Computer, B.V.\", location Erandio (Spain), Spanish phone number, 11-50 employees; the group profile is super-micro-computer (Supermicro, NASDAQ:SMCI). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -77794,6 +77835,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1817174). label='Supermicro'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/super-micro-computer-inc",
+          "description": "The Crunchbase block is not Super Micro Computer, Inc., the company of this card (QID Q1817174, website supermicro.com). The saved block (profile super-micro-computer-inc) has website supermicro.es, headquarters ''s-hertogenbosch, Noord-Brabant, The Netherlands' and founding date 2000-01-01: it describes the European entity of the group. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Super Micro Computer, B.V.\", location Erandio (Spain), Spanish phone number, 11-50 employees; the group profile is super-micro-computer (Supermicro, NASDAQ:SMCI). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -193525,53 +193573,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/safran-electronics-and-defense",
-          "stage": "",
-          "description": "Safran Electronics & Defense is a world leader in optronics, avionics, electronics and critical software for civil and defense applications.",
-          "description_full": "Safran Electronics & Defense, a Safran high-tech company, holds world or European leadership positions in optronics, avionics, electronics and critical software for both civil and military markets. Safran Electronics & Defense is the No. 1 company in Europe and No. 3 worldwide for inertial navigation systems (INS) used in air, land and naval applications. It is also the world leader in helicopter flight controls and the European leader in optronics and tactical UAV systems. Operating across the globe through the Safran international network, Safran Electronics & Defense and its subsidiaries employ 7,850 people in Europe, Africa, Asia-Pacific, North America and South America.",
-          "website": "https://www.safran-electronics-defense.com/",
-          "cb_rank": 259213,
-          "headquarters": "Grand Prairie, Texas, United States",
-          "headquarters_regions": "Dallas/Fort Worth Metroplex, Southern US",
-          "operating_status": "Active",
-          "founded_date": "1989-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Manufacturing",
-            "Software"
-          ],
-          "industries": [
-            "Electronics",
-            "Manufacturing",
-            "Software"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -193708,6 +193710,61 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Safran%20Electronics%20%26%20Defense"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/safran-electronics-and-defense",
+            "stage": "",
+            "description": "Safran Electronics & Defense is a world leader in optronics, avionics, electronics and critical software for civil and defense applications.",
+            "description_full": "Safran Electronics & Defense, a Safran high-tech company, holds world or European leadership positions in optronics, avionics, electronics and critical software for both civil and military markets. Safran Electronics & Defense is the No. 1 company in Europe and No. 3 worldwide for inertial navigation systems (INS) used in air, land and naval applications. It is also the world leader in helicopter flight controls and the European leader in optronics and tactical UAV systems. Operating across the globe through the Safran international network, Safran Electronics & Defense and its subsidiaries employ 7,850 people in Europe, Africa, Asia-Pacific, North America and South America.",
+            "website": "https://www.safran-electronics-defense.com/",
+            "cb_rank": 259213,
+            "headquarters": "Grand Prairie, Texas, United States",
+            "headquarters_regions": "Dallas/Fort Worth Metroplex, Southern US",
+            "operating_status": "Active",
+            "founded_date": "1989-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Manufacturing",
+              "Software"
+            ],
+            "industries": [
+              "Electronics",
+              "Manufacturing",
+              "Software"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -193785,6 +193842,13 @@
           "description": "QID Q3461386 removed: on Wikidata it is 'Safran Electronics & Defense'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Safran Data Systems' to the item of its parent company; removed before by manual patch on 2026-04-23. The QID stays on IN-1024. The entity is: Safran Data Systems, a French SAS, SIREN 382 360 956 (registry: annuaire-entreprises.data.gouv.fr), registered office Les Ulis, a subsidiary of Safran Electronics & Defense according to safran-group.com; not Safran Electronics & Defense itself. The EDF PIC 934220290 (Villejust) was not matched to this SIREN. A correct QID may not exist: to be searched with the QID pipeline",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/safran-electronics-and-defense",
+          "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -193817,51 +193881,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/safran-holding",
-          "stage": "",
-          "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
-          "description_full": null,
-          "website": "https://www.safran-group.com/",
-          "cb_rank": 3603920,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1896-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Industrial Engineering",
-            "Machinery Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -193936,6 +193956,59 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999955444, 1 projects, €129,832 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/safran-holding",
+            "stage": "",
+            "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
+            "description_full": null,
+            "website": "https://www.safran-group.com/",
+            "cb_rank": 3603920,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1896-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Industrial Engineering",
+              "Machinery Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -193968,6 +194041,13 @@
           "description": "sources.crunchbase updated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24). Changed: profile_url, description, website, cb_rank, founded_date, industry_groups, industries",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/safran-holding",
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -194000,51 +194080,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/safran-holding",
-          "stage": "",
-          "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
-          "description_full": null,
-          "website": "https://www.safran-group.com/",
-          "cb_rank": 3603920,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1896-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Industrial Engineering",
-            "Machinery Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -194110,6 +194146,59 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999963689, 1 projects, €86,555 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/safran-holding",
+            "stage": "",
+            "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
+            "description_full": null,
+            "website": "https://www.safran-group.com/",
+            "cb_rank": 3603920,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1896-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Industrial Engineering",
+              "Machinery Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -194130,6 +194219,13 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/safran-holding",
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -194162,51 +194258,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/safran-holding",
-          "stage": "",
-          "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
-          "description_full": null,
-          "website": "https://www.safran-group.com/",
-          "cb_rank": 3603920,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1896-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Industrial Engineering",
-            "Machinery Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -194334,6 +194386,59 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999954668, 23 projects, €38,847,806 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/safran-holding",
+            "stage": "",
+            "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
+            "description_full": null,
+            "website": "https://www.safran-group.com/",
+            "cb_rank": 3603920,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1896-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Industrial Engineering",
+              "Machinery Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -194384,6 +194489,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q3461386). label='Safran Electronics & Defense'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/safran-holding",
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -194416,51 +194528,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/safran-holding",
-          "stage": "",
-          "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
-          "description_full": null,
-          "website": "https://www.safran-group.com/",
-          "cb_rank": 3603920,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1896-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Aerospace",
-            "Industrial Engineering",
-            "Machinery Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -194526,6 +194594,59 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 988023959, 2 projects, €406,704 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/safran-holding",
+            "stage": "",
+            "description": "Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets.",
+            "description_full": null,
+            "website": "https://www.safran-group.com/",
+            "cb_rank": 3603920,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1896-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Aerospace",
+              "Industrial Engineering",
+              "Machinery Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -194546,6 +194667,13 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/safran-holding",
+          "description": "Crunchbase block removed: it is the profile of the Safran group, not of this company. The block (profile safran-holding, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website safran-group.com, founding date 1896-01-01, cb_rank 3603920 and the description \"Safran is a technology service provider that provides tools and services to the aviation industry, defense sector, and space markets\", identical on IN-1022, IN-1023, IN-1024, IN-1025 and on the group card IN-1330, where the same block stays. On 2026-12-03 the slug safran-holding returns 404 on Crunchbase (opened live with Claude in Chrome). Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)), decided by Nelson for these four cards on 2026-12-03; the group data stay on IN-1330 and nothing is moved. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
@@ -255075,50 +255203,7 @@
           }
         ],
         "edf": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/raytheon-missile-systems",
-          "stage": "",
-          "description": "Raytheon Missile Systems Company engages in the development and production of missile systems for the armed forces.",
-          "description_full": null,
-          "website": "https://www.rtx.com/raytheon/",
-          "cb_rank": 1898322,
-          "headquarters": "Tucson, Arizona, United States",
-          "headquarters_regions": "Western US",
-          "operating_status": "Active",
-          "founded_date": "2020-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Manufacturing"
-          ],
-          "industries": [
-            "Manufacturing",
-            "National Security"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": "$10M to $50M",
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-03-07",
           "sector": "Defence",
@@ -255279,6 +255364,58 @@
             "relazioni: 4 spostate sul vincitore"
           ],
           "loser_name": "RTX"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/raytheon-missile-systems",
+            "stage": "",
+            "description": "Raytheon Missile Systems Company engages in the development and production of missile systems for the armed forces.",
+            "description_full": null,
+            "website": "https://www.rtx.com/raytheon/",
+            "cb_rank": 1898322,
+            "headquarters": "Tucson, Arizona, United States",
+            "headquarters_regions": "Western US",
+            "operating_status": "Active",
+            "founded_date": "2020-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Manufacturing"
+            ],
+            "industries": [
+              "Manufacturing",
+              "National Security"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": "$10M to $50M",
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase profile raytheon-missile-systems describes a business of the group, not RTX Corporation, the listed company of this card. Opened live on 2026-12-03 (Claude in Chrome, Nelson's session): the profile says \"Sub-Organization of Raytheon\", headquarters Tucson, Arizona; the group profile is rtx-corp (legal name \"RTX Corporation\", also known as Raytheon Technologies, NYSE:RTX, headquarters Arlington, Virginia, sub-organizations Raytheon, Pratt & Whitney, Collins Aerospace), which is also the Crunchbase ID that Wikidata gives for Q89368734 (read 2026-12-02). The card also carries ISIN US75513E1010 (iShares). The block had been kept on purpose at the merge of 2026-11-18 (IN-1357 into IN-1324) because the group profile had not been found then; decision changed by Nelson on 2026-12-03. Old block kept in this history entry; rtx-corp not attached by hand, to be matched in the next Crunchbase import."
         }
       ],
       "validation": [
@@ -255341,6 +255478,13 @@
           "description": "Entity IN-1357 (RTX) merged into this one on 2026-11-18 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/raytheon-missile-systems",
+          "description": "The Crunchbase profile raytheon-missile-systems describes a business of the group, not RTX Corporation, the listed company of this card. Opened live on 2026-12-03 (Claude in Chrome, Nelson's session): the profile says \"Sub-Organization of Raytheon\", headquarters Tucson, Arizona; the group profile is rtx-corp (legal name \"RTX Corporation\", also known as Raytheon Technologies, NYSE:RTX, headquarters Arlington, Virginia, sub-organizations Raytheon, Pratt & Whitney, Collins Aerospace), which is also the Crunchbase ID that Wikidata gives for Q89368734 (read 2026-12-02). The card also carries ISIN US75513E1010 (iShares). The block had been kept on purpose at the merge of 2026-11-18 (IN-1357 into IN-1324) because the group profile had not been found then; decision changed by Nelson on 2026-12-03. Old block kept in this history entry; rtx-corp not attached by hand, to be matched in the next Crunchbase import.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
