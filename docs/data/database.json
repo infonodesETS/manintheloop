@@ -1694,6 +1694,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q403696). label='Aichi Steel'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Tōkai-shi' matches GLEIF LEI record 353800P9OWOVHHY4ML18 (愛知製鋼株式会社, alternative-language legal name Aichi Steel Corporation, the LEI given on Wikidata and found by the ISIN JP3103600007; registration ISSUED, last updated 2026-03-06, retrieved 2026-12-02), which gives \"荒尾町ワノ割1番地, 愛知県 東海市, JP\" as both legal and headquarters address. Crunchbase 'Tokai, Tokyo, Japan' has the region Tokyo, which is not the prefecture in that record (愛知県, Aichi); Wikidata describes Tōkai-shi (Q622620) as a city in Aichi Prefecture. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -15391,6 +15397,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1023155). label='CDW'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Wijk Bij Duurstede, Utrecht, The Netherlands' of the profile cdw, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'Vernon Hills, Illinois, United States' (Crunchbase import of 2026-04-24, profile cdw-corporation, the Crunchbase ID given on Wikidata) and sources.wikidata.headquarters is 'Vernon Hills'. Both match GLEIF LEI record 9845001B052ABF0B6755 (CDW CORPORATION, the LEI given on Wikidata and found by the ISIN US12514G1085; registration ISSUED, last updated 2025-12-23, retrieved 2026-12-02), which gives the headquarters address \"200 N. Milwaukee Ave, Vernon Hills, US\"; its legal address is \"251 LITTLE FALLS DRIVE, WILMINGTON, US\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -17880,6 +17892,12 @@
           "description": "Exchange listing variant of CMOC Group Limited (listed in iShares as China Molybdenum A): A shares, ticker 603993 on the Shanghai Stock Exchange (iShares PICK). Sibling entity IN-0091 is the Hong Kong-listed shares (ticker 3993); same issuer and Wikidata ID Q5099785, kept separate, no merge (S3 R1).",
           "author": "nelsonmau (proposed by Claude, approved 2026-11-21)",
           "datestamp": "2026-11-21"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Luanchuan County' matches the legal address in GLEIF LEI record 2549008KG3638J59U652 (CMOC Group Limited, registration number 91410000171080594J, found by name; no record was found by the ISIN CNE100000114; registration ISSUED, last updated 2026-01-19, retrieved 2026-12-02): \"洛阳栾川钼业集团股份有限公司, 伊河以北, 东新区画眉山路, 洛阳栾川县, 洛阳市, CN\". The same record gives the headquarters address \"公平路18号2幢8楼, 虹口区, 上海, CN\" (Shanghai). Crunchbase 'Henan, Shanxi, China' is not an address in that record: on Wikidata, Luanchuan County (Q1199008) is in Luoyang, Henan, and Shanxi is another province. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -29820,6 +29838,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1438957). label='Fortescue Metals Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Kidlington, Oxfordshire, United Kingdom' of the profile fortescue-zero (Fortescue Zero), which was removed on 2026-04-24 as a wrong match (two cb_wrong_entity entries of that day). The card has no Crunchbase block now. sources.wikidata.headquarters 'Perth' matches GLEIF LEI record 529900VEJFORCO6I4826 (Fortescue Ltd, the LEI given on Wikidata and found by the ISIN AU000000FMG4; registration ISSUED, last updated 2026-04-09, retrieved 2026-12-02), which gives \"Ground Floor, 256 St Georges Terrace, Perth, AU\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -38114,6 +38138,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q680946). label='Informa'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Gütersloh, Nordrhein-Westfalen, Germany' of the profile informa-f84c, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'London, England, United Kingdom' (Crunchbase import of 2026-04-24, profile informa-plc, the Crunchbase ID given on Wikidata) and sources.wikidata.headquarters is 'London'. Both match GLEIF LEI record 5493006VM2LKUPSEDU20 (INFORMA PLC, company number 08860726, the LEI given on Wikidata; registration ISSUED, last updated 2025-12-10, renewal due 2026-12-24, retrieved 2026-12-02), which gives \"5 HOWICK PLACE, LONDON, GB\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -47091,6 +47121,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q223127). label='Logitech'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Lausanne' matches GLEIF LEI record 549300SN6PRK6IJJC215 (LOGITECH INTERNATIONAL S.A., the LEI given on Wikidata and found by the ISIN CH0025751329; registration ISSUED, last updated 2026-10-26, retrieved 2026-12-02), which gives the headquarters address \"EPFL- QUARTIER DE L'INNOVATION, DANIEL BOREL INNOVATION CENTER, LAUSANNE, CH\" and the legal address \"ROUTE DE PAMPIGNY 20, APPLES, HAUTEMORGES, CH\". Crunchbase 'San Jose, California, United States' matches the second address on the cover of the annual report on Form 10-K of Logitech International S.A. for the fiscal year ended 2026-03-31 (https://www.sec.gov/Archives/edgar/data/1032975/000103297526000021/logi-20260331.htm, read 2026-12-02 through a search engine copy), which gives \"Logitech International S.A. EPFL - Quartier de l'Innovation 1015 Lausanne, Switzerland c/o Logitech Inc. 3930 North First Street San Jose, California 95134\" as address of principal executive offices. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -49185,6 +49221,12 @@
           "description": "Crunchbase block removed: profile materio-020f is Materio (project management app, materio.co, Nashville, founded 2020), not Materion Corporation (materion.com, Mayfield Heights, Ohio). Card website and Wikidata Q4979671 point to Materion. Old block kept in this history entry; correct profile not re-matched. History and validation read.",
           "author": "patch_clear_crunchbase.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Nashville, Tennessee, United States' of the profile materio-020f, whose block was removed on 2026-11-18 as a wrong match (cb_wrong_entity entry). The card has no Crunchbase block now. sources.wikidata.headquarters 'Mayfield Heights' matches the cover of the annual report on Form 10-K of Materion Corporation for 2025, filed with the SEC on 2026-02-12 (https://www.sec.gov/Archives/edgar/data/1104657/000110465726000011/mtrn-20251231.htm, read 2026-12-02 through a search engine copy, not reopened; filing date from the EDGAR header of the same filing, also read through a search engine copy), which gives \"6070 Parkland Blvd., Mayfield Heights, Ohio 44124\" as address of principal executive offices. GLEIF LEI record 549300CJ5RI351SUYT02 (Materion Corporation, found by name; registration LAPSED, renewal due 2013-12-31, last updated 2026-05-19, retrieved 2026-12-02) gives only an address in Columbus in care of CT Corporation System. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -62023,6 +62065,12 @@
           "cb_url_removed": "https://www.crunchbase.com/organization/orange-ac33",
           "author": "patch_orange_cb.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Akasaka, Tokyo, Japan' of the profile orange-ac33 (Orange Inc., Tokyo), which was replaced on 2026-10-19 as a wrong match by the profile orange (cb_wrong_entity entry); the new Crunchbase block has no headquarters value. sources.wikidata.headquarters 'Issy-les-Moulineaux' matches GLEIF LEI record 969500MCOONR8990S771 (ORANGE, SIREN 380129866, the LEI given on Wikidata and found by the ISIN FR0000133308; registration ISSUED, last updated 2026-11-18, retrieved 2026-12-02), which gives \"111 QUAI DU PRESIDENT ROOSEVELT, ISSY-LES-MOULINEAUX, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=380129866, read 2026-12-02), which gives the head office address \"111 QUAI DU PRESIDENT ROOSEVELT 92130 ISSY-LES-MOULINEAUX\". The cb_hq_mismatch_subsidiary entry of 2026-04-24, which calls the Tokyo profile a subsidiary, is not supported: the profile was another company. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -83011,6 +83059,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q862303). label='Telia Company'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Athens, Attiki, Greece' of the profile telia-08f5, which was removed on 2026-04-24 as a wrong match (two cb_wrong_entity entries of that day). The card has no Crunchbase block now. sources.wikidata.headquarters 'Stockholm' matches the registered office given in the company's annual report for 2025 (https://www.teliacompany.com/downloads/u5c1v3pt22v8/5rdR72LuLgRQ5Ge4bOprhJ/1d446df8ad766c19090613b162b24952/Telia_Annual_report_2025.pdf, read 2026-12-02): \"Corporate Reg. No.: 556103-4249 Registered office: Stockholm\", with \"Visiting address: Stjärntorget 1, Solna, Sweden\". GLEIF LEI record 213800FSR9RNDUOTXO25 (TELIA COMPANY AB, the LEI given on Wikidata and found by the ISIN SE0000667925; registration ISSUED, last updated 2026-11-25, retrieved 2026-12-02) gives \"STOCKHOLM KOMMUN, SOLNA, SE\" as both legal and headquarters address. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -114959,6 +115013,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q992330). label='Bruhn NewTech'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Copenhagen' matches the company's contact page (https://bruhn-newtech.com/contact/, read 2026-12-02), which gives \"DK Office Bruhn NewTech A/S Kongens Nytorv 17, 1. Sal 1050 Copenhagen Denmark\", and the EDF participant record of PIC 999556289 (BRUHN NEWTECH AS, city \"KOBENHAVN K\", in docs/data/edf_orgs.json). Crunchbase 'Søborg, Hovedstaden, Denmark' is not that address. The Danish business register (CVR) was not reopened. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -150877,6 +150937,12 @@
           "description": "Entita IN-1298 (Indra) unita in questa il 2026-11-15 e lasciata come lapide.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: the entry was copied from IN-1298 by the merge of 2026-11-15. Wikidata 'Alcobendas' matches GLEIF LEI record 95980020140005308793 (INDRA SISTEMAS, S.A., the LEI given on Wikidata and found by the ISIN ES0118594417; registration ISSUED, last updated 2026-10-05, retrieved 2026-12-02), which gives \"AVENIDA DE BRUSELAS 33 - 35, Alcobendas, ES\" as both legal and headquarters address. Crunchbase 'Madrid, Madrid, Spain' is not the address in that record. The field_conflict_resolved entry of 2026-04-23 and the compatible_sources entry of 2026-04-24, also copied from IN-1298, discuss a Crunchbase value 'Bhiwandi, Maharashtra, India', which is neither the value quoted in the field_conflict entry nor the current one. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -174161,6 +174227,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1227511). label='Naval Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Água Branca, Sao Paulo, Brazil' of the profile naval-71ea, which was removed on 2026-04-24 as a wrong match (cb_wrong_entity entry). sources.crunchbase.headquarters is now 'Paris, Ile-de-France, France' (Crunchbase import of 2026-04-24, profile naval-group, the Crunchbase ID given on Wikidata) and sources.wikidata.headquarters is 'Paris'. Both match GLEIF LEI record 969500H6VMRN7AY1ZU14 (NAVAL GROUP, SIREN 441133808, the LEI and SIREN given on Wikidata; registration ISSUED, last updated 2026-02-25, retrieved 2026-12-02), which gives \"40 RUE DU DOCTEUR FINLAY, 40-42, PARIS, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=441133808, read 2026-12-02), which gives the head office address \"40-42 40 RUE DU DOCTEUR FINLAY 75015 PARIS\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -194740,6 +194812,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1770349). label='Safran Landing Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Vélizy-Villacoublay' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=712019538, read 2026-12-02), which for SAFRAN LANDING SYSTEMS, SIREN 712019538 (the SIREN given on Wikidata), gives the head office address \"INOVEL PARC SUD 7 RUE GENERAL VALERIE ANDRE 78140 VELIZY-VILLACOUBLAY\", and GLEIF LEI record 894500WDVQ5HSC520I07 (SAFRAN LANDING SYSTEMS, registration number 712019538, found by name; registration ISSUED, last updated 2026-02-10, retrieved 2026-12-02), which gives \"7 RUE GENERAL VALERIE ANDRE, INOVEL PARC SUD, VELIZY-VILLACOUBLAY, FR\" as both legal and headquarters address. Crunchbase 'Paris, Ile-de-France, France' is not the address in those records; Vélizy-Villacoublay is not a commune of the Métropole du Grand Paris (https://geo.api.gouv.fr/communes/78640?fields=nom,codeEpci,epci,codeDepartement, read 2026-12-02, gives the intercommunality \"CA Versailles Grand Parc (CAVGP)\"). No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -205715,6 +205793,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q30285516). label='Spinverse (Finland)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Espoo' matches the Finnish trade register (PRH open data, https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=1877769-4, read 2026-12-02), which for Spinverse Oy, business ID 1877769-4, gives the street address Keilasatama 5, postcode 02150, Espoo (fields street, building number, postcode and post office), registered on 2021-03-01, and the company's website (https://www.spinverse.com/, read 2026-12-02), which lists \"Spinverse headquarters\" at \"Keilasatama 5, 02150 Espoo, Finland\". Crunchbase 'Stockholm, Stockholms Lan, Sweden' is not the address in those sources; the same website lists a Swedish office in Gothenburg. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -212763,6 +212847,12 @@
           "description": "QID Q662824 removed: on Wikidata it is 'Telespazio'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Telespazio France' to the item of the Italian Telespazio; removed before by manual patch on 2026-04-23. The QID stays on IN-1125. The entity is: Telespazio France, a French SAS with registered office in Toulouse, RCS Toulouse 439 969 569 (telespazio.fr legal notice), part of the Telespazio group, a joint venture of Leonardo (67%) and Thales (33%); not the Italian Telespazio. A correct QID may not exist: to be searched with the QID pipeline",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Wikidata value 'Rome' of Q662824 (the Italian Telespazio), which was removed with its sources.wikidata block on 2026-11-16 (qid_removed entry). The card has no Wikidata block now. sources.crunchbase.headquarters 'Toulouse, Midi-Pyrenees, France' (profile telespazio-france) matches GLEIF LEI record 9695004UB9J93LK74477 (TELESPAZIO FRANCE, SIREN 439969569, found by name; registration ISSUED, last updated 2026-10-06, retrieved 2026-12-02), which gives \"5 RUE PAULIN TALABOT, TOULOUSE, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=439969569, read 2026-12-02), which gives the head office address \"5 RUE PAULIN TALABOT 31100 TOULOUSE\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -214232,6 +214322,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1161666). label='Thales Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-24 reviewed: the entry quotes the Crunchbase value 'Austin, Texas, United States'; sources.crunchbase was replaced by a later Crunchbase import of 2026-04-24 (profile thales-group) and is now 'Paris, Ile-de-France, France'. Wikidata 'Meudon' matches GLEIF LEI record 529900FNDVTQJOVVPZ19 (THALES, the LEI given on Wikidata and found by the ISIN FR0000121329; registration ISSUED, last updated 2026-03-13, retrieved 2026-12-02), which gives \"4 Rue de la Verrerie, Meudon, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=552059024, read 2026-12-02), which for THALES, SIREN 552059024 (the SIREN given on Wikidata), gives the head office address \"4 RUE DE LA VERRERIE 92190 MEUDON\". Crunchbase 'Paris, Ile-de-France, France' matches at metropolitan level: Meudon is a commune of the \"Métropole du Grand Paris\" (https://geo.api.gouv.fr/communes/92048?fields=nom,codeEpci,epci,codeDepartement, read 2026-12-02). The cb_hq_mismatch_subsidiary entry of 2026-04-24 refers to the earlier Austin value. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -241068,6 +241164,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q24708162). label='Czechoslovak Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-13 quotes the Crunchbase value 'Karlin, Stredocesky kraj, Czech Republic', which is not the current value: the Crunchbase import of 2026-04-13 changed profile_url and headquarters. sources.crunchbase.headquarters is now 'Prague, Hlavni mesto Praha, Czech Republic' (profile czechoslovak-group-4028, whose website redirects to csg.com, the website given on Wikidata) and sources.wikidata.headquarters is 'Prague'. Both match GLEIF LEI record 315700SWFD7G70AVG768 (CZECHOSLOVAK GROUP a.s., registration number 03472302, the LEI and ID given on Wikidata; registration ISSUED, last updated 2026-05-13, retrieved 2026-12-02), which gives the legal address \"U Rustonky 714/1, Praha, CZ\" and the headquarters address \"Pernerova 691/42, Praha 8, CZ\", and the Czech business register ARES (https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/03472302, read 2026-12-02), which gives \"U Rustonky 714/1, Karlín, 18600 Praha 8\". No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -241647,6 +241749,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q460487). label='Dassault Aviation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Saint-cloud, Ile-de-France, France' matches GLEIF LEI record 969500CVFTUT88V8QN95 (DASSAULT AVIATION, the LEI given on Wikidata; registration ISSUED, last updated 2026-09-26, retrieved 2026-12-02), which gives \"78 QUAI MARCEL DASSAULT, SAINT-CLOUD, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=712042456, read 2026-12-02), which for DASSAULT AVIATION, SIREN 712042456 (the SIREN given on Wikidata), gives the head office address \"78 QUAI MARCEL DASSAULT 92210 SAINT-CLOUD\". Wikidata 'Paris' is not the address in those records; on Wikidata (Q460487, read 2026-12-02) one Paris headquarters statement has the street address \"9 rond point des Champs Elysées- Marcel Dassault\". The compatible_sources entry of 2026-04-23, which calls Paris the official registered address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -245276,6 +245384,12 @@
           "description": "Campi della casa madre Huntington Ingalls Industries (IN-1375), non della controllata HII Mission Technologies Corp.: wikipedia_url è la pagina Wikipedia della casa madre (Q7257522); main_focus ('Largest US military shipbuilder (Aircraft carriers and submarines)') descrive la casa madre; tax_id 90-0607005 è l'EIN di Huntington Ingalls Industries, Inc. sulla copertina dei 10-K (sec.gov). Valori conservati in history (old).",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-11-13"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-13 quotes the Wikidata value 'Newport News' of Q7257522 (Huntington Ingalls Industries, the parent company), which was removed with its sources.wikidata block on 2026-11-13 (qid_removed entry). The card has no Wikidata block now. sources.crunchbase.headquarters 'Mclean, Virginia, United States' (profile hii-technical-solutions-a-division-of-huntington-ingalls-industries) is one of the two places given in the annual report on Form 10-K of Huntington Ingalls Industries, Inc. for 2025, filed with the SEC on 2026-02-05 (https://www.sec.gov/Archives/edgar/data/1501585/000150158526000006/hii-20251231.htm, read 2026-12-02 through a search engine copy, not reopened; filing date from the EDGAR header of the same filing, also read through a search engine copy): \"Our Mission Technologies headquarters are in Fairfax and McLean, Virginia.\" No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -252206,6 +252320,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1785405). label='Newmont Mining Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Denver' matches the cover of the annual report on Form 10-K of NEWMONT CORPORATION for 2025, filed with the SEC on 2026-02-19 (https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm, read 2026-12-02 through a search engine copy; filing date from the EDGAR header of the same filing, also read through a search engine copy), which gives \"6900 E Layton Ave\" and \"Denver, Colorado\" as address of principal executive offices. Crunchbase 'Greenwood Village, Colorado, United States' is not that address. GLEIF LEI record 549300VSP3RIX7FGDZ51 (NEWMONT CORPORATION, the LEI given on Wikidata and found by the ISIN US6516391066; registration ISSUED, last updated 2026-03-27, retrieved 2026-12-02) gives only addresses in Wilmington. The field_conflict_resolved entry of 2026-04-23, which calls Greenwood Village the corporate address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -253435,6 +253555,12 @@
           "description": "Entita IN-0282 (Palantir Technologies Class A) unita in questa il 2026-11-13 e lasciata come lapide.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-13"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: stale. The entry quotes the Wikidata value 'Palo Alto'; sources.wikidata.headquarters is now 'Miami' (block retrieved 2026-06-03). Crunchbase 'Denver, Colorado, United States' matches GLEIF LEI record 549300UVN46B3BBDHO85 (PALANTIR TECHNOLOGIES INC., the LEI given on Wikidata and found by the ISIN US69608A1088; registration ISSUED, last updated 2026-02-18, retrieved 2026-12-02), which gives the headquarters address \"1200 17th Street, Floor 15, Denver, US\". Wikidata 'Miami' matches at metropolitan area level the address of principal executive offices \"19505 Biscayne Blvd., Suite 2350 Aventura, Florida\" on the cover of the quarterly reports on Form 10-Q for the periods ended 2026-03-31, 2026-06-30 and 2026-09-30 (the last one https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm, filed as of 2026-11-03 according to its EDGAR header; all read 2026-12-02 through a search engine copy, not reopened): Aventura and Miami are both cities in Miami-Dade County, Florida (Wikidata Q790541 and Q8652, read 2026-12-02). The GLEIF record was last updated before the end of the first of those quarterly periods. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -254913,6 +255039,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q154610). label='Rafael Advanced Defense Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: the entry quotes the Wikidata value 'Kiryat Bialik'; sources.wikidata.headquarters is now 'Kiryat Yam' (block retrieved 2026-06-03). Crunchbase 'Haifa, Hefa, Israel' matches GLEIF LEI record 549300GTHDKIZL3XIO17 (alternative-language legal name RAFAEL ADVANCED DEFENSE SYSTEMS LTD, registration number 520042185, the LEI given on Wikidata; registration ISSUED, last updated 2026-03-25, retrieved 2026-12-02), which gives \"דרך עכו, חיפה, IL\" (Haifa) as both legal and headquarters address. Wikidata 'Kiryat Yam' is not the address in that record; on Wikidata (Q154610, read 2026-12-02) the headquarters statements are Kiryat Yam, Israel and Haifa. The compatible_sources entry of 2026-04-23 refers to the earlier Kiryat Bialik value and was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -255464,6 +255596,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q30292359). label='Recylex (France)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Paris, Ile-de-France, France' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=542097704, read 2026-12-02), which for RECYLEX SA, SIREN 542097704, gives the head office address \"6 PLACE DE LA MADELEINE 75008 PARIS\" (head office establishment created on 2004-01-19), and GLEIF LEI record 969500N70Q1WX29Z2675 (RECYLEX SA, registration number 542097704, found by name; registration LAPSED, renewal due 2023-01-06, last updated 2024-05-22, retrieved 2026-12-02), which gives \"6 PLACE DE LA MADELEINE, PARIS, FR\" as both legal and headquarters address. Wikidata 'Suresnes' is not the address in those records; the Wikidata item (Q30292359) gives no company identifier. The field_conflict_resolved entry of 2026-04-23, which says the company is registered in Suresnes, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
@@ -260142,6 +260280,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1136226). label='United Aircraft Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Shenzhen, Guangdong, China' of the profile united-aircraft-68e4, which was removed on 2026-04-24 as a wrong match (two cb_wrong_entity entries of that day). The card has no Crunchbase block now. sources.wikidata.headquarters 'Moscow' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the public joint-stock company ОБЪЕДИНЕННАЯ АВИАСТРОИТЕЛЬНАЯ КОРПОРАЦИЯ (INN 7708619320, the tax ID on the card; OGRN 1067759884598) gives the legal address \"125424, Г.МОСКВА, ВН.ТЕР.Г. МУНИЦИПАЛЬНЫЙ ОКРУГ ПОКРОВСКОЕ-СТРЕШНЕВО, Ш. ВОЛОКОЛАМСКОЕ, Д. 75А\", recorded on 2026-05-15. No field changed. This does not confirm that the headquarters is current.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
+          "datestamp": "2026-12-02"
         }
       ],
       "tags": []
