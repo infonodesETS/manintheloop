@@ -110063,54 +110063,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/avl-list-7ac9",
-          "stage": "",
-          "description": "AVL List is a technical center that specializes in virtualization and test automation for product development and vehicle software.",
-          "description_full": null,
-          "website": "https://www.avl.com",
-          "cb_rank": 528624,
-          "headquarters": "Neuss, Nordrhein-Westfalen, Germany",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1992-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Design",
-            "Software",
-            "Transportation"
-          ],
-          "industries": [
-            "Autonomous Vehicles",
-            "Product Design",
-            "Software"
-          ],
-          "founders": [
-            "H.C. Hans"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -110251,6 +110204,62 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999952243, 4 projects, €3,878,668 EU contribution"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/avl-list-7ac9",
+            "stage": "",
+            "description": "AVL List is a technical center that specializes in virtualization and test automation for product development and vehicle software.",
+            "description_full": null,
+            "website": "https://www.avl.com",
+            "cb_rank": 528624,
+            "headquarters": "Neuss, Nordrhein-Westfalen, Germany",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1992-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Design",
+              "Software",
+              "Transportation"
+            ],
+            "industries": [
+              "Autonomous Vehicles",
+              "Product Design",
+              "Software"
+            ],
+            "founders": [
+              "H.C. Hans"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile avl-list-7ac9) is not AVL List GmbH of Graz, the company of this card (QID Q300157). The saved block has headquarters Neuss, founding date 1992-01-01 and the description \"AVL List is a technical center that specializes in virtualization and test automation\": a site of the group. Opened live on 2026-12-03 (Claude in Chrome): avl-list-7ac9 shows legal name AVL List GmbH but a Neuss phone number, 101-250 employees and location Torino, a duplicate profile mixing fields of the group; the profile avl shows AVL List GmbH, founder Hans List, Graz, 10001+ employees. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -110319,6 +110328,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q300157). label='AVL'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/avl-list-7ac9",
+          "description": "The Crunchbase block (profile avl-list-7ac9) is not AVL List GmbH of Graz, the company of this card (QID Q300157). The saved block has headquarters Neuss, founding date 1992-01-01 and the description \"AVL List is a technical center that specializes in virtualization and test automation\": a site of the group. Opened live on 2026-12-03 (Claude in Chrome): avl-list-7ac9 shows legal name AVL List GmbH but a Neuss phone number, 101-250 employees and location Torino, a duplicate profile mixing fields of the group; the profile avl shows AVL List GmbH, founder Hans List, Graz, 10001+ employees. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
