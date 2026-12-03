@@ -24251,56 +24251,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/dentsu-2e5d",
-          "stage": "",
-          "description": "Dentsu is a Japanese international advertising and public relations company that provides a wide range of services in the global business.",
-          "description_full": "Dentsu is a Japanese international advertising and public relations company. The company provides a wide range of services in eight business domains: Marketing, Digital Marketing, Creative Sphere, Promotions, Media, Content, PR, and Global Business. Dentsu was originally established as Japan Advertising Ltd. (日本広告株式会社, Nihon Kōkoku Kabushiki-gaisha) and Telegraphic Service Co. (電報通信社, Denpō Tsūshin-sha) by Hoshiro Mitsunaga. In 1906, Telegraphic Service Co. became Japan Telegraphic Communication Co., Ltd. (株式会社日本電報通信社, Kabushiki-gaisha Nihon Denpō Tsūshin-sha).",
-          "website": "https://www.dentsu.co.jp/en/",
-          "cb_rank": 273279,
-          "headquarters": "New York, New York, United States",
-          "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
-          "operating_status": "Active",
-          "founded_date": "1906-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Advertising",
-            "Hardware",
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Advertising",
-            "Brand Marketing",
-            "Marketing",
-            "Public Relations",
-            "Satellite Communication"
-          ],
-          "founders": [
-            "Hoshiro Mitsunaga"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -24404,6 +24355,64 @@
           "old": null,
           "new": "sources.wikidata populated (Q1189945)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1189945)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/dentsu-2e5d",
+            "stage": "",
+            "description": "Dentsu is a Japanese international advertising and public relations company that provides a wide range of services in the global business.",
+            "description_full": "Dentsu is a Japanese international advertising and public relations company. The company provides a wide range of services in eight business domains: Marketing, Digital Marketing, Creative Sphere, Promotions, Media, Content, PR, and Global Business. Dentsu was originally established as Japan Advertising Ltd. (日本広告株式会社, Nihon Kōkoku Kabushiki-gaisha) and Telegraphic Service Co. (電報通信社, Denpō Tsūshin-sha) by Hoshiro Mitsunaga. In 1906, Telegraphic Service Co. became Japan Telegraphic Communication Co., Ltd. (株式会社日本電報通信社, Kabushiki-gaisha Nihon Denpō Tsūshin-sha).",
+            "website": "https://www.dentsu.co.jp/en/",
+            "cb_rank": 273279,
+            "headquarters": "New York, New York, United States",
+            "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
+            "operating_status": "Active",
+            "founded_date": "1906-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Advertising",
+              "Hardware",
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Advertising",
+              "Brand Marketing",
+              "Marketing",
+              "Public Relations",
+              "Satellite Communication"
+            ],
+            "founders": [
+              "Hoshiro Mitsunaga"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile dentsu-2e5d) is not the listed company of this card, Dentsu Group Inc. (QID Q1189945, Tokyo Stock Exchange 4324, from iShares). Opened live on 2026-12-03 (Claude in Chrome): dentsu-2e5d shows legal name \"Dentsu Inc.\", a New York phone number and one sub-organization; the profile dentsu shows Stock Symbol TYO:4324, 14 exits and the group's sub-organizations (Dentsu Japan, Dentsu Global Services, Dentsu Aegis Network). dentsu-2e5d is a duplicate profile next to the listed company's profile; the saved block has headquarters New York. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded by this removal. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -24472,6 +24481,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1189945). label='Dentsu'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/dentsu-2e5d",
+          "description": "The Crunchbase block (profile dentsu-2e5d) is not the listed company of this card, Dentsu Group Inc. (QID Q1189945, Tokyo Stock Exchange 4324, from iShares). Opened live on 2026-12-03 (Claude in Chrome): dentsu-2e5d shows legal name \"Dentsu Inc.\", a New York phone number and one sub-organization; the profile dentsu shows Stock Symbol TYO:4324, 14 exits and the group's sub-organizations (Dentsu Japan, Dentsu Global Services, Dentsu Aegis Network). dentsu-2e5d is a duplicate profile next to the listed company's profile; the saved block has headquarters New York. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is superseded by this removal. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
