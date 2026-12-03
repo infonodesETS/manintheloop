@@ -193525,53 +193525,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/safran-electronics-and-defense",
-          "stage": "",
-          "description": "Safran Electronics & Defense is a world leader in optronics, avionics, electronics and critical software for civil and defense applications.",
-          "description_full": "Safran Electronics & Defense, a Safran high-tech company, holds world or European leadership positions in optronics, avionics, electronics and critical software for both civil and military markets. Safran Electronics & Defense is the No. 1 company in Europe and No. 3 worldwide for inertial navigation systems (INS) used in air, land and naval applications. It is also the world leader in helicopter flight controls and the European leader in optronics and tactical UAV systems. Operating across the globe through the Safran international network, Safran Electronics & Defense and its subsidiaries employ 7,850 people in Europe, Africa, Asia-Pacific, North America and South America.",
-          "website": "https://www.safran-electronics-defense.com/",
-          "cb_rank": 259213,
-          "headquarters": "Grand Prairie, Texas, United States",
-          "headquarters_regions": "Dallas/Fort Worth Metroplex, Southern US",
-          "operating_status": "Active",
-          "founded_date": "1989-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Manufacturing",
-            "Software"
-          ],
-          "industries": [
-            "Electronics",
-            "Manufacturing",
-            "Software"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -193708,6 +193662,61 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Safran%20Electronics%20%26%20Defense"
           }
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/safran-electronics-and-defense",
+            "stage": "",
+            "description": "Safran Electronics & Defense is a world leader in optronics, avionics, electronics and critical software for civil and defense applications.",
+            "description_full": "Safran Electronics & Defense, a Safran high-tech company, holds world or European leadership positions in optronics, avionics, electronics and critical software for both civil and military markets. Safran Electronics & Defense is the No. 1 company in Europe and No. 3 worldwide for inertial navigation systems (INS) used in air, land and naval applications. It is also the world leader in helicopter flight controls and the European leader in optronics and tactical UAV systems. Operating across the globe through the Safran international network, Safran Electronics & Defense and its subsidiaries employ 7,850 people in Europe, Africa, Asia-Pacific, North America and South America.",
+            "website": "https://www.safran-electronics-defense.com/",
+            "cb_rank": 259213,
+            "headquarters": "Grand Prairie, Texas, United States",
+            "headquarters_regions": "Dallas/Fort Worth Metroplex, Southern US",
+            "operating_status": "Active",
+            "founded_date": "1989-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Manufacturing",
+              "Software"
+            ],
+            "industries": [
+              "Electronics",
+              "Manufacturing",
+              "Software"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -193785,6 +193794,13 @@
           "description": "QID Q3461386 removed: on Wikidata it is 'Safran Electronics & Defense'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Safran Data Systems' to the item of its parent company; removed before by manual patch on 2026-04-23. The QID stays on IN-1024. The entity is: Safran Data Systems, a French SAS, SIREN 382 360 956 (registry: annuaire-entreprises.data.gouv.fr), registered office Les Ulis, a subsidiary of Safran Electronics & Defense according to safran-group.com; not Safran Electronics & Defense itself. The EDF PIC 934220290 (Villejust) was not matched to this SIREN. A correct QID may not exist: to be searched with the QID pipeline",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/safran-electronics-and-defense",
+          "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
