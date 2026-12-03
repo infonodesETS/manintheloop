@@ -56707,58 +56707,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nintendo",
-          "stage": "",
-          "description": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles.",
-          "description_full": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles. The company is engaged in developing, manufacturing, and distributing desktop and portable consoles and other related hardware and software components. It also offers entertainment products such as Family Computer (NES), Super Famicom (SNES), Nintendo 64, Nintendo GameCube, Wii, and Wii U. Nintendo was founded on September 23, 1889 by Fusajiro Yamauchi. It began as a card game company and evolved into one of the largest Japanese companies.",
-          "website": "http://nintendo.com",
-          "cb_rank": 2165,
-          "headquarters": "Los Angeles, California, United States",
-          "headquarters_regions": "Greater Los Angeles Area, West Coast, Western US",
-          "operating_status": "Active",
-          "founded_date": "1980-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Gaming",
-            "Hardware",
-            "Mobile"
-          ],
-          "industries": [
-            "Consumer Electronics",
-            "Gaming",
-            "Mobile",
-            "Video Games"
-          ],
-          "founders": [
-            "Carlos Maldonado",
-            "Fusajiro Yamauchi",
-            "Robin Wang"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -56860,6 +56809,66 @@
           "old": null,
           "new": "sources.wikidata populated (Q8093)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q8093)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nintendo",
+            "stage": "",
+            "description": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles.",
+            "description_full": "Nintendo is a Japanese multinational consumer electronics company that develops game consoles. The company is engaged in developing, manufacturing, and distributing desktop and portable consoles and other related hardware and software components. It also offers entertainment products such as Family Computer (NES), Super Famicom (SNES), Nintendo 64, Nintendo GameCube, Wii, and Wii U. Nintendo was founded on September 23, 1889 by Fusajiro Yamauchi. It began as a card game company and evolved into one of the largest Japanese companies.",
+            "website": "http://nintendo.com",
+            "cb_rank": 2165,
+            "headquarters": "Los Angeles, California, United States",
+            "headquarters_regions": "Greater Los Angeles Area, West Coast, Western US",
+            "operating_status": "Active",
+            "founded_date": "1980-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Gaming",
+              "Hardware",
+              "Mobile"
+            ],
+            "industries": [
+              "Consumer Electronics",
+              "Gaming",
+              "Mobile",
+              "Video Games"
+            ],
+            "founders": [
+              "Carlos Maldonado",
+              "Fusajiro Yamauchi",
+              "Robin Wang"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nintendo) is not Nintendo Co., Ltd., the company of this card (QID Q8093, Kyoto). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nintendo of America Inc.\", \"Sub-Organization of Nintendo Japan\", location Redmond, Washington; the group profile is nintendo-japan (also known as Nintendo Co., Ltd., Kyoto). The saved block has headquarters Los Angeles and founding date 1980-01-01. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"matches the real company\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -56928,6 +56937,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q8093). label='Nintendo'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nintendo",
+          "description": "The Crunchbase block (profile nintendo) is not Nintendo Co., Ltd., the company of this card (QID Q8093, Kyoto). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Nintendo of America Inc.\", \"Sub-Organization of Nintendo Japan\", location Redmond, Washington; the group profile is nintendo-japan (also known as Nintendo Co., Ltd., Kyoto). The saved block has headquarters Los Angeles and founding date 1980-01-01. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"matches the real company\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
