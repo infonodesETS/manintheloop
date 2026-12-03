@@ -60815,55 +60815,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/omron",
-          "stage": "",
-          "description": "OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany that offers medical technology & electronic components.",
-          "description_full": null,
-          "website": "https://industrial.omron.de/",
-          "cb_rank": 357926,
-          "headquarters": "Langenfeld, Rheinland-Pfalz, Germany",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1933-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Health Care",
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Electronics",
-            "Health Care",
-            "Industrial Automation",
-            "Medical"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -60968,6 +60920,63 @@
           "old": null,
           "new": "sources.wikidata populated (Q501376)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q501376)"
+        },
+        {
+          "date": "2026-12-03",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/omron",
+            "stage": "",
+            "description": "OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany that offers medical technology & electronic components.",
+            "description_full": null,
+            "website": "https://industrial.omron.de/",
+            "cb_rank": 357926,
+            "headquarters": "Langenfeld, Rheinland-Pfalz, Germany",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1933-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Health Care",
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Electronics",
+              "Health Care",
+              "Industrial Automation",
+              "Medical"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block is not OMRON Corporation, the company of this card (QID Q501376, website omron.co.jp, Kyoto). Its description reads 'OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany', its website is industrial.omron.de and its headquarters 'Langenfeld, Rheinland-Pfalz, Germany' (as written by Crunchbase): description, website and headquarters are those of the German subsidiary; the founding date 1933 is that of the parent. Opened live on 2026-12-03 (Claude in Chrome): profile omron shows a German phone number, the contact info.de@eu.omron.com and 101-250 employees; the group profile is omron-electronics (legal name Omron Corporation, Kyoto), which is also the Crunchbase ID that Wikidata gives for Q501376. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
         }
       ],
       "validation": [
@@ -61036,6 +61045,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q501376). label='OMRON'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/omron",
+          "description": "The Crunchbase block is not OMRON Corporation, the company of this card (QID Q501376, website omron.co.jp, Kyoto). Its description reads 'OMRON ELECTRONICS GMBH is an Automation company in Langenfeld, Germany', its website is industrial.omron.de and its headquarters 'Langenfeld, Rheinland-Pfalz, Germany' (as written by Crunchbase): description, website and headquarters are those of the German subsidiary; the founding date 1933 is that of the parent. Opened live on 2026-12-03 (Claude in Chrome): profile omron shows a German phone number, the contact info.de@eu.omron.com and 101-250 employees; the group profile is omron-electronics (legal name Omron Corporation, Kyoto), which is also the Crunchbase ID that Wikidata gives for Q501376. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-03"
         }
       ],
       "tags": []
