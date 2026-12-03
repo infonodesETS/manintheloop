@@ -8,6 +8,14 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-03 · #164 · B3: blocchi Crunchbase sbagliati tolti da 12 schede, 1 QID e 3 relazioni (sessione al browser del 2026-12-03, terzo lotto)
+- 2026-12-03 · #163 · B3: blocchi Crunchbase sbagliati tolti da altre 4 schede (sessione al browser del 2026-12-03, secondo lotto)
+- 2026-12-03 · #162 · B3: blocchi Crunchbase sbagliati tolti da 9 schede (sessione al browser del 2026-12-03)
+- 2026-12-03 · #161 · B3: strumenti per togliere relazioni investment sbagliate e blocchi Wikidata orfani
+- 2026-12-03 · #158 · B3: elenco delle schede ritirate generato dai dati (scripts/list_retired.py)
+- 2026-12-03 · #159 · B3: 24 field_conflict sulla sede chiusi (gruppo 4)
+- 2026-12-03 · #160 · docs: chiusura della seconda sessione del 2026-12-02
+- 2026-12-02 · #155 · Chiusura della sessione del 2026-12-02: registro, log, CHANGELOG, Ripartenza
 - 2026-12-02 · #154 · B3: 24 conflitti sulla sede chiusi (gruppo 3, righe di Dotto 2, Lasertec e Patria)
 - 2026-12-02 · #153 · B3: Valterra Platinum IN-0403, QID Q620432 e conflitto sulla sede chiuso
 - 2026-12-02 · #152 · docs: UPDATE_PROTOCOL, procedura di unione riscritta per merge_entities.py
