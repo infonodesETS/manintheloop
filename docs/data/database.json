@@ -264221,7 +264221,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91440101741873138N (USCC)",
+          "tax_id": null,
           "main_focus": "Gallium",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Vital_Materials"
         },
@@ -264376,6 +264376,15 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91440101741873138N (USCC)",
+          "new": null,
+          "description": "91440101741873138N is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be J, not N; the organization code inside it (characters 9-17, 741873138) fails the GB 11714 check (expected 2, not 8). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the legal entity of this record (Vital Materials, QID Q121407257) is not established; a candidate is 广东先导稀材股份有限公司 (USCC 914418007510757245, Guangdong Department of Ecology and Environment, https://gdee.gd.gov.cn/gtfw5842/content/post_4512977.html), not proven to be this record. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -264434,6 +264443,15 @@
           "description": "sources.wikidata populated from Wikidata API (Q121407257). label='Vital Materials'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91440101741873138N is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be J, not N; the organization code inside it (characters 9-17, 741873138) fails the GB 11714 check (expected 2, not 8). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the legal entity of this record (Vital Materials, QID Q121407257) is not established; a candidate is 广东先导稀材股份有限公司 (USCC 914418007510757245, Guangdong Department of Ecology and Environment, https://gdee.gd.gov.cn/gtfw5842/content/post_4512977.html), not proven to be this record. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
