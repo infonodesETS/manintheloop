@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-03",
+  "_updated": "2026-12-04",
   "entities": [
     {
       "id": "IN-0001",
@@ -57872,59 +57872,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nmdc",
-          "stage": "",
-          "description": "NMDC is a community development financial institution that provides affordable financial products and services.",
-          "description_full": null,
-          "website": "https://nmdc.org/",
-          "cb_rank": 10018,
-          "headquarters": "Caribou, Maine, United States",
-          "headquarters_regions": "East Coast, New England, Northeastern US",
-          "operating_status": "Active",
-          "founded_date": "1975-01-01",
-          "company_type": "Non-profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Community and Lifestyle",
-            "Financial Services",
-            "Other",
-            "Social Impact"
-          ],
-          "industries": [
-            "Communities",
-            "Financial Services",
-            "Social",
-            "Social Impact"
-          ],
-          "founders": [],
-          "num_funding_rounds": 1,
-          "funding_status": null,
-          "last_funding_date": "2023-04-10",
-          "last_funding_amount_usd": 1652559,
-          "last_funding_type": "Grant",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 1652559,
-          "total_funding_native": {
-            "amount": 1652559,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "Community Development Financial Institutions Fund"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -58023,6 +57971,86 @@
           "old": null,
           "new": "sources.wikidata populated (Q952281)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q952281)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0134",
+              "target": "IN-0261",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0134. Investment relationship from IV-0134 (Community Development Financial Institutions Fund) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile nmdc (crunchbase-export-matches-csv-4-13-2026.csv), which is the Northern Maine Development Commission (Caribou, Maine, non-profit), not NMDC Limited of India. Opened live on 2026-12-04 (Claude in Chrome): one Grant round of 2023-04-10, one investor, the CDFI Fund. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nmdc",
+            "stage": "",
+            "description": "NMDC is a community development financial institution that provides affordable financial products and services.",
+            "description_full": null,
+            "website": "https://nmdc.org/",
+            "cb_rank": 10018,
+            "headquarters": "Caribou, Maine, United States",
+            "headquarters_regions": "East Coast, New England, Northeastern US",
+            "operating_status": "Active",
+            "founded_date": "1975-01-01",
+            "company_type": "Non-profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Community and Lifestyle",
+              "Financial Services",
+              "Other",
+              "Social Impact"
+            ],
+            "industries": [
+              "Communities",
+              "Financial Services",
+              "Social",
+              "Social Impact"
+            ],
+            "founders": [],
+            "num_funding_rounds": 1,
+            "funding_status": null,
+            "last_funding_date": "2023-04-10",
+            "last_funding_amount_usd": 1652559,
+            "last_funding_type": "Grant",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 1652559,
+            "total_funding_native": {
+              "amount": 1652559,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "Community Development Financial Institutions Fund"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nmdc) is not NMDC Limited (QID Q952281, website nmdc.co.in, Hyderabad), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): also known as \"Northern Maine Development Commission\", non-profit, Maine phone number, email at nmdc.org, one Grant round of 2023-04-10 from the CDFI Fund; the saved block has website nmdc.org and headquarters Caribou, Maine. The investment relationship created from this profile was removed first. Wikidata gives the Crunchbase ID national-mineral-development-corporation (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -58085,6 +58113,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q952281). label='National Mineral Development Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0134"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0134. Investment relationship from IV-0134 (Community Development Financial Institutions Fund) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile nmdc (crunchbase-export-matches-csv-4-13-2026.csv), which is the Northern Maine Development Commission (Caribou, Maine, non-profit), not NMDC Limited of India. Opened live on 2026-12-04 (Claude in Chrome): one Grant round of 2023-04-10, one investor, the CDFI Fund. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nmdc",
+          "description": "The Crunchbase block (profile nmdc) is not NMDC Limited (QID Q952281, website nmdc.co.in, Hyderabad), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): also known as \"Northern Maine Development Commission\", non-profit, Maine phone number, email at nmdc.org, one Grant round of 2023-04-10 from the CDFI Fund; the saved block has website nmdc.org and headquarters Caribou, Maine. The investment relationship created from this profile was removed first. Wikidata gives the Crunchbase ID national-mineral-development-corporation (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -355950,13 +355995,6 @@
     {
       "source": "IV-0534",
       "target": "IN-0259",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0134",
-      "target": "IN-0261",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
