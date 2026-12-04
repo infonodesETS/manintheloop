@@ -259025,7 +259025,21 @@
       "sector": "Defence",
       "wikidata_id": "Q1886126",
       "sources": {
-        "ishares": null,
+        "ishares": [
+          {
+            "extracted_at": "2026-03-30",
+            "etf_name": "iShares Global Aerospace & Defence UCITS ETF",
+            "etf_ticker": "DFND",
+            "gics_code": "201010",
+            "stock_ticker": "SAF",
+            "stock_sector": "Industriali",
+            "weight_pct": 4.31,
+            "location": "France",
+            "exchange": "Nyse Euronext - Euronext Paris",
+            "currency": "EUR",
+            "source_file": "ishare_aerospace_defense_GICS201010_en.csv"
+          }
+        ],
         "edf": null,
         "crunchbase": {
           "extracted_at": "2026-04-24",
@@ -259208,6 +259222,97 @@
           "old": null,
           "new": "sources.wikidata populated (Q1886126)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1886126)"
+        },
+        {
+          "date": "2026-04-24",
+          "source": "ishares",
+          "author": "import_ishares_aerospace.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from iShares Aerospace & Defense ETF (GICS 201010, ishare_aerospace_defense_GICS201010_en.csv)",
+          "from_entity": "IN-1361"
+        },
+        {
+          "date": "2026-04-24",
+          "source": "crunchbase",
+          "author": "import_crunchbase_csv.py",
+          "field": "sources.crunchbase",
+          "old": null,
+          "new": "extracted_at=2026-04-24, source=companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "description": "sources.crunchbase populated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "from_entity": "IN-1361"
+        },
+        {
+          "date": "2026-06-18",
+          "action": "validation_added",
+          "field": "validation",
+          "value": "cb_hq_mismatch_subsidiary",
+          "by": "patch_country_from_cb_hq.py",
+          "from_entity": "IN-1361"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-1361",
+          "note": "Unita IN-1361 (Safran SA) in questa entita. Motivo: IN-1361 'Safran SA' was created on 2026-04-24 by import_ishares_aerospace.py from the iShares DFND row 'SAF', 'SAFRAN SA', Nyse Euronext - Euronext Paris (rawdata/ishare_aerospace_defense_GICS201010_en.csv), that is the listed company Safran SA. IN-1330 'Safran' is the same legal entity: its QID Q1886126 carries SIREN 562082909 (P1616) and LEI 969500UIC89GT3UL7L24; GLEIF 969500UIC89GT3UL7L24 'SAFRAN' is registered as 562082909, and Sirene gives 562082909 'SAFRAN', 2 boulevard du General Martial Valin, Paris 15e (read 2026-12-04). History and validation of both cards read: IN-1361 has only the iShares import, a Crunchbase block of the US subsidiary Safran Passenger Innovations (Brea, California; profile safran-passenger-innovations) and a cb_hq_mismatch_subsidiary entry that says so; no QID and no relationships. The Crunchbase block of IN-1361 is not moved to the winner, because it describes a subsidiary: it stays in preserved. The cb_hq_mismatch_subsidiary entry copied from IN-1361 says the Safran SA headquarters is Le Plessis-Robinson: Sirene gives Paris 15e. Same pattern as IN-1377 -> IN-1304 (Kratos) and IN-1357 -> IN-1324 (RTX). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "absorbed": [
+            "sources.ishares: +1 voci (DFND/SAF)",
+            "ATTENZIONE crunchbase: profili diversi (https://www.crunchbase.com/organization/safran-holding contro https://www.crunchbase.com/organization/safran-passenger-innovations): tenuto quello del vincitore, l'altro conservato in history; DA DECIDERE a mano",
+            "sources.crunchbase: blocco del perdente diverso, conservato in history"
+          ],
+          "loser_name": "Safran SA",
+          "preserved": {
+            "sources.crunchbase": {
+              "extracted_at": "2026-04-24",
+              "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+              "profile_url": "https://www.crunchbase.com/organization/safran-passenger-innovations",
+              "stage": "",
+              "description": "Safran Passenger Innovations provides innovative in-flight entertainment and connectivity systems.",
+              "description_full": null,
+              "website": "https://www.safran-group.com/companies/safran-passenger-innovations",
+              "cb_rank": 440950,
+              "headquarters": "Brea, California, United States",
+              "headquarters_regions": "Greater Los Angeles Area, West Coast, Western US",
+              "operating_status": "Active",
+              "founded_date": null,
+              "company_type": null,
+              "investment_stage": null,
+              "investor_type": "",
+              "primary_industry": null,
+              "primary_industry_url": null,
+              "industry_groups": [
+                "Data and Analytics",
+                "Media and Entertainment",
+                "Software"
+              ],
+              "industries": [
+                "Business Intelligence",
+                "In-Flight Entertainment",
+                "Software"
+              ],
+              "founders": [],
+              "num_funding_rounds": null,
+              "funding_status": "M&A",
+              "last_funding_date": null,
+              "last_funding_amount_usd": null,
+              "last_funding_type": null,
+              "total_equity_funding_usd": null,
+              "total_funding_usd": null,
+              "total_funding_native": null,
+              "top_investors": [],
+              "num_investors": null,
+              "revenue_range": null,
+              "patents_granted": null,
+              "domain": null,
+              "acquired_by": null,
+              "acquired_by_url": null,
+              "board": []
+            }
+          }
         }
       ],
       "validation": [
@@ -259276,6 +259381,19 @@
           "description": "sources.wikidata populated from Wikidata API (Q1886126). label='Safran'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_hq_mismatch_subsidiary",
+          "description": "CB headquarters (CB=Brea California United States) is for a US subsidiary. Safran SA HQ is Le Plessis-Robinson Hauts-de-Seine France — CB matched Safran USA entity.",
+          "author": "patch_country_from_cb_hq.py",
+          "datestamp": "2026-06-18",
+          "from_entity": "IN-1361"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-1361 (Safran SA) merged into this one on 2026-12-04 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -319298,6 +319416,13 @@
           "field": "validation",
           "value": "cb_hq_mismatch_subsidiary",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-1330 (Safran). Unita il 2026-12-04: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-1361 'Safran SA' was created on 2026-04-24 by import_ishares_aerospace.py from the iShares DFND row 'SAF', 'SAFRAN SA', Nyse Euronext - Euronext Paris (rawdata/ishare_aerospace_defense_GICS201010_en.csv), that is the listed company Safran SA. IN-1330 'Safran' is the same legal entity: its QID Q1886126 carries SIREN 562082909 (P1616) and LEI 969500UIC89GT3UL7L24; GLEIF 969500UIC89GT3UL7L24 'SAFRAN' is registered as 562082909, and Sirene gives 562082909 'SAFRAN', 2 boulevard du General Martial Valin, Paris 15e (read 2026-12-04). History and validation of both cards read: IN-1361 has only the iShares import, a Crunchbase block of the US subsidiary Safran Passenger Innovations (Brea, California; profile safran-passenger-innovations) and a cb_hq_mismatch_subsidiary entry that says so; no QID and no relationships. The Crunchbase block of IN-1361 is not moved to the winner, because it describes a subsidiary: it stays in preserved. The cb_hq_mismatch_subsidiary entry copied from IN-1361 says the Safran SA headquarters is Le Plessis-Robinson: Sirene gives Paris 15e. Same pattern as IN-1377 -> IN-1304 (Kratos) and IN-1357 -> IN-1324 (RTX). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "canonical": "IN-1330",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "validation": [
@@ -319318,6 +319443,13 @@
           "description": "CB headquarters (CB=Brea California United States) is for a US subsidiary. Safran SA HQ is Le Plessis-Robinson Hauts-de-Seine France — CB matched Safran USA entity.",
           "author": "patch_country_from_cb_hq.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-1330 (Safran). Unita il 2026-12-04: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-1361 'Safran SA' was created on 2026-04-24 by import_ishares_aerospace.py from the iShares DFND row 'SAF', 'SAFRAN SA', Nyse Euronext - Euronext Paris (rawdata/ishare_aerospace_defense_GICS201010_en.csv), that is the listed company Safran SA. IN-1330 'Safran' is the same legal entity: its QID Q1886126 carries SIREN 562082909 (P1616) and LEI 969500UIC89GT3UL7L24; GLEIF 969500UIC89GT3UL7L24 'SAFRAN' is registered as 562082909, and Sirene gives 562082909 'SAFRAN', 2 boulevard du General Martial Valin, Paris 15e (read 2026-12-04). History and validation of both cards read: IN-1361 has only the iShares import, a Crunchbase block of the US subsidiary Safran Passenger Innovations (Brea, California; profile safran-passenger-innovations) and a cb_hq_mismatch_subsidiary entry that says so; no QID and no relationships. The Crunchbase block of IN-1361 is not moved to the winner, because it describes a subsidiary: it stays in preserved. The cb_hq_mismatch_subsidiary entry copied from IN-1361 says the Safran SA headquarters is Le Plessis-Robinson: Sirene gives Paris 15e. Same pattern as IN-1377 -> IN-1304 (Kratos) and IN-1357 -> IN-1324 (RTX). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "canonical": "IN-1330",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
