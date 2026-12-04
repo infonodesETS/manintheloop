@@ -255691,7 +255691,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Israel",
-          "tax_id": "511252931",
+          "tax_id": "520042185",
           "main_focus": "Missile Systems (Iron Dome, Spike), Active Protection.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Rafael_Advanced_Defense_Systems"
         },
@@ -255817,6 +255817,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q154610)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q154610)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "511252931",
+          "new": null,
+          "description": "511252931 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); Rafael Advanced Defense Systems Ltd is company number 520042185. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "520042185",
+          "description": "Company number of Rafael Advanced Defense Systems Ltd in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 520042185 'RAFAEL ADVANCED DEFENSE SYSTEMS LTD.', active, government company, Haifa (2026-12-04); GLEIF 549300GTHDKIZL3XIO17 registeredAs 520042185"
         }
       ],
       "validation": [
@@ -255885,6 +255903,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: the entry quotes the Wikidata value 'Kiryat Bialik'; sources.wikidata.headquarters is now 'Kiryat Yam' (block retrieved 2026-06-03). Crunchbase 'Haifa, Hefa, Israel' matches GLEIF LEI record 549300GTHDKIZL3XIO17 (alternative-language legal name RAFAEL ADVANCED DEFENSE SYSTEMS LTD, registration number 520042185, the LEI given on Wikidata; registration ISSUED, last updated 2026-03-25, retrieved 2026-12-02), which gives \"דרך עכו, חיפה, IL\" (Haifa) as both legal and headquarters address. Wikidata 'Kiryat Yam' is not the address in that record; on Wikidata (Q154610, read 2026-12-02) the headquarters statements are Kiryat Yam, Israel and Haifa. The compatible_sources entry of 2026-04-23 refers to the earlier Kiryat Bialik value and was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "511252931 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); Rafael Advanced Defense Systems Ltd is company number 520042185. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Company number of Rafael Advanced Defense Systems Ltd in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 520042185 'RAFAEL ADVANCED DEFENSE SYSTEMS LTD.', active, government company, Haifa (2026-12-04); GLEIF 549300GTHDKIZL3XIO17 registeredAs 520042185",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
