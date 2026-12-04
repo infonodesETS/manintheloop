@@ -77296,7 +77296,7 @@
       ],
       "name": "Stmicroelectronics",
       "sector": null,
-      "wikidata_id": "Q29123664",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -77381,25 +77381,7 @@
           "wikipedia_url": null,
           "website": "https://www.st.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "STMicroelectronics",
-          "description": "French company",
-          "aliases": [
-            "STMICROELECTRONICS SA",
-            "STMicroelectronics SA"
-          ],
-          "instance_of": [
-            "organization"
-          ],
-          "country": "France",
-          "inception": "1987-05-15",
-          "headquarters": "Montrouge",
-          "official_website": "https://www.st.com",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": null
-        },
+        "wikidata": null,
         "edf": {
           "extracted_at": "2026-10-19",
           "pic": "999977657",
@@ -77526,6 +77508,34 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999977657, 1 projects, €664,590 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q29123664",
+          "new": null,
+          "description": "QID Q29123664 removed: on Wikidata it is 'STMicroelectronics'. Why the entity had it: set on 2026-04-12 by search_missing_qids.py from a name search for 'Stmicroelectronics' (label 'STMicroelectronics', description 'French company'). The entity is: STMicroelectronics N.V., the listed holding company of the group (iShares row STMMI 'STMICROELECTRONICS NV', Borsa Italiana; GLEIF LEI 213800Z8NOHIKRI42W10, registered as 33194537, legal address Schiphol, headquarters Geneva), to which the Crunchbase profile stmicroelectronics of this card also belongs. The QID of STMicroelectronics N.V. is Q661845 (KvK 33194537, LEI 213800Z8NOHIKRI42W10, ISIN NL0000226223, Crunchbase ID stmicroelectronics); it was removed from IN-1097 on 2026-12-03 and is to be set on this card in a separate step. Decisive evidence: Wikidata Q29123664 (wbgetentities, read 2026-12-04): multilingual label 'STMicroelectronics France', official names STMICROELECTRONICS FRANCE and STMICROELECTRONICS SA (P1448), SIREN 341459386, headquarters Montrouge, parent organization Q661845; Sirene gives 341459386 to STMICROELECTRONICS FRANCE, Montrouge, created 1987. The French company is a subsidiary, not the N.V. named in the iShares row (rawdata/ishares_tech_gics45.csv, row 100). Weak point: The card also carries EDF PIC 999977657 of STMICROELECTRONICS SRL (Agrate Brianza), another company of the group, which stays on this card until a separate decision; the iShares row has no ISIN, so the link between card and N.V. rests on the issuer name; the iShares row gives Location France, and Crunchbase (opened live on 2026-12-03) gives the legal name of the profile as STMicroelectronics International N.V., not STMicroelectronics N.V.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "STMicroelectronics",
+            "description": "French company",
+            "aliases": [
+              "STMICROELECTRONICS SA",
+              "STMicroelectronics SA"
+            ],
+            "instance_of": [
+              "organization"
+            ],
+            "country": "France",
+            "inception": "1987-05-15",
+            "headquarters": "Montrouge",
+            "official_website": "https://www.st.com",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": null
+          }
         }
       ],
       "validation": [
@@ -77594,6 +77604,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q29123664). label='STMicroelectronics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q29123664",
+          "wikidata_label": "STMicroelectronics",
+          "description": "QID Q29123664 removed: on Wikidata it is 'STMicroelectronics'. Why the entity had it: set on 2026-04-12 by search_missing_qids.py from a name search for 'Stmicroelectronics' (label 'STMicroelectronics', description 'French company'). The entity is: STMicroelectronics N.V., the listed holding company of the group (iShares row STMMI 'STMICROELECTRONICS NV', Borsa Italiana; GLEIF LEI 213800Z8NOHIKRI42W10, registered as 33194537, legal address Schiphol, headquarters Geneva), to which the Crunchbase profile stmicroelectronics of this card also belongs. The QID of STMicroelectronics N.V. is Q661845 (KvK 33194537, LEI 213800Z8NOHIKRI42W10, ISIN NL0000226223, Crunchbase ID stmicroelectronics); it was removed from IN-1097 on 2026-12-03 and is to be set on this card in a separate step. Decisive evidence: Wikidata Q29123664 (wbgetentities, read 2026-12-04): multilingual label 'STMicroelectronics France', official names STMICROELECTRONICS FRANCE and STMICROELECTRONICS SA (P1448), SIREN 341459386, headquarters Montrouge, parent organization Q661845; Sirene gives 341459386 to STMICROELECTRONICS FRANCE, Montrouge, created 1987. The French company is a subsidiary, not the N.V. named in the iShares row (rawdata/ishares_tech_gics45.csv, row 100). Weak point: The card also carries EDF PIC 999977657 of STMICROELECTRONICS SRL (Agrate Brianza), another company of the group, which stays on this card until a separate decision; the iShares row has no ISIN, so the link between card and N.V. rests on the issuer name; the iShares row gives Location France, and Crunchbase (opened live on 2026-12-03) gives the legal name of the profile as STMicroelectronics International N.V., not STMicroelectronics N.V.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
