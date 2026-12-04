@@ -261694,7 +261694,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Russia",
-          "tax_id": "6623029350",
+          "tax_id": "6623029538",
           "main_focus": "Main Battle Tanks (T-90, T-14 Armata).",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Uralvagonzavod"
         },
@@ -261821,6 +261821,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q1762250)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1762250)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "6623029350",
+          "new": null,
+          "description": "INN 6623029350 is not found in EGRUL (2026-12-04) and fails the INN checksum. Research and Production Corporation Uralvagonzavod (Nizhny Tagil, the entity of the card's QID) is INN 6623029538; the Moscow holding Concern Uralvagonzavod (INN 7706453206) is a different company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "6623029538",
+          "description": "INN of JSC Research and Production Corporation Uralvagonzavod (Nizhny Tagil), chosen because the card's QID describes this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: EGRUL (egrul.nalog.ru), search 2026-12-04: AO 'NAUCHNO-PROIZVODSTVENNAYA KORPORATSIYA \"URALVAGONZAVOD\" IMENI F.E. DZERZHINSKOGO', INN 6623029538, OGRN 1086623002190"
         }
       ],
       "validation": [
@@ -261889,6 +261907,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Nizhny Tagil' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the joint-stock company Научно-производственная корпорация Уралвагонзавод имени Ф.Э. Дзержинского (INN 6623029538, OGRN 1086623002190) gives the legal address \"622007, СВЕРДЛОВСКАЯ ОБЛАСТЬ, Г. НИЖНИЙ ТАГИЛ, Ш. ВОСТОЧНОЕ, Д.28\". Crunchbase 'Moscow, Moscow City, Russian Federation' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "INN 6623029350 is not found in EGRUL (2026-12-04) and fails the INN checksum. Research and Production Corporation Uralvagonzavod (Nizhny Tagil, the entity of the card's QID) is INN 6623029538; the Moscow holding Concern Uralvagonzavod (INN 7706453206) is a different company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "INN of JSC Research and Production Corporation Uralvagonzavod (Nizhny Tagil), chosen because the card's QID describes this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "EGRUL (egrul.nalog.ru), search 2026-12-04: AO 'NAUCHNO-PROIZVODSTVENNAYA KORPORATSIYA \"URALVAGONZAVOD\" IMENI F.E. DZERZHINSKOGO', INN 6623029538, OGRN 1086623002190",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
