@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-03",
+  "_updated": "2026-12-04",
   "entities": [
     {
       "id": "IN-0001",
@@ -8275,49 +8275,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/ase-technology-inc",
-          "stage": "",
-          "description": "ASE Technology, Inc. supplies office, business, and technology products through an online ordering platform.",
-          "description_full": "ASE Technology, Inc. supplies office, business, and technology products through an e‑commerce platform. The company offers office supplies, office furniture, and general business supplies, with a catalog of tens of thousands of discounted items. Customers browse and order products online, supported by Logicblock e‑commerce technology. ASE Technology, Inc. serves business clients that need consolidated purchasing for everyday office and workplace needs.",
-          "website": "https://asetechnology.com",
-          "cb_rank": 3996394,
-          "headquarters": "Brentwood, Tennessee, United States",
-          "headquarters_regions": "Southern US",
-          "operating_status": "Active",
-          "founded_date": null,
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Commerce and Shopping"
-          ],
-          "industries": [
-            "E-Commerce",
-            "Office Supplies"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -8418,6 +8376,57 @@
           "old": null,
           "new": "sources.wikidata populated (Q25054159)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q25054159)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/ase-technology-inc",
+            "stage": "",
+            "description": "ASE Technology, Inc. supplies office, business, and technology products through an online ordering platform.",
+            "description_full": "ASE Technology, Inc. supplies office, business, and technology products through an e‑commerce platform. The company offers office supplies, office furniture, and general business supplies, with a catalog of tens of thousands of discounted items. Customers browse and order products online, supported by Logicblock e‑commerce technology. ASE Technology, Inc. serves business clients that need consolidated purchasing for everyday office and workplace needs.",
+            "website": "https://asetechnology.com",
+            "cb_rank": 3996394,
+            "headquarters": "Brentwood, Tennessee, United States",
+            "headquarters_regions": "Southern US",
+            "operating_status": "Active",
+            "founded_date": null,
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Commerce and Shopping"
+            ],
+            "industries": [
+              "E-Commerce",
+              "Office Supplies"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile ase-technology-inc) is not ASE Technology Holding (QID Q25054159, website aseglobal.com, Kaohsiung), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"ASE Technology, Inc.\", an e-commerce supplier of office products, with the same description as the saved block; the saved block has website asetechnology.com and headquarters Brentwood, Tennessee. It is an unrelated company with a similar name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"ASE US subsidiary\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -8486,6 +8495,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q25054159). label='ASE Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/ase-technology-inc",
+          "description": "The Crunchbase block (profile ase-technology-inc) is not ASE Technology Holding (QID Q25054159, website aseglobal.com, Kaohsiung), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"ASE Technology, Inc.\", an e-commerce supplier of office products, with the same description as the saved block; the saved block has website asetechnology.com and headquarters Brentwood, Tennessee. It is an unrelated company with a similar name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"ASE US subsidiary\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -12087,64 +12103,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/bolide-finance",
-          "stage": "",
-          "description": "Bolide - The secure and friendly Defi platform to earn on your idle crypto, powered by smart strategies. Seed Round is Open!",
-          "description_full": "Who we are? Bolide is an easy-to-use self-custody DeFi platform that lets you keep control of your own BTC, ETH, USDT and other crypto assets while still using them to earn some of the highest returns in the market. Why we are efficient? Using advanced algorithms to track investment opportunities and smart contracts to execute efficiently, Bolide makes your money work twice as hard. Some of their investment strategies include providing decentralised markets with liquidity to farm trading fees, and extracting lending fees from lending protocols - this allows the protocol to offer some of the industry’s highest yield. Our vision Simple and user-friendly one-stop-shop for a retail crypto investor to earn passive income without spending hours on researching the latest Defi protocols. Everyone should have access to the new financial system while maintaining control over their assets. Our team and previous rounds The team behind Bolide are seasoned professionals, who previously worked in larger global tech giants. Passion for the decentralised future and web3 brought them together to build the best in-class retail Defi product. Bolide achieved a TVL of 10M in 12 months since the launch of the first strategy. The protocol previously raised $3.4 million in the $BLID token pre-sale, and now it has opened a Seed Round fundraising to become multi-chain wallet application with free gas-less and cross chain transactions focusing on users adoption between Web2 and Web3 worlds.",
-          "website": "https://bolide.fi",
-          "cb_rank": 37305,
-          "headquarters": "London, England, United Kingdom",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2021-12-06",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Blockchain and Cryptocurrency",
-            "Financial Services",
-            "Information Technology",
-            "Internet Services",
-            "Other",
-            "Payments",
-            "Software"
-          ],
-          "industries": [
-            "Blockchain",
-            "Cryptocurrency",
-            "Financial Services",
-            "FinTech",
-            "Information Technology",
-            "Web3"
-          ],
-          "founders": [
-            "Ox Bid"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "Seed",
-          "last_funding_date": "2021-12-06",
-          "last_funding_amount_usd": 3000000,
-          "last_funding_type": "Seed",
-          "total_equity_funding_usd": 3000000,
-          "total_funding_usd": 3000000,
-          "total_funding_native": {
-            "amount": 3000000,
-            "currency": "USD"
-          },
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -12245,6 +12204,72 @@
           "old": null,
           "new": "sources.wikidata populated (Q891345)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q891345)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/bolide-finance",
+            "stage": "",
+            "description": "Bolide - The secure and friendly Defi platform to earn on your idle crypto, powered by smart strategies. Seed Round is Open!",
+            "description_full": "Who we are? Bolide is an easy-to-use self-custody DeFi platform that lets you keep control of your own BTC, ETH, USDT and other crypto assets while still using them to earn some of the highest returns in the market. Why we are efficient? Using advanced algorithms to track investment opportunities and smart contracts to execute efficiently, Bolide makes your money work twice as hard. Some of their investment strategies include providing decentralised markets with liquidity to farm trading fees, and extracting lending fees from lending protocols - this allows the protocol to offer some of the industry’s highest yield. Our vision Simple and user-friendly one-stop-shop for a retail crypto investor to earn passive income without spending hours on researching the latest Defi protocols. Everyone should have access to the new financial system while maintaining control over their assets. Our team and previous rounds The team behind Bolide are seasoned professionals, who previously worked in larger global tech giants. Passion for the decentralised future and web3 brought them together to build the best in-class retail Defi product. Bolide achieved a TVL of 10M in 12 months since the launch of the first strategy. The protocol previously raised $3.4 million in the $BLID token pre-sale, and now it has opened a Seed Round fundraising to become multi-chain wallet application with free gas-less and cross chain transactions focusing on users adoption between Web2 and Web3 worlds.",
+            "website": "https://bolide.fi",
+            "cb_rank": 37305,
+            "headquarters": "London, England, United Kingdom",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2021-12-06",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Blockchain and Cryptocurrency",
+              "Financial Services",
+              "Information Technology",
+              "Internet Services",
+              "Other",
+              "Payments",
+              "Software"
+            ],
+            "industries": [
+              "Blockchain",
+              "Cryptocurrency",
+              "Financial Services",
+              "FinTech",
+              "Information Technology",
+              "Web3"
+            ],
+            "founders": [
+              "Ox Bid"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "Seed",
+            "last_funding_date": "2021-12-06",
+            "last_funding_amount_usd": 3000000,
+            "last_funding_type": "Seed",
+            "total_equity_funding_usd": 3000000,
+            "total_funding_usd": 3000000,
+            "total_funding_native": {
+              "amount": 3000000,
+              "currency": "USD"
+            },
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile bolide-finance) is not Boliden AB (QID Q891345, website boliden.com, Stockholm), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Bolide Finance\", a self-custody DeFi platform, Seed round of USD 3M on 2021-12-06; the saved block has website bolide.fi and headquarters London. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Boliden London metals trading desk\") is superseded. Wikidata gives the Crunchbase ID boliden-group (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -12313,6 +12338,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q891345). label='Boliden AB'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/bolide-finance",
+          "description": "The Crunchbase block (profile bolide-finance) is not Boliden AB (QID Q891345, website boliden.com, Stockholm), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Bolide Finance\", a self-custody DeFi platform, Seed round of USD 3M on 2021-12-06; the saved block has website bolide.fi and headquarters London. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Boliden London metals trading desk\") is superseded. Wikidata gives the Crunchbase ID boliden-group (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -20396,58 +20428,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/coherent-1ba6",
-          "stage": "",
-          "description": "Coherent operates as a blockchain data startup.",
-          "description_full": "Coherent operates as a blockchain data startup.",
-          "website": "https://coherent.sh/",
-          "cb_rank": 18720,
-          "headquarters": "New York, New York, United States",
-          "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
-          "operating_status": "Active",
-          "founded_date": "2022-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Blockchain and Cryptocurrency",
-            "Other"
-          ],
-          "industries": [
-            "Blockchain"
-          ],
-          "founders": [],
-          "num_funding_rounds": 1,
-          "funding_status": "Seed",
-          "last_funding_date": "2022-08-04",
-          "last_funding_amount_usd": 4500000,
-          "last_funding_type": "Seed",
-          "total_equity_funding_usd": 4500000,
-          "total_funding_usd": 4500000,
-          "total_funding_native": {
-            "amount": 4500000,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "Coinbase Ventures",
-            "Alchemy",
-            "Foundry Group",
-            "Chapter One",
-            "Kindred Ventures"
-          ],
-          "num_investors": 7,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -20547,6 +20528,113 @@
           "old": null,
           "new": "sources.wikidata populated (Q1107088)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1107088)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0130",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0019",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0222",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0114",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0335",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "5 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0130, IV-0019, IV-0222, IV-0114, IV-0335. Investment relationships from Coinbase Ventures, Alchemy, Foundry Group, Chapter One and Kindred Ventures removed: they were created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile coherent-1ba6 (crunchbase-export-matches-csv-4-13-2026.csv), a New York blockchain data startup founded in 2022 (website coherent.sh), not Coherent. Opened live on 2026-12-04 (Claude in Chrome): Seed Round of 2022-08-04, USD 4.5M, 7 investors, led by Foundry Group and Kindred Ventures. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/coherent-1ba6",
+            "stage": "",
+            "description": "Coherent operates as a blockchain data startup.",
+            "description_full": "Coherent operates as a blockchain data startup.",
+            "website": "https://coherent.sh/",
+            "cb_rank": 18720,
+            "headquarters": "New York, New York, United States",
+            "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
+            "operating_status": "Active",
+            "founded_date": "2022-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Blockchain and Cryptocurrency",
+              "Other"
+            ],
+            "industries": [
+              "Blockchain"
+            ],
+            "founders": [],
+            "num_funding_rounds": 1,
+            "funding_status": "Seed",
+            "last_funding_date": "2022-08-04",
+            "last_funding_amount_usd": 4500000,
+            "last_funding_type": "Seed",
+            "total_equity_funding_usd": 4500000,
+            "total_funding_usd": 4500000,
+            "total_funding_native": {
+              "amount": 4500000,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "Coinbase Ventures",
+              "Alchemy",
+              "Foundry Group",
+              "Chapter One",
+              "Kindred Ventures"
+            ],
+            "num_investors": 7,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile coherent-1ba6) is not Coherent, the photonics company of this card (QID Q1107088, website coherent.com). Opened live on 2026-12-04 (Claude in Chrome): \"Coherent operates as a blockchain data startup\", 1-10 employees, Seed Round of 2022-08-04 (USD 4.5M, 7 investors); the saved block has website coherent.sh, headquarters New York and founding date 2022. The news items on the page are matched by name and are about Coherent Corp. The investment relationships created from this profile were removed first. Wikidata gives the Crunchbase IDs coherent (Q1107088) and ii-vi (Q15109887), not opened. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -20609,6 +20697,27 @@
           "description": "sources.wikidata populated from Wikidata API (Q1107088). label='Coherent, Inc.'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0130",
+            "IV-0019",
+            "IV-0222",
+            "IV-0114",
+            "IV-0335"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0130, IV-0019, IV-0222, IV-0114, IV-0335. Investment relationships from Coinbase Ventures, Alchemy, Foundry Group, Chapter One and Kindred Ventures removed: they were created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile coherent-1ba6 (crunchbase-export-matches-csv-4-13-2026.csv), a New York blockchain data startup founded in 2022 (website coherent.sh), not Coherent. Opened live on 2026-12-04 (Claude in Chrome): Seed Round of 2022-08-04, USD 4.5M, 7 investors, led by Foundry Group and Kindred Ventures. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/coherent-1ba6",
+          "description": "The Crunchbase block (profile coherent-1ba6) is not Coherent, the photonics company of this card (QID Q1107088, website coherent.com). Opened live on 2026-12-04 (Claude in Chrome): \"Coherent operates as a blockchain data startup\", 1-10 employees, Seed Round of 2022-08-04 (USD 4.5M, 7 investors); the saved block has website coherent.sh, headquarters New York and founding date 2022. The news items on the page are matched by name and are about Coherent Corp. The investment relationships created from this profile were removed first. Wikidata gives the Crunchbase IDs coherent (Q1107088) and ii-vi (Q15109887), not opened. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -21035,50 +21144,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/commercial-metals",
-          "stage": "",
-          "description": "Commercial Metals Ltd recycles and trades ferrous and non-ferrous scrap metals, offering collection and processing services.",
-          "description_full": null,
-          "website": "https://commercialmetals.co.nz",
-          "cb_rank": 225249,
-          "headquarters": "Penrose, Wellington, New Zealand",
-          "headquarters_regions": "Asia-Pacific (APAC), Australasia",
-          "operating_status": "Active",
-          "founded_date": "1968-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Sustainability"
-          ],
-          "industries": [
-            "Recycling",
-            "Sustainability",
-            "Waste Management"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -21181,6 +21247,58 @@
           "old": null,
           "new": "sources.wikidata populated (Q5152510)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5152510)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/commercial-metals",
+            "stage": "",
+            "description": "Commercial Metals Ltd recycles and trades ferrous and non-ferrous scrap metals, offering collection and processing services.",
+            "description_full": null,
+            "website": "https://commercialmetals.co.nz",
+            "cb_rank": 225249,
+            "headquarters": "Penrose, Wellington, New Zealand",
+            "headquarters_regions": "Asia-Pacific (APAC), Australasia",
+            "operating_status": "Active",
+            "founded_date": "1968-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Sustainability"
+            ],
+            "industries": [
+              "Recycling",
+              "Sustainability",
+              "Waste Management"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile commercial-metals) is not Commercial Metals Company (QID Q5152510, website cmc.com, Irving, Texas), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Commercial Metals, Ltd.\", Auckland phone number, email at commercialmetals.co.nz, 11-50 employees; the saved block has the same website and headquarters \"Penrose, Wellington, New Zealand\". It is a family-owned New Zealand scrap metal recycler founded in 1968 (its own website), not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"CB description and profile match Commercial Metals\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -21249,6 +21367,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q5152510). label='Commercial Metals Company'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/commercial-metals",
+          "description": "The Crunchbase block (profile commercial-metals) is not Commercial Metals Company (QID Q5152510, website cmc.com, Irving, Texas), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Commercial Metals, Ltd.\", Auckland phone number, email at commercialmetals.co.nz, 11-50 employees; the saved block has the same website and headquarters \"Penrose, Wellington, New Zealand\". It is a family-owned New Zealand scrap metal recycler founded in 1968 (its own website), not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"CB description and profile match Commercial Metals\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -24003,53 +24128,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/delta-electronics",
-          "stage": "",
-          "description": "Delta Electronics provides cable assembly, electroplating, microwave, and millimeter wave interconnect solutions for versatile industries.",
-          "description_full": null,
-          "website": "https://www.deltarf.com",
-          "cb_rank": 202404,
-          "headquarters": "Beverly, Massachusetts, United States",
-          "headquarters_regions": "Greater Boston Area, East Coast, New England",
-          "operating_status": "Active",
-          "founded_date": "1955-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Electronics",
-            "Industrial Engineering",
-            "Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -24154,6 +24233,61 @@
           "old": null,
           "new": "sources.wikidata populated (Q5254620)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5254620)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/delta-electronics",
+            "stage": "",
+            "description": "Delta Electronics provides cable assembly, electroplating, microwave, and millimeter wave interconnect solutions for versatile industries.",
+            "description_full": null,
+            "website": "https://www.deltarf.com",
+            "cb_rank": 202404,
+            "headquarters": "Beverly, Massachusetts, United States",
+            "headquarters_regions": "Greater Boston Area, East Coast, New England",
+            "operating_status": "Active",
+            "founded_date": "1955-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Electronics",
+              "Industrial Engineering",
+              "Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile delta-electronics) is not Delta Electronics, Inc. (QID Q5254620, website deltaww.com, Taipei), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Delta Electronics Mfg. Corp.\", email at deltarf.com, Massachusetts phone number, 51-100 employees; the saved block has website deltarf.com, headquarters Beverly, Massachusetts, founding date 1955 and RF/microwave interconnect products. It is an unrelated American company with a similar name, not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Delta Electronics US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -24222,6 +24356,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q5254620). label='Delta Electronics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/delta-electronics",
+          "description": "The Crunchbase block (profile delta-electronics) is not Delta Electronics, Inc. (QID Q5254620, website deltaww.com, Taipei), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Delta Electronics Mfg. Corp.\", email at deltarf.com, Massachusetts phone number, 51-100 employees; the saved block has website deltarf.com, headquarters Beverly, Massachusetts, founding date 1955 and RF/microwave interconnect products. It is an unrelated American company with a similar name, not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Delta Electronics US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -25398,56 +25539,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/dowa-322c",
-          "stage": "",
-          "description": "Dowa produces handcrafted crochet bags, emphasizing Indonesian craftsmanship.",
-          "description_full": "Dowa specializes in producing and selling handcrafted crochet bags. The company collaborates with local artisans to create fashion items that reflect Indonesian craftsmanship. Their product range includes various styles and designs, catering to different fashion preferences.",
-          "website": "https://www.dowabag.co.id",
-          "cb_rank": 900547,
-          "headquarters": "Yogyakarta, Yogyakarta, Indonesia",
-          "headquarters_regions": "Asia-Pacific (APAC), Association of Southeast Asian Nations (ASEAN), Southeast Asia",
-          "operating_status": "Active",
-          "founded_date": "2008-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Clothing and Apparel",
-            "Commerce and Shopping",
-            "Consumer Goods",
-            "Design"
-          ],
-          "industries": [
-            "Consumer Goods",
-            "E-Commerce",
-            "Fashion",
-            "Handmade"
-          ],
-          "founders": [
-            "Delia Murwihartini"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -25548,6 +25640,64 @@
           "old": null,
           "new": "sources.wikidata populated (Q5302643)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5302643)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/dowa-322c",
+            "stage": "",
+            "description": "Dowa produces handcrafted crochet bags, emphasizing Indonesian craftsmanship.",
+            "description_full": "Dowa specializes in producing and selling handcrafted crochet bags. The company collaborates with local artisans to create fashion items that reflect Indonesian craftsmanship. Their product range includes various styles and designs, catering to different fashion preferences.",
+            "website": "https://www.dowabag.co.id",
+            "cb_rank": 900547,
+            "headquarters": "Yogyakarta, Yogyakarta, Indonesia",
+            "headquarters_regions": "Asia-Pacific (APAC), Association of Southeast Asian Nations (ASEAN), Southeast Asia",
+            "operating_status": "Active",
+            "founded_date": "2008-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Clothing and Apparel",
+              "Commerce and Shopping",
+              "Consumer Goods",
+              "Design"
+            ],
+            "industries": [
+              "Consumer Goods",
+              "E-Commerce",
+              "Fashion",
+              "Handmade"
+            ],
+            "founders": [
+              "Delia Murwihartini"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile dowa-322c) is not DOWA Holdings (QID Q5302643, website dowa.co.jp, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"PT. Dowa Hanandy Utama\", handcrafted crochet bags, Yogyakarta phone number, email at dowabag.co.id; the saved block has the same website and description. It is an unrelated Indonesian company with the same short name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"DOWA Indonesia subsidiary\") is superseded. Wikidata gives the Crunchbase ID dowa (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -25610,6 +25760,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q5302643). label='Dowa Holdings'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/dowa-322c",
+          "description": "The Crunchbase block (profile dowa-322c) is not DOWA Holdings (QID Q5302643, website dowa.co.jp, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"PT. Dowa Hanandy Utama\", handcrafted crochet bags, Yogyakarta phone number, email at dowabag.co.id; the saved block has the same website and description. It is an unrelated Indonesian company with the same short name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"DOWA Indonesia subsidiary\") is superseded. Wikidata gives the Crunchbase ID dowa (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -31390,51 +31547,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/gen-digital-méxico",
-          "stage": "",
-          "description": "Gen Digital México is a digital marketing agency that offers content development, social media marketing, and graphic design services.",
-          "description_full": null,
-          "website": "http://gendigital.mx",
-          "cb_rank": 304312,
-          "headquarters": "Washington, District of Columbia, United States",
-          "headquarters_regions": "Washington DC Metro Area, Southern US",
-          "operating_status": "Active",
-          "founded_date": "2014-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Content Marketing",
-            "Digital Marketing",
-            "Marketing",
-            "Social Media Marketing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -31538,6 +31651,59 @@
           "old": null,
           "new": "sources.wikidata populated (Q677085)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q677085)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/gen-digital-méxico",
+            "stage": "",
+            "description": "Gen Digital México is a digital marketing agency that offers content development, social media marketing, and graphic design services.",
+            "description_full": null,
+            "website": "http://gendigital.mx",
+            "cb_rank": 304312,
+            "headquarters": "Washington, District of Columbia, United States",
+            "headquarters_regions": "Washington DC Metro Area, Southern US",
+            "operating_status": "Active",
+            "founded_date": "2014-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Content Marketing",
+              "Digital Marketing",
+              "Marketing",
+              "Social Media Marketing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile gen-digital-méxico) is not Gen Digital Inc. (QID Q677085, website gendigital.com, Tempe), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): name \"Gen Digital México\", email at gendigital.mx, phone number of Morelia, Mexico, 11-50 employees; the saved block has website gendigital.mx, a digital marketing agency founded in 2014, and headquarters Washington, District of Columbia. It is an unrelated company with a similar name. Wikidata gives the Crunchbase IDs symantec and gen-499c (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -31600,6 +31766,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q677085). label='Gen Digital'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/gen-digital-méxico",
+          "description": "The Crunchbase block (profile gen-digital-méxico) is not Gen Digital Inc. (QID Q677085, website gendigital.com, Tempe), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): name \"Gen Digital México\", email at gendigital.mx, phone number of Morelia, Mexico, 11-50 employees; the saved block has website gendigital.mx, a digital marketing agency founded in 2014, and headquarters Washington, District of Columbia. It is an unrelated company with a similar name. Wikidata gives the Crunchbase IDs symantec and gen-499c (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -41426,54 +41599,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/jindal-steels-2b83",
-          "stage": "",
-          "description": "Jindal Steels - India offers a variety of steel products and services in power, mining, and infrastructure sectors.",
-          "description_full": "Jindal Steels is an industrial conglomerate with a significant presence in the steel, power, mining, and infrastructure sectors. The company offers a range of products, including TMT bars, mild steel HR sheets, and narrow flange parallel beams. They also provide various grades of steel such as mild steel, low, medium, and high carbon, spring steel, high Mn and forging quality steels. Jindal Steels is known for its personalized relationship with customers, ensuring their needs are met with precision and efficiency.",
-          "website": "https://www.jindalsteelschennai.com",
-          "cb_rank": 422974,
-          "headquarters": "Chennai, Tamil Nadu, India",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "2003-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Commerce and Shopping",
-            "Manufacturing",
-            "Other",
-            "Transportation"
-          ],
-          "industries": [
-            "B2B",
-            "Industrial",
-            "Logistics",
-            "Wholesale"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -41573,6 +41699,62 @@
           "old": null,
           "new": "sources.wikidata populated (Q1509905)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1509905)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/jindal-steels-2b83",
+            "stage": "",
+            "description": "Jindal Steels - India offers a variety of steel products and services in power, mining, and infrastructure sectors.",
+            "description_full": "Jindal Steels is an industrial conglomerate with a significant presence in the steel, power, mining, and infrastructure sectors. The company offers a range of products, including TMT bars, mild steel HR sheets, and narrow flange parallel beams. They also provide various grades of steel such as mild steel, low, medium, and high carbon, spring steel, high Mn and forging quality steels. Jindal Steels is known for its personalized relationship with customers, ensuring their needs are met with precision and efficiency.",
+            "website": "https://www.jindalsteelschennai.com",
+            "cb_rank": 422974,
+            "headquarters": "Chennai, Tamil Nadu, India",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "2003-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Commerce and Shopping",
+              "Manufacturing",
+              "Other",
+              "Transportation"
+            ],
+            "industries": [
+              "B2B",
+              "Industrial",
+              "Logistics",
+              "Wholesale"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile jindal-steels-2b83) is not Jindal Steel (QID Q1509905, website jspl.com, New Delhi), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Jindal Steels\", Chennai phone number, email at jindalsteelschennai.com; the description repeats the group's activities, but the saved block has website jindalsteelschennai.com, headquarters Chennai, founding date 2003 and industries B2B, Wholesale, Logistics. Its website and trade directories describe a Chennai steel distributor founded in 2003, not the steel group or one of its subsidiaries. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -41635,6 +41817,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q1509905). label='Jindal Steel'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/jindal-steels-2b83",
+          "description": "The Crunchbase block (profile jindal-steels-2b83) is not Jindal Steel (QID Q1509905, website jspl.com, New Delhi), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Jindal Steels\", Chennai phone number, email at jindalsteelschennai.com; the description repeats the group's activities, but the saved block has website jindalsteelschennai.com, headquarters Chennai, founding date 2003 and industries B2B, Wholesale, Logistics. Its website and trade directories describe a Chennai steel distributor founded in 2003, not the steel group or one of its subsidiaries. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -57872,59 +58061,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/nmdc",
-          "stage": "",
-          "description": "NMDC is a community development financial institution that provides affordable financial products and services.",
-          "description_full": null,
-          "website": "https://nmdc.org/",
-          "cb_rank": 10018,
-          "headquarters": "Caribou, Maine, United States",
-          "headquarters_regions": "East Coast, New England, Northeastern US",
-          "operating_status": "Active",
-          "founded_date": "1975-01-01",
-          "company_type": "Non-profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Community and Lifestyle",
-            "Financial Services",
-            "Other",
-            "Social Impact"
-          ],
-          "industries": [
-            "Communities",
-            "Financial Services",
-            "Social",
-            "Social Impact"
-          ],
-          "founders": [],
-          "num_funding_rounds": 1,
-          "funding_status": null,
-          "last_funding_date": "2023-04-10",
-          "last_funding_amount_usd": 1652559,
-          "last_funding_type": "Grant",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 1652559,
-          "total_funding_native": {
-            "amount": 1652559,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "Community Development Financial Institutions Fund"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -58023,6 +58160,86 @@
           "old": null,
           "new": "sources.wikidata populated (Q952281)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q952281)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0134",
+              "target": "IN-0261",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0134. Investment relationship from IV-0134 (Community Development Financial Institutions Fund) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile nmdc (crunchbase-export-matches-csv-4-13-2026.csv), which is the Northern Maine Development Commission (Caribou, Maine, non-profit), not NMDC Limited of India. Opened live on 2026-12-04 (Claude in Chrome): one Grant round of 2023-04-10, one investor, the CDFI Fund. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/nmdc",
+            "stage": "",
+            "description": "NMDC is a community development financial institution that provides affordable financial products and services.",
+            "description_full": null,
+            "website": "https://nmdc.org/",
+            "cb_rank": 10018,
+            "headquarters": "Caribou, Maine, United States",
+            "headquarters_regions": "East Coast, New England, Northeastern US",
+            "operating_status": "Active",
+            "founded_date": "1975-01-01",
+            "company_type": "Non-profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Community and Lifestyle",
+              "Financial Services",
+              "Other",
+              "Social Impact"
+            ],
+            "industries": [
+              "Communities",
+              "Financial Services",
+              "Social",
+              "Social Impact"
+            ],
+            "founders": [],
+            "num_funding_rounds": 1,
+            "funding_status": null,
+            "last_funding_date": "2023-04-10",
+            "last_funding_amount_usd": 1652559,
+            "last_funding_type": "Grant",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 1652559,
+            "total_funding_native": {
+              "amount": 1652559,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "Community Development Financial Institutions Fund"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile nmdc) is not NMDC Limited (QID Q952281, website nmdc.co.in, Hyderabad), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): also known as \"Northern Maine Development Commission\", non-profit, Maine phone number, email at nmdc.org, one Grant round of 2023-04-10 from the CDFI Fund; the saved block has website nmdc.org and headquarters Caribou, Maine. The investment relationship created from this profile was removed first. Wikidata gives the Crunchbase ID national-mineral-development-corporation (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -58085,6 +58302,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q952281). label='National Mineral Development Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0134"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0134. Investment relationship from IV-0134 (Community Development Financial Institutions Fund) removed: it was created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile nmdc (crunchbase-export-matches-csv-4-13-2026.csv), which is the Northern Maine Development Commission (Caribou, Maine, non-profit), not NMDC Limited of India. Opened live on 2026-12-04 (Claude in Chrome): one Grant round of 2023-04-10, one investor, the CDFI Fund. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/nmdc",
+          "description": "The Crunchbase block (profile nmdc) is not NMDC Limited (QID Q952281, website nmdc.co.in, Hyderabad), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): also known as \"Northern Maine Development Commission\", non-profit, Maine phone number, email at nmdc.org, one Grant round of 2023-04-10 from the CDFI Fund; the saved block has website nmdc.org and headquarters Caribou, Maine. The investment relationship created from this profile was removed first. Wikidata gives the Crunchbase ID national-mineral-development-corporation (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -63085,54 +63319,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/paramount-93f3",
-          "stage": "",
-          "description": "Paramount offers employment services for legal, corporate, medical, and sales industries.",
-          "description_full": "Paramount offers staffing and recruiting services. Their customers contact them through email, phone, and online applications.",
-          "website": "https://www.hireparamount.com",
-          "cb_rank": 8422,
-          "headquarters": "Atlanta, Georgia, United States",
-          "headquarters_regions": "Greater Atlanta Area, East Coast, Southern US",
-          "operating_status": "Active",
-          "founded_date": "1998-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Administrative Services",
-            "Professional Services"
-          ],
-          "industries": [
-            "Employment",
-            "Human Resources",
-            "Recruiting",
-            "Staffing Agency"
-          ],
-          "founders": [
-            "Kimberly Lusink"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -63234,6 +63421,62 @@
           "old": null,
           "new": "sources.wikidata populated (Q135485147)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q135485147)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/paramount-93f3",
+            "stage": "",
+            "description": "Paramount offers employment services for legal, corporate, medical, and sales industries.",
+            "description_full": "Paramount offers staffing and recruiting services. Their customers contact them through email, phone, and online applications.",
+            "website": "https://www.hireparamount.com",
+            "cb_rank": 8422,
+            "headquarters": "Atlanta, Georgia, United States",
+            "headquarters_regions": "Greater Atlanta Area, East Coast, Southern US",
+            "operating_status": "Active",
+            "founded_date": "1998-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Administrative Services",
+              "Professional Services"
+            ],
+            "industries": [
+              "Employment",
+              "Human Resources",
+              "Recruiting",
+              "Staffing Agency"
+            ],
+            "founders": [
+              "Kimberly Lusink"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile paramount-93f3) is not Paramount Skydance (QID Q135485147, Los Angeles), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Paramount ATL.\", staffing and recruiting services, Atlanta phone number, email at hireparamount.com; the saved block has the same website, headquarters Atlanta and founding date 1998. It is an unrelated company with the same name. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -63296,6 +63539,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q135485147). label='Paramount Skydance'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/paramount-93f3",
+          "description": "The Crunchbase block (profile paramount-93f3) is not Paramount Skydance (QID Q135485147, Los Angeles), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Paramount ATL.\", staffing and recruiting services, Atlanta phone number, email at hireparamount.com; the saved block has the same website, headquarters Atlanta and founding date 1998. It is an unrelated company with the same name. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -66612,53 +66862,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/rea-4148",
-          "stage": "",
-          "description": "REA designs clothing and protective tools to expand human potential and mobility in space.",
-          "description_full": "REA designs clothing and protective tools to expand human potential and mobility in space.",
-          "website": "https://reaspazio.com/",
-          "cb_rank": 601956,
-          "headquarters": "Acquaviva Delle Fonti, Puglia, Italy",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2022-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Electronics",
-            "Space Travel"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -66760,6 +66964,61 @@
           "old": null,
           "new": "sources.wikidata populated (Q7276284)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q7276284)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/rea-4148",
+            "stage": "",
+            "description": "REA designs clothing and protective tools to expand human potential and mobility in space.",
+            "description_full": "REA designs clothing and protective tools to expand human potential and mobility in space.",
+            "website": "https://reaspazio.com/",
+            "cb_rank": 601956,
+            "headquarters": "Acquaviva Delle Fonti, Puglia, Italy",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2022-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Electronics",
+              "Space Travel"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile rea-4148) is not REA Group (QID Q7276284, website rea-group.com, Melbourne), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): \"REA designs clothing and protective tools to expand human potential and mobility in space\", Italian mobile phone number, 1-10 employees; the saved block has website reaspazio.com, headquarters Acquaviva delle Fonti, Italy, and founding date 2022. The news items on the page are matched by name and are about REA Group. Wikidata gives the Crunchbase ID rea-group (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -66822,6 +67081,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q7276284). label='REA Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/rea-4148",
+          "description": "The Crunchbase block (profile rea-4148) is not REA Group (QID Q7276284, website rea-group.com, Melbourne), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): \"REA designs clothing and protective tools to expand human potential and mobility in space\", Italian mobile phone number, 1-10 employees; the saved block has website reaspazio.com, headquarters Acquaviva delle Fonti, Italy, and founding date 2022. The news items on the page are matched by name and are about REA Group. Wikidata gives the Crunchbase ID rea-group (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -80405,57 +80671,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/tdk",
-          "stage": "",
-          "description": "TDK is a development and construction company.",
-          "description_full": "TDK is a construction company. They build and develop projects from pre-development planning to the final certificate of occupancy. They deliver properties that are setting a standard in the industry.",
-          "website": "https://www.tdkconstruction.com",
-          "cb_rank": 20499,
-          "headquarters": "Murfreesboro, Tennessee, United States",
-          "headquarters_regions": "Southern US",
-          "operating_status": "Active",
-          "founded_date": "1959-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Financial Services",
-            "Real Estate"
-          ],
-          "industries": [
-            "Commercial Real Estate",
-            "Construction",
-            "Real Estate",
-            "Real Estate Investment"
-          ],
-          "founders": [
-            "Timothy Keach"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": null,
-          "last_funding_date": "2020-05-14",
-          "last_funding_amount_usd": 1600000,
-          "last_funding_type": "Venture - Series Unknown",
-          "total_equity_funding_usd": 1600000,
-          "total_funding_usd": 1600000,
-          "total_funding_native": {
-            "amount": 1600000,
-            "currency": "USD"
-          },
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -80564,6 +80780,65 @@
           "old": null,
           "new": "sources.wikidata populated (Q855479)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q855479)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/tdk",
+            "stage": "",
+            "description": "TDK is a development and construction company.",
+            "description_full": "TDK is a construction company. They build and develop projects from pre-development planning to the final certificate of occupancy. They deliver properties that are setting a standard in the industry.",
+            "website": "https://www.tdkconstruction.com",
+            "cb_rank": 20499,
+            "headquarters": "Murfreesboro, Tennessee, United States",
+            "headquarters_regions": "Southern US",
+            "operating_status": "Active",
+            "founded_date": "1959-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Financial Services",
+              "Real Estate"
+            ],
+            "industries": [
+              "Commercial Real Estate",
+              "Construction",
+              "Real Estate",
+              "Real Estate Investment"
+            ],
+            "founders": [
+              "Timothy Keach"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": null,
+            "last_funding_date": "2020-05-14",
+            "last_funding_amount_usd": 1600000,
+            "last_funding_type": "Venture - Series Unknown",
+            "total_equity_funding_usd": 1600000,
+            "total_funding_usd": 1600000,
+            "total_funding_native": {
+              "amount": 1600000,
+              "currency": "USD"
+            },
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile tdk) is not TDK Corporation (QID Q855479, website tdk.com, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"TDK Companies\", also known as \"TDK Construction\", a construction company, Murfreesboro, Tennessee phone number, email at tdkconstruction.com; the saved block has the same website and founding date 1959. It is an unrelated company with the same initials. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"TDK US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -80632,6 +80907,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q855479). label='TDK'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/tdk",
+          "description": "The Crunchbase block (profile tdk) is not TDK Corporation (QID Q855479, website tdk.com, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"TDK Companies\", also known as \"TDK Construction\", a construction company, Murfreesboro, Tennessee phone number, email at tdkconstruction.com; the saved block has the same website and founding date 1959. It is an unrelated company with the same initials. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"TDK US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -86346,52 +86628,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/trade-desk",
-          "stage": "",
-          "description": "Trade Desk provides funding advisory, financial research and outsourcing services.",
-          "description_full": null,
-          "website": "http://tradedesk24.com",
-          "cb_rank": 36619,
-          "headquarters": "Pune, Maharashtra, India",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "2009-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Financial Services",
-            "Lending and Investments"
-          ],
-          "industries": [
-            "Financial Services",
-            "Trading Platform"
-          ],
-          "founders": [
-            "Santanu Nag"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -86494,6 +86731,60 @@
           "old": null,
           "new": "sources.wikidata populated (Q60744565)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q60744565)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/trade-desk",
+            "stage": "",
+            "description": "Trade Desk provides funding advisory, financial research and outsourcing services.",
+            "description_full": null,
+            "website": "http://tradedesk24.com",
+            "cb_rank": 36619,
+            "headquarters": "Pune, Maharashtra, India",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "2009-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Financial Services",
+              "Lending and Investments"
+            ],
+            "industries": [
+              "Financial Services",
+              "Trading Platform"
+            ],
+            "founders": [
+              "Santanu Nag"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile trade-desk) is not The Trade Desk, Inc. (QID Q60744565, website thetradedesk.com, Ventura), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): Indian mobile phone number, founder and location of an Indian business; one of the key people listed belongs to The Trade Desk's venture arm TD7, the rest of the profile does not. The saved block has website tradedesk24.com (Tradedesk, a financial research and training institute in Pune), headquarters Pune and founding date 2009. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Trade Desk India office\") is superseded. Wikidata gives the Crunchbase ID the-trade-desk (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -86562,6 +86853,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q60744565). label='Trade Desk'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/trade-desk",
+          "description": "The Crunchbase block (profile trade-desk) is not The Trade Desk, Inc. (QID Q60744565, website thetradedesk.com, Ventura), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): Indian mobile phone number, founder and location of an Indian business; one of the key people listed belongs to The Trade Desk's venture arm TD7, the rest of the profile does not. The saved block has website tradedesk24.com (Tradedesk, a financial research and training institute in Pune), headquarters Pune and founding date 2009. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Trade Desk India office\") is superseded. Wikidata gives the Crunchbase ID the-trade-desk (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -191274,56 +191572,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/rosenbauer",
-          "stage": "",
-          "description": "Rosenbauer an IT service provider and security consultant.",
-          "description_full": "Rosenbauer is a security consultant and a provider of IT services. They maintain reliable support systems. They offer digital transformation, IT infrastructure, IT security, burglary protection, intrusion detection technology, physical security technology, and training.",
-          "website": "https://www.it-rosenbauer.de",
-          "cb_rank": 3482053,
-          "headquarters": "Anhausen, Rheinland-Pfalz, Germany",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": null,
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Information Technology",
-            "Media and Entertainment",
-            "Professional Services"
-          ],
-          "industries": [
-            "Advice",
-            "Computer",
-            "Consulting",
-            "Hardware",
-            "Information Technology"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -191449,6 +191698,64 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 972434992, 1 projects, €500,200 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/rosenbauer",
+            "stage": "",
+            "description": "Rosenbauer an IT service provider and security consultant.",
+            "description_full": "Rosenbauer is a security consultant and a provider of IT services. They maintain reliable support systems. They offer digital transformation, IT infrastructure, IT security, burglary protection, intrusion detection technology, physical security technology, and training.",
+            "website": "https://www.it-rosenbauer.de",
+            "cb_rank": 3482053,
+            "headquarters": "Anhausen, Rheinland-Pfalz, Germany",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": null,
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Information Technology",
+              "Media and Entertainment",
+              "Professional Services"
+            ],
+            "industries": [
+              "Advice",
+              "Computer",
+              "Consulting",
+              "Hardware",
+              "Information Technology"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile rosenbauer) is not Rosenbauer International AG (QID Q459825, EDF PIC 972434992, website rosenbauer.com, Leonding), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Rosenbauer GmbH\", IT services and security consultant, phone number of Anhausen, Germany, email at it-rosenbauer.de, 1-10 employees; the saved block has the same website and headquarters Anhausen. It is an unrelated German company with the same name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Rosenbauer Germany entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -191517,6 +191824,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q459825). label='Rosenbauer'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/rosenbauer",
+          "description": "The Crunchbase block (profile rosenbauer) is not Rosenbauer International AG (QID Q459825, EDF PIC 972434992, website rosenbauer.com, Leonding), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Rosenbauer GmbH\", IT services and security consultant, phone number of Anhausen, Germany, email at it-rosenbauer.de, 1-10 employees; the saved block has the same website and headquarters Anhausen. It is an unrelated German company with the same name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Rosenbauer Germany entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -354609,41 +354923,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0130",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0019",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0222",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0114",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0335",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IN-1245",
       "target": "IN-0094",
       "type": "investment",
@@ -355950,13 +356229,6 @@
     {
       "source": "IV-0534",
       "target": "IN-0259",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0134",
-      "target": "IN-0261",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
