@@ -20396,58 +20396,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/coherent-1ba6",
-          "stage": "",
-          "description": "Coherent operates as a blockchain data startup.",
-          "description_full": "Coherent operates as a blockchain data startup.",
-          "website": "https://coherent.sh/",
-          "cb_rank": 18720,
-          "headquarters": "New York, New York, United States",
-          "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
-          "operating_status": "Active",
-          "founded_date": "2022-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Blockchain and Cryptocurrency",
-            "Other"
-          ],
-          "industries": [
-            "Blockchain"
-          ],
-          "founders": [],
-          "num_funding_rounds": 1,
-          "funding_status": "Seed",
-          "last_funding_date": "2022-08-04",
-          "last_funding_amount_usd": 4500000,
-          "last_funding_type": "Seed",
-          "total_equity_funding_usd": 4500000,
-          "total_funding_usd": 4500000,
-          "total_funding_native": {
-            "amount": 4500000,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "Coinbase Ventures",
-            "Alchemy",
-            "Foundry Group",
-            "Chapter One",
-            "Kindred Ventures"
-          ],
-          "num_investors": 7,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -20547,6 +20496,113 @@
           "old": null,
           "new": "sources.wikidata populated (Q1107088)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1107088)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0130",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0019",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0222",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0114",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0335",
+              "target": "IN-0093",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "5 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0130, IV-0019, IV-0222, IV-0114, IV-0335. Investment relationships from Coinbase Ventures, Alchemy, Foundry Group, Chapter One and Kindred Ventures removed: they were created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile coherent-1ba6 (crunchbase-export-matches-csv-4-13-2026.csv), a New York blockchain data startup founded in 2022 (website coherent.sh), not Coherent. Opened live on 2026-12-04 (Claude in Chrome): Seed Round of 2022-08-04, USD 4.5M, 7 investors, led by Foundry Group and Kindred Ventures. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/coherent-1ba6",
+            "stage": "",
+            "description": "Coherent operates as a blockchain data startup.",
+            "description_full": "Coherent operates as a blockchain data startup.",
+            "website": "https://coherent.sh/",
+            "cb_rank": 18720,
+            "headquarters": "New York, New York, United States",
+            "headquarters_regions": "Greater New York Area, East Coast, Northeastern US",
+            "operating_status": "Active",
+            "founded_date": "2022-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Blockchain and Cryptocurrency",
+              "Other"
+            ],
+            "industries": [
+              "Blockchain"
+            ],
+            "founders": [],
+            "num_funding_rounds": 1,
+            "funding_status": "Seed",
+            "last_funding_date": "2022-08-04",
+            "last_funding_amount_usd": 4500000,
+            "last_funding_type": "Seed",
+            "total_equity_funding_usd": 4500000,
+            "total_funding_usd": 4500000,
+            "total_funding_native": {
+              "amount": 4500000,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "Coinbase Ventures",
+              "Alchemy",
+              "Foundry Group",
+              "Chapter One",
+              "Kindred Ventures"
+            ],
+            "num_investors": 7,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile coherent-1ba6) is not Coherent, the photonics company of this card (QID Q1107088, website coherent.com). Opened live on 2026-12-04 (Claude in Chrome): \"Coherent operates as a blockchain data startup\", 1-10 employees, Seed Round of 2022-08-04 (USD 4.5M, 7 investors); the saved block has website coherent.sh, headquarters New York and founding date 2022. The news items on the page are matched by name and are about Coherent Corp. The investment relationships created from this profile were removed first. Wikidata gives the Crunchbase IDs coherent (Q1107088) and ii-vi (Q15109887), not opened. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -20609,6 +20665,27 @@
           "description": "sources.wikidata populated from Wikidata API (Q1107088). label='Coherent, Inc.'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0130",
+            "IV-0019",
+            "IV-0222",
+            "IV-0114",
+            "IV-0335"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0130, IV-0019, IV-0222, IV-0114, IV-0335. Investment relationships from Coinbase Ventures, Alchemy, Foundry Group, Chapter One and Kindred Ventures removed: they were created on 2026-04-22 (commit 0049df3) from the Top 5 Investors of the profile coherent-1ba6 (crunchbase-export-matches-csv-4-13-2026.csv), a New York blockchain data startup founded in 2022 (website coherent.sh), not Coherent. Opened live on 2026-12-04 (Claude in Chrome): Seed Round of 2022-08-04, USD 4.5M, 7 investors, led by Foundry Group and Kindred Ventures. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/coherent-1ba6",
+          "description": "The Crunchbase block (profile coherent-1ba6) is not Coherent, the photonics company of this card (QID Q1107088, website coherent.com). Opened live on 2026-12-04 (Claude in Chrome): \"Coherent operates as a blockchain data startup\", 1-10 employees, Seed Round of 2022-08-04 (USD 4.5M, 7 investors); the saved block has website coherent.sh, headquarters New York and founding date 2022. The news items on the page are matched by name and are about Coherent Corp. The investment relationships created from this profile were removed first. Wikidata gives the Crunchbase IDs coherent (Q1107088) and ii-vi (Q15109887), not opened. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -354649,41 +354726,6 @@
     {
       "source": "IV-0535",
       "target": "IN-0092",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0130",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0019",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0222",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0114",
-      "target": "IN-0093",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0335",
-      "target": "IN-0093",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
