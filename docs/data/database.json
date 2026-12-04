@@ -92887,7 +92887,7 @@
       ],
       "name": "Welspun",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q7982074",
       "sources": {
         "ishares": [
           {
@@ -92960,7 +92960,22 @@
           "wikipedia_url": null,
           "website": "https://www.welspuncorp.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "Welspun Corp Ltd",
+          "description": "Indian company",
+          "aliases": [],
+          "instance_of": [
+            "business"
+          ],
+          "country": null,
+          "inception": "1995",
+          "headquarters": null,
+          "official_website": "http://www.welspuncorp.com",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20Corp"
+        }
       },
       "history": [
         {
@@ -93061,6 +93076,24 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20World"
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q7982074",
+          "description": "wikidata_id set via search: label='Welspun Corp Ltd', description='Indian company'. Search name used: 'Welspun'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q7982074)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q7982074)"
         }
       ],
       "validation": [
@@ -93130,6 +93163,24 @@
           "wikidata_label": "Welspun Group",
           "description": "QID Q7982075 removed: on Wikidata it is 'Welspun Group'. Why the entity had it: QID pipeline match on the name 'Welspun' (search_missing_qids.py, 2026-04-13) to the item of the Welspun Group conglomerate. The entity is: Welspun Corp Limited, the listed company of this card's iShares row (ticker WELCORP, National Stock Exchange of India), CIN L27100GJ1995PLC025609, ISIN INE191B01025, LEI 335800XKRIPYYRZNRQ31, website welspuncorp.com; a company of the Welspun group, not the group itself. A correct QID exists: Q7982074 (Welspun Corp Ltd), which carries the Crunchbase ID welspun-corp (P2088) and the website welspuncorp.com (P856); to be applied in a separate step. Decisive evidence: Wikidata Q7982075 (wbgetentities, read 2026-12-04): 'Welspun Group', 'multinational company whose core industries are steel, energy, and textiles', industry conglomerate (P452), inception 1985, website welspun.com, Crunchbase ID welspun-group, English Wikipedia article 'Welspun World', no LEI, ISIN or registry number. GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, legal address Anjar, created 1995-04-25. Letter of Welspun Corp Limited to the stock exchanges of 2026-10-29 (nsearchives.nseindia.com, read through a search engine copy on 2026-12-04): 'National Stock Exchange of India Limited ... (Symbol: WELCORP, Series EQ)', 'ISIN: INE191B01025', 'For Welspun Corp Limited'. Weak point: The exchange letter was read through the Exa copy, not reopened. The iShares row has no ISIN: the link between the card and Welspun Corp Limited rests on the ticker WELCORP on the National Stock Exchange of India and on the card's website welspuncorp.com.",
           "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q7982074 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q7982074). label='Welspun Corp Ltd'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q7982074 (Wikidata label 'Welspun Corp Ltd') checked: it is the company of this card. Decisive evidence: Wikidata Q7982074 (wbgetentities, read 2026-12-04): 'Welspun Corp Ltd', 'Indian company', inception 1995, website welspuncorp.com (P856), the website of this card, Crunchbase ID 'welspun-corp' (P2088), the profile in sources.crunchbase, English Wikipedia article 'Welspun Corp'; no other Wikidata item carries this Crunchbase ID (query.wikidata.org, read 2026-12-04). GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, created 1995-04-25, legal address Anjar. Welspun Corp Limited is listed on the National Stock Exchange of India with the symbol WELCORP (letter to the exchanges of 2026-10-29), the ticker of this card's iShares row. Weak point: the Wikidata item has no LEI, ISIN or registry number: the link rests on the name, the website, the Crunchbase ID and the year 1995; the exchange letter was read through the Exa copy. The history entry written by search_missing_qids.py says 'set via search': the QID was found by the Crunchbase ID and website match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
           "datestamp": "2026-12-04"
         }
       ],
