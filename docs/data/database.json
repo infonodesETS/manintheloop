@@ -215116,7 +215116,7 @@
       ],
       "name": "Thales Alenia Space France",
       "sector": null,
-      "wikidata_id": "Q128356",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -215191,24 +215191,7 @@
           "wikipedia_url": null,
           "website": "https://www.thalesaleniaspace.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Thales Alenia Space",
-          "description": "European aerospace manufacturer",
-          "aliases": [
-            "Thales Alenia"
-          ],
-          "instance_of": [
-            "joint venture"
-          ],
-          "country": "France",
-          "inception": "2007-04-10",
-          "headquarters": "Cannes",
-          "official_website": "https://www.thalesaleniaspace.com",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Thales%20Alenia%20Space"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -215309,6 +215292,33 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999908205, 5 projects, €10,252,502 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q128356",
+          "new": null,
+          "description": "QID Q128356 removed: on Wikidata it is 'Thales Alenia Space'. Why the entity had it: set on 2026-04-13 from the name search 'Thales Alenia Space France', which returned the item of the Thales Alenia Space group. The entity is: the French company THALES ALENIA SPACE FRANCE, SIREN 414725101, head office in Toulouse, EDF participant with PIC 999908205. A QID for THALES ALENIA SPACE FRANCE was not searched. The lapsed GLEIF record 529900L92NIQGDTN6067 gives THALES (card IN-1132) as direct and ultimate parent. Decisive evidence: Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04): SIREN 414725101 THALES ALENIA SPACE FRANCE, activity 30.30Z, head office 26 AVENUE JEAN-FRANCOIS CHAMPOLLION 31100 TOULOUSE; SIREN 439990748 THALES ALENIA SPACE (activity 70.10Z) has its head office in Cannes. Wikidata Q128356 (read 2026-12-04): 'European aerospace manufacturer', countries France and Italy, owned by Thales and Leonardo, inception 2007-04-10, headquarters Cannes. Weak point: Q128356 carries SIREN 782511455, which Sirene gives to a body named THALES ALENIA SPACE in Cannes with legal form 8310 and activity 94.20Z, not to the company 439990748; the item describes the group. The GLEIF record of 414725101 is LAPSED (renewal due 2020-04-18), so its parent data may be out of date. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Thales Alenia Space",
+            "description": "European aerospace manufacturer",
+            "aliases": [
+              "Thales Alenia"
+            ],
+            "instance_of": [
+              "joint venture"
+            ],
+            "country": "France",
+            "inception": "2007-04-10",
+            "headquarters": "Cannes",
+            "official_website": "https://www.thalesaleniaspace.com",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Thales%20Alenia%20Space"
+          }
         }
       ],
       "validation": [
@@ -215371,6 +215381,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q128356). label='Thales Alenia Space'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q128356",
+          "wikidata_label": "Thales Alenia Space",
+          "description": "QID Q128356 removed: on Wikidata it is 'Thales Alenia Space'. Why the entity had it: set on 2026-04-13 from the name search 'Thales Alenia Space France', which returned the item of the Thales Alenia Space group. The entity is: the French company THALES ALENIA SPACE FRANCE, SIREN 414725101, head office in Toulouse, EDF participant with PIC 999908205. A QID for THALES ALENIA SPACE FRANCE was not searched. The lapsed GLEIF record 529900L92NIQGDTN6067 gives THALES (card IN-1132) as direct and ultimate parent. Decisive evidence: Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04): SIREN 414725101 THALES ALENIA SPACE FRANCE, activity 30.30Z, head office 26 AVENUE JEAN-FRANCOIS CHAMPOLLION 31100 TOULOUSE; SIREN 439990748 THALES ALENIA SPACE (activity 70.10Z) has its head office in Cannes. Wikidata Q128356 (read 2026-12-04): 'European aerospace manufacturer', countries France and Italy, owned by Thales and Leonardo, inception 2007-04-10, headquarters Cannes. Weak point: Q128356 carries SIREN 782511455, which Sirene gives to a body named THALES ALENIA SPACE in Cannes with legal form 8310 and activity 94.20Z, not to the company 439990748; the item describes the group. The GLEIF record of 414725101 is LAPSED (renewal due 2020-04-18), so its parent data may be out of date. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
