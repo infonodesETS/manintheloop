@@ -20411,7 +20411,7 @@
       ],
       "name": "Coherent",
       "sector": null,
-      "wikidata_id": "Q1107088",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -20438,23 +20438,7 @@
           "wikipedia_url": null,
           "website": "https://www.coherent.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Coherent, Inc.",
-          "description": "company",
-          "aliases": [],
-          "instance_of": [
-            "business",
-            "public company"
-          ],
-          "country": "United States",
-          "inception": "1966",
-          "headquarters": "Santa Clara",
-          "official_website": "http://www.coherent.com/",
-          "isin": "US1924791031",
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Coherent%2C%20Inc."
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -20635,6 +20619,32 @@
           },
           "new": null,
           "description": "The Crunchbase block (profile coherent-1ba6) is not Coherent, the photonics company of this card (QID Q1107088, website coherent.com). Opened live on 2026-12-04 (Claude in Chrome): \"Coherent operates as a blockchain data startup\", 1-10 employees, Seed Round of 2022-08-04 (USD 4.5M, 7 investors); the saved block has website coherent.sh, headquarters New York and founding date 2022. The news items on the page are matched by name and are about Coherent Corp. The investment relationships created from this profile were removed first. Wikidata gives the Crunchbase IDs coherent (Q1107088) and ii-vi (Q15109887), not opened. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q1107088",
+          "new": null,
+          "description": "QID Q1107088 removed: on Wikidata it is 'Coherent, Inc.'. Why the entity had it: QID pipeline match on the name 'Coherent' (search_missing_qids.py, 2026-04-13) to the item of Coherent, Inc., the laser company that traded as COHR on Nasdaq until its acquisition in 2022; the ticker COHR then passed to the acquirer, Coherent Corp. (formerly II-VI Incorporated). The entity is: Coherent Corp. (Pennsylvania, formerly II-VI Incorporated, SEC CIK 0000820318, LEI 549300O5C25A0MMHHU33), the company whose common stock trades as COHR on the New York Stock Exchange, the ticker and exchange of this card's iShares row (ishares_tech_gics45.csv); Coherent, Inc. (Delaware) was acquired by II-VI Incorporated on 2022-07-01. A correct QID exists: Q15109887 (Coherent Corp.), which carries LEI 549300O5C25A0MMHHU33 (P1278) and SEC CIK 0000820318 (P5531); to be applied in a separate step. Decisive evidence: Coherent Corp. Form 10-K for the fiscal year ended 2026-06-30 (SEC EDGAR, CIK 0000820318, read through a search engine copy on 2026-12-04): 'COHERENT CORP. (Exact name of registrant as specified in its charter)', Pennsylvania, 'Common Stock, no par value COHR New York Stock Exchange', former conformed name II-VI INC; press release of 2022-07-01 (ir.coherent.com): 'II-VI Incorporated (Nasdaq: IIVI) today successfully completed the acquisition of Coherent, Inc. (Nasdaq: COHR)'. Wikidata Q1107088 (wbgetentities, read 2026-12-04): 'Coherent, Inc.', Delaware corporation, inception 1966, LEI 549300RYOCKUMWACR010, CIK 0000021510; GLEIF 549300RYOCKUMWACR010 (api.gleif.org, read 2026-12-04): COHERENT, INC., jurisdiction US-DE, registration LAPSED. Weak point: The SEC documents were read through the Exa copy (sec.gov refuses requests without a contact email), not reopened on sec.gov. The iShares row has no ISIN or CUSIP: the link between the card and Coherent Corp. rests on the ticker COHR on NYSE and on the issuer name 'COHERENT CORP' in the iShares file. The field_conflict entry of 2026-04-24 compares the Santa Clara headquarters of Coherent, Inc. with a Crunchbase block of another company (removed on 2026-12-04).",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Coherent, Inc.",
+            "description": "company",
+            "aliases": [],
+            "instance_of": [
+              "business",
+              "public company"
+            ],
+            "country": "United States",
+            "inception": "1966",
+            "headquarters": "Santa Clara",
+            "official_website": "http://www.coherent.com/",
+            "isin": "US1924791031",
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Coherent%2C%20Inc."
+          }
         }
       ],
       "validation": [
@@ -20717,6 +20727,14 @@
           "cb_url_removed": "https://www.crunchbase.com/organization/coherent-1ba6",
           "description": "The Crunchbase block (profile coherent-1ba6) is not Coherent, the photonics company of this card (QID Q1107088, website coherent.com). Opened live on 2026-12-04 (Claude in Chrome): \"Coherent operates as a blockchain data startup\", 1-10 employees, Seed Round of 2022-08-04 (USD 4.5M, 7 investors); the saved block has website coherent.sh, headquarters New York and founding date 2022. The news items on the page are matched by name and are about Coherent Corp. The investment relationships created from this profile were removed first. Wikidata gives the Crunchbase IDs coherent (Q1107088) and ii-vi (Q15109887), not opened. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q1107088",
+          "wikidata_label": "Coherent, Inc.",
+          "description": "QID Q1107088 removed: on Wikidata it is 'Coherent, Inc.'. Why the entity had it: QID pipeline match on the name 'Coherent' (search_missing_qids.py, 2026-04-13) to the item of Coherent, Inc., the laser company that traded as COHR on Nasdaq until its acquisition in 2022; the ticker COHR then passed to the acquirer, Coherent Corp. (formerly II-VI Incorporated). The entity is: Coherent Corp. (Pennsylvania, formerly II-VI Incorporated, SEC CIK 0000820318, LEI 549300O5C25A0MMHHU33), the company whose common stock trades as COHR on the New York Stock Exchange, the ticker and exchange of this card's iShares row (ishares_tech_gics45.csv); Coherent, Inc. (Delaware) was acquired by II-VI Incorporated on 2022-07-01. A correct QID exists: Q15109887 (Coherent Corp.), which carries LEI 549300O5C25A0MMHHU33 (P1278) and SEC CIK 0000820318 (P5531); to be applied in a separate step. Decisive evidence: Coherent Corp. Form 10-K for the fiscal year ended 2026-06-30 (SEC EDGAR, CIK 0000820318, read through a search engine copy on 2026-12-04): 'COHERENT CORP. (Exact name of registrant as specified in its charter)', Pennsylvania, 'Common Stock, no par value COHR New York Stock Exchange', former conformed name II-VI INC; press release of 2022-07-01 (ir.coherent.com): 'II-VI Incorporated (Nasdaq: IIVI) today successfully completed the acquisition of Coherent, Inc. (Nasdaq: COHR)'. Wikidata Q1107088 (wbgetentities, read 2026-12-04): 'Coherent, Inc.', Delaware corporation, inception 1966, LEI 549300RYOCKUMWACR010, CIK 0000021510; GLEIF 549300RYOCKUMWACR010 (api.gleif.org, read 2026-12-04): COHERENT, INC., jurisdiction US-DE, registration LAPSED. Weak point: The SEC documents were read through the Exa copy (sec.gov refuses requests without a contact email), not reopened on sec.gov. The iShares row has no ISIN or CUSIP: the link between the card and Coherent Corp. rests on the ticker COHR on NYSE and on the issuer name 'COHERENT CORP' in the iShares file. The field_conflict entry of 2026-04-24 compares the Santa Clara headquarters of Coherent, Inc. with a Crunchbase block of another company (removed on 2026-12-04).",
+          "author": "patch_qid_removed.py",
           "datestamp": "2026-12-04"
         }
       ],
