@@ -64521,6 +64521,32 @@
           "old": null,
           "new": "sources.wikidata populated (Q483946)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q483946)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0387",
+              "target": "IN-0289",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0277",
+              "target": "IN-0289",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0387, IV-0277. The two investment relationships come from the top_investors of the Crunchbase profile posco-2 (the right profile for this card), but the only round with investors on that profile, a KRW 250 billion private equity round of August 2013 by Mirae Asset and IMM Private Equity, was an investment in POSCO Specialty Steel, then an affiliate of POSCO, not in POSCO. The case note of Shin & Kim, counsel to the two investors (https://www.shinkim.com/kor/media/case/2082, 2013-09-03, Korean, reopened 2026-12-04), says they acquired about KRW 250 billion of convertible preferred shares issued by POSCO Specialty Steel and negotiated a shareholders' agreement with POSCO; AVCJ (2013-08-15, reproduced by GPCA at https://www.globalprivatecapital.org/newsroom/koreas-imm-mirae-invest-krw250-billion-in-posco-specialty-steel-asia/, reopened 2026-12-04) reports a 24 percent stake in POSCO Specialty Steel. No card in the database is POSCO Specialty Steel. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -64583,6 +64609,17 @@
           "description": "sources.wikidata populated from Wikidata API (Q483946). label='POSCO'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0387",
+            "IV-0277"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0387, IV-0277. The two investment relationships come from the top_investors of the Crunchbase profile posco-2 (the right profile for this card), but the only round with investors on that profile, a KRW 250 billion private equity round of August 2013 by Mirae Asset and IMM Private Equity, was an investment in POSCO Specialty Steel, then an affiliate of POSCO, not in POSCO. The case note of Shin & Kim, counsel to the two investors (https://www.shinkim.com/kor/media/case/2082, 2013-09-03, Korean, reopened 2026-12-04), says they acquired about KRW 250 billion of convertible preferred shares issued by POSCO Specialty Steel and negotiated a shareholders' agreement with POSCO; AVCJ (2013-08-15, reproduced by GPCA at https://www.globalprivatecapital.org/newsroom/koreas-imm-mirae-invest-krw250-billion-in-posco-specialty-steel-asia/, reopened 2026-12-04) reports a 24 percent stake in POSCO Specialty Steel. No card in the database is POSCO Specialty Steel. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -247629,7 +247666,7 @@
       ],
       "name": "IMI Systems",
       "sector": "Defence",
-      "wikidata_id": "Q2660084",
+      "wikidata_id": null,
       "sources": {
         "ishares": null,
         "edf": null,
@@ -247688,28 +247725,11 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Israel",
-          "tax_id": "520021672",
+          "tax_id": "515218436",
           "main_focus": "Munitions, Tank Armament, Small Arms.",
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries"
+          "wikipedia_url": null
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Israel Weapon Industries",
-          "description": "Israelian company of defense",
-          "aliases": [
-            "IWI"
-          ],
-          "instance_of": [
-            "business"
-          ],
-          "country": "Israel",
-          "inception": "2005",
-          "headquarters": "Ramat HaSharon",
-          "official_website": "http://iwi.net",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Israel%20Weapon%20Industries"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -247810,6 +247830,60 @@
           "old": null,
           "new": "sources.wikidata populated (Q2660084)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2660084)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "520021672",
+          "new": null,
+          "description": "520021672 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); IMI Systems Ltd is company number 515218436. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "515218436",
+          "description": "Company number of IMI Systems Ltd (acquired by Elbit Systems in 2018) in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 515218436 'IMI SYSTEMS LTD' (Hebrew name 'TAAS MAARAHOT'), active, private company, incorporated 2015-03-04, 64 Bialik Blvd, Ramat HaSharon (2026-12-04); Israel Innovation Authority grant page https://innovationisrael.org.il/winner/%D7%AA%D7%A2%D7%A9-%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA-%D7%91%D7%A2%D7%9E/ (Hebrew): 'IMI SYSTEMS LTD | [64 Bialik Blvd, Ramat HaSharon] | [company no.] 515218436'"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q2660084",
+          "new": null,
+          "description": "QID Q2660084 removed: on Wikidata it is 'Israel Weapon Industries'. Why the entity had it: the first QID found by name search on 2026-03-14 (Q3151155) was wrong and was replaced on 2026-03-17 during a browser check with the item of Israel Weapon Industries, a different company (inception 2005 on Wikidata; incorporated 2004-08-24 in the Israeli register, number 513582585). The entity is: IMI Systems Ltd (Israeli company number 515218436, Ramat HaSharon), the former Israel Military Industries, acquired by Elbit Systems in 2018; the card name, the founding year 1933, the main focus (munitions, tank armament) and the Crunchbase profile imi-systems are of this company. Wikidata Q1148423 'IMI Systems' (inception 1933, website imisystems.com, Crunchbase ID imi-systems, owned by Elbit Systems Q1325369, read 2026-12-04) is the likely QID of this card; to be set in a separate step. Decisive evidence: Wikidata Q2660084 (read 2026-12-04): 'Israel Weapon Industries', inception 2005, website iwi.net, Crunchbase IDs iwi-llc and israel-weapon-industries; Israeli Registrar of Companies (data.gov.il, 2026-12-04): 513582585 'ISRAEL WEAPON INDUSTRIES (I.W.I) LTD', Kiryat Gat, is a different company from 515218436 'IMI SYSTEMS LTD', 64 Bialik Blvd, Ramat HaSharon, the address of the card's Crunchbase profile. Weak point: The 1933 founding year belongs to the state company Israel Military Industries, which is not in the open register; IMI Systems Ltd was incorporated on 2015-03-04 as its successor. Wikipedia calls IMI Systems defunct since its 2018 renaming to Elbit Systems Land, but the register still lists 515218436 as active under the name IMI SYSTEMS LTD. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Israel Weapon Industries",
+            "description": "Israelian company of defense",
+            "aliases": [
+              "IWI"
+            ],
+            "instance_of": [
+              "business"
+            ],
+            "country": "Israel",
+            "inception": "2005",
+            "headquarters": "Ramat HaSharon",
+            "official_website": "http://iwi.net",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Israel%20Weapon%20Industries"
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries",
+          "new": null,
+          "description": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries is the article of Israel Weapon Industries (Wikidata Q2660084, register number 513582585), not of IMI Systems Ltd (515218436), the company of this card; the article of IMI Systems is https://en.wikipedia.org/wiki/IMI_Systems (enwiki sitelink of Wikidata Q1148423, read 2026-12-04). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -247866,6 +247940,42 @@
           "description": "sources.wikidata populated from Wikidata API (Q2660084). label='Israel Weapon Industries'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "520021672 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); IMI Systems Ltd is company number 515218436. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Company number of IMI Systems Ltd (acquired by Elbit Systems in 2018) in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 515218436 'IMI SYSTEMS LTD' (Hebrew name 'TAAS MAARAHOT'), active, private company, incorporated 2015-03-04, 64 Bialik Blvd, Ramat HaSharon (2026-12-04); Israel Innovation Authority grant page https://innovationisrael.org.il/winner/%D7%AA%D7%A2%D7%A9-%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA-%D7%91%D7%A2%D7%9E/ (Hebrew): 'IMI SYSTEMS LTD | [64 Bialik Blvd, Ramat HaSharon] | [company no.] 515218436'",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q2660084",
+          "wikidata_label": "Israel Weapon Industries",
+          "description": "QID Q2660084 removed: on Wikidata it is 'Israel Weapon Industries'. Why the entity had it: the first QID found by name search on 2026-03-14 (Q3151155) was wrong and was replaced on 2026-03-17 during a browser check with the item of Israel Weapon Industries, a different company (inception 2005 on Wikidata; incorporated 2004-08-24 in the Israeli register, number 513582585). The entity is: IMI Systems Ltd (Israeli company number 515218436, Ramat HaSharon), the former Israel Military Industries, acquired by Elbit Systems in 2018; the card name, the founding year 1933, the main focus (munitions, tank armament) and the Crunchbase profile imi-systems are of this company. Wikidata Q1148423 'IMI Systems' (inception 1933, website imisystems.com, Crunchbase ID imi-systems, owned by Elbit Systems Q1325369, read 2026-12-04) is the likely QID of this card; to be set in a separate step. Decisive evidence: Wikidata Q2660084 (read 2026-12-04): 'Israel Weapon Industries', inception 2005, website iwi.net, Crunchbase IDs iwi-llc and israel-weapon-industries; Israeli Registrar of Companies (data.gov.il, 2026-12-04): 513582585 'ISRAEL WEAPON INDUSTRIES (I.W.I) LTD', Kiryat Gat, is a different company from 515218436 'IMI SYSTEMS LTD', 64 Bialik Blvd, Ramat HaSharon, the address of the card's Crunchbase profile. Weak point: The 1933 founding year belongs to the state company Israel Military Industries, which is not in the open register; IMI Systems Ltd was incorporated on 2015-03-04 as its successor. Wikipedia calls IMI Systems defunct since its 2018 renaming to Elbit Systems Land, but the register still lists 515218436 as active under the name IMI SYSTEMS LTD. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url"
+          ],
+          "description": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries is the article of Israel Weapon Industries (Wikidata Q2660084, register number 513582585), not of IMI Systems Ltd (515218436), the company of this card; the article of IMI Systems is https://en.wikipedia.org/wiki/IMI_Systems (enwiki sitelink of Wikidata Q1148423, read 2026-12-04). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -248996,28 +249106,7 @@
           "main_focus": "Copper",
           "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź"
         },
-        "wikidata": {
-          "retrieved_at": "2026-04-13",
-          "label": "KGHM Polska Miedź",
-          "description": "company listed on the Polish Stock Exchange",
-          "aliases": [
-            "KGHM Polska Miedź (Poland)",
-            "Kombinat Górniczo-Hutniczy Miedzi",
-            "KGHM"
-          ],
-          "instance_of": [
-            "business",
-            "enterprise",
-            "public company"
-          ],
-          "country": "Poland",
-          "inception": "1961",
-          "headquarters": "Lubin",
-          "official_website": "https://kghm.com",
-          "isin": "PLKGHM000017",
-          "employees": 33568,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM%20Polska%20Mied%C5%BA"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -249135,6 +249224,37 @@
           "old": "PL6920000013 (VAT)",
           "new": null,
           "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-04-13",
+            "label": "KGHM Polska Miedź",
+            "description": "company listed on the Polish Stock Exchange",
+            "aliases": [
+              "KGHM Polska Miedź (Poland)",
+              "Kombinat Górniczo-Hutniczy Miedzi",
+              "KGHM"
+            ],
+            "instance_of": [
+              "business",
+              "enterprise",
+              "public company"
+            ],
+            "country": "Poland",
+            "inception": "1961",
+            "headquarters": "Lubin",
+            "official_website": "https://kghm.com",
+            "isin": "PLKGHM000017",
+            "employees": 33568,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM%20Polska%20Mied%C5%BA"
+          },
+          "new": null,
+          "wikidata_id_removed": "Q1476710",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q1476710 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'KGHM Polska Miedź', not this entity; on Wikidata Q1476710 is 'KGHM Polska Miedź'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q1476710, which was removed from this card on 2026-04-23 because the card is the Canadian subsidiary; the block was left behind. The entity is: KGHM International Ltd., a British Columbia company (GLEIF 549300ISL8SW1DHU1321, registration BC1059630), subsidiary of KGHM Polska Miedź, which has its own entity IN-0198. Wikidata Q7268296 'Quadra FNX Mining' (Polish sitelink 'KGHM International', owned by KGHM Polska Miedź) is a candidate, not verified. Decisive evidence: GLEIF 549300ISL8SW1DHU1321 (read 2026-12-04): KGHM INTERNATIONAL LTD., entity ACTIVE, registration ISSUED, registered as BC1059630 in CA-BC, legal address Vancouver, headquarters Vaughan; the block's label is KGHM Polska Miedź, headquarters Lubin. Weak point: GLEIF reports no parent for KGHM International Ltd.; the ownership by KGHM Polska Miedź is taken from the note of 2026-04-23 and from Wikidata. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -249218,6 +249338,16 @@
           ],
           "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q1476710",
+          "wikidata_label": "KGHM Polska Miedź",
+          "orphan_block": true,
+          "qid_removed_on": "2026-04-23",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q1476710 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'KGHM Polska Miedź', not this entity; on Wikidata Q1476710 is 'KGHM Polska Miedź'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q1476710, which was removed from this card on 2026-04-23 because the card is the Canadian subsidiary; the block was left behind. The entity is: KGHM International Ltd., a British Columbia company (GLEIF 549300ISL8SW1DHU1321, registration BC1059630), subsidiary of KGHM Polska Miedź, which has its own entity IN-0198. Wikidata Q7268296 'Quadra FNX Mining' (Polish sitelink 'KGHM International', owned by KGHM Polska Miedź) is a candidate, not verified. Decisive evidence: GLEIF 549300ISL8SW1DHU1321 (read 2026-12-04): KGHM INTERNATIONAL LTD., entity ACTIVE, registration ISSUED, registered as BC1059630 in CA-BC, legal address Vancouver, headquarters Vaughan; the block's label is KGHM Polska Miedź, headquarters Lubin. Weak point: GLEIF reports no parent for KGHM International Ltd.; the ownership by KGHM Polska Miedź is taken from the note of 2026-04-23 and from Wikidata. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
           "datestamp": "2026-12-04"
         }
       ],
@@ -260630,35 +260760,11 @@
           "extracted_at": "2026-03-07",
           "sector": "Tech",
           "country": "Taiwan",
-          "tax_id": "22099119 (Unified Business Number)",
+          "tax_id": "85-3841596 (EIN)",
           "main_focus": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/TSMC"
         },
-        "wikidata": {
-          "retrieved_at": "2026-04-13",
-          "label": "TSMC",
-          "description": "semiconductor foundry company headquartered in Taiwan",
-          "aliases": [
-            "Taiwan Semiconductor Manufacturing Corporation",
-            "Taiwan Semiconductor Co., Ltd.",
-            "Táiwān Jītǐ Diànlù Zhìzào Gōngsī",
-            "Taiwan Semiconductor",
-            "Tsmc",
-            "TAIWAN SEMICONDUCTOR MANUFACTURING CO., LTD. (Hsinchu)"
-          ],
-          "instance_of": [
-            "public company",
-            "enterprise",
-            "organization"
-          ],
-          "country": "Taiwan",
-          "inception": "1987-02-21",
-          "headquarters": "Hsinchu Science Park",
-          "official_website": "https://www.tsmc.com/",
-          "isin": "US8740391003",
-          "employees": 65152,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/TSMC"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -260749,6 +260855,58 @@
           "new": null,
           "note": "TSMC Arizona is US subsidiary fab. Q713418=TSMC parent kept on IN-0356.",
           "script": "manual patch 2026-04-23"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "22099119 (Unified Business Number)",
+          "new": null,
+          "description": "22099119 is not a valid Taiwan Unified Business Number (check digit fails; no record in GCIS, 2026-12-04); the parent TSMC is 22099131 and has its own entity IN-0356, and TSMC Arizona Corporation is a US company (GLEIF 2549005GOBWLCSY63Q97, Arizona registration 23149556). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "85-3841596 (EIN)",
+          "description": "EIN of TSMC Arizona Corporation, the subsidiary named by this entity and its Crunchbase profile. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: SEC EDGAR, Form T-1 (Exhibit 25.1 to TSMC Form F-3ASR filed 2021-10-18), https://www.sec.gov/Archives/edgar/data/1046179/000119312521301096/d133627dex251.htm (reopened 2026-12-04): 'TSMC Arizona Corporation (Exact name of obligor as specified in its charter) Arizona 85-3841596 (State of incorporation) (I.R.S. employer identification no.)'; US Department of Labor EFAST2, Form 5500 filings 2021-2025 with plan sponsor TSMC Arizona Corporation, EIN 853841596, Phoenix AZ"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-04-13",
+            "label": "TSMC",
+            "description": "semiconductor foundry company headquartered in Taiwan",
+            "aliases": [
+              "Taiwan Semiconductor Manufacturing Corporation",
+              "Taiwan Semiconductor Co., Ltd.",
+              "Táiwān Jītǐ Diànlù Zhìzào Gōngsī",
+              "Taiwan Semiconductor",
+              "Tsmc",
+              "TAIWAN SEMICONDUCTOR MANUFACTURING CO., LTD. (Hsinchu)"
+            ],
+            "instance_of": [
+              "public company",
+              "enterprise",
+              "organization"
+            ],
+            "country": "Taiwan",
+            "inception": "1987-02-21",
+            "headquarters": "Hsinchu Science Park",
+            "official_website": "https://www.tsmc.com/",
+            "isin": "US8740391003",
+            "employees": 65152,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/TSMC"
+          },
+          "new": null,
+          "wikidata_id_removed": "Q713418",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q713418 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'TSMC', not this entity; on Wikidata Q713418 is 'TSMC'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q713418, which was removed from this card on 2026-04-23 because the card is the US subsidiary; the block was left behind. The entity is: TSMC Arizona Corporation, an Arizona company (GLEIF 2549005GOBWLCSY63Q97, Arizona registration 23149556, EIN 85-3841596), subsidiary of TSMC, which has its own entity IN-0356. No Wikidata item for TSMC Arizona Corporation was found; Q135913497 is a fab, not the company. Decisive evidence: GLEIF 2549005GOBWLCSY63Q97 (read 2026-12-04): TSMC ARIZONA CORPORATION, entity ACTIVE, registration ISSUED, registered as 23149556 in US-AZ; SEC EDGAR Form T-1 (Exhibit 25.1 to TSMC Form F-3ASR, 2021-10-18), https://www.sec.gov/Archives/edgar/data/1046179/000119312521301096/d133627dex251.htm (reopened 2026-12-04): 'TSMC Arizona Corporation (Exact name of obligor as specified in its charter) Arizona 85-3841596'. Weak point: GLEIF reports no parent for TSMC Arizona Corporation; the ownership by TSMC is taken from TSMC filings read through search engine copies. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -260812,6 +260970,35 @@
           "description": "headquarters dual-location: TSMC Arizona: Hsinchu TW (parent TSMC) vs Phoenix AZ (TSMC Arizona fab) — CB correct for this US entity",
           "author": "patch_hq_conflicts2.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "22099119 is not a valid Taiwan Unified Business Number (check digit fails; no record in GCIS, 2026-12-04); the parent TSMC is 22099131 and has its own entity IN-0356, and TSMC Arizona Corporation is a US company (GLEIF 2549005GOBWLCSY63Q97, Arizona registration 23149556). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of TSMC Arizona Corporation, the subsidiary named by this entity and its Crunchbase profile. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "SEC EDGAR, Form T-1 (Exhibit 25.1 to TSMC Form F-3ASR filed 2021-10-18), https://www.sec.gov/Archives/edgar/data/1046179/000119312521301096/d133627dex251.htm (reopened 2026-12-04): 'TSMC Arizona Corporation (Exact name of obligor as specified in its charter) Arizona 85-3841596 (State of incorporation) (I.R.S. employer identification no.)'; US Department of Labor EFAST2, Form 5500 filings 2021-2025 with plan sponsor TSMC Arizona Corporation, EIN 853841596, Phoenix AZ",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q713418",
+          "wikidata_label": "TSMC",
+          "orphan_block": true,
+          "qid_removed_on": "2026-04-23",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q713418 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'TSMC', not this entity; on Wikidata Q713418 is 'TSMC'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q713418, which was removed from this card on 2026-04-23 because the card is the US subsidiary; the block was left behind. The entity is: TSMC Arizona Corporation, an Arizona company (GLEIF 2549005GOBWLCSY63Q97, Arizona registration 23149556, EIN 85-3841596), subsidiary of TSMC, which has its own entity IN-0356. No Wikidata item for TSMC Arizona Corporation was found; Q135913497 is a fab, not the company. Decisive evidence: GLEIF 2549005GOBWLCSY63Q97 (read 2026-12-04): TSMC ARIZONA CORPORATION, entity ACTIVE, registration ISSUED, registered as 23149556 in US-AZ; SEC EDGAR Form T-1 (Exhibit 25.1 to TSMC Form F-3ASR, 2021-10-18), https://www.sec.gov/Archives/edgar/data/1046179/000119312521301096/d133627dex251.htm (reopened 2026-12-04): 'TSMC Arizona Corporation (Exact name of obligor as specified in its charter) Arizona 85-3841596'. Weak point: GLEIF reports no parent for TSMC Arizona Corporation; the ownership by TSMC is taken from TSMC filings read through search engine copies. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -356978,20 +357165,6 @@
     {
       "source": "IV-0235",
       "target": "IN-0283",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0387",
-      "target": "IN-0289",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0277",
-      "target": "IN-0289",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
