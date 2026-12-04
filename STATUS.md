@@ -41,10 +41,10 @@ segreti_percorsi: ok
 sync_site_data: ok
 check_docs: in pari
 sito_vivo_uguale_main: si
-branch_locali: archivio/locale-2026-11-10, ci/controllo-rawdata, code/check-b3-cb-wrong-entity, code/indice-marla-quote, code/vocabolario-ruoli-19, dati/b3-crunchbase-browser-4, dati/b3-lotto5, dati/b3-tax-id, dati/b3-tax-id-israele, dati/indice-marla-2026-12-02, main, v.2026-c, worktree-agent-a43c114680c752f06
+branch_locali: archivio/locale-2026-11-10, ci/controllo-rawdata, code/indice-marla-quote, code/vocabolario-ruoli-19, main, v.2026-c
 ```
 
-   Note sui branch: i 6 branch di lavoro del 2026-12-04 (`code/check-b3-cb-wrong-entity`, `dati/b3-crunchbase-browser-4`, `dati/b3-tax-id`, `dati/b3-lotto5`, `dati/b3-tax-id-israele`, `dati/indice-marla-2026-12-02`) sono fusi; `worktree-agent-a43c114680c752f06` e il worktree `.claude/worktrees/agent-a43c114680c752f06` sono di Mammolo (contenuto in `main` con la #166). Da cancellare, locali e remoti, **con ok di Nelson** (proposta della chiusura del 2026-12-04, non ancora data). Restano: `archivio/locale-2026-11-10` (fino a dopo il 2026-12-10), `ci/controllo-rawdata` (F5.5), `code/indice-marla-quote` (worktree `agent-ad9a69e82580f6b4d`), `code/vocabolario-ruoli-19` (#138, worktree `agent-a259f3bfbb9b6592a`). `stash@{0}` non aperto. I file non tracciati in `work/` vanno lasciati.
+   Note sui branch: il 2026-12-04, con ok di Nelson, cancellati in locale i 6 branch di lavoro già fusi (`code/check-b3-cb-wrong-entity`, `dati/b3-crunchbase-browser-4`, `dati/b3-tax-id`, `dati/b3-lotto5`, `dati/b3-tax-id-israele`, `dati/indice-marla-2026-12-02`) e il worktree di Mammolo con il suo branch (contenuto verificato in `origin/main` prima). **Da fare:** cancellare su GitHub gli stessi 6 branch remoti e, dopo il merge, `docs/chiusura-sessione-2026-12-04` (il clic con Claude in Chrome è stato bloccato dal classificatore dei permessi di Claude Code il 2026-12-04: Nelson dal bottone della PR o dalla pagina Branches). Restano: `archivio/locale-2026-11-10` (fino a dopo il 2026-12-10), `ci/controllo-rawdata` (F5.5), `code/indice-marla-quote` (worktree `agent-ad9a69e82580f6b4d`), `code/vocabolario-ruoli-19` (#138, worktree `agent-a259f3bfbb9b6592a`). `stash@{0}` non aperto. I file non tracciati in `work/` vanno lasciati.
 2. **PR da fondere:** questa chiusura. In attesa di Andrea: #138, issue #157.
 3. **Regola di autonomia (Nelson, 2026-12-04):** vedi «Regole che valgono sempre». Applicata alla #169 e alla #170.
 4. **Decisioni di Nelson aperte:**
