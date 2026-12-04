@@ -64521,6 +64521,32 @@
           "old": null,
           "new": "sources.wikidata populated (Q483946)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q483946)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0387",
+              "target": "IN-0289",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0277",
+              "target": "IN-0289",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0387, IV-0277. The two investment relationships come from the top_investors of the Crunchbase profile posco-2 (the right profile for this card), but the only round with investors on that profile, a KRW 250 billion private equity round of August 2013 by Mirae Asset and IMM Private Equity, was an investment in POSCO Specialty Steel, then an affiliate of POSCO, not in POSCO. The case note of Shin & Kim, counsel to the two investors (https://www.shinkim.com/kor/media/case/2082, 2013-09-03, Korean, reopened 2026-12-04), says they acquired about KRW 250 billion of convertible preferred shares issued by POSCO Specialty Steel and negotiated a shareholders' agreement with POSCO; AVCJ (2013-08-15, reproduced by GPCA at https://www.globalprivatecapital.org/newsroom/koreas-imm-mirae-invest-krw250-billion-in-posco-specialty-steel-asia/, reopened 2026-12-04) reports a 24 percent stake in POSCO Specialty Steel. No card in the database is POSCO Specialty Steel. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -64583,6 +64609,17 @@
           "description": "sources.wikidata populated from Wikidata API (Q483946). label='POSCO'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0387",
+            "IV-0277"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0387, IV-0277. The two investment relationships come from the top_investors of the Crunchbase profile posco-2 (the right profile for this card), but the only round with investors on that profile, a KRW 250 billion private equity round of August 2013 by Mirae Asset and IMM Private Equity, was an investment in POSCO Specialty Steel, then an affiliate of POSCO, not in POSCO. The case note of Shin & Kim, counsel to the two investors (https://www.shinkim.com/kor/media/case/2082, 2013-09-03, Korean, reopened 2026-12-04), says they acquired about KRW 250 billion of convertible preferred shares issued by POSCO Specialty Steel and negotiated a shareholders' agreement with POSCO; AVCJ (2013-08-15, reproduced by GPCA at https://www.globalprivatecapital.org/newsroom/koreas-imm-mirae-invest-krw250-billion-in-posco-specialty-steel-asia/, reopened 2026-12-04) reports a 24 percent stake in POSCO Specialty Steel. No card in the database is POSCO Specialty Steel. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -356978,20 +357015,6 @@
     {
       "source": "IV-0235",
       "target": "IN-0283",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0387",
-      "target": "IN-0289",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0277",
-      "target": "IN-0289",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
