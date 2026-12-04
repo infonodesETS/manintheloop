@@ -236438,7 +236438,7 @@
       ],
       "name": "Amesys SAS",
       "sector": "Defence",
-      "wikidata_id": "Q1004175",
+      "wikidata_id": null,
       "sources": {
         "ishares": null,
         "edf": null,
@@ -236474,27 +236474,7 @@
           "wikipedia_url": "https://en.wikipedia.org/wiki/Groupe_Bull",
           "website": "https://atos.net"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Groupe Bull",
-          "description": "French-owned computer company",
-          "aliases": [
-            "Compagnie des Machines Bull",
-            "Bull SAS",
-            "Bull Information Systems",
-            "Bull"
-          ],
-          "instance_of": [
-            "organization"
-          ],
-          "country": "France",
-          "inception": "1931",
-          "headquarters": "Les Clayes-sous-Bois",
-          "official_website": "https://www.bull.com/fr/",
-          "isin": "FR0000052607",
-          "employees": 8600,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Groupe%20Bull"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -236595,6 +236575,36 @@
           "old": null,
           "new": "sources.wikidata populated (Q1004175)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1004175)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q1004175",
+          "new": null,
+          "description": "QID Q1004175 removed: on Wikidata it is 'Groupe Bull'. Why the entity had it: set on 2026-03-17 by playwright_qid_verification in place of Q2843668 (a Spanish Wikipedia article on medieval military archaeology) and carried over by import_by_wikidata.py on 2026-04-01; Groupe Bull is the former parent of Amesys (Wikidata gives Q1004175 as parent, P749, of Q2843137 'Amesys'). The entity is: Amesys, described on this card as formerly a subsidiary of Bull whose surveillance division was sold to Nexa Technologies in 2012; the legal entity of the card is not determined. No correct QID found: Q2843137 'Amesys' carries SIREN 403412463 (BISS in Sirene, official name BULL ISS on Wikidata) and its only sitelink is the French article 'Nexa Technologies'; it was removed from IN-1315 on 2026-12-04 and is not given to this card. Decisive evidence: Wikidata Q1004175 (wbgetentities, read 2026-12-04): label 'Groupe Bull', official name BULL SAS (P1448), SIREN 642058739 (P1616), ISIN FR0000052607, Crunchbase ID bull, enwiki 'Groupe Bull'; Sirene gives 642058739 to BULL SAS, Les Clayes-sous-Bois, created 1964. The item is the Bull company, not Amesys. Weak point: The legal entity of this card is not established: no registry number on the card identifies it (the tax_id on the card is treated in a separate step). The company of Q1004175 (BULL SAS, SIREN 642058739) is in this database as IN-0542 'Bull' (EDF PIC 996058081, BULL SAS, Les Clayes-sous-Bois), which has no QID; setting Q1004175 there is a separate step.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Groupe Bull",
+            "description": "French-owned computer company",
+            "aliases": [
+              "Compagnie des Machines Bull",
+              "Bull SAS",
+              "Bull Information Systems",
+              "Bull"
+            ],
+            "instance_of": [
+              "organization"
+            ],
+            "country": "France",
+            "inception": "1931",
+            "headquarters": "Les Clayes-sous-Bois",
+            "official_website": "https://www.bull.com/fr/",
+            "isin": "FR0000052607",
+            "employees": 8600,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Groupe%20Bull"
+          }
         }
       ],
       "validation": [
@@ -236651,6 +236661,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q1004175). label='Groupe Bull'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q1004175",
+          "wikidata_label": "Groupe Bull",
+          "description": "QID Q1004175 removed: on Wikidata it is 'Groupe Bull'. Why the entity had it: set on 2026-03-17 by playwright_qid_verification in place of Q2843668 (a Spanish Wikipedia article on medieval military archaeology) and carried over by import_by_wikidata.py on 2026-04-01; Groupe Bull is the former parent of Amesys (Wikidata gives Q1004175 as parent, P749, of Q2843137 'Amesys'). The entity is: Amesys, described on this card as formerly a subsidiary of Bull whose surveillance division was sold to Nexa Technologies in 2012; the legal entity of the card is not determined. No correct QID found: Q2843137 'Amesys' carries SIREN 403412463 (BISS in Sirene, official name BULL ISS on Wikidata) and its only sitelink is the French article 'Nexa Technologies'; it was removed from IN-1315 on 2026-12-04 and is not given to this card. Decisive evidence: Wikidata Q1004175 (wbgetentities, read 2026-12-04): label 'Groupe Bull', official name BULL SAS (P1448), SIREN 642058739 (P1616), ISIN FR0000052607, Crunchbase ID bull, enwiki 'Groupe Bull'; Sirene gives 642058739 to BULL SAS, Les Clayes-sous-Bois, created 1964. The item is the Bull company, not Amesys. Weak point: The legal entity of this card is not established: no registry number on the card identifies it (the tax_id on the card is treated in a separate step). The company of Q1004175 (BULL SAS, SIREN 642058739) is in this database as IN-0542 'Bull' (EDF PIC 996058081, BULL SAS, Les Clayes-sous-Bois), which has no QID; setting Q1004175 there is a separate step.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
