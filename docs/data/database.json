@@ -236471,8 +236471,8 @@
           "country": "France",
           "tax_id": "FR54 487754129",
           "main_focus": "formerly a subsidiary of the French group Bull SA. In 2012, its surveillance division (the \"Eagle\" system) was sold to Nexa Technologies",
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Groupe_Bull",
-          "website": "https://atos.net"
+          "wikipedia_url": null,
+          "website": null
         },
         "wikidata": null
       },
@@ -236605,6 +236605,24 @@
             "employees": 8600,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Groupe%20Bull"
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://en.wikipedia.org/wiki/Groupe_Bull",
+          "new": null,
+          "description": "sources.infonodes.wikipedia_url (https://en.wikipedia.org/wiki/Groupe_Bull) and website (https://atos.net) describe Groupe Bull, not Amesys. The website was copied on 2026-04-12 by fetch_wikidata_websites.py from P856 of Q1004175 (Groupe Bull), the QID removed from this card in the previous step; the Wikipedia article 'Groupe Bull' is the English sitelink of Q1004175 (Wikidata, read 2026-12-04). No replacement is written. Weak point: the wikipedia_url came with the migration of 2026-03-14 without a source; today P856 of Q1004175 is https://www.bull.com/fr/, not atos.net. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.website",
+          "old": "https://atos.net",
+          "new": null,
+          "description": "sources.infonodes.wikipedia_url (https://en.wikipedia.org/wiki/Groupe_Bull) and website (https://atos.net) describe Groupe Bull, not Amesys. The website was copied on 2026-04-12 by fetch_wikidata_websites.py from P856 of Q1004175 (Groupe Bull), the QID removed from this card in the previous step; the Wikipedia article 'Groupe Bull' is the English sitelink of Q1004175 (Wikidata, read 2026-12-04). No replacement is written. Weak point: the wikipedia_url came with the migration of 2026-03-14 without a source; today P856 of Q1004175 is https://www.bull.com/fr/, not atos.net. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -236668,6 +236686,16 @@
           "wikidata_label": "Groupe Bull",
           "description": "QID Q1004175 removed: on Wikidata it is 'Groupe Bull'. Why the entity had it: set on 2026-03-17 by playwright_qid_verification in place of Q2843668 (a Spanish Wikipedia article on medieval military archaeology) and carried over by import_by_wikidata.py on 2026-04-01; Groupe Bull is the former parent of Amesys (Wikidata gives Q1004175 as parent, P749, of Q2843137 'Amesys'). The entity is: Amesys, described on this card as formerly a subsidiary of Bull whose surveillance division was sold to Nexa Technologies in 2012; the legal entity of the card is not determined. No correct QID found: Q2843137 'Amesys' carries SIREN 403412463 (BISS in Sirene, official name BULL ISS on Wikidata) and its only sitelink is the French article 'Nexa Technologies'; it was removed from IN-1315 on 2026-12-04 and is not given to this card. Decisive evidence: Wikidata Q1004175 (wbgetentities, read 2026-12-04): label 'Groupe Bull', official name BULL SAS (P1448), SIREN 642058739 (P1616), ISIN FR0000052607, Crunchbase ID bull, enwiki 'Groupe Bull'; Sirene gives 642058739 to BULL SAS, Les Clayes-sous-Bois, created 1964. The item is the Bull company, not Amesys. Weak point: The legal entity of this card is not established: no registry number on the card identifies it (the tax_id on the card is treated in a separate step). The company of Q1004175 (BULL SAS, SIREN 642058739) is in this database as IN-0542 'Bull' (EDF PIC 996058081, BULL SAS, Les Clayes-sous-Bois), which has no QID; setting Q1004175 there is a separate step.",
           "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url",
+            "website"
+          ],
+          "description": "sources.infonodes.wikipedia_url (https://en.wikipedia.org/wiki/Groupe_Bull) and website (https://atos.net) describe Groupe Bull, not Amesys. The website was copied on 2026-04-12 by fetch_wikidata_websites.py from P856 of Q1004175 (Groupe Bull), the QID removed from this card in the previous step; the Wikipedia article 'Groupe Bull' is the English sitelink of Q1004175 (Wikidata, read 2026-12-04). No replacement is written. Weak point: the wikipedia_url came with the migration of 2026-03-14 without a source; today P856 of Q1004175 is https://www.bull.com/fr/, not atos.net. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
         }
       ],
