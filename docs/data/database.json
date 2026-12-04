@@ -198877,7 +198877,7 @@
       ],
       "name": "Scioteq",
       "sector": null,
-      "wikidata_id": "Q131635660",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -198952,22 +198952,7 @@
           "wikipedia_url": null,
           "website": "https://www.scioteq.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": null,
-          "description": null,
-          "aliases": [],
-          "instance_of": [
-            "organization"
-          ],
-          "country": "France",
-          "inception": "1995-06-22",
-          "headquarters": "Toulouse",
-          "official_website": null,
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": null
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -199068,6 +199053,31 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 931670257, 2 projects, €2,525,000 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q131635660",
+          "new": null,
+          "description": "QID Q131635660 removed: on Wikidata it is 'Scioteq'. Why the entity had it: QID pipeline match on the name 'Scioteq' (search_missing_qids.py, 2026-04-13) to the item of the French company SCIOTEQ SAS, which has the same name. The entity is: ScioTeq BV, a Belgian private limited company, enterprise number 0565.983.518, President Kennedypark 35A, 8500 Kortrijk, the EDF participant of this card (PIC 931670257, SCIOTEQ, PRESIDENT KENNEDYPARK 35A, 8500 Kortrijk, Belgium); SCIOTEQ SAS (SIREN 401431820, Toulouse) is another company (ScioTeq BV was its sole shareholder on 2021-07-16, per the shareholder's decisions filed in Toulouse). A correct QID may not exist: no Wikidata item carries the PIC 931670257, and a name search returns only Q131635660 (2026-12-04). Decisive evidence: Wikidata Q131635660 (wbgetentities, read 2026-12-04): French label 'Scioteq', official name 'SCIOTEQ' (P1448), SIREN 401431820 (P1616), societe par actions simplifiee, headquarters Toulouse, inception 1995-06-22; Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04): 401431820 SCIOTEQ, 17 CHEMIN DES SILOS 31100 TOULOUSE, created 1995-06-22, active. Decisions of the sole shareholder of ScioTeq SAS of 16 July 2021 (filed with the updated articles of 2021-07-23, copy on pappers.fr, reopened 2026-12-04): ScioTeq BV, with its seat at President Kennedypark 35A, 8500 Kortrijk, 'immatriculee au Registre du Commerce et des Societes de Kortrijk sous le numero 0565.983.518', is 'Associe unique, detenant la totalite des actions composant le capital de la societe ScioTeq SAS'. ScioTeq legal page (scioteq.com/en/terms-and-conditions, reopened 2026-12-04): 'ScioTeq BV President Kennedypark 35A, 8500 Kortrijk - Belgium VAT n°: BE 0565.983.518'. The EDF participant record of this card (rawdata/edf_calls.json, PIC 931670257) has the street PRESIDENT KENNEDYPARK 35A, 8500 Kortrijk, Belgium. Weak point: Belgian register (KBO/BCE, kbopub.economie.fgov.be, read 2026-12-04): 0565.983.518 'ScioTeq', active since 2014-10-28, private limited company, President Kennedypark 35A, 8500 Kortrijk, web address www.scioteq.com. The PIC 931670257 is linked to ScioTeq BV by the street address and the website, not by a source that names both the PIC and the enterprise number. The headquarters entries of 2026-04-24 (field_conflict; cb_hq_mismatch_subsidiary, which calls Kortrijk a subsidiary) rest on this wrong item.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": null,
+            "description": null,
+            "aliases": [],
+            "instance_of": [
+              "organization"
+            ],
+            "country": "France",
+            "inception": "1995-06-22",
+            "headquarters": "Toulouse",
+            "official_website": null,
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": null
+          }
         }
       ],
       "validation": [
@@ -199136,6 +199146,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q131635660). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q131635660",
+          "wikidata_label": "Scioteq",
+          "description": "QID Q131635660 removed: on Wikidata it is 'Scioteq'. Why the entity had it: QID pipeline match on the name 'Scioteq' (search_missing_qids.py, 2026-04-13) to the item of the French company SCIOTEQ SAS, which has the same name. The entity is: ScioTeq BV, a Belgian private limited company, enterprise number 0565.983.518, President Kennedypark 35A, 8500 Kortrijk, the EDF participant of this card (PIC 931670257, SCIOTEQ, PRESIDENT KENNEDYPARK 35A, 8500 Kortrijk, Belgium); SCIOTEQ SAS (SIREN 401431820, Toulouse) is another company (ScioTeq BV was its sole shareholder on 2021-07-16, per the shareholder's decisions filed in Toulouse). A correct QID may not exist: no Wikidata item carries the PIC 931670257, and a name search returns only Q131635660 (2026-12-04). Decisive evidence: Wikidata Q131635660 (wbgetentities, read 2026-12-04): French label 'Scioteq', official name 'SCIOTEQ' (P1448), SIREN 401431820 (P1616), societe par actions simplifiee, headquarters Toulouse, inception 1995-06-22; Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04): 401431820 SCIOTEQ, 17 CHEMIN DES SILOS 31100 TOULOUSE, created 1995-06-22, active. Decisions of the sole shareholder of ScioTeq SAS of 16 July 2021 (filed with the updated articles of 2021-07-23, copy on pappers.fr, reopened 2026-12-04): ScioTeq BV, with its seat at President Kennedypark 35A, 8500 Kortrijk, 'immatriculee au Registre du Commerce et des Societes de Kortrijk sous le numero 0565.983.518', is 'Associe unique, detenant la totalite des actions composant le capital de la societe ScioTeq SAS'. ScioTeq legal page (scioteq.com/en/terms-and-conditions, reopened 2026-12-04): 'ScioTeq BV President Kennedypark 35A, 8500 Kortrijk - Belgium VAT n°: BE 0565.983.518'. The EDF participant record of this card (rawdata/edf_calls.json, PIC 931670257) has the street PRESIDENT KENNEDYPARK 35A, 8500 Kortrijk, Belgium. Weak point: Belgian register (KBO/BCE, kbopub.economie.fgov.be, read 2026-12-04): 0565.983.518 'ScioTeq', active since 2014-10-28, private limited company, President Kennedypark 35A, 8500 Kortrijk, web address www.scioteq.com. The PIC 931670257 is linked to ScioTeq BV by the street address and the website, not by a source that names both the PIC and the enterprise number. The headquarters entries of 2026-04-24 (field_conflict; cb_hq_mismatch_subsidiary, which calls Kortrijk a subsidiary) rest on this wrong item.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
