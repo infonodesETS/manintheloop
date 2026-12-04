@@ -92832,7 +92832,7 @@
       ],
       "name": "Welspun",
       "sector": null,
-      "wikidata_id": "Q7982075",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -92905,24 +92905,7 @@
           "wikipedia_url": null,
           "website": "https://www.welspuncorp.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Welspun Group",
-          "description": "multinational company whose core industries are steel, energy, and textiles",
-          "aliases": [
-            "Welspun"
-          ],
-          "instance_of": [
-            "business"
-          ],
-          "country": "India",
-          "inception": "1985",
-          "headquarters": "Parel",
-          "official_website": "http://www.welspun.com/",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20World"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -92996,6 +92979,33 @@
           "old": null,
           "new": "sources.wikidata populated (Q7982075)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q7982075)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q7982075",
+          "new": null,
+          "description": "QID Q7982075 removed: on Wikidata it is 'Welspun Group'. Why the entity had it: QID pipeline match on the name 'Welspun' (search_missing_qids.py, 2026-04-13) to the item of the Welspun Group conglomerate. The entity is: Welspun Corp Limited, the listed company of this card's iShares row (ticker WELCORP, National Stock Exchange of India), CIN L27100GJ1995PLC025609, ISIN INE191B01025, LEI 335800XKRIPYYRZNRQ31, website welspuncorp.com; a company of the Welspun group, not the group itself. A correct QID exists: Q7982074 (Welspun Corp Ltd), which carries the Crunchbase ID welspun-corp (P2088) and the website welspuncorp.com (P856); to be applied in a separate step. Decisive evidence: Wikidata Q7982075 (wbgetentities, read 2026-12-04): 'Welspun Group', 'multinational company whose core industries are steel, energy, and textiles', industry conglomerate (P452), inception 1985, website welspun.com, Crunchbase ID welspun-group, English Wikipedia article 'Welspun World', no LEI, ISIN or registry number. GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, legal address Anjar, created 1995-04-25. Letter of Welspun Corp Limited to the stock exchanges of 2026-10-29 (nsearchives.nseindia.com, read through a search engine copy on 2026-12-04): 'National Stock Exchange of India Limited ... (Symbol: WELCORP, Series EQ)', 'ISIN: INE191B01025', 'For Welspun Corp Limited'. Weak point: The exchange letter was read through the Exa copy, not reopened. The iShares row has no ISIN: the link between the card and Welspun Corp Limited rests on the ticker WELCORP on the National Stock Exchange of India and on the card's website welspuncorp.com.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Welspun Group",
+            "description": "multinational company whose core industries are steel, energy, and textiles",
+            "aliases": [
+              "Welspun"
+            ],
+            "instance_of": [
+              "business"
+            ],
+            "country": "India",
+            "inception": "1985",
+            "headquarters": "Parel",
+            "official_website": "http://www.welspun.com/",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20World"
+          }
         }
       ],
       "validation": [
@@ -93058,6 +93068,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q7982075). label='Welspun Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q7982075",
+          "wikidata_label": "Welspun Group",
+          "description": "QID Q7982075 removed: on Wikidata it is 'Welspun Group'. Why the entity had it: QID pipeline match on the name 'Welspun' (search_missing_qids.py, 2026-04-13) to the item of the Welspun Group conglomerate. The entity is: Welspun Corp Limited, the listed company of this card's iShares row (ticker WELCORP, National Stock Exchange of India), CIN L27100GJ1995PLC025609, ISIN INE191B01025, LEI 335800XKRIPYYRZNRQ31, website welspuncorp.com; a company of the Welspun group, not the group itself. A correct QID exists: Q7982074 (Welspun Corp Ltd), which carries the Crunchbase ID welspun-corp (P2088) and the website welspuncorp.com (P856); to be applied in a separate step. Decisive evidence: Wikidata Q7982075 (wbgetentities, read 2026-12-04): 'Welspun Group', 'multinational company whose core industries are steel, energy, and textiles', industry conglomerate (P452), inception 1985, website welspun.com, Crunchbase ID welspun-group, English Wikipedia article 'Welspun World', no LEI, ISIN or registry number. GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, legal address Anjar, created 1995-04-25. Letter of Welspun Corp Limited to the stock exchanges of 2026-10-29 (nsearchives.nseindia.com, read through a search engine copy on 2026-12-04): 'National Stock Exchange of India Limited ... (Symbol: WELCORP, Series EQ)', 'ISIN: INE191B01025', 'For Welspun Corp Limited'. Weak point: The exchange letter was read through the Exa copy, not reopened. The iShares row has no ISIN: the link between the card and Welspun Corp Limited rests on the ticker WELCORP on the National Stock Exchange of India and on the card's website welspuncorp.com.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -221833,7 +221851,7 @@
       ],
       "name": "Ubitech",
       "sector": null,
-      "wikidata_id": "Q30260896",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -221907,25 +221925,7 @@
           "wikipedia_url": null,
           "website": "https://www.ubitech.eu"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Ubitech",
-          "description": "company in Athens, Greece",
-          "aliases": [
-            "GIOUMPITEK",
-            "Gioumpitek Meleti Schediasmos Ylopoiisi Kai Polisi Ergon Pliroforikis Etaireia Periorismenis Efthynis"
-          ],
-          "instance_of": [
-            "business"
-          ],
-          "country": "Greece",
-          "inception": "2005-01-01",
-          "headquarters": "Athens",
-          "official_website": "http://www.ubitech.eu/",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": null
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -222063,6 +222063,34 @@
           "new": null,
           "source_ref": "crunchbase_top_investors",
           "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0113. Investment relationship from IV-0113 (Changzhou Gaoxin Tou) removed: it was created on 2026-04-22 (commit 0049df3) from the profile ubitech-ecb1 then on this card, UbiTech of Jintan, Jiangsu, China (crunchbase-export-matches-csv-4-13-2026.csv: Top 5 Investors \"Changzhou Gaoxin Tou\"), which the history of this card already records as \"a Chinese company ... Completely different entity\". Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q30260896",
+          "new": null,
+          "description": "QID Q30260896 removed: on Wikidata it is 'Ubitech'. Why the entity had it: set on 2026-04-12 by search_missing_qids.py from the name search 'Ubitech', which returned the item of the Greek company UBITECH EPE (Athens). The entity is: UBITECH LIMITED, a private company of Cyprus (registration HE 345472, incorporated 2015-07-22, registered office in Limassol), EDF participant with PIC 926362126; this card was created from that PIC and its only relationships are the two EDF participations of that PIC. No Wikidata item for UBITECH LIMITED of Cyprus was found. Decisive evidence: Wikidata Q30260896 (read 2026-12-04) has country Greece, official name 'GIOUMPITEK ... ETAIREIA PERIORISMENIS EFTHYNIS' (a Greek EPE), VAT number EL998908360, GEMI number 006697101000 and EU Participant Identification Code 985034419, while this card carries PIC 926362126, which docs/data/edf_orgs.json names 'UBITECH LIMITED', Cyprus, Limassol. Greek business register (GEMI) notice 1008415 of 2017-05-22, downloaded from opendata-api.businessportal.gr: 'UBITECH LIMITED' was incorporated on 22/07/2015 under the Cyprus Companies Law with number HE 345472, registered office in Limassol, and opened a branch in Chalandri, Greece. EU Innovation Radar page of PIC 926362126: UBITECH LIMITED, Limassol, Cyprus. Weak point: The Cyprus register entry was read only through a site that republishes its open data and through Greek GEMI notices. The company's own website (ubitech.eu, read 2026-12-04) and the int5Gent consortium page describe UBITECH LIMITED (Limassol) as one of the 'subsidiaries ... affiliated companies' of the UBITECH group headquartered in Athens; no register states who owns it. The Crunchbase block (profile ubitech-5705, the Athens group) stays under reference/B3-METODO.md 4(a), because the group has no card. Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Ubitech",
+            "description": "company in Athens, Greece",
+            "aliases": [
+              "GIOUMPITEK",
+              "Gioumpitek Meleti Schediasmos Ylopoiisi Kai Polisi Ergon Pliroforikis Etaireia Periorismenis Efthynis"
+            ],
+            "instance_of": [
+              "business"
+            ],
+            "country": "Greece",
+            "inception": "2005-01-01",
+            "headquarters": "Athens",
+            "official_website": "http://www.ubitech.eu/",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": null
+          }
         }
       ],
       "validation": [
@@ -222148,6 +222176,14 @@
           "description": "investment relationships removed (full copies in history): IV-0113. Investment relationship from IV-0113 (Changzhou Gaoxin Tou) removed: it was created on 2026-04-22 (commit 0049df3) from the profile ubitech-ecb1 then on this card, UbiTech of Jintan, Jiangsu, China (crunchbase-export-matches-csv-4-13-2026.csv: Top 5 Investors \"Changzhou Gaoxin Tou\"), which the history of this card already records as \"a Chinese company ... Completely different entity\". Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
           "author": "patch_remove_relationships.py",
           "datestamp": "2026-12-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q30260896",
+          "wikidata_label": "Ubitech",
+          "description": "QID Q30260896 removed: on Wikidata it is 'Ubitech'. Why the entity had it: set on 2026-04-12 by search_missing_qids.py from the name search 'Ubitech', which returned the item of the Greek company UBITECH EPE (Athens). The entity is: UBITECH LIMITED, a private company of Cyprus (registration HE 345472, incorporated 2015-07-22, registered office in Limassol), EDF participant with PIC 926362126; this card was created from that PIC and its only relationships are the two EDF participations of that PIC. No Wikidata item for UBITECH LIMITED of Cyprus was found. Decisive evidence: Wikidata Q30260896 (read 2026-12-04) has country Greece, official name 'GIOUMPITEK ... ETAIREIA PERIORISMENIS EFTHYNIS' (a Greek EPE), VAT number EL998908360, GEMI number 006697101000 and EU Participant Identification Code 985034419, while this card carries PIC 926362126, which docs/data/edf_orgs.json names 'UBITECH LIMITED', Cyprus, Limassol. Greek business register (GEMI) notice 1008415 of 2017-05-22, downloaded from opendata-api.businessportal.gr: 'UBITECH LIMITED' was incorporated on 22/07/2015 under the Cyprus Companies Law with number HE 345472, registered office in Limassol, and opened a branch in Chalandri, Greece. EU Innovation Radar page of PIC 926362126: UBITECH LIMITED, Limassol, Cyprus. Weak point: The Cyprus register entry was read only through a site that republishes its open data and through Greek GEMI notices. The company's own website (ubitech.eu, read 2026-12-04) and the int5Gent consortium page describe UBITECH LIMITED (Limassol) as one of the 'subsidiaries ... affiliated companies' of the UBITECH group headquartered in Athens; no register states who owns it. The Crunchbase block (profile ubitech-5705, the Athens group) stays under reference/B3-METODO.md 4(a), because the group has no card. Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -258989,7 +259025,21 @@
       "sector": "Defence",
       "wikidata_id": "Q1886126",
       "sources": {
-        "ishares": null,
+        "ishares": [
+          {
+            "extracted_at": "2026-03-30",
+            "etf_name": "iShares Global Aerospace & Defence UCITS ETF",
+            "etf_ticker": "DFND",
+            "gics_code": "201010",
+            "stock_ticker": "SAF",
+            "stock_sector": "Industriali",
+            "weight_pct": 4.31,
+            "location": "France",
+            "exchange": "Nyse Euronext - Euronext Paris",
+            "currency": "EUR",
+            "source_file": "ishare_aerospace_defense_GICS201010_en.csv"
+          }
+        ],
         "edf": null,
         "crunchbase": {
           "extracted_at": "2026-04-24",
@@ -259040,7 +259090,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "France",
-          "tax_id": "FR09562012257",
+          "tax_id": "FR60562082909",
           "main_focus": "Propulsion / Equipment",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Safran"
         },
@@ -259172,6 +259222,115 @@
           "old": null,
           "new": "sources.wikidata populated (Q1886126)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1886126)"
+        },
+        {
+          "date": "2026-04-24",
+          "source": "ishares",
+          "author": "import_ishares_aerospace.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from iShares Aerospace & Defense ETF (GICS 201010, ishare_aerospace_defense_GICS201010_en.csv)",
+          "from_entity": "IN-1361"
+        },
+        {
+          "date": "2026-04-24",
+          "source": "crunchbase",
+          "author": "import_crunchbase_csv.py",
+          "field": "sources.crunchbase",
+          "old": null,
+          "new": "extracted_at=2026-04-24, source=companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "description": "sources.crunchbase populated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "from_entity": "IN-1361"
+        },
+        {
+          "date": "2026-06-18",
+          "action": "validation_added",
+          "field": "validation",
+          "value": "cb_hq_mismatch_subsidiary",
+          "by": "patch_country_from_cb_hq.py",
+          "from_entity": "IN-1361"
+        },
+        {
+          "date": "2026-12-04",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-1361",
+          "note": "Unita IN-1361 (Safran SA) in questa entita. Motivo: IN-1361 'Safran SA' was created on 2026-04-24 by import_ishares_aerospace.py from the iShares DFND row 'SAF', 'SAFRAN SA', Nyse Euronext - Euronext Paris (rawdata/ishare_aerospace_defense_GICS201010_en.csv), that is the listed company Safran SA. IN-1330 'Safran' is the same legal entity: its QID Q1886126 carries SIREN 562082909 (P1616) and LEI 969500UIC89GT3UL7L24; GLEIF 969500UIC89GT3UL7L24 'SAFRAN' is registered as 562082909, and Sirene gives 562082909 'SAFRAN', 2 boulevard du General Martial Valin, Paris 15e (read 2026-12-04). History and validation of both cards read: IN-1361 has only the iShares import, a Crunchbase block of the US subsidiary Safran Passenger Innovations (Brea, California; profile safran-passenger-innovations) and a cb_hq_mismatch_subsidiary entry that says so; no QID and no relationships. The Crunchbase block of IN-1361 is not moved to the winner, because it describes a subsidiary: it stays in preserved. The cb_hq_mismatch_subsidiary entry copied from IN-1361 says the Safran SA headquarters is Le Plessis-Robinson: Sirene gives Paris 15e. Same pattern as IN-1377 -> IN-1304 (Kratos) and IN-1357 -> IN-1324 (RTX). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "absorbed": [
+            "sources.ishares: +1 voci (DFND/SAF)",
+            "ATTENZIONE crunchbase: profili diversi (https://www.crunchbase.com/organization/safran-holding contro https://www.crunchbase.com/organization/safran-passenger-innovations): tenuto quello del vincitore, l'altro conservato in history; DA DECIDERE a mano",
+            "sources.crunchbase: blocco del perdente diverso, conservato in history"
+          ],
+          "loser_name": "Safran SA",
+          "preserved": {
+            "sources.crunchbase": {
+              "extracted_at": "2026-04-24",
+              "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+              "profile_url": "https://www.crunchbase.com/organization/safran-passenger-innovations",
+              "stage": "",
+              "description": "Safran Passenger Innovations provides innovative in-flight entertainment and connectivity systems.",
+              "description_full": null,
+              "website": "https://www.safran-group.com/companies/safran-passenger-innovations",
+              "cb_rank": 440950,
+              "headquarters": "Brea, California, United States",
+              "headquarters_regions": "Greater Los Angeles Area, West Coast, Western US",
+              "operating_status": "Active",
+              "founded_date": null,
+              "company_type": null,
+              "investment_stage": null,
+              "investor_type": "",
+              "primary_industry": null,
+              "primary_industry_url": null,
+              "industry_groups": [
+                "Data and Analytics",
+                "Media and Entertainment",
+                "Software"
+              ],
+              "industries": [
+                "Business Intelligence",
+                "In-Flight Entertainment",
+                "Software"
+              ],
+              "founders": [],
+              "num_funding_rounds": null,
+              "funding_status": "M&A",
+              "last_funding_date": null,
+              "last_funding_amount_usd": null,
+              "last_funding_type": null,
+              "total_equity_funding_usd": null,
+              "total_funding_usd": null,
+              "total_funding_native": null,
+              "top_investors": [],
+              "num_investors": null,
+              "revenue_range": null,
+              "patents_granted": null,
+              "domain": null,
+              "acquired_by": null,
+              "acquired_by_url": null,
+              "board": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR09562012257",
+          "new": null,
+          "description": "The value FR09562012257 is not a valid VAT number: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn); Safran SA is SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616). The correct number is written in the next step. Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR60562082909",
+          "description": "The old value FR09562012257 is not valid: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn). The French VAT key of SIREN 562082909 is (12 + 3 * (562082909 mod 97)) mod 97 = 60, so the number is FR60562082909, which a Safran supplier document also gives. Weak point: VIES did not answer for FR60562082909 on 2026-12-04 (MS_MAX_CONCURRENT_REQ). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04. Source: Safran SA, SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616); FR60562082909 in a Safran supplier document on safran-group.com (reopened 2026-12-04)"
         }
       ],
       "validation": [
@@ -259240,6 +259399,38 @@
           "description": "sources.wikidata populated from Wikidata API (Q1886126). label='Safran'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_hq_mismatch_subsidiary",
+          "description": "CB headquarters (CB=Brea California United States) is for a US subsidiary. Safran SA HQ is Le Plessis-Robinson Hauts-de-Seine France — CB matched Safran USA entity.",
+          "author": "patch_country_from_cb_hq.py",
+          "datestamp": "2026-06-18",
+          "from_entity": "IN-1361"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-1361 (Safran SA) merged into this one on 2026-12-04 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "The value FR09562012257 is not a valid VAT number: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn); Safran SA is SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616). The correct number is written in the next step. Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "The old value FR09562012257 is not valid: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn). The French VAT key of SIREN 562082909 is (12 + 3 * (562082909 mod 97)) mod 97 = 60, so the number is FR60562082909, which a Safran supplier document also gives. Weak point: VIES did not answer for FR60562082909 on 2026-12-04 (MS_MAX_CONCURRENT_REQ). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "source_ref": "Safran SA, SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616); FR60562082909 in a Safran supplier document on safran-group.com (reopened 2026-12-04)",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -319262,6 +319453,13 @@
           "field": "validation",
           "value": "cb_hq_mismatch_subsidiary",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-1330 (Safran). Unita il 2026-12-04: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-1361 'Safran SA' was created on 2026-04-24 by import_ishares_aerospace.py from the iShares DFND row 'SAF', 'SAFRAN SA', Nyse Euronext - Euronext Paris (rawdata/ishare_aerospace_defense_GICS201010_en.csv), that is the listed company Safran SA. IN-1330 'Safran' is the same legal entity: its QID Q1886126 carries SIREN 562082909 (P1616) and LEI 969500UIC89GT3UL7L24; GLEIF 969500UIC89GT3UL7L24 'SAFRAN' is registered as 562082909, and Sirene gives 562082909 'SAFRAN', 2 boulevard du General Martial Valin, Paris 15e (read 2026-12-04). History and validation of both cards read: IN-1361 has only the iShares import, a Crunchbase block of the US subsidiary Safran Passenger Innovations (Brea, California; profile safran-passenger-innovations) and a cb_hq_mismatch_subsidiary entry that says so; no QID and no relationships. The Crunchbase block of IN-1361 is not moved to the winner, because it describes a subsidiary: it stays in preserved. The cb_hq_mismatch_subsidiary entry copied from IN-1361 says the Safran SA headquarters is Le Plessis-Robinson: Sirene gives Paris 15e. Same pattern as IN-1377 -> IN-1304 (Kratos) and IN-1357 -> IN-1324 (RTX). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "canonical": "IN-1330",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "validation": [
@@ -319282,6 +319480,13 @@
           "description": "CB headquarters (CB=Brea California United States) is for a US subsidiary. Safran SA HQ is Le Plessis-Robinson Hauts-de-Seine France — CB matched Safran USA entity.",
           "author": "patch_country_from_cb_hq.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-1330 (Safran). Unita il 2026-12-04: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-1361 'Safran SA' was created on 2026-04-24 by import_ishares_aerospace.py from the iShares DFND row 'SAF', 'SAFRAN SA', Nyse Euronext - Euronext Paris (rawdata/ishare_aerospace_defense_GICS201010_en.csv), that is the listed company Safran SA. IN-1330 'Safran' is the same legal entity: its QID Q1886126 carries SIREN 562082909 (P1616) and LEI 969500UIC89GT3UL7L24; GLEIF 969500UIC89GT3UL7L24 'SAFRAN' is registered as 562082909, and Sirene gives 562082909 'SAFRAN', 2 boulevard du General Martial Valin, Paris 15e (read 2026-12-04). History and validation of both cards read: IN-1361 has only the iShares import, a Crunchbase block of the US subsidiary Safran Passenger Innovations (Brea, California; profile safran-passenger-innovations) and a cb_hq_mismatch_subsidiary entry that says so; no QID and no relationships. The Crunchbase block of IN-1361 is not moved to the winner, because it describes a subsidiary: it stays in preserved. The cb_hq_mismatch_subsidiary entry copied from IN-1361 says the Safran SA headquarters is Le Plessis-Robinson: Sirene gives Paris 15e. Same pattern as IN-1377 -> IN-1304 (Kratos) and IN-1357 -> IN-1324 (RTX). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "canonical": "IN-1330",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
