@@ -34,7 +34,7 @@ All screenshots taken during Playwright sessions must be saved to `tmp/playwrigh
 | `python3 scripts/add_parte_di.py FIGLIA CAPOGRUPPO …` | Dry-run di default: aggiunge UN legame `parte_di` con `--author` (approvazione) e `--history-letta --apply` (vedi `UPDATE_PROTOCOL.md`, *Group links*) | Dry-run yes; `--apply` no (id nuovo) |
 | `python3 scripts/parse_ishares.py <csv>` | Prints normalised rows to stdout | Yes |
 | `python3 scripts/audit_quality.py --dry-run` | Audit B+C report only — never modifies DB | Yes |
-| `python3 scripts/enrich_wikidata.py --dry-run` | Fetch + print Wikidata data, no DB writes | Yes |
+| `python3 scripts/enrich_wikidata.py --dry-run` | Fetch + print Wikidata data, no DB writes (`--help`/`-h`: usage only, no network) | Yes |
 
 ### Wikidata enrichment
 
