@@ -236469,7 +236469,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Defence",
           "country": "France",
-          "tax_id": "FR54 487754129",
+          "tax_id": null,
           "main_focus": "formerly a subsidiary of the French group Bull SA. In 2012, its surveillance division (the \"Eagle\" system) was sold to Nexa Technologies",
           "wikipedia_url": null,
           "website": null
@@ -236623,6 +236623,15 @@
           "old": "https://atos.net",
           "new": null,
           "description": "sources.infonodes.wikipedia_url (https://en.wikipedia.org/wiki/Groupe_Bull) and website (https://atos.net) describe Groupe Bull, not Amesys. The website was copied on 2026-04-12 by fetch_wikidata_websites.py from P856 of Q1004175 (Groupe Bull), the QID removed from this card in the previous step; the Wikipedia article 'Groupe Bull' is the English sitelink of Q1004175 (Wikidata, read 2026-12-04). No replacement is written. Weak point: the wikipedia_url came with the migration of 2026-03-14 without a source; today P856 of Q1004175 is https://www.bull.com/fr/, not atos.net. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR54 487754129",
+          "new": null,
+          "description": "sources.infonodes.tax_id 'FR54 487754129' removed: it is not a valid French VAT number (VIES, read 2026-12-04: FR54487754129 INVALID; the VAT key computed from SIREN 487754129 is 36, not 54). Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04) gives SIREN 487754129 to AMESYS, a SARL (legal category 5499) in Bretteville-sur-Odon, created 2006, activity 33.20C, with no open establishment; this card is named Amesys SAS and describes the former Bull subsidiary, and no source read links that SARL to it. No replacement is written. Weak point: the SIREN is registered under the name AMESYS, which is probably how the value was chosen; whether the SARL of Bretteville-sur-Odon belonged to the Amesys group is not known, and no source read links it to the company acquired by Bull in 2009; the value came with the migration of 2026-03-14 without a source. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -236695,6 +236704,15 @@
             "website"
           ],
           "description": "sources.infonodes.wikipedia_url (https://en.wikipedia.org/wiki/Groupe_Bull) and website (https://atos.net) describe Groupe Bull, not Amesys. The website was copied on 2026-04-12 by fetch_wikidata_websites.py from P856 of Q1004175 (Groupe Bull), the QID removed from this card in the previous step; the Wikipedia article 'Groupe Bull' is the English sitelink of Q1004175 (Wikidata, read 2026-12-04). No replacement is written. Weak point: the wikipedia_url came with the migration of 2026-03-14 without a source; today P856 of Q1004175 is https://www.bull.com/fr/, not atos.net. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "sources.infonodes.tax_id 'FR54 487754129' removed: it is not a valid French VAT number (VIES, read 2026-12-04: FR54487754129 INVALID; the VAT key computed from SIREN 487754129 is 36, not 54). Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04) gives SIREN 487754129 to AMESYS, a SARL (legal category 5499) in Bretteville-sur-Odon, created 2006, activity 33.20C, with no open establishment; this card is named Amesys SAS and describes the former Bull subsidiary, and no source read links that SARL to it. No replacement is written. Weak point: the SIREN is registered under the name AMESYS, which is probably how the value was chosen; whether the SARL of Bretteville-sur-Odon belonged to the Amesys group is not known, and no source read links it to the company acquired by Bull in 2009; the value came with the migration of 2026-03-14 without a source. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
         }
