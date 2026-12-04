@@ -20411,7 +20411,7 @@
       ],
       "name": "Coherent",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q15109887",
       "sources": {
         "ishares": [
           {
@@ -20438,7 +20438,26 @@
           "wikipedia_url": null,
           "website": "https://www.coherent.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "Coherent Corp.",
+          "description": "American technology company",
+          "aliases": [
+            "Marlow Industries",
+            "II-VI Incorporated"
+          ],
+          "instance_of": [
+            "business",
+            "public company"
+          ],
+          "country": "United States",
+          "inception": "1971-01-01",
+          "headquarters": "Saxonburg",
+          "official_website": "https://www.coherent.com/",
+          "isin": "US9021041085",
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Coherent%20Corp."
+        }
       },
       "history": [
         {
@@ -20645,6 +20664,24 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Coherent%2C%20Inc."
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q15109887",
+          "description": "wikidata_id set via search: label='Coherent Corp.', description='American technology company'. Search name used: 'Coherent'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q15109887)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q15109887)"
         }
       ],
       "validation": [
@@ -20735,6 +20772,24 @@
           "wikidata_label": "Coherent, Inc.",
           "description": "QID Q1107088 removed: on Wikidata it is 'Coherent, Inc.'. Why the entity had it: QID pipeline match on the name 'Coherent' (search_missing_qids.py, 2026-04-13) to the item of Coherent, Inc., the laser company that traded as COHR on Nasdaq until its acquisition in 2022; the ticker COHR then passed to the acquirer, Coherent Corp. (formerly II-VI Incorporated). The entity is: Coherent Corp. (Pennsylvania, formerly II-VI Incorporated, SEC CIK 0000820318, LEI 549300O5C25A0MMHHU33), the company whose common stock trades as COHR on the New York Stock Exchange, the ticker and exchange of this card's iShares row (ishares_tech_gics45.csv); Coherent, Inc. (Delaware) was acquired by II-VI Incorporated on 2022-07-01. A correct QID exists: Q15109887 (Coherent Corp.), which carries LEI 549300O5C25A0MMHHU33 (P1278) and SEC CIK 0000820318 (P5531); to be applied in a separate step. Decisive evidence: Coherent Corp. Form 10-K for the fiscal year ended 2026-06-30 (SEC EDGAR, CIK 0000820318, read through a search engine copy on 2026-12-04): 'COHERENT CORP. (Exact name of registrant as specified in its charter)', Pennsylvania, 'Common Stock, no par value COHR New York Stock Exchange', former conformed name II-VI INC; press release of 2022-07-01 (ir.coherent.com): 'II-VI Incorporated (Nasdaq: IIVI) today successfully completed the acquisition of Coherent, Inc. (Nasdaq: COHR)'. Wikidata Q1107088 (wbgetentities, read 2026-12-04): 'Coherent, Inc.', Delaware corporation, inception 1966, LEI 549300RYOCKUMWACR010, CIK 0000021510; GLEIF 549300RYOCKUMWACR010 (api.gleif.org, read 2026-12-04): COHERENT, INC., jurisdiction US-DE, registration LAPSED. Weak point: The SEC documents were read through the Exa copy (sec.gov refuses requests without a contact email), not reopened on sec.gov. The iShares row has no ISIN or CUSIP: the link between the card and Coherent Corp. rests on the ticker COHR on NYSE and on the issuer name 'COHERENT CORP' in the iShares file. The field_conflict entry of 2026-04-24 compares the Santa Clara headquarters of Coherent, Inc. with a Crunchbase block of another company (removed on 2026-12-04).",
           "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q15109887 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q15109887). label='Coherent Corp.'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q15109887 (Wikidata label 'Coherent Corp.') checked: it is the company of this card. Decisive evidence: Wikidata Q15109887 (wbgetentities, read 2026-12-04) carries LEI 549300O5C25A0MMHHU33 (P1278) and SEC CIK 0000820318 (P5531); GLEIF 549300O5C25A0MMHHU33 (api.gleif.org, read 2026-12-04): legal name 'Coherent Corp.', other name 'II-VI Incorporated' of type PREVIOUS_LEGAL_NAME, jurisdiction US-PA, registered as 365492, headquarters Saxonburg; the Form 10-K of Coherent Corp. (CIK 0000820318, fiscal year ended 2026-06-30) lists 'Common Stock, no par value COHR New York Stock Exchange', the ticker and exchange of this card's iShares row. No other Wikidata item carries this LEI (query.wikidata.org, read 2026-12-04). Weak point: the GLEIF registration is LAPSED (renewal due 2026-02-13); the 10-K was read through the Exa copy, not on sec.gov; the iShares row has no ISIN. The Wikidata item still gives the exchange Nasdaq (P414) and the ISIN US9021041085 (P946), which is the ISIN of II-VI Incorporated, and enrich_wikidata.py copies that ISIN into sources.wikidata; OpenFIGI no longer resolves US9021041085 and resolves US19247G1076 to COHERENT CORP, COHR (read 2026-12-04). The history entry written by search_missing_qids.py says 'set via search': the QID was found by the LEI and CIK match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
           "datestamp": "2026-12-04"
         }
       ],
