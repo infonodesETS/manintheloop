@@ -243098,7 +243098,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "9131000066935314X3 (USCC)",
+          "tax_id": null,
           "main_focus": "Silicon",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Daqo_New_Energy"
         },
@@ -243230,6 +243230,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q16973267)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q16973267)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "9131000066935314X3 (USCC)",
+          "new": null,
+          "description": "9131000066935314X3 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be U, not 3. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is Daqo New Energy Corp. (QID Q16973267, NYSE: DQ), incorporated in the Cayman Islands (GLEIF 529900711JBZ5O7VA827, registration authority RA000086, registeredAs 199732, George Town), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -243298,6 +243307,15 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Shanghai' matches the cover of the annual report on Form 20-F of Daqo New Energy Corp. for 2025, filed with the SEC on 2026-04-20 (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/dq-20251231x20f.htm, read 2026-12-02 through a search engine copy), which gives \"Unit 29, Huadu Mansion, 838 Zhangyang Road, Pudong New District, Shanghai\" as address of principal executive offices. Crunchbase 'Wanzhou, Guangdong, China' is not that address; the EDGAR header of the same filing (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/0001104659-26-045134.txt, read 2026-12-02 through a search engine copy) gives a business address with street \"666 LONGDU AVENUE\" and city \"WANZHOU, CHONGQING\", which places Wanzhou in Chongqing, not Guangdong. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "9131000066935314X3 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be U, not 3. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is Daqo New Energy Corp. (QID Q16973267, NYSE: DQ), incorporated in the Cayman Islands (GLEIF 529900711JBZ5O7VA827, registration authority RA000086, registeredAs 199732, George Town), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
