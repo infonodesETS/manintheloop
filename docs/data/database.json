@@ -31515,51 +31515,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/gen-digital-méxico",
-          "stage": "",
-          "description": "Gen Digital México is a digital marketing agency that offers content development, social media marketing, and graphic design services.",
-          "description_full": null,
-          "website": "http://gendigital.mx",
-          "cb_rank": 304312,
-          "headquarters": "Washington, District of Columbia, United States",
-          "headquarters_regions": "Washington DC Metro Area, Southern US",
-          "operating_status": "Active",
-          "founded_date": "2014-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Sales and Marketing"
-          ],
-          "industries": [
-            "Content Marketing",
-            "Digital Marketing",
-            "Marketing",
-            "Social Media Marketing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -31663,6 +31619,59 @@
           "old": null,
           "new": "sources.wikidata populated (Q677085)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q677085)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/gen-digital-méxico",
+            "stage": "",
+            "description": "Gen Digital México is a digital marketing agency that offers content development, social media marketing, and graphic design services.",
+            "description_full": null,
+            "website": "http://gendigital.mx",
+            "cb_rank": 304312,
+            "headquarters": "Washington, District of Columbia, United States",
+            "headquarters_regions": "Washington DC Metro Area, Southern US",
+            "operating_status": "Active",
+            "founded_date": "2014-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Sales and Marketing"
+            ],
+            "industries": [
+              "Content Marketing",
+              "Digital Marketing",
+              "Marketing",
+              "Social Media Marketing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile gen-digital-méxico) is not Gen Digital Inc. (QID Q677085, website gendigital.com, Tempe), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): name \"Gen Digital México\", email at gendigital.mx, phone number of Morelia, Mexico, 11-50 employees; the saved block has website gendigital.mx, a digital marketing agency founded in 2014, and headquarters Washington, District of Columbia. It is an unrelated company with a similar name. Wikidata gives the Crunchbase IDs symantec and gen-499c (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -31725,6 +31734,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q677085). label='Gen Digital'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/gen-digital-méxico",
+          "description": "The Crunchbase block (profile gen-digital-méxico) is not Gen Digital Inc. (QID Q677085, website gendigital.com, Tempe), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): name \"Gen Digital México\", email at gendigital.mx, phone number of Morelia, Mexico, 11-50 employees; the saved block has website gendigital.mx, a digital marketing agency founded in 2014, and headquarters Washington, District of Columbia. It is an unrelated company with a similar name. Wikidata gives the Crunchbase IDs symantec and gen-499c (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
