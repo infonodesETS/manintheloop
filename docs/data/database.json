@@ -248845,7 +248845,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "Poland",
-          "tax_id": "PL6920000013 (VAT)",
+          "tax_id": null,
           "main_focus": "Copper",
           "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź"
         },
@@ -248979,6 +248979,15 @@
           "old": "extracted_at=2026-04-13, source=crunchbase-export-matches-csv-4-13-2026.csv",
           "new": "extracted_at=2026-04-24, source=companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
           "description": "sources.crunchbase updated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv. Changed fields: description_full, cb_rank"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "PL6920000013 (VAT)",
+          "new": null,
+          "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -249054,6 +249063,15 @@
           "description": "sources.crunchbase updated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24). Changed: description_full, cb_rank",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
