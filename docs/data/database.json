@@ -86628,52 +86628,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/trade-desk",
-          "stage": "",
-          "description": "Trade Desk provides funding advisory, financial research and outsourcing services.",
-          "description_full": null,
-          "website": "http://tradedesk24.com",
-          "cb_rank": 36619,
-          "headquarters": "Pune, Maharashtra, India",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "2009-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Financial Services",
-            "Lending and Investments"
-          ],
-          "industries": [
-            "Financial Services",
-            "Trading Platform"
-          ],
-          "founders": [
-            "Santanu Nag"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -86776,6 +86731,60 @@
           "old": null,
           "new": "sources.wikidata populated (Q60744565)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q60744565)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/trade-desk",
+            "stage": "",
+            "description": "Trade Desk provides funding advisory, financial research and outsourcing services.",
+            "description_full": null,
+            "website": "http://tradedesk24.com",
+            "cb_rank": 36619,
+            "headquarters": "Pune, Maharashtra, India",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "2009-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Financial Services",
+              "Lending and Investments"
+            ],
+            "industries": [
+              "Financial Services",
+              "Trading Platform"
+            ],
+            "founders": [
+              "Santanu Nag"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile trade-desk) is not The Trade Desk, Inc. (QID Q60744565, website thetradedesk.com, Ventura), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): Indian mobile phone number, founder and location of an Indian business; one of the key people listed belongs to The Trade Desk's venture arm TD7, the rest of the profile does not. The saved block has website tradedesk24.com (Tradedesk, a financial research and training institute in Pune), headquarters Pune and founding date 2009. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Trade Desk India office\") is superseded. Wikidata gives the Crunchbase ID the-trade-desk (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -86844,6 +86853,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q60744565). label='Trade Desk'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/trade-desk",
+          "description": "The Crunchbase block (profile trade-desk) is not The Trade Desk, Inc. (QID Q60744565, website thetradedesk.com, Ventura), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): Indian mobile phone number, founder and location of an Indian business; one of the key people listed belongs to The Trade Desk's venture arm TD7, the rest of the profile does not. The saved block has website tradedesk24.com (Tradedesk, a financial research and training institute in Pune), headquarters Pune and founding date 2009. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Trade Desk India office\") is superseded. Wikidata gives the Crunchbase ID the-trade-desk (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
