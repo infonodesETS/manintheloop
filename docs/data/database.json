@@ -245218,7 +245218,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "913605007191146603 (USCC)",
+          "tax_id": "91360500716575125F (USCC)",
           "main_focus": "Lithium",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Ganfeng_Lithium"
         },
@@ -245367,6 +245367,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "913605007191146603 (USCC)",
+          "new": null,
+          "description": "913605007191146603 is not a valid Chinese Unified Social Credit Code: the organization code inside it (characters 9-17, 719114660) fails the GB 11714 check (expected 6, not 0). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Ganfeng Lithium Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91360500716575125F (USCC)",
+          "description": "Unified Social Credit Code of 江西赣锋锂业集团股份有限公司 (Ganfeng Lithium Group Co., Ltd.), the company of this entity (QID Q10954805). Decisive evidence: GLEIF LEI 3003006BE6UOHWEOOR42 '江西赣锋锂业集团股份有限公司 / Ganfeng Lithium Group Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91360500716575125F, Xinyu, ISSUED (https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42, read 2026-12-04). Same code in the company's annual report on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-31/3883575b-b66a-47ce-b7ff-3debe79732b1.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the annual report was read through a search engine copy. The old code passed the GB 32100 check but not the GB 11714 check. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42"
         }
       ],
       "validation": [
@@ -245425,6 +245443,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q10954805). label='Ganfeng Lithium'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "913605007191146603 is not a valid Chinese Unified Social Credit Code: the organization code inside it (characters 9-17, 719114660) fails the GB 11714 check (expected 6, not 0). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Ganfeng Lithium Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 江西赣锋锂业集团股份有限公司 (Ganfeng Lithium Group Co., Ltd.), the company of this entity (QID Q10954805). Decisive evidence: GLEIF LEI 3003006BE6UOHWEOOR42 '江西赣锋锂业集团股份有限公司 / Ganfeng Lithium Group Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91360500716575125F, Xinyu, ISSUED (https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42, read 2026-12-04). Same code in the company's annual report on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-31/3883575b-b66a-47ce-b7ff-3debe79732b1.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the annual report was read through a search engine copy. The old code passed the GB 32100 check but not the GB 11714 check. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
