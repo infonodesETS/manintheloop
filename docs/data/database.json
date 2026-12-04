@@ -239036,7 +239036,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "9111000010000102XG",
+          "tax_id": "91110000710925243K (USCC)",
           "main_focus": "Missiles (HQ-9, DF-series), Space Tech, Radars.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Industry_Corporation"
         },
@@ -239186,6 +239186,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "9111000010000102XG",
+          "new": null,
+          "description": "9111000010000102XG is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be W, not G; the organization code inside it (characters 9-17, 10000102X) fails the GB 11714 check (expected 7, not X). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Aerospace Science and Industry Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91110000710925243K (USCC)",
+          "description": "Unified Social Credit Code of 中国航天科工集团有限公司 (China Aerospace Science and Industry Corporation Limited), the company of this entity (QID Q10874081). Decisive evidence: GLEIF LEI 300300SJOMB7CT3PXG77 '中国航天科工集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710925243K, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77, read 2026-12-04). Wikidata Q10874081 gives the same code (P6795). Same code in a filing on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2025-12-27/6610269f-d0ea-4cb4-8616-8628a2eae685.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The Crunchbase block of this entity (casic-capital) may describe an investment arm and was not checked here. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77"
         }
       ],
       "validation": [
@@ -239244,6 +239262,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q10874081). label='China Aerospace Science and Industry Corporation Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "9111000010000102XG is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be W, not G; the organization code inside it (characters 9-17, 10000102X) fails the GB 11714 check (expected 7, not X). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Aerospace Science and Industry Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国航天科工集团有限公司 (China Aerospace Science and Industry Corporation Limited), the company of this entity (QID Q10874081). Decisive evidence: GLEIF LEI 300300SJOMB7CT3PXG77 '中国航天科工集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710925243K, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77, read 2026-12-04). Wikidata Q10874081 gives the same code (P6795). Same code in a filing on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2025-12-27/6610269f-d0ea-4cb4-8616-8628a2eae685.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The Crunchbase block of this entity (casic-capital) may describe an investment arm and was not checked here. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
