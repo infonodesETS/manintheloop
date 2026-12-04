@@ -92832,7 +92832,7 @@
       ],
       "name": "Welspun",
       "sector": null,
-      "wikidata_id": "Q7982075",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -92905,24 +92905,7 @@
           "wikipedia_url": null,
           "website": "https://www.welspuncorp.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Welspun Group",
-          "description": "multinational company whose core industries are steel, energy, and textiles",
-          "aliases": [
-            "Welspun"
-          ],
-          "instance_of": [
-            "business"
-          ],
-          "country": "India",
-          "inception": "1985",
-          "headquarters": "Parel",
-          "official_website": "http://www.welspun.com/",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20World"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -92996,6 +92979,33 @@
           "old": null,
           "new": "sources.wikidata populated (Q7982075)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q7982075)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q7982075",
+          "new": null,
+          "description": "QID Q7982075 removed: on Wikidata it is 'Welspun Group'. Why the entity had it: QID pipeline match on the name 'Welspun' (search_missing_qids.py, 2026-04-13) to the item of the Welspun Group conglomerate. The entity is: Welspun Corp Limited, the listed company of this card's iShares row (ticker WELCORP, National Stock Exchange of India), CIN L27100GJ1995PLC025609, ISIN INE191B01025, LEI 335800XKRIPYYRZNRQ31, website welspuncorp.com; a company of the Welspun group, not the group itself. A correct QID exists: Q7982074 (Welspun Corp Ltd), which carries the Crunchbase ID welspun-corp (P2088) and the website welspuncorp.com (P856); to be applied in a separate step. Decisive evidence: Wikidata Q7982075 (wbgetentities, read 2026-12-04): 'Welspun Group', 'multinational company whose core industries are steel, energy, and textiles', industry conglomerate (P452), inception 1985, website welspun.com, Crunchbase ID welspun-group, English Wikipedia article 'Welspun World', no LEI, ISIN or registry number. GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, legal address Anjar, created 1995-04-25. Letter of Welspun Corp Limited to the stock exchanges of 2026-10-29 (nsearchives.nseindia.com, read through a search engine copy on 2026-12-04): 'National Stock Exchange of India Limited ... (Symbol: WELCORP, Series EQ)', 'ISIN: INE191B01025', 'For Welspun Corp Limited'. Weak point: The exchange letter was read through the Exa copy, not reopened. The iShares row has no ISIN: the link between the card and Welspun Corp Limited rests on the ticker WELCORP on the National Stock Exchange of India and on the card's website welspuncorp.com.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Welspun Group",
+            "description": "multinational company whose core industries are steel, energy, and textiles",
+            "aliases": [
+              "Welspun"
+            ],
+            "instance_of": [
+              "business"
+            ],
+            "country": "India",
+            "inception": "1985",
+            "headquarters": "Parel",
+            "official_website": "http://www.welspun.com/",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20World"
+          }
         }
       ],
       "validation": [
@@ -93058,6 +93068,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q7982075). label='Welspun Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q7982075",
+          "wikidata_label": "Welspun Group",
+          "description": "QID Q7982075 removed: on Wikidata it is 'Welspun Group'. Why the entity had it: QID pipeline match on the name 'Welspun' (search_missing_qids.py, 2026-04-13) to the item of the Welspun Group conglomerate. The entity is: Welspun Corp Limited, the listed company of this card's iShares row (ticker WELCORP, National Stock Exchange of India), CIN L27100GJ1995PLC025609, ISIN INE191B01025, LEI 335800XKRIPYYRZNRQ31, website welspuncorp.com; a company of the Welspun group, not the group itself. A correct QID exists: Q7982074 (Welspun Corp Ltd), which carries the Crunchbase ID welspun-corp (P2088) and the website welspuncorp.com (P856); to be applied in a separate step. Decisive evidence: Wikidata Q7982075 (wbgetentities, read 2026-12-04): 'Welspun Group', 'multinational company whose core industries are steel, energy, and textiles', industry conglomerate (P452), inception 1985, website welspun.com, Crunchbase ID welspun-group, English Wikipedia article 'Welspun World', no LEI, ISIN or registry number. GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, legal address Anjar, created 1995-04-25. Letter of Welspun Corp Limited to the stock exchanges of 2026-10-29 (nsearchives.nseindia.com, read through a search engine copy on 2026-12-04): 'National Stock Exchange of India Limited ... (Symbol: WELCORP, Series EQ)', 'ISIN: INE191B01025', 'For Welspun Corp Limited'. Weak point: The exchange letter was read through the Exa copy, not reopened. The iShares row has no ISIN: the link between the card and Welspun Corp Limited rests on the ticker WELCORP on the National Stock Exchange of India and on the card's website welspuncorp.com.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
