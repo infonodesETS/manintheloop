@@ -66862,53 +66862,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/rea-4148",
-          "stage": "",
-          "description": "REA designs clothing and protective tools to expand human potential and mobility in space.",
-          "description_full": "REA designs clothing and protective tools to expand human potential and mobility in space.",
-          "website": "https://reaspazio.com/",
-          "cb_rank": 601956,
-          "headquarters": "Acquaviva Delle Fonti, Puglia, Italy",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2022-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Electronics",
-            "Space Travel"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -67010,6 +66964,61 @@
           "old": null,
           "new": "sources.wikidata populated (Q7276284)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q7276284)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/rea-4148",
+            "stage": "",
+            "description": "REA designs clothing and protective tools to expand human potential and mobility in space.",
+            "description_full": "REA designs clothing and protective tools to expand human potential and mobility in space.",
+            "website": "https://reaspazio.com/",
+            "cb_rank": 601956,
+            "headquarters": "Acquaviva Delle Fonti, Puglia, Italy",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2022-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Electronics",
+              "Space Travel"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile rea-4148) is not REA Group (QID Q7276284, website rea-group.com, Melbourne), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): \"REA designs clothing and protective tools to expand human potential and mobility in space\", Italian mobile phone number, 1-10 employees; the saved block has website reaspazio.com, headquarters Acquaviva delle Fonti, Italy, and founding date 2022. The news items on the page are matched by name and are about REA Group. Wikidata gives the Crunchbase ID rea-group (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -67072,6 +67081,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q7276284). label='REA Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/rea-4148",
+          "description": "The Crunchbase block (profile rea-4148) is not REA Group (QID Q7276284, website rea-group.com, Melbourne), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): \"REA designs clothing and protective tools to expand human potential and mobility in space\", Italian mobile phone number, 1-10 employees; the saved block has website reaspazio.com, headquarters Acquaviva delle Fonti, Italy, and founding date 2022. The news items on the page are matched by name and are about REA Group. Wikidata gives the Crunchbase ID rea-group (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
