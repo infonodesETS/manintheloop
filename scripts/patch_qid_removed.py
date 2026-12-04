@@ -20,6 +20,17 @@ tolto, cosi search_missing_qids.py non lo ripropone e --apply non lo riapplica (
 su IN-0366). Se l'entita e gia nel file, la voce diventa "rejected" con il motivo (nulla viene cancellato:
 lo stato precedente e riportato nel campo reason).
 
+Con --orphan-wikidata-block (2026-12-03) lavora su una scheda il cui wikidata_id e GIA null (tolto prima, per
+esempio dalla patch manuale del 2026-04-23) ma che porta ancora il blocco sources.wikidata scritto per quel QID
+(casi KGHM International IN-1300 e TSMC Arizona IN-1338). QID da dare: quello tolto allora. Lo script controlla
+che la history registri la rimozione di quel QID (action null_wikidata_id, o field wikidata_id old=QID new=null)
+e che l'ultimo arricchimento del blocco sia per quel QID; poi sposta l'INTERO blocco nel campo "old" di una voce
+di history (field "sources.wikidata", new null), lo mette a null e aggiunge una validation `qid_removed` che dice
+quando il QID era stato tolto e di chi era il blocco (etichetta del blocco). wikidata_id resta null; non tocca
+work/qid_candidates.json (il QID e gia bloccato dalla voce di rimozione nella history). Seconda esecuzione:
+"Nulla da fare" (dopo il controllo del QID). Rifiuta una scheda che ha ancora un wikidata_id e un --label diverso
+dall'etichetta del blocco. Non si combina con --clear-wikidata-block.
+
 Dry-run di default. Per scrivere servono --apply e --history-letta.
 Non tocca altre entita, relazioni, edf_orgs.json.
 
@@ -27,10 +38,12 @@ Uso (dalla radice del repo):
     python3 scripts/patch_qid_removed.py ID QID --label "etichetta Wikidata" --is "cosa e davvero" \\
         --why "perche aveva il QID" [--new-qid-note "..."] \\
         [--evidence "frase primaria riaperta"] [--weak-point "limite della prova"] [--clear-wikidata-block]
+    python3 scripts/patch_qid_removed.py ID QID_TOLTO_PRIMA --orphan-wikidata-block --label "..." --is "..." \\
+        --why "..." [--evidence "..."] [--weak-point "..."]
     aggiungere --history-letta --apply per scrivere
 Dopo: python3 scripts/validate.py
 """
-import argparse, json, sys
+import argparse, json, re, sys
 from datetime import date
 
 AUTHOR = "patch_qid_removed.py"
@@ -51,6 +64,8 @@ def main():
     ap.add_argument("--weak-point", dest="weak_point", default=None,
                     help="punto debole (inglese): cosa non e provato o viene solo da fonti secondarie")
     ap.add_argument("--clear-wikidata-block", action="store_true")
+    ap.add_argument("--orphan-wikidata-block", action="store_true",
+                    help="wikidata_id gia null: sposta nella history il blocco sources.wikidata rimasto (QID = quello tolto prima)")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--history-letta", action="store_true")
     ap.add_argument("--db", default="docs/data/database.json")
@@ -66,6 +81,8 @@ def main():
     e = ents[a.entity]
     if any(h.get("action") == "entity_retired" for h in e.get("history", [])):
         sys.exit("ERRORE: %s e una scheda ritirata." % a.entity)
+    if a.orphan_wikidata_block:
+        return orphan_block(a, db, e)
     if e.get("wikidata_id") != a.qid:
         sys.exit("ERRORE: %s ha wikidata_id %r, non %s." % (a.entity, e.get("wikidata_id"), a.qid))
     others = [(x["id"], x["name"]) for x in db["entities"] if x.get("wikidata_id") == a.qid and x["id"] != a.entity]
@@ -120,6 +137,75 @@ def main():
         cands["_total"] = len(cands["candidates"])
     with open(a.candidates, "w", encoding="utf-8") as f:
         json.dump(cands, f, ensure_ascii=False, indent=2)
+    print("\nScritto %s. Ora: python3 scripts/validate.py" % a.db)
+
+
+def orphan_block(a, db, e):
+    """--orphan-wikidata-block: wikidata_id gia null, blocco sources.wikidata rimasto (vedi docstring)."""
+    if a.clear_wikidata_block:
+        sys.exit("ERRORE: --orphan-wikidata-block e --clear-wikidata-block non si usano insieme.")
+    if e.get("wikidata_id"):
+        sys.exit("ERRORE: %s ha ancora wikidata_id %s: --orphan-wikidata-block vale solo con wikidata_id null "
+                 "(per togliere QID e blocco: senza l'opzione, con --clear-wikidata-block)." % (a.entity, e["wikidata_id"]))
+    block = (e.get("sources") or {}).get("wikidata")
+    print("%s qid_removed (blocco orfano): %s (%s)" % ("APPLICA" if a.apply else "DRY-RUN", a.entity, e["name"]))
+    print("  history (%d voci):" % len(e.get("history", [])))
+    for h in e.get("history", []):
+        print("    H %s | %s | %s | old %s | new %s | %s" % (
+            h.get("date"), h.get("author") or h.get("script"), h.get("field") or h.get("action"),
+            str(h.get("old"))[:40], str(h.get("new"))[:60], str(h.get("description") or h.get("note") or "")[:110]))
+    print("  validation (%d voci):" % len(e.get("validation", [])))
+    for v in e.get("validation", []):
+        print("    V %s | %s | %s" % (v.get("datestamp"), v.get("status"), str(v.get("description") or v.get("note") or "")[:120]))
+    removals = [(h.get("date") or "", h.get("author") or h.get("script") or "?") for h in e.get("history", [])
+                if (h.get("action") == "null_wikidata_id" and h.get("old") == a.qid)
+                or (h.get("field") == "wikidata_id" and h.get("old") == a.qid and h.get("new") is None)]
+    if not removals:
+        sys.exit("ERRORE: la history di %s non registra la rimozione di %s (action null_wikidata_id o field wikidata_id "
+                 "old=%s new=null): QID sbagliato o caso da guardare a mano." % (a.entity, a.qid, a.qid))
+    # il QID si controlla prima di dire "Nulla da fare" (revisione di Brontolo, E5)
+    if not isinstance(block, dict) or not block:
+        print("\nNulla da fare: %s non ha un blocco sources.wikidata." % a.entity)
+        return
+    when, who = max(removals)
+    enrich = [h for h in e.get("history", []) if h.get("field") == "sources.wikidata"]
+    last_q = enrich[-1].get("new") if enrich else None
+    if not enrich or not re.search(r"\b%s\b" % re.escape(a.qid), str(last_q)):
+        sys.exit("ERRORE: l'ultimo arricchimento di sources.wikidata di %s non e per %s (%r): il blocco potrebbe "
+                 "venire da un altro QID; caso da guardare a mano." % (a.entity, a.qid, last_q))
+    blabel = block.get("label")
+    if blabel != a.label:
+        # rifiuto, non avviso (revisione di Brontolo, E6): la voce direbbe che il blocco descrive X e che su Wikidata
+        # il QID e Y, una frase che si contraddice e resta (append-only)
+        sys.exit("ERRORE: --label %r diverso dall'etichetta del blocco %r: usare l'etichetta del blocco." % (a.label, blabel))
+    desc = ("Orphan sources.wikidata block removed: the wikidata_id %s had already been removed from this card on %s (%s), "
+            "but the block written for that QID (last enrichment %s) stayed on the card. The block describes '%s', "
+            "not this entity; on Wikidata %s is '%s'. Why the entity had it: %s. The entity is: %s. %s"
+            % (a.qid, when, who, enrich[-1].get("date"), blabel, a.qid, a.label, a.why.strip().rstrip("."), a.what.strip().rstrip("."), a.new_qid_note))
+    for tag, val in (("Decisive evidence", a.evidence), ("Weak point", a.weak_point)):
+        if val:
+            desc += " %s: %s%s" % (tag, val.rstrip("."), ".")
+        else:
+            print("  AVVISO: manca %s (--%s): la provenienza della rimozione resta solo nei file di lavoro"
+                  % (tag, "evidence" if tag.startswith("Dec") else "weak-point"))
+    print("  wikidata_id: null (tolto il %s da %s: %s)" % (when, who, a.qid))
+    print("  sources.wikidata: %d campi, label %r, retrieved_at %s -> spostato in history.old e messo a null"
+          % (len(block), blabel, block.get("retrieved_at")))
+    print("  %s: non toccato" % a.candidates)
+    print("  history: +1 voce (field sources.wikidata) | validation: +1 voce (qid_removed)")
+    print("  testo della voce: %s" % desc)
+    if not a.apply:
+        print("\nDRY-RUN: nessuna modifica scritta.")
+        return
+    e["sources"]["wikidata"] = None
+    e.setdefault("history", []).append({"date": TODAY, "source": "manual", "author": AUTHOR, "field": "sources.wikidata",
+                                        "old": block, "new": None, "wikidata_id_removed": a.qid, "description": desc})
+    e.setdefault("validation", []).append({"status": "qid_removed", "wikidata_id_removed": a.qid, "wikidata_label": a.label,
+                                           "orphan_block": True, "qid_removed_on": when, "description": desc,
+                                           "author": AUTHOR, "datestamp": TODAY})
+    db["_updated"] = TODAY
+    with open(a.db, "w", encoding="utf-8") as f:
+        f.write(json.dumps(db, indent=2, ensure_ascii=False))
     print("\nScritto %s. Ora: python3 scripts/validate.py" % a.db)
 
 

@@ -15,7 +15,7 @@ This document defines the rules for updating `database.json` when new data is av
 3. **Validation survives updates.** Existing `validation[]` entries are preserved; new ones may be appended.
 4. **IDs are assigned alphabetically.** New entities get the next available sequential ID in their class.
 5. **Full provenance is required.** Every history entry must be traceable back to its raw source. Specify the raw source file, the exact field/value, and — when correcting — both the original entry and the evidence used.
-6. **`sources.wikidata` is script-managed.** Never manually edit it; edits will be silently lost on the next `enrich_wikidata.py` run. The only exception is `scripts/patch_qid_removed.py --clear-wikidata-block`, which moves the whole block into the `history[]` entry (field `old`) and sets it to `null` when the `wikidata_id` is removed; nothing is lost and `enrich_wikidata.py` does not recreate a block for an entity without QID.
+6. **`sources.wikidata` is script-managed.** Never manually edit it; edits will be silently lost on the next `enrich_wikidata.py` run. The only exception is `scripts/patch_qid_removed.py --clear-wikidata-block`, which moves the whole block into the `history[]` entry (field `old`) and sets it to `null` when the `wikidata_id` is removed; nothing is lost and `enrich_wikidata.py` does not recreate a block for an entity without QID. A second exception (2026-12-03) is `scripts/patch_qid_removed.py --orphan-wikidata-block`, for a block left on a card whose `wikidata_id` had already been removed earlier (cases `IN-1300`, `IN-1338`): the script checks that the history records the removal of that QID and that the block was written for it, then moves the whole block into a `history[]` entry (field `old`), sets it to `null` and appends a `qid_removed` entry with `orphan_block: true`.
 7. **Every data change must produce a dedicated git commit.** A commit modifying `database.json` must be atomic (one logical change), include a descriptive message naming affected entities, and pass `validate.py` before pushing.
 8. **Text written into `history[]` and `validation[]` is in English** (decision of Nelson, 2026-11-14), with correct spelling; identifiers, QIDs, registry numbers and proper names stay as they are. Entries are append-only, so a wrong-language entry is not rewritten. Between 2026-11-12 and 2026-11-14 about 15 entries were written in Italian (cases `IN-0365`, `IN-0682`, `IN-0803`, `IN-0863`, `IN-1247`, `IN-1249`, `IN-1290`, `IN-1294`, `IN-1311`, `IN-1318`, `IN-1352`): they stay as they are. Notes, logs, documents and sheets outside `database.json` remain in Italian.
 
@@ -159,7 +159,8 @@ Model and rules: `reference/SCHEMA.md` and `reference/S6-GESTORI.md`. One link p
    | `qid_restored` | A `wikidata_id` that had been removed and set again was checked and **stays**: the entry carries `wikidata_id` (the kept QID) and states the evidence (registry identifier on Wikidata and in a reopened primary source) and the weak point; read by `validate.py` check 12 and by `search_missing_qids.py` (`add_validation.py --status qid_restored --wikidata-id`) |
    | `infonodes_field_removed` | A field of `sources.infonodes` (`tax_id`, `website`, …) was set to `null` because it described another entity or does not exist; the old value is in the `history[]` entry (`patch_clear_infonodes.py`) |
    | `infonodes_field_set` | A `sources.infonodes` field that was empty was written with a value taken from a primary source named in `source_ref` (`patch_set_infonodes.py`, only `tax_id` for now) |
-   | `relationships_removed` | Duplicate `edf_participation` relationships were removed from a card because each is an identical copy (same project, role and EU contribution) of a relationship on another active card; the full relationships are in the `history[]` entry (`patch_remove_edf_duplicates.py`) |
+   | `relationships_removed` | Duplicate `edf_participation` relationships were removed from a card because each is an identical copy (same project, role and EU contribution) of a relationship on another active card; the full relationships are in the `history[]` entry (`patch_remove_edf_duplicates.py`); or `investment` relationships created from a wrong Crunchbase profile were removed from the target card without being moved to another card, with the `source_ref` and the sources in the entry (`patch_remove_relationships.py`, 2026-12-03) |
+   | `cb_wrong_entity` | The `sources.crunchbase` block described another entity (a subsidiary, the parent group, a namesake) and was removed: the block is kept whole in the `history[]` entry (field `old`), the URL in `cb_url_removed` (`patch_clear_crunchbase.py`). In use before this table listed it (25 entries on 2026-12-03) |
    | `bad_crunchbase_match` | `sources.crunchbase` block contains data from a wrong Crunchbase match; block should be removed and re-matched in a future Crunchbase cycle |
 
    > **Rule:** `history[]` is the granular provenance trail (one entry per field per change). `validation[]` is the entity-level enrichment ledger (one entry per enrichment pass per entity). Both are append-only.
@@ -428,7 +429,7 @@ python3 -I scripts/check_b3_branch.py
 
    Relationships identical to one of the winner (same key, same content apart from `id`, `created_at` and `history`) need no option: they are removed and kept in `preserved.relationships_dropped`.
 5. **Apply** with `--history-letta --apply`. The script refuses `--apply` without `--why` or without `--history-letta`.
-6. **Check:** `validate.py` must pass. `check_b3_branch.py` compares the working tree with `origin/main` (`--base` for another reference): every changed card must be a new retired card, its canonical card, or a card with a new `qid_removed` entry; history and validation are append-only; no relationship points to a retired card; no `edf_orgs.json` PIC points to a retired card.
+6. **Check:** `validate.py` must pass. `check_b3_branch.py` compares the working tree with `origin/main` (`--base` for another reference): every changed card must be a new retired card, its canonical card, or a card with a new `qid_removed`, `relationships_removed` or `cb_wrong_entity` entry (for `cb_wrong_entity`: `sources.crunchbase` goes from a block to `null`, the old block is kept whole in one new `history[]` entry and its URL in `cb_url_removed`, as `patch_clear_crunchbase.py` writes them); a relationship removed without an equivalent must be kept, identical, in a new `history[]` entry of that card; history and validation are append-only; no relationship points to a retired card; no `edf_orgs.json` PIC points to a retired card.
 7. **SEC tables (B5).** If the loser is named in the matching tables of `work/b5-release1/` (for example `proposta-gestori.csv`), point the row to the winner in a separate commit and run the dry-run of `import_sec_ownership.py`: the import blocks a row whose holder or company is a retired card. Example: commit `0990f84` (row E0099 moved from `IV-0840` to `IV-0242`).
 8. **Commit:** one commit per merge, with `database.json` (and `edf_orgs.json` if the script changed it).
 
@@ -480,7 +481,7 @@ For `qid_removed` actions (subsidiaries with wrong parent QID), the `wikidata_id
 
 ### Legacy (before 2026-11-12)
 
-Until 2026-11-12 merges were done with `scripts/dedup_entities.py --merge WINNER LOSER [--dry-run]`. That script removes the loser from `entities`, copies only the blocks the winner lacks, does not update `edf_orgs.json` (a manual step did it) and does not ask for the history to be read. The April 2026 rows of the *Retired IDs* table below date from that period (read the warning on that table). Do not use `--merge` any more.
+Until 2026-11-12 merges were done with `scripts/dedup_entities.py --merge WINNER LOSER [--dry-run]`. That script removes the loser from `entities`, copies only the blocks the winner lacks, does not update `edf_orgs.json` (a manual step did it) and does not ask for the history to be read. The April 2026 merges recorded in the old *Retired IDs* table date from that period (see *ID retirement*). Do not use `--merge` any more.
 
 `python3 scripts/dedup_entities.py --list` is read-only and still lists the QIDs shared by two or more cards, with a data score and a tag for each group. It also lists retired cards, and the commands it prints use `--merge`: do not run them.
 
@@ -490,47 +491,15 @@ The full text of this section before 2026-12-02 (winner by data score with tiebr
 
 ## ID retirement
 
-Retired IDs must be documented below.
+A retired entity is the loser of a merge. It stays in `docs/data/database.json` with its original content and carries a `history[]` entry with `action: "entity_retired"` and a `validation[]` entry with `status: "retired"`; both name the winner in `canonical` (`null` when there is none). `merge_entities.py` writes both. The reason for each merge is in the `note` of the `entity_retired` entry and in the `dedup_decision` entry of the winner.
 
-### Retired IDs
+The list of retired entities is the data. Print it with:
 
-Retired IDs are loser entities from merges. Their data was fully absorbed into the winner.
+```bash
+python3 -I scripts/list_retired.py             # one tab-separated row per retired entity
+python3 -I scripts/list_retired.py --markdown  # the same as a markdown table
+```
 
-> **Warning (measured 2026-11-15): this table is not a reliable list of retired entities.** The marker of a merge is a `history[]` entry with `action: entity_retired` on the loser card. On 2026-11-15 the database had 13 retired entities, and of the 34 IDs in the table below only 4 carry one (`IN-0366`, `IN-0062`, `IN-0282`, `IN-0242`); the other 30 are still active entities, so the merges recorded here were not applied (or were undone). Example: `IN-0897` Nammo Raufoss AS is active and, according to the 2026-11-15 agent check (primary sources, phrases re-found by `check_risultato.py`; org. no. 980 038 300), is a separate company wholly owned by Nammo AS, not "the same legal entity" as `IN-1312`. **Do not treat a row as a merge that happened: check the database.** Reconciling the table with the data is an open task (see the B3 row of `reference/PIANO-RIORGANIZZAZIONE.md`); until then the table is history, not state. Findings of 2026-11-15 (batch 2): Saab, Indra, Arafura and PLS were real duplicates and have been merged; Airbus Operations, ArianeGroup, Integrasys and United Monolithic Semiconductors are listed here as duplicates but are separate national companies (the EDF participant legal names are GmbH/SAS or SARL/SA), so they must not be merged.
+Columns: retired ID, winner ID, retired name, winner name today, date and author of the `entity_retired` entry. The script counts only `entity_retired`: the older April 2026 marker `action: "retire"` is not a retirement (see *Known limits* above).
 
-| Retired ID | Merged into | Loser name | Winner name | Reason | Date |
-|---|---|---|---|---|---|
-| IN-0366 | IN-0365 | Telecom Italia S.p.a | Telecom Italia | Identical name, same legal entity | 2026-04-01 |
-| IN-0473 | IN-0472 | Airbus Operations (duplicate) | Airbus Operations | Identical name, same legal entity | 2026-04-01 |
-| IN-0502 | IN-0501 | Arianegroup (duplicate) | Arianegroup | Identical name, same legal entity | 2026-04-01 |
-| IN-0784 | IN-0783 | Integrasys (duplicate) | Integrasys | Identical name, same legal entity | 2026-04-01 |
-| IN-1168 | IN-1167 | United Monolithic Semiconductors (duplicate) | United Monolithic Semiconductors | Identical name, same legal entity | 2026-04-01 |
-| IN-0062 | IN-1294 | Business Machines | IBM | "International Business Machines" = IBM; different iShares entry point | 2026-04-15 |
-| IN-0401 | IN-1344 | VALE DO RIO DOCE | Vale | Former full legal name pre-2009 rebrand | 2026-04-15 |
-| IN-0133 | IN-1282 | Fortescue | Fortescue Metals Group | Same company, abbreviated entry | 2026-04-15 |
-| IN-0035 | IN-1253 | Arafura RARE Earths | Arafura Resources | Company rebranded 2022 | 2026-04-15 |
-| IN-0282 | IN-1318 | Palantir Technologies Class A | Palantir Technologies | "Class A" = iShares naming artifact; only one public share class | 2026-04-15 |
-| IN-0242 | IN-1311 | MP Materials Class A | MP Materials | "Class A" = iShares naming artifact | 2026-04-15 |
-| IN-1014 | IN-1329 | Saab Aktiebolag | Saab | "Aktiebolag" = Swedish for "company" (legal suffix) | 2026-04-15 |
-| IN-1118 | IN-1241 | Tekever Uas | TEKEVER | UAS division registered under parent name; same QID confirmed same entity | 2026-04-15 |
-| IN-0897 | IN-1312 | Nammo Raufoss As | Nammo | Raufoss = factory town; same legal entity | 2026-04-15 |
-| IN-0151 | IN-1286 | Grupo Mexico B | Grupo Mexico | B-share iShares entry merged into primary entity | 2026-04-15 |
-| IN-0287 | IN-1320 | PLS | Pilbara Minerals | PLS = ASX ticker for Pilbara Minerals | 2026-04-15 |
-| IN-1247 | IN-0017 | Alphabet | Alphabet Class A | Generic EDF entity merged into canonical Class A listing | 2026-04-15 |
-| IN-0228 | IN-1310 | META Platforms Class A | Meta for Developers | Only one public Meta share class; "Class A" = iShares artifact | 2026-04-15 |
-| IN-1335 | IN-1150 | ThyssenKrupp Marine Systems | Tkms | TKMS = acronym for ThyssenKrupp Marine Systems; same entity | 2026-04-15 |
-| IN-0753 | IN-1298 | Indra Sistemas | Indra | Same legal entity (Indra Sistemas S.A.) with two separate EDF PICs | 2026-04-15 |
-| IV-0043 | IN-0032 | Apple | Apple | Dual-role entity: same company appears as iShares holding (IN-) and CB investor (IV-); name-based merge | 2026-04-15 |
-| IV-0445 | IN-0233 | Microsoft | Microsoft | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0466 | IN-0271 | NVIDIA | Nvidia | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0575 | IN-0312 | Samsung Electronics | Samsung Electronics | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0602 | IN-0339 | SoftBank | Softbank | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0608 | IN-0341 | South32 | South32 | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0647 | IN-0375 | Tencent | Tencent | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0701 | IN-0409 | Vodafone | Vodafone | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0374 | IN-0812 | Kaitseministeerium | Kaitseministeerium | Dual-role entity (government agency + investor): name-based merge | 2026-04-15 |
-| IV-0025 | IN-1245 | Agnico-Eagle Mines Limited | Agnico-Eagle Mines Limited | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0036 | IN-1248 | Amazon | Amazon | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0439 | IN-1307 | Ma'aden | Ma'aden | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0658 | IN-1336 | Tianqi Lithium | Tianqi Lithium | Dual-role entity: name-based merge | 2026-04-15 |
-| IV-0718 | IN-1350 | Zijin Mining | Zijin Mining | Dual-role entity: name-based merge | 2026-04-15 |
+Until 2026-12-02 this section held a hand-written table of retired IDs. It did not match the data (on 2026-11-29, 7 of its 34 rows matched a retired entity and its winner, and 36 retired entities were missing from it), so it was replaced by the command. Rows of that table (written 2026-04-01/2026-04-15) that are not retired entities today: the merges of 2026-04-15 were made with `dedup_entities.py`, which deleted the loser, and were lost on 2026-04-23 when merge `209f788` kept the other branch's `database.json`; the `IV-` IDs of that table were renumbered on 2026-04-22 and now belong to other investors (the dual-role merges were redone on 2026-11-15 with the new IDs). Not merged by decision: IN-0473, IN-0502, IN-0784, IN-1168 (separate national companies), IN-0897, IN-1118 (subsidiaries), IN-0151 (`share_class_variant`). Merged in the opposite direction: Fortescue, Arafura, Indra, Alphabet, Meta (IN-1310 into IN-0228, 2026-11-30). Still open: IN-1335/IN-1150 (TKMS). The old table is in git history: `git show 0fe8885:reference/UPDATE_PROTOCOL.md`.

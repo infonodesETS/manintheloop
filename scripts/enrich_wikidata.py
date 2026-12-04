@@ -18,6 +18,7 @@ On HTTP 429: exponential backoff [5, 10, 20] s before retrying the batch.
 
 Usage:
   python3 scripts/enrich_wikidata.py [--dry-run] [--force] [--diff] [--types TYPE,...]
+  python3 scripts/enrich_wikidata.py --help    (or -h: print this text and exit; no network, no DB read)
 
   --dry-run         Fetch from Wikidata and print what would be written; no DB changes.
   --force           Re-enrich entities that already have sources.wikidata populated.
@@ -233,6 +234,10 @@ def _diff_wd(old: dict | None, new: dict) -> list[tuple[str, object, object]]:
 
 
 def main():
+    # --help/-h: print usage and exit before reading the database or touching the network
+    if "--help" in sys.argv[1:] or "-h" in sys.argv[1:]:
+        print(__doc__.strip())
+        return
     dry_run    = "--dry-run" in sys.argv
     force      = "--force"   in sys.argv
     show_diff  = "--diff"    in sys.argv
