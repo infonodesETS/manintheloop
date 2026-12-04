@@ -241319,7 +241319,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91110000710928925H (USCC)",
+          "tax_id": null,
           "main_focus": "Neodimio",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China",
           "website": "http://www.chalco.com.cn/"
@@ -241473,6 +241473,15 @@
           "new": null,
           "note": "Chinalco Rare Earth is subsidiary. Q447855=Aluminum Corporation of China parent; neither subsidiary matches.",
           "script": "manual patch 2026-04-23"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91110000710928925H (USCC)",
+          "new": null,
+          "description": "91110000710928925H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 5, not H; the organization code inside it (characters 9-17, 710928925) fails the GB 11714 check (expected X, not 5). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The same code is on IN-1267. No value is written: the code 91110000100007699K given for 中国稀有稀土股份有限公司 (Chinalco Rare Earth & Metals) was found only in registry aggregators, not in a primary source. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -241538,6 +241547,15 @@
           "note": "Chinalco Rare Earth is subsidiary. Q447855=Aluminum Corporation of China parent; neither subsidiary matches.",
           "author": "manual patch 2026-04-23",
           "datestamp": "2026-04-23"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91110000710928925H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 5, not H; the organization code inside it (characters 9-17, 710928925) fails the GB 11714 check (expected X, not 5). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The same code is on IN-1267. No value is written: the code 91110000100007699K given for 中国稀有稀土股份有限公司 (Chinalco Rare Earth & Metals) was found only in registry aggregators, not in a primary source. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
