@@ -80671,57 +80671,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/tdk",
-          "stage": "",
-          "description": "TDK is a development and construction company.",
-          "description_full": "TDK is a construction company. They build and develop projects from pre-development planning to the final certificate of occupancy. They deliver properties that are setting a standard in the industry.",
-          "website": "https://www.tdkconstruction.com",
-          "cb_rank": 20499,
-          "headquarters": "Murfreesboro, Tennessee, United States",
-          "headquarters_regions": "Southern US",
-          "operating_status": "Active",
-          "founded_date": "1959-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Financial Services",
-            "Real Estate"
-          ],
-          "industries": [
-            "Commercial Real Estate",
-            "Construction",
-            "Real Estate",
-            "Real Estate Investment"
-          ],
-          "founders": [
-            "Timothy Keach"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": null,
-          "last_funding_date": "2020-05-14",
-          "last_funding_amount_usd": 1600000,
-          "last_funding_type": "Venture - Series Unknown",
-          "total_equity_funding_usd": 1600000,
-          "total_funding_usd": 1600000,
-          "total_funding_native": {
-            "amount": 1600000,
-            "currency": "USD"
-          },
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -80830,6 +80780,65 @@
           "old": null,
           "new": "sources.wikidata populated (Q855479)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q855479)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/tdk",
+            "stage": "",
+            "description": "TDK is a development and construction company.",
+            "description_full": "TDK is a construction company. They build and develop projects from pre-development planning to the final certificate of occupancy. They deliver properties that are setting a standard in the industry.",
+            "website": "https://www.tdkconstruction.com",
+            "cb_rank": 20499,
+            "headquarters": "Murfreesboro, Tennessee, United States",
+            "headquarters_regions": "Southern US",
+            "operating_status": "Active",
+            "founded_date": "1959-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Financial Services",
+              "Real Estate"
+            ],
+            "industries": [
+              "Commercial Real Estate",
+              "Construction",
+              "Real Estate",
+              "Real Estate Investment"
+            ],
+            "founders": [
+              "Timothy Keach"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": null,
+            "last_funding_date": "2020-05-14",
+            "last_funding_amount_usd": 1600000,
+            "last_funding_type": "Venture - Series Unknown",
+            "total_equity_funding_usd": 1600000,
+            "total_funding_usd": 1600000,
+            "total_funding_native": {
+              "amount": 1600000,
+              "currency": "USD"
+            },
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile tdk) is not TDK Corporation (QID Q855479, website tdk.com, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"TDK Companies\", also known as \"TDK Construction\", a construction company, Murfreesboro, Tennessee phone number, email at tdkconstruction.com; the saved block has the same website and founding date 1959. It is an unrelated company with the same initials. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"TDK US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -80898,6 +80907,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q855479). label='TDK'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/tdk",
+          "description": "The Crunchbase block (profile tdk) is not TDK Corporation (QID Q855479, website tdk.com, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"TDK Companies\", also known as \"TDK Construction\", a construction company, Murfreesboro, Tennessee phone number, email at tdkconstruction.com; the saved block has the same website and founding date 1959. It is an unrelated company with the same initials. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"TDK US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
