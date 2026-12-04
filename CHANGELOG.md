@@ -8,6 +8,13 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-04 · #170 · B3: numeri di registro israeliani corretti su Elbit, IAI e Plasan (2026-12-04)
+- 2026-12-04 · #169 · B3: blocco Crunchbase di Comec tolto, QID di gruppo tolti da Rockwell Collins Deutschland e Thales Alenia Space France (2026-12-04)
+- 2026-12-04 · #156 · data: indice MARLA rigenerato (2026-12-02), rigenerato di nuovo il 2026-12-04 prima del merge
+- 2026-12-04 · #168 · B3: codici fiscali corretti su 11 schede, tolto su 1 (2026-12-04)
+- 2026-12-04 · #167 · B3: blocchi Crunchbase di altre società tolti da 14 schede, 6 relazioni investment tolte (2026-12-04)
+- 2026-12-04 · #166 · B3: check_b3_branch.py riconosce i blocchi Crunchbase tolti (cb_wrong_entity); enrich_wikidata.py --help
+- 2026-12-03 · #165 · docs: chiusura della sessione del 2026-12-03
 - 2026-12-03 · #164 · B3: blocchi Crunchbase sbagliati tolti da 12 schede, 1 QID e 3 relazioni (sessione al browser del 2026-12-03, terzo lotto)
 - 2026-12-03 · #163 · B3: blocchi Crunchbase sbagliati tolti da altre 4 schede (sessione al browser del 2026-12-03, secondo lotto)
 - 2026-12-03 · #162 · B3: blocchi Crunchbase sbagliati tolti da 9 schede (sessione al browser del 2026-12-03)
