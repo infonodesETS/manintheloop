@@ -63319,54 +63319,7 @@
             "source_file": "ishares_comm_services_gics50.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/paramount-93f3",
-          "stage": "",
-          "description": "Paramount offers employment services for legal, corporate, medical, and sales industries.",
-          "description_full": "Paramount offers staffing and recruiting services. Their customers contact them through email, phone, and online applications.",
-          "website": "https://www.hireparamount.com",
-          "cb_rank": 8422,
-          "headquarters": "Atlanta, Georgia, United States",
-          "headquarters_regions": "Greater Atlanta Area, East Coast, Southern US",
-          "operating_status": "Active",
-          "founded_date": "1998-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Administrative Services",
-            "Professional Services"
-          ],
-          "industries": [
-            "Employment",
-            "Human Resources",
-            "Recruiting",
-            "Staffing Agency"
-          ],
-          "founders": [
-            "Kimberly Lusink"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -63468,6 +63421,62 @@
           "old": null,
           "new": "sources.wikidata populated (Q135485147)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q135485147)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/paramount-93f3",
+            "stage": "",
+            "description": "Paramount offers employment services for legal, corporate, medical, and sales industries.",
+            "description_full": "Paramount offers staffing and recruiting services. Their customers contact them through email, phone, and online applications.",
+            "website": "https://www.hireparamount.com",
+            "cb_rank": 8422,
+            "headquarters": "Atlanta, Georgia, United States",
+            "headquarters_regions": "Greater Atlanta Area, East Coast, Southern US",
+            "operating_status": "Active",
+            "founded_date": "1998-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Administrative Services",
+              "Professional Services"
+            ],
+            "industries": [
+              "Employment",
+              "Human Resources",
+              "Recruiting",
+              "Staffing Agency"
+            ],
+            "founders": [
+              "Kimberly Lusink"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile paramount-93f3) is not Paramount Skydance (QID Q135485147, Los Angeles), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Paramount ATL.\", staffing and recruiting services, Atlanta phone number, email at hireparamount.com; the saved block has the same website, headquarters Atlanta and founding date 1998. It is an unrelated company with the same name. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -63530,6 +63539,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q135485147). label='Paramount Skydance'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/paramount-93f3",
+          "description": "The Crunchbase block (profile paramount-93f3) is not Paramount Skydance (QID Q135485147, Los Angeles), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Paramount ATL.\", staffing and recruiting services, Atlanta phone number, email at hireparamount.com; the saved block has the same website, headquarters Atlanta and founding date 1998. It is an unrelated company with the same name. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
