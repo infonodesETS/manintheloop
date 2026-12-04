@@ -239036,7 +239036,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "9111000010000102XG",
+          "tax_id": "91110000710925243K (USCC)",
           "main_focus": "Missiles (HQ-9, DF-series), Space Tech, Radars.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Industry_Corporation"
         },
@@ -239186,6 +239186,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "9111000010000102XG",
+          "new": null,
+          "description": "9111000010000102XG is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be W, not G; the organization code inside it (characters 9-17, 10000102X) fails the GB 11714 check (expected 7, not X). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Aerospace Science and Industry Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91110000710925243K (USCC)",
+          "description": "Unified Social Credit Code of 中国航天科工集团有限公司 (China Aerospace Science and Industry Corporation Limited), the company of this entity (QID Q10874081). Decisive evidence: GLEIF LEI 300300SJOMB7CT3PXG77 '中国航天科工集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710925243K, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77, read 2026-12-04). Wikidata Q10874081 gives the same code (P6795). Same code in a filing on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2025-12-27/6610269f-d0ea-4cb4-8616-8628a2eae685.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The Crunchbase block of this entity (casic-capital) may describe an investment arm and was not checked here. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77"
         }
       ],
       "validation": [
@@ -239244,6 +239262,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q10874081). label='China Aerospace Science and Industry Corporation Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "9111000010000102XG is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be W, not G; the organization code inside it (characters 9-17, 10000102X) fails the GB 11714 check (expected 7, not X). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Aerospace Science and Industry Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国航天科工集团有限公司 (China Aerospace Science and Industry Corporation Limited), the company of this entity (QID Q10874081). Decisive evidence: GLEIF LEI 300300SJOMB7CT3PXG77 '中国航天科工集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710925243K, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77, read 2026-12-04). Wikidata Q10874081 gives the same code (P6795). Same code in a filing on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2025-12-27/6610269f-d0ea-4cb4-8616-8628a2eae685.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The Crunchbase block of this entity (casic-capital) may describe an investment arm and was not checked here. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300SJOMB7CT3PXG77",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -239620,7 +239657,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "911100001000116630",
+          "tax_id": "91110000100014071Q (USCC)",
           "main_focus": "Strategic Missiles, Rockets, Satellite Systems.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/China_Aerospace_Science_and_Technology_Corporation"
         },
@@ -239769,6 +239806,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "911100001000116630",
+          "new": null,
+          "description": "911100001000116630 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be A, not 0. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Aerospace Science and Technology Corporation is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91110000100014071Q (USCC)",
+          "description": "Unified Social Credit Code of 中国航天科技集团有限公司 (China Aerospace Science and Technology Corporation), the company of this entity (QID Q2777589). Decisive evidence: GLEIF LEI 300300AY7SRGZK1ZNQ58 '中国航天科技集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000100014071Q, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/300300AY7SRGZK1ZNQ58, read 2026-12-04). Wikidata Q2777589 gives the same code (P6795). Same code in a legal opinion on cninfo (http://static.cninfo.com.cn/finalpage/2025-12-09/1224857654.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300AY7SRGZK1ZNQ58"
         }
       ],
       "validation": [
@@ -239845,6 +239900,25 @@
           "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Haidian District' and Crunchbase 'Beijing, Beijing, China' name the same place (one lies within the other). No field changed. Basis: geographic knowledge, no external source opened. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-11-29)",
           "datestamp": "2026-11-29"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "911100001000116630 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be A, not 0. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Aerospace Science and Technology Corporation is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国航天科技集团有限公司 (China Aerospace Science and Technology Corporation), the company of this entity (QID Q2777589). Decisive evidence: GLEIF LEI 300300AY7SRGZK1ZNQ58 '中国航天科技集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000100014071Q, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/300300AY7SRGZK1ZNQ58, read 2026-12-04). Wikidata Q2777589 gives the same code (P6795). Same code in a legal opinion on cninfo (http://static.cninfo.com.cn/finalpage/2025-12-09/1224857654.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300AY7SRGZK1ZNQ58",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -239888,7 +239962,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91110000101683015B (USCC)",
+          "tax_id": "9111000010000093XR (USCC)",
           "main_focus": "Neodimio",
           "wikipedia_url": "https://en.wikipedia.org/wiki/China_Minmetals",
           "website": "http://www.minmetals.com/"
@@ -240048,6 +240122,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91110000101683015B (USCC)",
+          "new": null,
+          "description": "91110000101683015B is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be K, not B. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Minmetals Corporation is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "9111000010000093XR (USCC)",
+          "description": "Unified Social Credit Code of 中国五矿集团有限公司 (China Minmetals Corporation), the company of this entity (QID Q846839, website minmetals.com). Decisive evidence: GLEIF LEI 3003002ULBI4T3DT7Z09 '中国五矿集团有限公司 / China Minmetals Corporation', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 9111000010000093XR, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/3003002ULBI4T3DT7Z09, read 2026-12-04). Wikidata Q846839 gives the same code (P6795). Same code in a notice on the company's website (https://www.minmetals.com.cn/xxgk/qygg/201905/t20190523_294464.html, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The list row was about neodymium; the entity describes the whole group, not a rare-earth subsidiary. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/3003002ULBI4T3DT7Z09"
         }
       ],
       "validation": [
@@ -240106,6 +240198,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q846839). label='China Minmetals'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91110000101683015B is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be K, not B. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Minmetals Corporation is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国五矿集团有限公司 (China Minmetals Corporation), the company of this entity (QID Q846839, website minmetals.com). Decisive evidence: GLEIF LEI 3003002ULBI4T3DT7Z09 '中国五矿集团有限公司 / China Minmetals Corporation', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 9111000010000093XR, Beijing, Haidian (https://api.gleif.org/api/v1/lei-records/3003002ULBI4T3DT7Z09, read 2026-12-04). Wikidata Q846839 gives the same code (P6795). Same code in a notice on the company's website (https://www.minmetals.com.cn/xxgk/qygg/201905/t20190523_294464.html, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The list row was about neodymium; the entity describes the whole group, not a rare-earth subsidiary. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/3003002ULBI4T3DT7Z09",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -240172,7 +240283,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "911502007014631349 (USCC)",
+          "tax_id": "91150000701463622D (USCC)",
           "main_focus": "Neodimio",
           "wikipedia_url": "https://en.wikipedia.org/wiki/China_Northern_Rare_Earth",
           "website": "https://www.reht.com"
@@ -240312,6 +240423,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q55697404)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q55697404)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "911502007014631349 (USCC)",
+          "new": null,
+          "description": "911502007014631349 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be J, not 9; the organization code inside it (characters 9-17, 701463134) fails the GB 11714 check (expected 9, not 4). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Northern Rare Earth (Group) High-Tech Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91150000701463622D (USCC)",
+          "description": "Unified Social Credit Code of 中国北方稀土（集团）高科技股份有限公司 (China Northern Rare Earth (Group) High-Tech Co., Ltd.), the company of this entity (QID Q55697404, website reht.com). Decisive evidence: GLEIF LEI 300300CY5TYMU38UDM49 '中国北方稀土（集团）高科技股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91150000701463622D, address in Baotou (https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49, read 2026-12-04). Same code in a document of the company (http://notice.10jqka.com.cn/api/pdf/91642bc792d1d3f4.pdf) and in a HKEX announcement naming it (https://www.hkexnews.hk/listedco/listconews/sehk/2026/0624/2026062401286_c.pdf), both read 2026-12-04 through a search engine copy, Exa. The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. GLEIF gives the city as Hulunbuir while its address line is in Baotou. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49"
         }
       ],
       "validation": [
@@ -240368,6 +240497,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q55697404). label='China Northern Rare Earth (Group) High-Tech Co.,Ltd'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "911502007014631349 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be J, not 9; the organization code inside it (characters 9-17, 701463134) fails the GB 11714 check (expected 9, not 4). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Northern Rare Earth (Group) High-Tech Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国北方稀土（集团）高科技股份有限公司 (China Northern Rare Earth (Group) High-Tech Co., Ltd.), the company of this entity (QID Q55697404, website reht.com). Decisive evidence: GLEIF LEI 300300CY5TYMU38UDM49 '中国北方稀土（集团）高科技股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91150000701463622D, address in Baotou (https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49, read 2026-12-04). Same code in a document of the company (http://notice.10jqka.com.cn/api/pdf/91642bc792d1d3f4.pdf) and in a HKEX announcement naming it (https://www.hkexnews.hk/listedco/listconews/sehk/2026/0624/2026062401286_c.pdf), both read 2026-12-04 through a search engine copy, Exa. The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. GLEIF gives the city as Hulunbuir while its address line is in Baotou. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -240432,7 +240580,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "9111000071093333XJ (USCC)",
+          "tax_id": "91110000710933024J (USCC)",
           "main_focus": "World's largest Coal mining company; Power.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/China_Shenhua_Energy"
         },
@@ -240586,6 +240734,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "9111000071093333XJ (USCC)",
+          "new": null,
+          "description": "9111000071093333XJ is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 2, not J; the organization code inside it (characters 9-17, 71093333X) fails the GB 11714 check (expected 1, not X). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Shenhua Energy Company Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91110000710933024J (USCC)",
+          "description": "Unified Social Credit Code of 中国神华能源股份有限公司 (China Shenhua Energy Company Limited), the company of this entity (QID Q1073509). Decisive evidence: GLEIF LEI 529900N9JOX4C108MA40 'China Shenhua Energy Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710933024J, Beijing (https://api.gleif.org/api/v1/lei-records/529900N9JOX4C108MA40, read 2026-12-04). Same code in a document on the company's website (http://www.shenhuachina.com/zgshww/2025a/202508/b3cbeb0d80b947e39f65a5d60fde07cb/files/bcff01635f35473fa46913178fad236a.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Wikidata has no LEI or code for Q1073509: the link between GLEIF record and entity rests on the legal name and city. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/529900N9JOX4C108MA40"
         }
       ],
       "validation": [
@@ -240638,6 +240804,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q1073509). label='China Shenhua Energy Company'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "9111000071093333XJ is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 2, not J; the organization code inside it (characters 9-17, 71093333X) fails the GB 11714 check (expected 1, not X). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China Shenhua Energy Company Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国神华能源股份有限公司 (China Shenhua Energy Company Limited), the company of this entity (QID Q1073509). Decisive evidence: GLEIF LEI 529900N9JOX4C108MA40 'China Shenhua Energy Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710933024J, Beijing (https://api.gleif.org/api/v1/lei-records/529900N9JOX4C108MA40, read 2026-12-04). Same code in a document on the company's website (http://www.shenhuachina.com/zgshww/2025a/202508/b3cbeb0d80b947e39f65a5d60fde07cb/files/bcff01635f35473fa46913178fad236a.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Wikidata has no LEI or code for Q1073509: the link between GLEIF record and entity rests on the legal name and city. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/529900N9JOX4C108MA40",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -242196,7 +242381,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "91310000717833182Y",
+          "tax_id": "91310000MA1FL70B67 (USCC)",
           "main_focus": "World's largest shipbuilder; Carriers, Subs, Frigates.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/China_State_Shipbuilding_Corporation",
           "website": "http://www.cssc.net.cn"
@@ -242408,6 +242593,24 @@
           },
           "new": null,
           "description": "The Crunchbase block (profile cssc) is not China State Shipbuilding Corporation (QID Q1073512, website cssc.net.cn), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"CSSC MARINE TECHNOLOGY CO.,LTD.\" (中船航海科技有限责任公司), Shanghai, 501-1000 employees, contact @cssc-cmc.com; the saved block has website cssc-cmc.com. A company of the group, not the group itself. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91310000717833182Y",
+          "new": null,
+          "description": "91310000717833182Y is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be E, not Y; the organization code inside it (characters 9-17, 717833182) fails the GB 11714 check (expected 1, not 2). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China State Shipbuilding Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91310000MA1FL70B67 (USCC)",
+          "description": "Unified Social Credit Code of 中国船舶集团有限公司 (China State Shipbuilding Corporation Limited), the company of this entity (QID Q1073512, website cssc.net.cn). Decisive evidence: legal opinion of Beijing DeHeng Law Offices on the 2025 bond issue of 中国船舶集团有限公司, filed on the Shanghai Stock Exchange (https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/3d4888_20250714_LU8P.pdf, reopened 2026-12-04 through a search engine copy): '企业名称 中国船舶集团有限公司 统一社会信用代码 91310000MA1FL70B67'. Wikidata Q1073512 gives the same code (P6795). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: no GLEIF record carries this code (GLEIF has records only for the two groups merged in 2019, 中国船舶工业集团有限公司 and 中国船舶重工集团有限公司); the filing was read through a search engine copy. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/3d4888_20250714_LU8P.pdf"
         }
       ],
       "validation": [
@@ -242485,6 +242688,25 @@
           "description": "The Crunchbase block (profile cssc) is not China State Shipbuilding Corporation (QID Q1073512, website cssc.net.cn), the company of this card. Opened live on 2026-12-03 (Claude in Chrome): legal name \"CSSC MARINE TECHNOLOGY CO.,LTD.\" (中船航海科技有限责任公司), Shanghai, 501-1000 employees, contact @cssc-cmc.com; the saved block has website cssc-cmc.com. A company of the group, not the group itself. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
           "author": "patch_clear_crunchbase.py",
           "datestamp": "2026-12-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91310000717833182Y is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be E, not Y; the organization code inside it (characters 9-17, 717833182) fails the GB 11714 check (expected 1, not 2). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China State Shipbuilding Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国船舶集团有限公司 (China State Shipbuilding Corporation Limited), the company of this entity (QID Q1073512, website cssc.net.cn). Decisive evidence: legal opinion of Beijing DeHeng Law Offices on the 2025 bond issue of 中国船舶集团有限公司, filed on the Shanghai Stock Exchange (https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/3d4888_20250714_LU8P.pdf, reopened 2026-12-04 through a search engine copy): '企业名称 中国船舶集团有限公司 统一社会信用代码 91310000MA1FL70B67'. Wikidata Q1073512 gives the same code (P6795). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: no GLEIF record carries this code (GLEIF has records only for the two groups merged in 2019, 中国船舶工业集团有限公司 and 中国船舶重工集团有限公司); the filing was read through a search engine copy. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/3d4888_20250714_LU8P.pdf",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -242876,7 +243098,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "9131000066935314X3 (USCC)",
+          "tax_id": null,
           "main_focus": "Silicon",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Daqo_New_Energy"
         },
@@ -243008,6 +243230,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q16973267)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q16973267)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "9131000066935314X3 (USCC)",
+          "new": null,
+          "description": "9131000066935314X3 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be U, not 3. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is Daqo New Energy Corp. (QID Q16973267, NYSE: DQ), incorporated in the Cayman Islands (GLEIF 529900711JBZ5O7VA827, registration authority RA000086, registeredAs 199732, George Town), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -243076,6 +243307,15 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Shanghai' matches the cover of the annual report on Form 20-F of Daqo New Energy Corp. for 2025, filed with the SEC on 2026-04-20 (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/dq-20251231x20f.htm, read 2026-12-02 through a search engine copy), which gives \"Unit 29, Huadu Mansion, 838 Zhangyang Road, Pudong New District, Shanghai\" as address of principal executive offices. Crunchbase 'Wanzhou, Guangdong, China' is not that address; the EDGAR header of the same filing (https://www.sec.gov/Archives/edgar/data/1477641/000110465926045134/0001104659-26-045134.txt, read 2026-12-02 through a search engine copy) gives a business address with street \"666 LONGDU AVENUE\" and city \"WANZHOU, CHONGQING\", which places Wanzhou in Chongqing, not Guangdong. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "9131000066935314X3 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be U, not 3. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is Daqo New Energy Corp. (QID Q16973267, NYSE: DQ), incorporated in the Cayman Islands (GLEIF 529900711JBZ5O7VA827, registration authority RA000086, registeredAs 199732, George Town), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -244996,7 +245236,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "913605007191146603 (USCC)",
+          "tax_id": "91360500716575125F (USCC)",
           "main_focus": "Lithium",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Ganfeng_Lithium"
         },
@@ -245145,6 +245385,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "913605007191146603 (USCC)",
+          "new": null,
+          "description": "913605007191146603 is not a valid Chinese Unified Social Credit Code: the organization code inside it (characters 9-17, 719114660) fails the GB 11714 check (expected 6, not 0). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Ganfeng Lithium Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91360500716575125F (USCC)",
+          "description": "Unified Social Credit Code of 江西赣锋锂业集团股份有限公司 (Ganfeng Lithium Group Co., Ltd.), the company of this entity (QID Q10954805). Decisive evidence: GLEIF LEI 3003006BE6UOHWEOOR42 '江西赣锋锂业集团股份有限公司 / Ganfeng Lithium Group Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91360500716575125F, Xinyu, ISSUED (https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42, read 2026-12-04). Same code in the company's annual report on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-31/3883575b-b66a-47ce-b7ff-3debe79732b1.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the annual report was read through a search engine copy. The old code passed the GB 32100 check but not the GB 11714 check. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42"
         }
       ],
       "validation": [
@@ -245203,6 +245461,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q10954805). label='Ganfeng Lithium'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "913605007191146603 is not a valid Chinese Unified Social Credit Code: the organization code inside it (characters 9-17, 719114660) fails the GB 11714 check (expected 6, not 0). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Ganfeng Lithium Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 江西赣锋锂业集团股份有限公司 (Ganfeng Lithium Group Co., Ltd.), the company of this entity (QID Q10954805). Decisive evidence: GLEIF LEI 3003006BE6UOHWEOOR42 '江西赣锋锂业集团股份有限公司 / Ganfeng Lithium Group Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91360500716575125F, Xinyu, ISSUED (https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42, read 2026-12-04). Same code in the company's annual report on the Shenzhen Stock Exchange (https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-31/3883575b-b66a-47ce-b7ff-3debe79732b1.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the annual report was read through a search engine copy. The old code passed the GB 32100 check but not the GB 11714 check. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/3003006BE6UOHWEOOR42",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -245270,7 +245547,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91320500785867375H (USCC)",
+          "tax_id": null,
           "main_focus": "Silicon",
           "wikipedia_url": null
         },
@@ -245425,6 +245702,15 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91320500785867375H (USCC)",
+          "new": null,
+          "description": "91320500785867375H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not H. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is GCL Technology Holdings Limited (QID Q124670561, HKEX 3800), whose 2025 annual report places its registered office in the Cayman Islands (see the confirmed entry of 2026-12-02), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -245495,6 +245781,15 @@
           "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Hong Kong' matches the 2025 annual report of GCL Technology Holdings Limited (stock code 3800, https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903515.pdf, read 2026-12-02), which places the registered office in Grand Cayman and says that \"the principal place of business is at Units 1703B–1706, Level 17, International Commerce Centre, 1 Austin Road West, Kowloon, Hong Kong\". Crunchbase 'Suzhou, Jiangsu, China' is not an address in that report's corporate information. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91320500785867375H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not H. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is GCL Technology Holdings Limited (QID Q124670561, HKEX 3800), whose 2025 annual report places its registered office in the Cayman Islands (see the confirmed entry of 2026-12-02), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -247654,7 +247949,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91330400782386349H (USCC)",
+          "tax_id": "913304007782903872 (USCC)",
           "main_focus": "Silicon",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Hoshine_Silicon_Industry"
         },
@@ -247783,6 +248078,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q108003110)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q108003110)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91330400782386349H (USCC)",
+          "new": null,
+          "description": "91330400782386349H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 7, not H. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Hoshine Silicon Industry Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "913304007782903872 (USCC)",
+          "description": "Unified Social Credit Code of 合盛硅业股份有限公司 (Hoshine Silicon Industry Co., Ltd.), the company of this entity (QID Q108003110). Decisive evidence: GLEIF LEI 300300RQV6XQFC4OVX72 '合盛硅业股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 913304007782903872, Jiaxing (https://api.gleif.org/api/v1/lei-records/300300RQV6XQFC4OVX72, read 2026-12-04). Same code in a filing of the company (stock code 603260) on the Shanghai Stock Exchange (https://static.sse.com.cn/stock/disclosure/announcement/c/202604/603260_20260427_H9ZT.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300RQV6XQFC4OVX72"
         }
       ],
       "validation": [
@@ -247833,6 +248146,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q108003110). label='Hoshine Silicon Industry'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91330400782386349H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 7, not H. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Hoshine Silicon Industry Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 合盛硅业股份有限公司 (Hoshine Silicon Industry Co., Ltd.), the company of this entity (QID Q108003110). Decisive evidence: GLEIF LEI 300300RQV6XQFC4OVX72 '合盛硅业股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 913304007782903872, Jiaxing (https://api.gleif.org/api/v1/lei-records/300300RQV6XQFC4OVX72, read 2026-12-04). Same code in a filing of the company (stock code 603260) on the Shanghai Stock Exchange (https://static.sse.com.cn/stock/disclosure/announcement/c/202604/603260_20260427_H9ZT.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300RQV6XQFC4OVX72",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -254683,7 +255015,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "91110000100001046A",
+          "tax_id": "91110000710924910P (USCC)",
           "main_focus": "Land Systems, Tanks, Artillery, Small Arms.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Norinco"
         },
@@ -254838,6 +255170,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91110000100001046A",
+          "new": null,
+          "description": "91110000100001046A is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be P, not A; the organization code inside it (characters 9-17, 100001046) fails the GB 11714 check (expected 3, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China North Industries Group Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91110000710924910P (USCC)",
+          "description": "Unified Social Credit Code of 中国兵器工业集团有限公司 (China North Industries Group Corporation Limited), the company of this entity (QID Q1538336, Crunchbase norincogroup). Decisive evidence: GLEIF LEI 30030087I1P19EBAPA25 '中国兵器工业集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710924910P, Beijing, Xicheng (https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25, read 2026-12-04). Wikidata Q1538336 gives the same code (P6795). Same code in a legal opinion on the Shanghai Stock Exchange (https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202501/a67b6d_20250116_ACP2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. NORINCO also names the trading company China North Industries Corporation (中国北方工业有限公司), a different legal entity; this entity is the group. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25"
         }
       ],
       "validation": [
@@ -254896,6 +255246,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q1538336). label='China North Industries Group Corporation Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91110000100001046A is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be P, not A; the organization code inside it (characters 9-17, 100001046) fails the GB 11714 check (expected 3, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China North Industries Group Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国兵器工业集团有限公司 (China North Industries Group Corporation Limited), the company of this entity (QID Q1538336, Crunchbase norincogroup). Decisive evidence: GLEIF LEI 30030087I1P19EBAPA25 '中国兵器工业集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710924910P, Beijing, Xicheng (https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25, read 2026-12-04). Wikidata Q1538336 gives the same code (P6795). Same code in a legal opinion on the Shanghai Stock Exchange (https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202501/a67b6d_20250116_ACP2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. NORINCO also names the trading company China North Industries Corporation (中国北方工业有限公司), a different legal entity; this entity is the group. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -259683,7 +260052,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91510000201889851F (USCC)",
+          "tax_id": "91140000701012581E (USCC)",
           "main_focus": "Neodimio",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Shenghe_Resources",
           "website": "http://www.shengheholding.com/"
@@ -259842,6 +260211,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91510000201889851F (USCC)",
+          "new": null,
+          "description": "91510000201889851F is not a valid Chinese Unified Social Credit Code: the organization code inside it (characters 9-17, 201889851) fails the GB 11714 check (expected 4, not 1). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Shenghe Resources Holding Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91140000701012581E (USCC)",
+          "description": "Unified Social Credit Code of 盛和资源控股股份有限公司 (Shenghe Resources Holding Co., Ltd.), the company of this entity (QID Q15916333, website shengheholding.com). Decisive evidence: announcement of the company (stock code 600392) on its website, http://www.shengheholding.com/Uploadfiles/Files/2023-6-2/202362154389124.pdf (reopened 2026-12-04 through a search engine copy): '企业名称 盛和资源控股股份有限公司 统一社会信用代码 91140000701012581E'. The prefix 1400 (Shanxi) matches the company's first registration in Shanxi. The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: no GLEIF record found for the company; one primary source, plus registry aggregators with the same code. The old code passed the GB 32100 check but not the GB 11714 check. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: http://www.shengheholding.com/Uploadfiles/Files/2023-6-2/202362154389124.pdf"
         }
       ],
       "validation": [
@@ -259900,6 +260287,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q15916333). label='Shenghe Resources'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91510000201889851F is not a valid Chinese Unified Social Credit Code: the organization code inside it (characters 9-17, 201889851) fails the GB 11714 check (expected 4, not 1). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Shenghe Resources Holding Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 盛和资源控股股份有限公司 (Shenghe Resources Holding Co., Ltd.), the company of this entity (QID Q15916333, website shengheholding.com). Decisive evidence: announcement of the company (stock code 600392) on its website, http://www.shengheholding.com/Uploadfiles/Files/2023-6-2/202362154389124.pdf (reopened 2026-12-04 through a search engine copy): '企业名称 盛和资源控股股份有限公司 统一社会信用代码 91140000701012581E'. The prefix 1400 (Shanxi) matches the company's first registration in Shanxi. The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: no GLEIF record found for the company; one primary source, plus registry aggregators with the same code. The old code passed the GB 32100 check but not the GB 11714 check. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "http://www.shengheholding.com/Uploadfiles/Files/2023-6-2/202362154389124.pdf",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -260978,7 +261384,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "915109002063604028 (USCC)",
+          "tax_id": "91510900206360802D (USCC)",
           "main_focus": "Lithium",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Tianqi_Lithium"
         },
@@ -261277,6 +261683,24 @@
               }
             ]
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "915109002063604028 (USCC)",
+          "new": null,
+          "description": "915109002063604028 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be N, not 8; the organization code inside it (characters 9-17, 206360402) fails the GB 11714 check (expected 7, not 2). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Tianqi Lithium Corporation is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91510900206360802D (USCC)",
+          "description": "Unified Social Credit Code of 天齐锂业股份有限公司 (Tianqi Lithium Corporation), the company of this entity (QID Q55635834). Decisive evidence: GLEIF LEI 300300IZ1J0MQ8YVEG66 '天齐锂业股份有限公司 / Tianqi Lithium Corporation', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91510900206360802D, Suining, ISSUED (https://api.gleif.org/api/v1/lei-records/300300IZ1J0MQ8YVEG66, read 2026-12-04). Same code in the company's annual report on cninfo (https://static.cninfo.com.cn/finalpage/2026-03-28/1225044817.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the annual report was read through a search engine copy. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300IZ1J0MQ8YVEG66"
         }
       ],
       "validation": [
@@ -261352,6 +261776,25 @@
           "description": "Entity IV-0560 (Tianqi Lithium) merged into this one on 2026-11-15 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "915109002063604028 is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be N, not 8; the organization code inside it (characters 9-17, 206360402) fails the GB 11714 check (expected 7, not 2). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Tianqi Lithium Corporation is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 天齐锂业股份有限公司 (Tianqi Lithium Corporation), the company of this entity (QID Q55635834). Decisive evidence: GLEIF LEI 300300IZ1J0MQ8YVEG66 '天齐锂业股份有限公司 / Tianqi Lithium Corporation', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91510900206360802D, Suining, ISSUED (https://api.gleif.org/api/v1/lei-records/300300IZ1J0MQ8YVEG66, read 2026-12-04). Same code in the company's annual report on cninfo (https://static.cninfo.com.cn/finalpage/2026-03-28/1225044817.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the annual report was read through a search engine copy. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300IZ1J0MQ8YVEG66",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -261420,7 +261863,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91510000201913164M (USCC)",
+          "tax_id": "91510000207305821R (USCC)",
           "main_focus": "Silicon",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Tongwei_Company"
         },
@@ -261552,6 +261995,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q16923900)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q16923900)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91510000201913164M (USCC)",
+          "new": null,
+          "description": "91510000201913164M is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 3, not M. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Tongwei Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91510000207305821R (USCC)",
+          "description": "Unified Social Credit Code of 通威股份有限公司 (Tongwei Co., Ltd.), the company of this entity (QID Q16923900). Decisive evidence: GLEIF LEI 3003009CW4QYMCG0BH89 '通威股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91510000207305821R, Chengdu (https://api.gleif.org/api/v1/lei-records/3003009CW4QYMCG0BH89, read 2026-12-04). Same code in a document on the company's website (https://www.tongwei.cn/uploads/2022/600438_20220316_1_N27Acbe0.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The Chinese label of the QID Q16923900 is 通威集团, the name of the parent group; its English label, aliases, Crunchbase profile and activity point to the listed company 600438. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/3003009CW4QYMCG0BH89"
         }
       ],
       "validation": [
@@ -261602,6 +262063,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q16923900). label='Tongwei Company'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91510000201913164M is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 3, not M. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Tongwei Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 通威股份有限公司 (Tongwei Co., Ltd.), the company of this entity (QID Q16923900). Decisive evidence: GLEIF LEI 3003009CW4QYMCG0BH89 '通威股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91510000207305821R, Chengdu (https://api.gleif.org/api/v1/lei-records/3003009CW4QYMCG0BH89, read 2026-12-04). Same code in a document on the company's website (https://www.tongwei.cn/uploads/2022/600438_20220316_1_N27Acbe0.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. The Chinese label of the QID Q16923900 is 通威集团, the name of the parent group; its English label, aliases, Crunchbase profile and activity point to the listed company 600438. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/3003009CW4QYMCG0BH89",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -263741,7 +264221,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91440101741873138N (USCC)",
+          "tax_id": null,
           "main_focus": "Gallium",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Vital_Materials"
         },
@@ -263896,6 +264376,15 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91440101741873138N (USCC)",
+          "new": null,
+          "description": "91440101741873138N is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be J, not N; the organization code inside it (characters 9-17, 741873138) fails the GB 11714 check (expected 2, not 8). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the legal entity of this record (Vital Materials, QID Q121407257) is not established; a candidate is 广东先导稀材股份有限公司 (USCC 914418007510757245, Guangdong Department of Ecology and Environment, https://gdee.gd.gov.cn/gtfw5842/content/post_4512977.html), not proven to be this record. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -263954,6 +264443,15 @@
           "description": "sources.wikidata populated from Wikidata API (Q121407257). label='Vital Materials'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91440101741873138N is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be J, not N; the organization code inside it (characters 9-17, 741873138) fails the GB 11714 check (expected 2, not 8). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the legal entity of this record (Vital Materials, QID Q121407257) is not established; a candidate is 广东先导稀材股份有限公司 (USCC 914418007510757245, Guangdong Department of Ecology and Environment, https://gdee.gd.gov.cn/gtfw5842/content/post_4512977.html), not proven to be this record. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -264523,7 +265021,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91650100670233066H (USCC)",
+          "tax_id": "916500006702303076 (USCC)",
           "main_focus": "Silicon",
           "wikipedia_url": null
         },
@@ -264678,6 +265176,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91650100670233066H (USCC)",
+          "new": null,
+          "description": "91650100670233066H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 3, not H; the organization code inside it (characters 9-17, 670233066) fails the GB 11714 check (expected 5, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Xinte Energy Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "916500006702303076 (USCC)",
+          "description": "Unified Social Credit Code of 新特能源股份有限公司 (Xinte Energy Co., Ltd.), the company of this entity (QID Q124670171). Decisive evidence: GLEIF LEI 300300HSY4IIZWSPSY09 '新特能源股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 916500006702303076, Urumqi (https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09, read 2026-12-04). Same code in the audit report of the company filed on the Shanghai Stock Exchange (http://static.sse.com.cn/stock/disclosure/announcement/c/202303/001697_20230304_RDR2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09"
         }
       ],
       "validation": [
@@ -264736,6 +265252,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q124670171). label='Xinte Energy Co., Ltd.'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91650100670233066H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 3, not H; the organization code inside it (characters 9-17, 670233066) fails the GB 11714 check (expected 5, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Xinte Energy Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 新特能源股份有限公司 (Xinte Energy Co., Ltd.), the company of this entity (QID Q124670171). Decisive evidence: GLEIF LEI 300300HSY4IIZWSPSY09 '新特能源股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 916500006702303076, Urumqi (https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09, read 2026-12-04). Same code in the audit report of the company filed on the Shanghai Stock Exchange (http://static.sse.com.cn/stock/disclosure/announcement/c/202303/001697_20230304_RDR2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -264803,7 +265338,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "9143020072255745XG (USCC)",
+          "tax_id": "91430200616777117P (USCC)",
           "main_focus": "Gallium",
           "wikipedia_url": null
         },
@@ -264961,6 +265496,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "9143020072255745XG (USCC)",
+          "new": null,
+          "description": "9143020072255745XG is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 1, not G. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Zhuzhou Smelter Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91430200616777117P (USCC)",
+          "description": "Unified Social Credit Code of 株洲冶炼集团股份有限公司 (Zhuzhou Smelter Group Co., Ltd.), the company of this entity (QID Q20063580, whose Chinese label is that legal name). Decisive evidence: GLEIF LEI 3003003VKM8YGNFCSH57 '株洲冶炼集团股份有限公司 / Zhuzhou Smelter Group Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91430200616777117P, Zhuzhou, ISSUED (https://api.gleif.org/api/v1/lei-records/3003003VKM8YGNFCSH57, read 2026-12-04). Same code in a filing of the company on cninfo (http://static.cninfo.com.cn/finalpage/2025-08-29/1224604764.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the filing was read through a search engine copy. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/3003003VKM8YGNFCSH57"
         }
       ],
       "validation": [
@@ -265019,6 +265572,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q20063580). label='Zhuzhou Smelter Group Co., Ltd.'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "9143020072255745XG is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 1, not G. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Zhuzhou Smelter Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 株洲冶炼集团股份有限公司 (Zhuzhou Smelter Group Co., Ltd.), the company of this entity (QID Q20063580, whose Chinese label is that legal name). Decisive evidence: GLEIF LEI 3003003VKM8YGNFCSH57 '株洲冶炼集团股份有限公司 / Zhuzhou Smelter Group Co., Ltd.', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91430200616777117P, Zhuzhou, ISSUED (https://api.gleif.org/api/v1/lei-records/3003003VKM8YGNFCSH57, read 2026-12-04). Same code in a filing of the company on cninfo (http://static.cninfo.com.cn/finalpage/2025-08-29/1224604764.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the filing was read through a search engine copy. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/3003003VKM8YGNFCSH57",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -265090,7 +265662,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91350000155042221X (USCC)",
+          "tax_id": "91350000157987632G (USCC)",
           "main_focus": "Copper, Gold, and Lithium (Lithium \"Argentina\"). | Copper",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Zijin_Mining"
         },
@@ -265258,6 +265830,24 @@
               "extracted_at": "2026-04-22"
             }
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91350000155042221X (USCC)",
+          "new": null,
+          "description": "91350000155042221X is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be Y, not X. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Zijin Mining Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91350000157987632G (USCC)",
+          "description": "Unified Social Credit Code of 紫金矿业集团股份有限公司 (Zijin Mining Group Co., Ltd.), the company of this entity (QID Q202841). Decisive evidence: GLEIF LEI 836800JRNL2393Z2I561 '紫金矿业集团股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91350000157987632G, Longyan (https://api.gleif.org/api/v1/lei-records/836800JRNL2393Z2I561, read 2026-12-04). Wikidata Q202841 gives this LEI (P1278); the older LEI 529900ABI5CBFXD01Q05 (DUPLICATE, successor 836800JRNL2393Z2I561) has the same code. Same code in a filing on cninfo (https://static.cninfo.com.cn/finalpage/2026-01-01/1224914993.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/836800JRNL2393Z2I561"
         }
       ],
       "validation": [
@@ -265316,6 +265906,25 @@
           "description": "Entity IV-0609 (Zijin Mining) merged into this one on 2026-11-15 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91350000155042221X is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be Y, not X. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Zijin Mining Group Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 紫金矿业集团股份有限公司 (Zijin Mining Group Co., Ltd.), the company of this entity (QID Q202841). Decisive evidence: GLEIF LEI 836800JRNL2393Z2I561 '紫金矿业集团股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91350000157987632G, Longyan (https://api.gleif.org/api/v1/lei-records/836800JRNL2393Z2I561, read 2026-12-04). Wikidata Q202841 gives this LEI (P1278); the older LEI 529900ABI5CBFXD01Q05 (DUPLICATE, successor 836800JRNL2393Z2I561) has the same code. Same code in a filing on cninfo (https://static.cninfo.com.cn/finalpage/2026-01-01/1224914993.PDF, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/836800JRNL2393Z2I561",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -265751,7 +266360,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "91110000710935393L",
+          "tax_id": null,
           "main_focus": "Military Aircraft (J-20, J-10), Transport, Engines.",
           "wikipedia_url": null
         },
@@ -265829,6 +266438,15 @@
           "old": "extracted_at=2026-03-07, source=unknown",
           "new": "extracted_at=2026-04-13, source=crunchbase-export-matches-csv-4-13-2026.csv",
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv. Changed fields: description_full, cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91110000710935393L",
+          "new": null,
+          "description": "91110000710935393L is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not L; the organization code inside it (characters 9-17, 710935393) fails the GB 11714 check (expected 6, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the list row was 'AVIC' (military aircraft J-20, J-10), while this record is named AVICOPTER PLC and carries the Crunchbase profile avicopter-plc, so which legal entity it describes is undecided. AVICOPTER PLC (中航直升机股份有限公司) has USCC 912301997028500774 (annual report 2025 on cninfo, http://static.cninfo.com.cn/finalpage/2026-03-28/1225048520.PDF). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -265873,6 +266491,15 @@
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv (2026-04-13). Changed: description_full, cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-13"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91110000710935393L is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not L; the organization code inside it (characters 9-17, 710935393) fails the GB 11714 check (expected 6, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the list row was 'AVIC' (military aircraft J-20, J-10), while this record is named AVICOPTER PLC and carries the Crunchbase profile avicopter-plc, so which legal entity it describes is undecided. AVICOPTER PLC (中航直升机股份有限公司) has USCC 912301997028500774 (annual report 2025 on cninfo, http://static.cninfo.com.cn/finalpage/2026-03-28/1225048520.PDF). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -266342,7 +266969,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91510000727497163M (USCC)",
+          "tax_id": null,
           "main_focus": "Lithium",
           "wikipedia_url": null,
           "website": null
@@ -266448,6 +267075,15 @@
           "old": "Q56404682",
           "new": null,
           "description": "Sichuan Yahua — QID Q56404682 was confirmed wrong in refactoring/ DB via Playwright verification (resolved to Bo Bedre, a Norwegian magazine). Re-applied during migration in error. Nulled out pending correct QID lookup."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91510000727497163M (USCC)",
+          "new": null,
+          "description": "91510000727497163M is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 0, not M; the organization code inside it (characters 9-17, 727497163) fails the GB 11714 check (expected 9, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No replacement code is written: this entity has no QID, Crunchbase profile or website that ties it to one registered company. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -266486,6 +267122,15 @@
           "description": "wikidata_id nulled: Sichuan Yahua — QID Q56404682 was confirmed wrong in refactoring/ DB via Playwright verification (resolved to Bo Bedre, a Norwegian magazine). Re-applied during migration in error. Nulled out pending correct QID lookup.",
           "author": "manual",
           "datestamp": "2026-04-13"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91510000727497163M is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 0, not M; the organization code inside it (characters 9-17, 727497163) fails the GB 11714 check (expected 9, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No replacement code is written: this entity has no QID, Crunchbase profile or website that ties it to one registered company. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
