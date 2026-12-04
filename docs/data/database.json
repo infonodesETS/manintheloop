@@ -264967,7 +264967,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91650100670233066H (USCC)",
+          "tax_id": "916500006702303076 (USCC)",
           "main_focus": "Silicon",
           "wikipedia_url": null
         },
@@ -265122,6 +265122,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91650100670233066H (USCC)",
+          "new": null,
+          "description": "91650100670233066H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 3, not H; the organization code inside it (characters 9-17, 670233066) fails the GB 11714 check (expected 5, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Xinte Energy Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "916500006702303076 (USCC)",
+          "description": "Unified Social Credit Code of 新特能源股份有限公司 (Xinte Energy Co., Ltd.), the company of this entity (QID Q124670171). Decisive evidence: GLEIF LEI 300300HSY4IIZWSPSY09 '新特能源股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 916500006702303076, Urumqi (https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09, read 2026-12-04). Same code in the audit report of the company filed on the Shanghai Stock Exchange (http://static.sse.com.cn/stock/disclosure/announcement/c/202303/001697_20230304_RDR2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09"
         }
       ],
       "validation": [
@@ -265180,6 +265198,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q124670171). label='Xinte Energy Co., Ltd.'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91650100670233066H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 3, not H; the organization code inside it (characters 9-17, 670233066) fails the GB 11714 check (expected 5, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of Xinte Energy Co., Ltd. is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 新特能源股份有限公司 (Xinte Energy Co., Ltd.), the company of this entity (QID Q124670171). Decisive evidence: GLEIF LEI 300300HSY4IIZWSPSY09 '新特能源股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 916500006702303076, Urumqi (https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09, read 2026-12-04). Same code in the audit report of the company filed on the Shanghai Stock Exchange (http://static.sse.com.cn/stock/disclosure/announcement/c/202303/001697_20230304_RDR2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/300300HSY4IIZWSPSY09",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
