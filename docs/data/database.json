@@ -215717,67 +215717,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -215903,6 +215843,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999984447, 8 projects, €13,726,391 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1135",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999984447 of this card is THALES AVS FRANCE SAS (Merignac, France), a separate legal entity: Sirene gives THALES AVS FRANCE SAS, SIREN 612039495, active, Merignac (read 2026-12-04), and GLEIF record 529900Q6DPFATGG0RU98 (THALES AVS FRANCE SAS, Merignac, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Wikidata Q2383491 (Thales Avionics, the QID of this card) also gives P2088 thales-group, the group's ID: a later re-match must not take it from there. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -215953,6 +215981,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q2383491). label='Thales Avionics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999984447 of this card is THALES AVS FRANCE SAS (Merignac, France), a separate legal entity: Sirene gives THALES AVS FRANCE SAS, SIREN 612039495, active, Merignac (read 2026-12-04), and GLEIF record 529900Q6DPFATGG0RU98 (THALES AVS FRANCE SAS, Merignac, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Wikidata Q2383491 (Thales Avionics, the QID of this card) also gives P2088 thales-group, the group's ID: a later re-match must not take it from there. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -215985,67 +216030,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -216171,6 +216156,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 911319366, 6 projects, €17,763,046 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1136",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 911319366 of this card is THALES BELGIUM SA (Herstal, Belgium), a separate legal entity: GLEIF record 529900E9RI1QSNNCOU77 (THALES BELGIUM, Herstal, registration ISSUED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -216221,6 +216294,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q30292379). label='Thales (Belgium)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 911319366 of this card is THALES BELGIUM SA (Herstal, Belgium), a separate legal entity: GLEIF record 529900E9RI1QSNNCOU77 (THALES BELGIUM, Herstal, registration ISSUED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -216253,67 +216343,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -216379,6 +216409,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 877031806, 1 projects, €1,206,515 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1137",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 877031806 of this card is Thales Cryogenics BV (Eindhoven, Netherlands), a separate legal entity: GLEIF record 5299009F2NVE7ZD0WF53 (Thales Cryogenics B.V., Eindhoven, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -216399,6 +216517,23 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 877031806 of this card is Thales Cryogenics BV (Eindhoven, Netherlands), a separate legal entity: GLEIF record 5299009F2NVE7ZD0WF53 (Thales Cryogenics B.V., Eindhoven, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -216431,67 +216566,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -216617,6 +216692,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 890652158, 1 projects, €401,065 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1138",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 890652158 of this card is THALES DIS FRANCE SAS (Meudon, France), a separate legal entity: Sirene gives THALES DIS FRANCE SAS, SIREN 844687749 (the SIREN on Wikidata Q131633652, the QID of this card), active, Meudon (read 2026-12-04). Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. No GLEIF record found for this name; the link with the group is not proven by a reopened primary source. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -216667,6 +216830,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q131633652). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 890652158 of this card is THALES DIS FRANCE SAS (Meudon, France), a separate legal entity: Sirene gives THALES DIS FRANCE SAS, SIREN 844687749 (the SIREN on Wikidata Q131633652, the QID of this card), active, Meudon (read 2026-12-04). Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. No GLEIF record found for this name; the link with the group is not proven by a reopened primary source. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -216699,67 +216879,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -216885,6 +217005,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999954862, 14 projects, €23,202,141 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1139",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999954862 of this card is THALES DMS FRANCE SAS (Elancourt, France), a separate legal entity: Sirene gives THALES DMS FRANCE SAS, SIREN 383475092, active, Elancourt (read 2026-12-04), and GLEIF record 5299008SYP9CCCCJX287 (THALES DMS FRANCE SAS, Elancourt, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -216935,6 +217143,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q131635678). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999954862 of this card is THALES DMS FRANCE SAS (Elancourt, France), a separate legal entity: Sirene gives THALES DMS FRANCE SAS, SIREN 383475092, active, Elancourt (read 2026-12-04), and GLEIF record 5299008SYP9CCCCJX287 (THALES DMS FRANCE SAS, Elancourt, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -217323,67 +217548,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -217449,6 +217614,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 983564481, 3 projects, €2,959,483 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1142",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 983564481 of this card is THALES HELLAS MONOPROSOPI ANONYMI ETAIREIA PARAGOGIS EMPORIAS KAI YPIRESION ILEKTRONIKOU EXOPLISMOU (Koropi, Greece), a separate legal entity. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. No GLEIF record found and no Greek register opened; the link with the group is not proven by a reopened primary source. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -217469,6 +217722,23 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 983564481 of this card is THALES HELLAS MONOPROSOPI ANONYMI ETAIREIA PARAGOGIS EMPORIAS KAI YPIRESION ILEKTRONIKOU EXOPLISMOU (Koropi, Greece), a separate legal entity. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. No GLEIF record found and no Greek register opened; the link with the group is not proven by a reopened primary source. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -217501,67 +217771,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -217689,6 +217899,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 995925967, 6 projects, €3,092,631 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1143",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 995925967 of this card is THALES ITALIA SPA (Sesto Fiorentino, Italy), a separate legal entity: GLEIF record 52990022LWYAPEHEZZ10 (THALES ITALIA S.P.A., Sesto Fiorentino, registration ISSUED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -217739,6 +218037,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q24589941). label='Thales Italia Chieti Site'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 995925967 of this card is THALES ITALIA SPA (Sesto Fiorentino, Italy), a separate legal entity: GLEIF record 52990022LWYAPEHEZZ10 (THALES ITALIA S.P.A., Sesto Fiorentino, registration ISSUED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -217771,67 +218086,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -217957,6 +218212,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999961555, 18 projects, €19,790,144 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1144",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999961555 of this card is THALES LAS FRANCE SAS (Elancourt, France), a separate legal entity: Sirene gives THALES LAS FRANCE SAS, SIREN 319159877, active, Elancourt (read 2026-12-04), and GLEIF record 529900CPOLHT58A0WA93 (THALES LAS FRANCE, Elancourt, registration LAPSED, read 2026-12-04) gives THALES (LEI 529900FNDVTQJOVVPZ19) as ultimate parent. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -218007,6 +218350,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q3519452). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999961555 of this card is THALES LAS FRANCE SAS (Elancourt, France), a separate legal entity: Sirene gives THALES LAS FRANCE SAS, SIREN 319159877, active, Elancourt (read 2026-12-04), and GLEIF record 529900CPOLHT58A0WA93 (THALES LAS FRANCE, Elancourt, registration LAPSED, read 2026-12-04) gives THALES (LEI 529900FNDVTQJOVVPZ19) as ultimate parent. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -218429,67 +218789,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -218555,6 +218855,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 884360156, 1 projects, €149,250 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1147",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 884360156 of this card is THALES ROMANIA SRL (Bucharest, Romania), a separate legal entity. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. GLEIF has Thales Systems Romania SRL (Bucharest), whose name differs from the PIC name; no Romanian register opened; the link with the group is not proven by a reopened primary source. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -218575,6 +218963,23 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 884360156 of this card is THALES ROMANIA SRL (Bucharest, Romania), a separate legal entity. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. GLEIF has Thales Systems Romania SRL (Bucharest), whose name differs from the PIC name; no Romanian register opened; the link with the group is not proven by a reopened primary source. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -218607,67 +219012,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/thales-group",
-          "stage": "",
-          "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
-          "description_full": null,
-          "website": "http://www.thalesgroup.com",
-          "cb_rank": 9358,
-          "headquarters": "Paris, Ile-de-France, France",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1893-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Government and Military",
-            "Hardware",
-            "Information Technology",
-            "Manufacturing",
-            "Privacy and Security",
-            "Science and Engineering",
-            "Transportation"
-          ],
-          "industries": [
-            "Aerospace",
-            "Cyber Security",
-            "Industrial Manufacturing",
-            "Military",
-            "Remote Sensing",
-            "Security",
-            "Transportation"
-          ],
-          "founders": [
-            "Chantell Johnson"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "IPO",
-          "last_funding_date": "2025-09-17",
-          "last_funding_amount_usd": 532103583,
-          "last_funding_type": "Post-IPO Debt",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 532103583,
-          "total_funding_native": {
-            "amount": 450000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "European Investment Bank"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -218793,6 +219138,94 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999971934, 19 projects, €35,399,108 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0195",
+              "target": "IN-1148",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-06-18"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/thales-group",
+            "stage": "",
+            "description": "Thales is a technology in the aerospace, transportation and defense and security markets.",
+            "description_full": null,
+            "website": "http://www.thalesgroup.com",
+            "cb_rank": 9358,
+            "headquarters": "Paris, Ile-de-France, France",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1893-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Government and Military",
+              "Hardware",
+              "Information Technology",
+              "Manufacturing",
+              "Privacy and Security",
+              "Science and Engineering",
+              "Transportation"
+            ],
+            "industries": [
+              "Aerospace",
+              "Cyber Security",
+              "Industrial Manufacturing",
+              "Military",
+              "Remote Sensing",
+              "Security",
+              "Transportation"
+            ],
+            "founders": [
+              "Chantell Johnson"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "IPO",
+            "last_funding_date": "2025-09-17",
+            "last_funding_amount_usd": 532103583,
+            "last_funding_type": "Post-IPO Debt",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 532103583,
+            "total_funding_native": {
+              "amount": 450000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "European Investment Bank"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999971934 of this card is THALES SIX GTS FRANCE SAS (Gennevilliers, France), a separate legal entity: Sirene gives THALES SIX GTS FRANCE SAS, SIREN 383470937, active, Gennevilliers (read 2026-12-04), and GLEIF record 5299003UW8GY1F4MV529 (THALES SIX GTS FRANCE SAS, Gennevilliers, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -218843,6 +219276,23 @@
           "description": "sources.wikidata populated from Wikidata API (Q3519456). label='Thales SIX GTS France SAS'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0195"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0195. Investment relationship from European Investment Bank (IV-0195) removed: it was created on 2026-06-18 (commit 99d5a8b, import_investors_crunchbase.py) from the top_investors [\"European Investment Bank\"] of the Crunchbase profile thales-group, the profile of the Thales group, which is removed from this card in the next step. Not moved: the group card IN-1132 already has an investment relationship from IV-0195 (source_ref legacy_db_migration). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
+          "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 999971934 of this card is THALES SIX GTS FRANCE SAS (Gennevilliers, France), a separate legal entity: Sirene gives THALES SIX GTS FRANCE SAS, SIREN 383470937, active, Gennevilliers (read 2026-12-04), and GLEIF record 5299003UW8GY1F4MV529 (THALES SIX GTS FRANCE SAS, Gennevilliers, registration LAPSED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -376586,76 +377036,6 @@
     {
       "source": "IV-0173",
       "target": "IN-1128",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1135",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1136",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1137",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1138",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1139",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1142",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1143",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1144",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1147",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
-    },
-    {
-      "source": "IV-0195",
-      "target": "IN-1148",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-06-18"

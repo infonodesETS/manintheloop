@@ -591,4 +591,4 @@ Legenda: ☐ da fare · ◐ in corso · ☑ fatto · ✖ bloccato (motivo nelle 
 | 2026-12-04 | **PR #166** (strumenti di B3, agente Mammolo, revisore Gongolo), **#167** (14 blocchi Crunchbase e 6 relazioni, revisore Dotto), **#168** (12 `tax_id`, agente Brontolo, revisore Pisolo), **#156** (indice MARLA rigenerato, commento a Davide sulla #78) aperte o aggiornate e fuse dall'AI con Claude in Chrome su richiesta di Nelson. | `1d75ab0`, `79bd47f`, `9a67b9b`, `97bdd69` |
 | 2026-12-04 | **Regola di autonomia** decisa da Nelson; con essa **PR #169** (lotto 5, revisore Cucciolo) e **#170** (3 `tax_id` israeliani, agente Eolo, revisore Dotto 2) applicate e fuse dall'AI. | `07ce6ed`, `43160a0` |
 | 2026-12-04 | **PR #172** (decisioni (b), (g), (h), raccomandate dall'AI e validate da Brontolo 2 su istruzione di Nelson) aperta e fusa dall'AI. | `90184d8` |
-| 2026-12-04 | **Chiusura sessione** (branch `docs/chiusura-sessione-2026-12-04`, solo documentazione). | `docs/chiusura-sessione-2026-12-04` |
+| 2026-12-04 | **Chiusura sessione**, **PR #171** fusa da Nelson (branch `docs/chiusura-sessione-2026-12-04`, solo documentazione). | `186d95a` |
