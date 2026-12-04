@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-04 · #172 · B3: decisioni del 2026-12-04 su IMI Systems, POSCO, TSMC Arizona e KGHM International
 - 2026-12-04 · #170 · B3: numeri di registro israeliani corretti su Elbit, IAI e Plasan (2026-12-04)
 - 2026-12-04 · #169 · B3: blocco Crunchbase di Comec tolto, QID di gruppo tolti da Rockwell Collins Deutschland e Thales Alenia Space France (2026-12-04)
 - 2026-12-04 · #156 · data: indice MARLA rigenerato (2026-12-02), rigenerato di nuovo il 2026-12-04 prima del merge
