@@ -8275,49 +8275,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/ase-technology-inc",
-          "stage": "",
-          "description": "ASE Technology, Inc. supplies office, business, and technology products through an online ordering platform.",
-          "description_full": "ASE Technology, Inc. supplies office, business, and technology products through an e‑commerce platform. The company offers office supplies, office furniture, and general business supplies, with a catalog of tens of thousands of discounted items. Customers browse and order products online, supported by Logicblock e‑commerce technology. ASE Technology, Inc. serves business clients that need consolidated purchasing for everyday office and workplace needs.",
-          "website": "https://asetechnology.com",
-          "cb_rank": 3996394,
-          "headquarters": "Brentwood, Tennessee, United States",
-          "headquarters_regions": "Southern US",
-          "operating_status": "Active",
-          "founded_date": null,
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Commerce and Shopping"
-          ],
-          "industries": [
-            "E-Commerce",
-            "Office Supplies"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -8418,6 +8376,57 @@
           "old": null,
           "new": "sources.wikidata populated (Q25054159)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q25054159)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/ase-technology-inc",
+            "stage": "",
+            "description": "ASE Technology, Inc. supplies office, business, and technology products through an online ordering platform.",
+            "description_full": "ASE Technology, Inc. supplies office, business, and technology products through an e‑commerce platform. The company offers office supplies, office furniture, and general business supplies, with a catalog of tens of thousands of discounted items. Customers browse and order products online, supported by Logicblock e‑commerce technology. ASE Technology, Inc. serves business clients that need consolidated purchasing for everyday office and workplace needs.",
+            "website": "https://asetechnology.com",
+            "cb_rank": 3996394,
+            "headquarters": "Brentwood, Tennessee, United States",
+            "headquarters_regions": "Southern US",
+            "operating_status": "Active",
+            "founded_date": null,
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Commerce and Shopping"
+            ],
+            "industries": [
+              "E-Commerce",
+              "Office Supplies"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile ase-technology-inc) is not ASE Technology Holding (QID Q25054159, website aseglobal.com, Kaohsiung), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"ASE Technology, Inc.\", an e-commerce supplier of office products, with the same description as the saved block; the saved block has website asetechnology.com and headquarters Brentwood, Tennessee. It is an unrelated company with a similar name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"ASE US subsidiary\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -8486,6 +8495,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q25054159). label='ASE Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/ase-technology-inc",
+          "description": "The Crunchbase block (profile ase-technology-inc) is not ASE Technology Holding (QID Q25054159, website aseglobal.com, Kaohsiung), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"ASE Technology, Inc.\", an e-commerce supplier of office products, with the same description as the saved block; the saved block has website asetechnology.com and headquarters Brentwood, Tennessee. It is an unrelated company with a similar name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"ASE US subsidiary\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
