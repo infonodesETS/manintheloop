@@ -241326,89 +241326,23 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Chinalco Rare Earth",
+      "name": "Chinalco Rare Earth & Metals",
       "sector": "Mining",
       "wikidata_id": null,
       "sources": {
         "ishares": null,
         "edf": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/chalco",
-          "stage": "",
-          "description": "Aluminum Corporation of China is a supplier of alumina, electrolytic aluminum, and anodes for aluminum.",
-          "description_full": "Aluminum Corporation of China supplies aluminum products. Their business includes mining, production, sales, aluminum alloys, carbon-related technology development, technical services, and logistics. They specialize in scientific and technological developments including alumina, fine alumina, and electrolytic aluminum.",
-          "website": "http://www.chalco.com.cn",
-          "cb_rank": 235740,
-          "headquarters": "Beijing, Beijing, China",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "2001-09-10",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Chemical",
-            "Industrial",
-            "Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": "IPO",
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": "Mining",
           "country": "China",
           "tax_id": null,
           "main_focus": "Neodimio",
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China",
-          "website": "http://www.chalco.com.cn/"
+          "wikipedia_url": null,
+          "website": null
         },
-        "wikidata": {
-          "retrieved_at": "2026-04-13",
-          "label": "Aluminum Corporation of China",
-          "description": "State-owned aluminium company headquartered in Beijing, China",
-          "aliases": [
-            "Aluminum Corporation of China Limited",
-            "Chinalco",
-            "Chalco"
-          ],
-          "instance_of": [
-            "business",
-            "enterprise",
-            "public company",
-            "Chinese state-owned enterprise"
-          ],
-          "country": "China",
-          "inception": "2001",
-          "headquarters": "Beijing",
-          "official_website": "http://www.chalco.com.cn/",
-          "isin": "CN0007659070",
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Aluminum%20Corporation%20of%20China"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -241544,6 +241478,118 @@
           "old": "91110000710928925H (USCC)",
           "new": null,
           "description": "91110000710928925H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 5, not H; the organization code inside it (characters 9-17, 710928925) fails the GB 11714 check (expected X, not 5). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The same code is on IN-1267. No value is written: the code 91110000100007699K given for 中国稀有稀土股份有限公司 (Chinalco Rare Earth & Metals) was found only in registry aggregators, not in a primary source. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China",
+          "new": null,
+          "description": "wikipedia_url (Aluminum_Corporation_of_China, the state group) and website http://www.chalco.com.cn/ (set on 2026-04-12 from Wikidata P856 of Q447855, the QID removed on 2026-04-23) describe Chinalco and Chalco, not Chinalco Rare Earth & Metals, which is controlled by China Rare Earth Group Co., Ltd. (second-round inquiry reply of China Rare Earth Resources and Technology, SZSE 000831, 2023-08-05). The 2018 IPO prospectus of Chinalco Rare Earth & Metals gave www.chalco.com.cn as its internet address, when the company belonged to the Chinalco group. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.website",
+          "old": "http://www.chalco.com.cn/",
+          "new": null,
+          "description": "wikipedia_url (Aluminum_Corporation_of_China, the state group) and website http://www.chalco.com.cn/ (set on 2026-04-12 from Wikidata P856 of Q447855, the QID removed on 2026-04-23) describe Chinalco and Chalco, not Chinalco Rare Earth & Metals, which is controlled by China Rare Earth Group Co., Ltd. (second-round inquiry reply of China Rare Earth Resources and Technology, SZSE 000831, 2023-08-05). The 2018 IPO prospectus of Chinalco Rare Earth & Metals gave www.chalco.com.cn as its internet address, when the company belonged to the Chinalco group. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-04-13",
+            "label": "Aluminum Corporation of China",
+            "description": "State-owned aluminium company headquartered in Beijing, China",
+            "aliases": [
+              "Aluminum Corporation of China Limited",
+              "Chinalco",
+              "Chalco"
+            ],
+            "instance_of": [
+              "business",
+              "enterprise",
+              "public company",
+              "Chinese state-owned enterprise"
+            ],
+            "country": "China",
+            "inception": "2001",
+            "headquarters": "Beijing",
+            "official_website": "http://www.chalco.com.cn/",
+            "isin": "CN0007659070",
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Aluminum%20Corporation%20of%20China"
+          },
+          "new": null,
+          "wikidata_id_removed": "Q447855",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q447855 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'Aluminum Corporation of China', not this entity; on Wikidata Q447855 is 'Aluminum Corporation of China'. Why the entity had it: set on 2026-03-17 by playwright_qid_verification and removed on 2026-04-23 (null_wikidata_id); the sources.wikidata block written for Q447855 stayed. The entity is: Chinalco Rare Earth & Metals Co., Ltd. (中国稀有稀土股份有限公司, Beijing, founded 1988), the rare-earth company of the infonodes list row 'Chinalco Rare Earth' (main focus Neodimio). It was a subsidiary of the Chinalco group (52.96% in its 2018 IPO prospectus; still a 'controlled subsidiary' of the group in Chalco announcement 2021-028 of 2021-08-24). Under the restructuring plan approved by SASAC, described in the acquisition report of China Rare Earth Group signed on 2022-01-27, China Rare Earth Group Co., Ltd. was to take 47.18% of its shares by transfer (the 52.96% diluted by the 2019 capital increase subscribed by Chalco, by calculation); a filing of China Rare Earth Resources and Technology (SZSE 000831) of 2023-08-05 lists it among the companies controlled by China Rare Earth Group. Chalco (IN-0020) reports it as an associate in its 2025 annual report. No Wikidata item for Chinalco Rare Earth & Metals was found (wbsearchentities for '中国稀有稀土' and 'Chinalco Rare Earth', 2026-12-04). Decisive evidence: Wikidata Q447855 (read 2026-12-04) is the aluminium group Chinalco and its listed company Chalco (LEI 529900TKZUWQLIQN6T48, ISIN CN0007659070, Crunchbase ID chalco), not a rare-earth company. Second-round inquiry reply of China Rare Earth Resources and Technology Co., Ltd. to the Shenzhen Stock Exchange, 2023-08-05 (disc.static.szse.cn, reopened 2026-12-04): '中国稀土集团控制的除五矿稀土集团外的中国稀有稀土股份有限公司、中国南方稀土集团有限公司、中稀（凉山）稀土有限公司及其下属公司' (companies controlled by China Rare Earth Group, other than Minmetals Rare Earth Group, include Chinalco Rare Earth & Metals). Weak point: No Chinese company register was read: the current shareholding percentages and the unified social credit code of Chinalco Rare Earth & Metals are not confirmed in a primary source. Register aggregators read by a reviewer on 2026-12-04 (not reopened) still show the Chinalco group at 52.96%, the figure of the 2018 prospectus, before the capital increase subscribed by Chalco in 2019. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/chalco",
+            "stage": "",
+            "description": "Aluminum Corporation of China is a supplier of alumina, electrolytic aluminum, and anodes for aluminum.",
+            "description_full": "Aluminum Corporation of China supplies aluminum products. Their business includes mining, production, sales, aluminum alloys, carbon-related technology development, technical services, and logistics. They specialize in scientific and technological developments including alumina, fine alumina, and electrolytic aluminum.",
+            "website": "http://www.chalco.com.cn",
+            "cb_rank": 235740,
+            "headquarters": "Beijing, Beijing, China",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "2001-09-10",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Chemical",
+              "Industrial",
+              "Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": "IPO",
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase profile chalco ('Aluminum Corporation of China is a supplier of alumina, electrolytic aluminum, and anodes for aluminum', website chalco.com.cn, founded 2001-09-10) is the profile of Aluminum Corporation of China Limited (Chalco): it is the Crunchbase ID on Wikidata Q447855 (P2088, read 2026-12-04) and the same profile is on IN-0020, the listed Chalco. It is not the profile of Chinalco Rare Earth & Metals, the rare-earth company of this card, controlled by China Rare Earth Group (SZSE filing of 2023-08-05). No relationship depends on the block. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Chinalco Rare Earth",
+          "new_value": "Chinalco Rare Earth & Metals",
+          "author": "patch_rename_entity.py",
+          "note": "English name of 中国稀有稀土股份有限公司 in its IPO prospectus (draft for disclosure, 2018-06-22: 'Chinalco Rare Earth & Metals Co.,Ltd.', read 2026-12-04 through a search engine copy of the PDF). The old name 'Chinalco Rare Earth' was the row of the infonodes list. The Chinese legal name is unchanged in the SZSE filing of 2023-08-05 and in the 2025 annual report of Chalco. By 2023 the company was controlled by China Rare Earth Group (no entity in this database; SZSE filing of 2023-08-05); the date of the transfer was not found. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -241617,6 +241663,39 @@
           ],
           "description": "91110000710928925H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 5, not H; the organization code inside it (characters 9-17, 710928925) fails the GB 11714 check (expected X, not 5). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The same code is on IN-1267. No value is written: the code 91110000100007699K given for 中国稀有稀土股份有限公司 (Chinalco Rare Earth & Metals) was found only in registry aggregators, not in a primary source. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url",
+            "website"
+          ],
+          "description": "wikipedia_url (Aluminum_Corporation_of_China, the state group) and website http://www.chalco.com.cn/ (set on 2026-04-12 from Wikidata P856 of Q447855, the QID removed on 2026-04-23) describe Chinalco and Chalco, not Chinalco Rare Earth & Metals, which is controlled by China Rare Earth Group Co., Ltd. (second-round inquiry reply of China Rare Earth Resources and Technology, SZSE 000831, 2023-08-05). The 2018 IPO prospectus of Chinalco Rare Earth & Metals gave www.chalco.com.cn as its internet address, when the company belonged to the Chinalco group. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q447855",
+          "wikidata_label": "Aluminum Corporation of China",
+          "orphan_block": true,
+          "qid_removed_on": "2026-04-23",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q447855 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'Aluminum Corporation of China', not this entity; on Wikidata Q447855 is 'Aluminum Corporation of China'. Why the entity had it: set on 2026-03-17 by playwright_qid_verification and removed on 2026-04-23 (null_wikidata_id); the sources.wikidata block written for Q447855 stayed. The entity is: Chinalco Rare Earth & Metals Co., Ltd. (中国稀有稀土股份有限公司, Beijing, founded 1988), the rare-earth company of the infonodes list row 'Chinalco Rare Earth' (main focus Neodimio). It was a subsidiary of the Chinalco group (52.96% in its 2018 IPO prospectus; still a 'controlled subsidiary' of the group in Chalco announcement 2021-028 of 2021-08-24). Under the restructuring plan approved by SASAC, described in the acquisition report of China Rare Earth Group signed on 2022-01-27, China Rare Earth Group Co., Ltd. was to take 47.18% of its shares by transfer (the 52.96% diluted by the 2019 capital increase subscribed by Chalco, by calculation); a filing of China Rare Earth Resources and Technology (SZSE 000831) of 2023-08-05 lists it among the companies controlled by China Rare Earth Group. Chalco (IN-0020) reports it as an associate in its 2025 annual report. No Wikidata item for Chinalco Rare Earth & Metals was found (wbsearchentities for '中国稀有稀土' and 'Chinalco Rare Earth', 2026-12-04). Decisive evidence: Wikidata Q447855 (read 2026-12-04) is the aluminium group Chinalco and its listed company Chalco (LEI 529900TKZUWQLIQN6T48, ISIN CN0007659070, Crunchbase ID chalco), not a rare-earth company. Second-round inquiry reply of China Rare Earth Resources and Technology Co., Ltd. to the Shenzhen Stock Exchange, 2023-08-05 (disc.static.szse.cn, reopened 2026-12-04): '中国稀土集团控制的除五矿稀土集团外的中国稀有稀土股份有限公司、中国南方稀土集团有限公司、中稀（凉山）稀土有限公司及其下属公司' (companies controlled by China Rare Earth Group, other than Minmetals Rare Earth Group, include Chinalco Rare Earth & Metals). Weak point: No Chinese company register was read: the current shareholding percentages and the unified social credit code of Chinalco Rare Earth & Metals are not confirmed in a primary source. Register aggregators read by a reviewer on 2026-12-04 (not reopened) still show the Chinalco group at 52.96%, the figure of the 2018 prospectus, before the capital increase subscribed by Chalco in 2019. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/chalco",
+          "description": "The Crunchbase profile chalco ('Aluminum Corporation of China is a supplier of alumina, electrolytic aluminum, and anodes for aluminum', website chalco.com.cn, founded 2001-09-10) is the profile of Aluminum Corporation of China Limited (Chalco): it is the Crunchbase ID on Wikidata Q447855 (P2088, read 2026-12-04) and the same profile is on IN-0020, the listed Chalco. It is not the profile of Chinalco Rare Earth & Metals, the rare-earth company of this card, controlled by China Rare Earth Group (SZSE filing of 2023-08-05). No relationship depends on the block. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Chinalco Rare Earth' -> 'Chinalco Rare Earth & Metals'. English name of 中国稀有稀土股份有限公司 in its IPO prospectus (draft for disclosure, 2018-06-22: 'Chinalco Rare Earth & Metals Co.,Ltd.', read 2026-12-04 through a search engine copy of the PDF). The old name 'Chinalco Rare Earth' was the row of the infonodes list. The Chinese legal name is unchanged in the SZSE filing of 2023-08-05 and in the 2025 annual report of Chalco. By 2023 the company was controlled by China Rare Earth Group (no entity in this database; SZSE filing of 2023-08-05); the date of the transfer was not found. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Gongolo 2), approved by Nelson on 2026-12-04.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-04"
         }
       ],
