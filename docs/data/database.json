@@ -20411,7 +20411,7 @@
       ],
       "name": "Coherent",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q15109887",
       "sources": {
         "ishares": [
           {
@@ -20438,7 +20438,26 @@
           "wikipedia_url": null,
           "website": "https://www.coherent.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "Coherent Corp.",
+          "description": "American technology company",
+          "aliases": [
+            "Marlow Industries",
+            "II-VI Incorporated"
+          ],
+          "instance_of": [
+            "business",
+            "public company"
+          ],
+          "country": "United States",
+          "inception": "1971-01-01",
+          "headquarters": "Saxonburg",
+          "official_website": "https://www.coherent.com/",
+          "isin": "US9021041085",
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Coherent%20Corp."
+        }
       },
       "history": [
         {
@@ -20645,6 +20664,24 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Coherent%2C%20Inc."
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q15109887",
+          "description": "wikidata_id set via search: label='Coherent Corp.', description='American technology company'. Search name used: 'Coherent'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q15109887)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q15109887)"
         }
       ],
       "validation": [
@@ -20735,6 +20772,24 @@
           "wikidata_label": "Coherent, Inc.",
           "description": "QID Q1107088 removed: on Wikidata it is 'Coherent, Inc.'. Why the entity had it: QID pipeline match on the name 'Coherent' (search_missing_qids.py, 2026-04-13) to the item of Coherent, Inc., the laser company that traded as COHR on Nasdaq until its acquisition in 2022; the ticker COHR then passed to the acquirer, Coherent Corp. (formerly II-VI Incorporated). The entity is: Coherent Corp. (Pennsylvania, formerly II-VI Incorporated, SEC CIK 0000820318, LEI 549300O5C25A0MMHHU33), the company whose common stock trades as COHR on the New York Stock Exchange, the ticker and exchange of this card's iShares row (ishares_tech_gics45.csv); Coherent, Inc. (Delaware) was acquired by II-VI Incorporated on 2022-07-01. A correct QID exists: Q15109887 (Coherent Corp.), which carries LEI 549300O5C25A0MMHHU33 (P1278) and SEC CIK 0000820318 (P5531); to be applied in a separate step. Decisive evidence: Coherent Corp. Form 10-K for the fiscal year ended 2026-06-30 (SEC EDGAR, CIK 0000820318, read through a search engine copy on 2026-12-04): 'COHERENT CORP. (Exact name of registrant as specified in its charter)', Pennsylvania, 'Common Stock, no par value COHR New York Stock Exchange', former conformed name II-VI INC; press release of 2022-07-01 (ir.coherent.com): 'II-VI Incorporated (Nasdaq: IIVI) today successfully completed the acquisition of Coherent, Inc. (Nasdaq: COHR)'. Wikidata Q1107088 (wbgetentities, read 2026-12-04): 'Coherent, Inc.', Delaware corporation, inception 1966, LEI 549300RYOCKUMWACR010, CIK 0000021510; GLEIF 549300RYOCKUMWACR010 (api.gleif.org, read 2026-12-04): COHERENT, INC., jurisdiction US-DE, registration LAPSED. Weak point: The SEC documents were read through the Exa copy (sec.gov refuses requests without a contact email), not reopened on sec.gov. The iShares row has no ISIN or CUSIP: the link between the card and Coherent Corp. rests on the ticker COHR on NYSE and on the issuer name 'COHERENT CORP' in the iShares file. The field_conflict entry of 2026-04-24 compares the Santa Clara headquarters of Coherent, Inc. with a Crunchbase block of another company (removed on 2026-12-04).",
           "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q15109887 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q15109887). label='Coherent Corp.'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q15109887 (Wikidata label 'Coherent Corp.') checked: it is the company of this card. Decisive evidence: Wikidata Q15109887 (wbgetentities, read 2026-12-04) carries LEI 549300O5C25A0MMHHU33 (P1278) and SEC CIK 0000820318 (P5531); GLEIF 549300O5C25A0MMHHU33 (api.gleif.org, read 2026-12-04): legal name 'Coherent Corp.', other name 'II-VI Incorporated' of type PREVIOUS_LEGAL_NAME, jurisdiction US-PA, registered as 365492, headquarters Saxonburg; the Form 10-K of Coherent Corp. (CIK 0000820318, fiscal year ended 2026-06-30) lists 'Common Stock, no par value COHR New York Stock Exchange', the ticker and exchange of this card's iShares row. No other Wikidata item carries this LEI (query.wikidata.org, read 2026-12-04). Weak point: the GLEIF registration is LAPSED (renewal due 2026-02-13); the 10-K was read through the Exa copy, not on sec.gov; the iShares row has no ISIN. The Wikidata item still gives the exchange Nasdaq (P414) and the ISIN US9021041085 (P946), which is the ISIN of II-VI Incorporated, and enrich_wikidata.py copies that ISIN into sources.wikidata; OpenFIGI no longer resolves US9021041085 and resolves US19247G1076 to COHERENT CORP, COHR (read 2026-12-04). The history entry written by search_missing_qids.py says 'set via search': the QID was found by the LEI and CIK match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
           "datestamp": "2026-12-04"
         }
       ],
@@ -92832,7 +92887,7 @@
       ],
       "name": "Welspun",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q7982074",
       "sources": {
         "ishares": [
           {
@@ -92905,7 +92960,22 @@
           "wikipedia_url": null,
           "website": "https://www.welspuncorp.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "Welspun Corp Ltd",
+          "description": "Indian company",
+          "aliases": [],
+          "instance_of": [
+            "business"
+          ],
+          "country": null,
+          "inception": "1995",
+          "headquarters": null,
+          "official_website": "http://www.welspuncorp.com",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20Corp"
+        }
       },
       "history": [
         {
@@ -93006,6 +93076,24 @@
             "employees": null,
             "wikipedia_url": "https://en.wikipedia.org/wiki/Welspun%20World"
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q7982074",
+          "description": "wikidata_id set via search: label='Welspun Corp Ltd', description='Indian company'. Search name used: 'Welspun'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q7982074)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q7982074)"
         }
       ],
       "validation": [
@@ -93075,6 +93163,24 @@
           "wikidata_label": "Welspun Group",
           "description": "QID Q7982075 removed: on Wikidata it is 'Welspun Group'. Why the entity had it: QID pipeline match on the name 'Welspun' (search_missing_qids.py, 2026-04-13) to the item of the Welspun Group conglomerate. The entity is: Welspun Corp Limited, the listed company of this card's iShares row (ticker WELCORP, National Stock Exchange of India), CIN L27100GJ1995PLC025609, ISIN INE191B01025, LEI 335800XKRIPYYRZNRQ31, website welspuncorp.com; a company of the Welspun group, not the group itself. A correct QID exists: Q7982074 (Welspun Corp Ltd), which carries the Crunchbase ID welspun-corp (P2088) and the website welspuncorp.com (P856); to be applied in a separate step. Decisive evidence: Wikidata Q7982075 (wbgetentities, read 2026-12-04): 'Welspun Group', 'multinational company whose core industries are steel, energy, and textiles', industry conglomerate (P452), inception 1985, website welspun.com, Crunchbase ID welspun-group, English Wikipedia article 'Welspun World', no LEI, ISIN or registry number. GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, legal address Anjar, created 1995-04-25. Letter of Welspun Corp Limited to the stock exchanges of 2026-10-29 (nsearchives.nseindia.com, read through a search engine copy on 2026-12-04): 'National Stock Exchange of India Limited ... (Symbol: WELCORP, Series EQ)', 'ISIN: INE191B01025', 'For Welspun Corp Limited'. Weak point: The exchange letter was read through the Exa copy, not reopened. The iShares row has no ISIN: the link between the card and Welspun Corp Limited rests on the ticker WELCORP on the National Stock Exchange of India and on the card's website welspuncorp.com.",
           "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q7982074 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q7982074). label='Welspun Corp Ltd'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q7982074 (Wikidata label 'Welspun Corp Ltd') checked: it is the company of this card. Decisive evidence: Wikidata Q7982074 (wbgetentities, read 2026-12-04): 'Welspun Corp Ltd', 'Indian company', inception 1995, website welspuncorp.com (P856), the website of this card, Crunchbase ID 'welspun-corp' (P2088), the profile in sources.crunchbase, English Wikipedia article 'Welspun Corp'; no other Wikidata item carries this Crunchbase ID (query.wikidata.org, read 2026-12-04). GLEIF 335800XKRIPYYRZNRQ31 (api.gleif.org, read 2026-12-04): WELSPUN CORP LIMITED, registered as L27100GJ1995PLC025609, created 1995-04-25, legal address Anjar. Welspun Corp Limited is listed on the National Stock Exchange of India with the symbol WELCORP (letter to the exchanges of 2026-10-29), the ticker of this card's iShares row. Weak point: the Wikidata item has no LEI, ISIN or registry number: the link rests on the name, the website, the Crunchbase ID and the year 1995; the exchange letter was read through the Exa copy. The history entry written by search_missing_qids.py says 'set via search': the QID was found by the Crunchbase ID and website match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
           "datestamp": "2026-12-04"
         }
       ],
@@ -194211,7 +194317,7 @@
       ],
       "name": "Safran Data Systems",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q15176507",
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -194241,7 +194347,22 @@
           "wikipedia_url": null,
           "website": "https://www.safran-electronics-defense.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "Zodiac Data Systems",
+          "description": null,
+          "aliases": [],
+          "instance_of": [
+            "organization"
+          ],
+          "country": "France",
+          "inception": "1991-05-28",
+          "headquarters": "Les Ulis",
+          "official_website": "http://www.zds-fr.com/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -194423,6 +194544,24 @@
           },
           "new": null,
           "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q15176507",
+          "description": "wikidata_id set via search: label='Zodiac Data Systems', description=None. Search name used: 'Safran Data Systems'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q15176507)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q15176507)"
         }
       ],
       "validation": [
@@ -194507,6 +194646,24 @@
           "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
           "author": "patch_clear_crunchbase.py",
           "datestamp": "2026-12-03"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q15176507 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q15176507). label='Zodiac Data Systems'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q15176507 (Wikidata label 'Zodiac Data Systems', the former name) checked: it is the company of this card, SAFRAN DATA SYSTEMS. Decisive evidence: Wikidata Q15176507 (wbgetentities, read 2026-12-04) carries the EU Participant Identification Code 934220290 (P5785), the EDF PIC of this card, the SIREN 382360956 (P1616) and the official name 'SAFRAN DATA SYSTEMS' (P1448); Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04): 382360956 SAFRAN DATA SYSTEMS, ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS, created 1991-05-28, active, the same street as the PIC record; GLEIF 969500KMILO6PN3ES278: SAFRAN DATA SYSTEMS, registered as 382360956. No other Wikidata item carries this SIREN or this PIC (query.wikidata.org, read 2026-12-04). Weak point: the item's labels ('Zodiac Data Systems'), description, parent organization (Zodiac Aerospace, P749) and website (zds-fr.com) date from before the takeover of Zodiac Aerospace by Safran and were not updated; the GLEIF registration is LAPSED; the item has no English Wikipedia article. The history entry written by search_missing_qids.py says 'set via search': the QID was found by the PIC and SIREN match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -248188,7 +248345,7 @@
       ],
       "name": "IMI Systems",
       "sector": "Defence",
-      "wikidata_id": null,
+      "wikidata_id": "Q1148423",
       "sources": {
         "ishares": null,
         "edf": null,
@@ -248251,7 +248408,23 @@
           "main_focus": "Munitions, Tank Armament, Small Arms.",
           "wikipedia_url": null
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "IMI Systems",
+          "description": "Ex company israelian of defense",
+          "aliases": [],
+          "instance_of": [
+            "business",
+            "enterprise"
+          ],
+          "country": "Israel",
+          "inception": "1933",
+          "headquarters": "Ramat HaSharon",
+          "official_website": "http://www.imisystems.com/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/IMI%20Systems"
+        }
       },
       "history": [
         {
@@ -248406,6 +248579,24 @@
           "old": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries",
           "new": null,
           "description": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries is the article of Israel Weapon Industries (Wikidata Q2660084, register number 513582585), not of IMI Systems Ltd (515218436), the company of this card; the article of IMI Systems is https://en.wikipedia.org/wiki/IMI_Systems (enwiki sitelink of Wikidata Q1148423, read 2026-12-04). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1148423",
+          "description": "wikidata_id set via search: label='IMI Systems', description='Ex company israelian of defense'. Search name used: 'IMI Systems'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1148423)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1148423)"
         }
       ],
       "validation": [
@@ -248497,6 +248688,24 @@
           ],
           "description": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries is the article of Israel Weapon Industries (Wikidata Q2660084, register number 513582585), not of IMI Systems Ltd (515218436), the company of this card; the article of IMI Systems is https://en.wikipedia.org/wiki/IMI_Systems (enwiki sitelink of Wikidata Q1148423, read 2026-12-04). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1148423 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1148423). label='IMI Systems'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q1148423 (Wikidata label 'IMI Systems') checked: it is the company of this card, IMI Systems Ltd. Decisive evidence: Wikidata Q1148423 (wbgetentities, read 2026-12-04) carries the Crunchbase ID 'imi-systems' (P2088), the profile in sources.crunchbase of this card, the website imisystems.com (P856), the website of that profile, headquarters Ramat HaSharon (P159), owner and parent organization Elbit Systems (P127, P749), and its English Wikipedia article is 'IMI Systems'; no other Wikidata item carries the Crunchbase ID imi-systems (query.wikidata.org, read 2026-12-04). The Israeli Registrar of Companies record 515218436 'IMI SYSTEMS LTD' (the tax_id of this card, entry of 2026-12-04) is at 64 Bialik Blvd, Ramat HaSharon. Weak point: the Wikidata item has no registry number and covers the history of Israel Military Industries since 1933 (inception 1933, Polish label 'Israel Military Industries', description 'Ex company israelian of defense'), while IMI Systems Ltd (515218436) was incorporated on 2015-03-04 as its successor; English Wikipedia says that after the acquisition of 2018-11-25 Elbit renamed it Elbit Systems Land, while the register still gives the legal name IMI SYSTEMS LTD, and Elbit Systems Land has no Wikidata item: the link between the item and the company number rests on the name, the Crunchbase ID, the website and the headquarters town. sources.infonodes.wikipedia_url stays empty because no script writes that field; the English Wikipedia link of the item is in sources.wikidata. The history entry of 2026-12-04 written by search_missing_qids.py says 'set via search': the QID was found by the Crunchbase ID match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
           "datestamp": "2026-12-04"
         }
       ],
