@@ -8,6 +8,14 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-04 · #180 · B3: Chinalco Rare Earth & Metals (IN-1268), dati di Chalco tolti e nome corretto (2026-12-04)
+- 2026-12-04 · #179 · B3: QID di STMicroelectronics N.V. e codici fiscali non validi tolti alle due Chinalco (2026-12-04)
+- 2026-12-04 · #178 · B3: relazione IDEaS → Thales, QID e dati sbagliati di Thales Italia, Amesys, KGHM International e STMicroelectronics (2026-12-04)
+- 2026-12-04 · #177 · B3: codici fiscali cinesi (USCC) non validi corretti o tolti su 20 schede (2026-12-04)
+- 2026-12-04 · #176 · B3: QID giusti a IMI Systems, Coherent, Welspun e Safran Data Systems (2026-12-04)
+- 2026-12-04 · #175 · B3: QID tolti a Ubitech e Welspun, Safran SA unita a Safran, IVA di Safran corretta (2026-12-04)
+- 2026-12-04 · #174 · B3: QID sbagliati tolti a Coherent, Scioteq e Nexa (2026-12-04)
+- 2026-12-04 · #173 · B3: blocco Crunchbase del gruppo Thales tolto da 10 controllate (2026-12-04)
 - 2026-12-04 · #171 · docs(refactoringDB): chiusura della sessione del 2026-12-04
 - 2026-12-04 · #172 · B3: decisioni del 2026-12-04 su IMI Systems, POSCO, TSMC Arizona e KGHM International
 - 2026-12-04 · #170 · B3: numeri di registro israeliani corretti su Elbit, IAI e Plasan (2026-12-04)
