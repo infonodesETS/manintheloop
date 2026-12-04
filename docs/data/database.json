@@ -254240,7 +254240,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Tech",
           "country": "United States",
-          "tax_id": "81-5460515",
+          "tax_id": "68-0551851 (EIN)",
           "main_focus": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/Palantir",
           "website": "https://www.palantir.com/"
@@ -254467,6 +254467,24 @@
               "extracted_at": "2026-04-12"
             }
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "81-5460515",
+          "new": null,
+          "description": "81-5460515 is not the EIN of Palantir Technologies Inc.; the Form 10-K cover gives 68-0551851 (that value was on IN-1252 Anduril and is removed there first). No source found for 81-5460515. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "68-0551851 (EIN)",
+          "description": "EIN of Palantir Technologies Inc. from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: SEC EDGAR, Palantir Technologies Inc. Form 10-K for FY2025, https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 68-0551851'; XBRL R1: 'Entity Tax Identification Number | 68-0551851'; US DOL EFAST2 Form 5500 filings with EIN 680551851"
         }
       ],
       "validation": [
@@ -254567,6 +254585,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: stale. The entry quotes the Wikidata value 'Palo Alto'; sources.wikidata.headquarters is now 'Miami' (block retrieved 2026-06-03). Crunchbase 'Denver, Colorado, United States' matches GLEIF LEI record 549300UVN46B3BBDHO85 (PALANTIR TECHNOLOGIES INC., the LEI given on Wikidata and found by the ISIN US69608A1088; registration ISSUED, last updated 2026-02-18, retrieved 2026-12-02), which gives the headquarters address \"1200 17th Street, Floor 15, Denver, US\". Wikidata 'Miami' matches at metropolitan area level the address of principal executive offices \"19505 Biscayne Blvd., Suite 2350 Aventura, Florida\" on the cover of the quarterly reports on Form 10-Q for the periods ended 2026-03-31, 2026-06-30 and 2026-09-30 (the last one https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm, filed as of 2026-11-03 according to its EDGAR header; all read 2026-12-02 through a search engine copy, not reopened): Aventura and Miami are both cities in Miami-Dade County, Florida (Wikidata Q790541 and Q8652, read 2026-12-02). The GLEIF record was last updated before the end of the first of those quarterly periods. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "81-5460515 is not the EIN of Palantir Technologies Inc.; the Form 10-K cover gives 68-0551851 (that value was on IN-1252 Anduril and is removed there first). No source found for 81-5460515. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of Palantir Technologies Inc. from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "SEC EDGAR, Palantir Technologies Inc. Form 10-K for FY2025, https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 68-0551851'; XBRL R1: 'Entity Tax Identification Number | 68-0551851'; US DOL EFAST2 Form 5500 filings with EIN 680551851",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
