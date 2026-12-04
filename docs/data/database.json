@@ -264651,51 +264651,7 @@
       "sources": {
         "ishares": null,
         "edf": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/comec-0728",
-          "stage": "",
-          "description": "Comec specializes in machinery and plants for the chemical, ceramic, pharmaceutical, and food industries.",
-          "description_full": null,
-          "website": "https://comec.eu.com",
-          "cb_rank": 1040230,
-          "headquarters": "Ciano D'enza, Emilia-Romagna, Italy",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "1970-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Industrial",
-            "Industrial Engineering",
-            "Mechanical Engineering"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": null,
           "sector": null,
@@ -264826,6 +264782,59 @@
           "field": "validation",
           "value": "cb_hq_mismatch_subsidiary",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/comec-0728",
+            "stage": "",
+            "description": "Comec specializes in machinery and plants for the chemical, ceramic, pharmaceutical, and food industries.",
+            "description_full": null,
+            "website": "https://comec.eu.com",
+            "cb_rank": 1040230,
+            "headquarters": "Ciano D'enza, Emilia-Romagna, Italy",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "1970-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Industrial",
+              "Industrial Engineering",
+              "Mechanical Engineering"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase profile comec-0728 (website comec.eu.com, headquarters Ciano d'Enza, Italy, machinery for the chemical, ceramic, pharmaceutical and food industries) describes an Italian machinery maker. Opened live on 2026-12-04 (Claude in Chrome): legal name Comec S.r.l., phone prefix 0522 (Reggio Emilia), 11-50 employees. This card came from the legacy investments.json as the Chinese shipbuilder Comec (Crunchbase profile comec, website comec.cssc.net.cn, headquarters Haizhu), the company of the card's Wikidata item Q5613742 (CSSC Offshore & Marine Engineering, Crunchbase ID comec on Wikidata, read 2026-12-04); the Crunchbase import of 2026-04-13 replaced the profile. Nelson decided on 2026-12-02 that this card is the Chinese shipbuilder. The card has no sources.edf block and no PIC in edf_orgs.json, so the notes of 2026-04-24 and 2026-06-18 calling it an Italian EDF participant are not supported. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -264901,6 +264910,13 @@
           "description": "CB headquarters data is unreliable for this entity; also wikidata.country=China is wrong (Italian EDF participant). Both sources inconsistent — country not patchable from CB HQ.",
           "author": "patch_country_from_cb_hq.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/comec-0728",
+          "description": "The Crunchbase profile comec-0728 (website comec.eu.com, headquarters Ciano d'Enza, Italy, machinery for the chemical, ceramic, pharmaceutical and food industries) describes an Italian machinery maker. Opened live on 2026-12-04 (Claude in Chrome): legal name Comec S.r.l., phone prefix 0522 (Reggio Emilia), 11-50 employees. This card came from the legacy investments.json as the Chinese shipbuilder Comec (Crunchbase profile comec, website comec.cssc.net.cn, headquarters Haizhu), the company of the card's Wikidata item Q5613742 (CSSC Offshore & Marine Engineering, Crunchbase ID comec on Wikidata, read 2026-12-04); the Crunchbase import of 2026-04-13 replaced the profile. Nelson decided on 2026-12-02 that this card is the Chinese shipbuilder. The card has no sources.edf block and no PIC in edf_orgs.json, so the notes of 2026-04-24 and 2026-06-18 calling it an Italian EDF participant are not supported. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
