@@ -194317,7 +194317,7 @@
       ],
       "name": "Safran Data Systems",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q15176507",
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -194347,7 +194347,22 @@
           "wikipedia_url": null,
           "website": "https://www.safran-electronics-defense.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "Zodiac Data Systems",
+          "description": null,
+          "aliases": [],
+          "instance_of": [
+            "organization"
+          ],
+          "country": "France",
+          "inception": "1991-05-28",
+          "headquarters": "Les Ulis",
+          "official_website": "http://www.zds-fr.com/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -194529,6 +194544,24 @@
           },
           "new": null,
           "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q15176507",
+          "description": "wikidata_id set via search: label='Zodiac Data Systems', description=None. Search name used: 'Safran Data Systems'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q15176507)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q15176507)"
         }
       ],
       "validation": [
@@ -194613,6 +194646,24 @@
           "description": "Crunchbase block removed: profile safran-electronics-and-defense is not Safran Data Systems, the EDF participant of this card (PIC 934220290, SAFRAN DATA SYSTEMS, 5 avenue des Andes, Courtaboeuf). The French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=382360956, read 2026-12-02 and 2026-12-03) gives for SAFRAN DATA SYSTEMS, SIREN 382360956, the head office \"ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS\", the same street address as the PIC. Opened live on 2026-12-03 (Claude in Chrome): legal name \"Safran Electronics & Defense, Avionics USA, LLC\" and location Grand Prairie, Texas, but the description, the French phone number and the acquisition of Orolia (2021) are those of Safran Electronics & Defense (France): a mixed profile, in either reading not Safran Data Systems. Weak point: the website of this card (safran-electronics-defense.com, from the EDF web link) is the same as the block's, so the website test alone would pass; it is the website of the controlling company. The cb_hq_mismatch_subsidiary entry of 2026-04-24 is not supported. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
           "author": "patch_clear_crunchbase.py",
           "datestamp": "2026-12-03"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q15176507 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q15176507). label='Zodiac Data Systems'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q15176507 (Wikidata label 'Zodiac Data Systems', the former name) checked: it is the company of this card, SAFRAN DATA SYSTEMS. Decisive evidence: Wikidata Q15176507 (wbgetentities, read 2026-12-04) carries the EU Participant Identification Code 934220290 (P5785), the EDF PIC of this card, the SIREN 382360956 (P1616) and the official name 'SAFRAN DATA SYSTEMS' (P1448); Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04): 382360956 SAFRAN DATA SYSTEMS, ZONE D'ACTIVITE COURTABOEUF 5 AVENUE DES ANDES 91940 LES ULIS, created 1991-05-28, active, the same street as the PIC record; GLEIF 969500KMILO6PN3ES278: SAFRAN DATA SYSTEMS, registered as 382360956. No other Wikidata item carries this SIREN or this PIC (query.wikidata.org, read 2026-12-04). Weak point: the item's labels ('Zodiac Data Systems'), description, parent organization (Zodiac Aerospace, P749) and website (zds-fr.com) date from before the takeover of Zodiac Aerospace by Safran and were not updated; the GLEIF registration is LAPSED; the item has no English Wikipedia article. The history entry written by search_missing_qids.py says 'set via search': the QID was found by the PIC and SIREN match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
