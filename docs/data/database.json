@@ -252943,7 +252943,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "United States",
-          "tax_id": "84-0263435 (EIN)",
+          "tax_id": "84-1611629 (EIN)",
           "main_focus": "World's largest Gold producer; Copper.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Newmont"
         },
@@ -253067,6 +253067,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q1785405)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1785405)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "84-0263435 (EIN)",
+          "new": null,
+          "description": "Wrong EIN: 84-0263435 is not the EIN of Newmont Corporation; the Form 10-K cover gives 84-1611629. Origin of the old value unknown (infonodes sheet, migration 2026-03-14). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "84-1611629 (EIN)",
+          "description": "EIN of Newmont Corporation from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: SEC EDGAR, Newmont Corporation Form 10-K for FY2025, cover page, https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 84-1611629'; XBRL R1: 'Entity Tax Identification Number | 84-1611629'; US DOL EFAST2 Form 5500 filings with EIN 841611629"
         }
       ],
       "validation": [
@@ -253129,6 +253147,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Denver' matches the cover of the annual report on Form 10-K of NEWMONT CORPORATION for 2025, filed with the SEC on 2026-02-19 (https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm, read 2026-12-02 through a search engine copy; filing date from the EDGAR header of the same filing, also read through a search engine copy), which gives \"6900 E Layton Ave\" and \"Denver, Colorado\" as address of principal executive offices. Crunchbase 'Greenwood Village, Colorado, United States' is not that address. GLEIF LEI record 549300VSP3RIX7FGDZ51 (NEWMONT CORPORATION, the LEI given on Wikidata and found by the ISIN US6516391066; registration ISSUED, last updated 2026-03-27, retrieved 2026-12-02) gives only addresses in Wilmington. The field_conflict_resolved entry of 2026-04-23, which calls Greenwood Village the corporate address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "Wrong EIN: 84-0263435 is not the EIN of Newmont Corporation; the Form 10-K cover gives 84-1611629. Origin of the old value unknown (infonodes sheet, migration 2026-03-14). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of Newmont Corporation from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "SEC EDGAR, Newmont Corporation Form 10-K for FY2025, cover page, https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 84-1611629'; XBRL R1: 'Entity Tax Identification Number | 84-1611629'; US DOL EFAST2 Form 5500 filings with EIN 841611629",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
