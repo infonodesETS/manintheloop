@@ -235938,7 +235938,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Tech",
           "country": "United States",
-          "tax_id": "68-0551851",
+          "tax_id": "82-1277526 (EIN)",
           "main_focus": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/Anduril_Industries"
         },
@@ -236059,6 +236059,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q61918830)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q61918830)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "68-0551851",
+          "new": null,
+          "description": "68-0551851 is the EIN of Palantir Technologies Inc. (Form 10-K cover), not of Anduril. Anduril Industries, Inc. is EIN 82-1277526. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "82-1277526 (EIN)",
+          "description": "EIN of Anduril Industries, Inc. from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor ANDURIL INDUSTRIES INC, EIN 821277526, 16 filings 2018-2025; Florida Division of Corporations (Sunbiz), ANDURIL INDUSTRIES, INC., document F24000004507: 'FEI/EIN Number 82-1277526' (read via Exa copy)"
         }
       ],
       "validation": [
@@ -236109,6 +236127,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q61918830). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "68-0551851 is the EIN of Palantir Technologies Inc. (Form 10-K cover), not of Anduril. Anduril Industries, Inc. is EIN 82-1277526. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of Anduril Industries, Inc. from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor ANDURIL INDUSTRIES INC, EIN 821277526, 16 filings 2018-2025; Florida Division of Corporations (Sunbiz), ANDURIL INDUSTRIES, INC., document F24000004507: 'FEI/EIN Number 82-1277526' (read via Exa copy)",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -241760,7 +241797,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Czech Republic",
-          "tax_id": "CZ03487042",
+          "tax_id": "CZ03472302",
           "main_focus": "Land Systems / Ammo",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Czechoslovak_Group"
         },
@@ -241899,6 +241936,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q24708162)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q24708162)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "CZ03487042",
+          "new": null,
+          "description": "CZ03487042 does not exist in ARES (2026-12-04) and fails the ICO checksum. CZECHOSLOVAK GROUP a.s. is ICO 03472302, DIC CZ03472302. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "CZ03472302",
+          "description": "VAT number (DIC) of CZECHOSLOVAK GROUP a.s., the entity of QID Q24708162 (ICO 03472302 on Wikidata). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: ARES (Czech business register), ICO 03472302: 'CZECHOSLOVAK GROUP a.s.', DIC CZ03472302, 'U Rustonky 714/1, Karlin, 18600 Praha 8'; VIES CZ03472302 valid (2026-12-04); GLEIF 315700SWFD7G70AVG768"
         }
       ],
       "validation": [
@@ -241973,6 +242028,25 @@
           "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-13 quotes the Crunchbase value 'Karlin, Stredocesky kraj, Czech Republic', which is not the current value: the Crunchbase import of 2026-04-13 changed profile_url and headquarters. sources.crunchbase.headquarters is now 'Prague, Hlavni mesto Praha, Czech Republic' (profile czechoslovak-group-4028, whose website redirects to csg.com, the website given on Wikidata) and sources.wikidata.headquarters is 'Prague'. Both match GLEIF LEI record 315700SWFD7G70AVG768 (CZECHOSLOVAK GROUP a.s., registration number 03472302, the LEI and ID given on Wikidata; registration ISSUED, last updated 2026-05-13, retrieved 2026-12-02), which gives the legal address \"U Rustonky 714/1, Praha, CZ\" and the headquarters address \"Pernerova 691/42, Praha 8, CZ\", and the Czech business register ARES (https://ares.gov.cz/ekonomicke-subjekty-v-be/rest/ekonomicke-subjekty/03472302, read 2026-12-02), which gives \"U Rustonky 714/1, Karlín, 18600 Praha 8\". No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "CZ03487042 does not exist in ARES (2026-12-04) and fails the ICO checksum. CZECHOSLOVAK GROUP a.s. is ICO 03472302, DIC CZ03472302. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "VAT number (DIC) of CZECHOSLOVAK GROUP a.s., the entity of QID Q24708162 (ICO 03472302 on Wikidata). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "ARES (Czech business register), ICO 03472302: 'CZECHOSLOVAK GROUP a.s.', DIC CZ03472302, 'U Rustonky 714/1, Karlin, 18600 Praha 8'; VIES CZ03472302 valid (2026-12-04); GLEIF 315700SWFD7G70AVG768",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -242350,7 +242424,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "France",
-          "tax_id": "FR01712034157",
+          "tax_id": "FR73712042456",
           "main_focus": "Fighter Jets (Rafale)",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Dassault_Aviation"
         },
@@ -242490,6 +242564,24 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999957675, 1 projects, €5,200,000 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR01712034157",
+          "new": null,
+          "description": "FR01712034157 is not the VAT number of Dassault Aviation: SIREN 712034157 does not exist in Sirene and the key does not match (2026-12-04). Dassault Aviation is SIREN 712042456, VAT FR73712042456. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR73712042456",
+          "description": "Intra-EU VAT number of Dassault Aviation SA (SIREN 712042456). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: VIES (European Commission), FR73712042456 valid, 'SA DASSAULT AVIATION, 78 QUAI MARCEL DASSAULT 92210 ST CLOUD' (2026-12-04); annuaire-entreprises.data.gouv.fr/entreprise/dassault-aviation-712042456: 'N° TVA Intracommunautaire - FR73 712 042 456'"
         }
       ],
       "validation": [
@@ -242558,6 +242650,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Saint-cloud, Ile-de-France, France' matches GLEIF LEI record 969500CVFTUT88V8QN95 (DASSAULT AVIATION, the LEI given on Wikidata; registration ISSUED, last updated 2026-09-26, retrieved 2026-12-02), which gives \"78 QUAI MARCEL DASSAULT, SAINT-CLOUD, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=712042456, read 2026-12-02), which for DASSAULT AVIATION, SIREN 712042456 (the SIREN given on Wikidata), gives the head office address \"78 QUAI MARCEL DASSAULT 92210 SAINT-CLOUD\". Wikidata 'Paris' is not the address in those records; on Wikidata (Q460487, read 2026-12-02) one Paris headquarters statement has the street address \"9 rond point des Champs Elysées- Marcel Dassault\". The compatible_sources entry of 2026-04-23, which calls Paris the official registered address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "FR01712034157 is not the VAT number of Dassault Aviation: SIREN 712034157 does not exist in Sirene and the key does not match (2026-12-04). Dassault Aviation is SIREN 712042456, VAT FR73712042456. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Intra-EU VAT number of Dassault Aviation SA (SIREN 712042456). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "VIES (European Commission), FR73712042456 valid, 'SA DASSAULT AVIATION, 78 QUAI MARCEL DASSAULT 92210 ST CLOUD' (2026-12-04); annuaire-entreprises.data.gouv.fr/entreprise/dassault-aviation-712042456: 'N° TVA Intracommunautaire - FR73 712 042 456'",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -248771,7 +248882,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "Poland",
-          "tax_id": "PL6920000013 (VAT)",
+          "tax_id": null,
           "main_focus": "Copper",
           "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź"
         },
@@ -248905,6 +249016,15 @@
           "old": "extracted_at=2026-04-13, source=crunchbase-export-matches-csv-4-13-2026.csv",
           "new": "extracted_at=2026-04-24, source=companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
           "description": "sources.crunchbase updated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv. Changed fields: description_full, cb_rank"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "PL6920000013 (VAT)",
+          "new": null,
+          "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -248980,6 +249100,15 @@
           "description": "sources.crunchbase updated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24). Changed: description_full, cb_rank",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -249311,7 +249440,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "United States",
-          "tax_id": "US 1907824",
+          "tax_id": "82-5490437 (EIN)",
           "main_focus": "Use of AI to find metals",
           "wikipedia_url": null
         },
@@ -249431,6 +249560,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q61982942)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q61982942)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "US 1907824",
+          "new": null,
+          "description": "'US 1907824' is the SEC CIK of KoBold Metals Co (0001907824), not a tax id. KoBold Metals Company is EIN 82-5490437. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "82-5490437 (EIN)",
+          "description": "EIN of KoBold Metals Company from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor KOBOLD METALS COMPANY, EIN 825490437, 8 filings 2019-2025; Florida Division of Corporations (Sunbiz), KOBOLD METALS COMPANY, document F24000003641: 'FEI/EIN Number 82-5490437' (read via Exa copy)"
         }
       ],
       "validation": [
@@ -249499,6 +249646,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Berkeley, California, United States' matches the amended Form D of KoBold Metals Co (CIK 1907824), filed with the SEC on 2026-01-02 (https://www.sec.gov/Archives/edgar/data/1907824/000114036126000173/0001140361-26-000173.txt, read 2026-12-02 through a search engine copy), which gives as principal place of business \"2021 Shattuck Avenue\", \"Suite 210\", Berkeley, CA 94704. Wikidata 'Silicon Valley' is not the address in that filing. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "'US 1907824' is the SEC CIK of KoBold Metals Co (0001907824), not a tax id. KoBold Metals Company is EIN 82-5490437. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of KoBold Metals Company from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor KOBOLD METALS COMPANY, EIN 825490437, 8 filings 2019-2025; Florida Division of Corporations (Sunbiz), KOBOLD METALS COMPANY, document F24000003641: 'FEI/EIN Number 82-5490437' (read via Exa copy)",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -252943,7 +253109,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "United States",
-          "tax_id": "84-0263435 (EIN)",
+          "tax_id": "84-1611629 (EIN)",
           "main_focus": "World's largest Gold producer; Copper.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Newmont"
         },
@@ -253067,6 +253233,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q1785405)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1785405)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "84-0263435 (EIN)",
+          "new": null,
+          "description": "Wrong EIN: 84-0263435 is not the EIN of Newmont Corporation; the Form 10-K cover gives 84-1611629. Origin of the old value unknown (infonodes sheet, migration 2026-03-14). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "84-1611629 (EIN)",
+          "description": "EIN of Newmont Corporation from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: SEC EDGAR, Newmont Corporation Form 10-K for FY2025, cover page, https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 84-1611629'; XBRL R1: 'Entity Tax Identification Number | 84-1611629'; US DOL EFAST2 Form 5500 filings with EIN 841611629"
         }
       ],
       "validation": [
@@ -253129,6 +253313,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Denver' matches the cover of the annual report on Form 10-K of NEWMONT CORPORATION for 2025, filed with the SEC on 2026-02-19 (https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm, read 2026-12-02 through a search engine copy; filing date from the EDGAR header of the same filing, also read through a search engine copy), which gives \"6900 E Layton Ave\" and \"Denver, Colorado\" as address of principal executive offices. Crunchbase 'Greenwood Village, Colorado, United States' is not that address. GLEIF LEI record 549300VSP3RIX7FGDZ51 (NEWMONT CORPORATION, the LEI given on Wikidata and found by the ISIN US6516391066; registration ISSUED, last updated 2026-03-27, retrieved 2026-12-02) gives only addresses in Wilmington. The field_conflict_resolved entry of 2026-04-23, which calls Greenwood Village the corporate address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "Wrong EIN: 84-0263435 is not the EIN of Newmont Corporation; the Form 10-K cover gives 84-1611629. Origin of the old value unknown (infonodes sheet, migration 2026-03-14). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of Newmont Corporation from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "SEC EDGAR, Newmont Corporation Form 10-K for FY2025, cover page, https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 84-1611629'; XBRL R1: 'Entity Tax Identification Number | 84-1611629'; US DOL EFAST2 Form 5500 filings with EIN 841611629",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -253150,7 +253353,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "France",
-          "tax_id": "FR31 750439374",
+          "tax_id": "FR69751230681",
           "main_focus": "formed largely by former Amesys executives and took over the \"Eagle\" surveillance software. It has frequently operated in tandem with a Dubai-based entity called Advanced Middle East Systems",
           "wikipedia_url": null
         },
@@ -253297,6 +253500,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q2843137)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2843137)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR31 750439374",
+          "new": null,
+          "description": "SIREN 750439374 is the 'CLUB DES ENTREPRISES OUEST COTES D'ARMOR' in Sirene (2026-12-04), another entity; Nexa Technologies is SIREN 751230681 (now named RB 42; GLEIF previous legal name NEXA TECHNOLOGIES). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR69751230681",
+          "description": "Intra-EU VAT number of the company formerly named Nexa Technologies (now RB 42). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: VIES (European Commission), FR69751230681 valid, 'SAS RB 42' (2026-12-04); Sirene SIREN 751230681 'RB 42', 30 RUE GALILEE 75016 PARIS; GLEIF 969500THO4YSDHO3B082 'RB 42', previous legal name 'NEXA TECHNOLOGIES'"
         }
       ],
       "validation": [
@@ -253384,6 +253605,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q2843137). label='Amesys'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "SIREN 750439374 is the 'CLUB DES ENTREPRISES OUEST COTES D'ARMOR' in Sirene (2026-12-04), another entity; Nexa Technologies is SIREN 751230681 (now named RB 42; GLEIF previous legal name NEXA TECHNOLOGIES). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Intra-EU VAT number of the company formerly named Nexa Technologies (now RB 42). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "VIES (European Commission), FR69751230681 valid, 'SAS RB 42' (2026-12-04); Sirene SIREN 751230681 'RB 42', 30 RUE GALILEE 75016 PARIS; GLEIF 969500THO4YSDHO3B082 'RB 42', previous legal name 'NEXA TECHNOLOGIES'",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -254037,7 +254277,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Tech",
           "country": "United States",
-          "tax_id": "81-5460515",
+          "tax_id": "68-0551851 (EIN)",
           "main_focus": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/Palantir",
           "website": "https://www.palantir.com/"
@@ -254264,6 +254504,24 @@
               "extracted_at": "2026-04-12"
             }
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "81-5460515",
+          "new": null,
+          "description": "81-5460515 is not the EIN of Palantir Technologies Inc.; the Form 10-K cover gives 68-0551851 (that value was on IN-1252 Anduril and is removed there first). No source found for 81-5460515. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "68-0551851 (EIN)",
+          "description": "EIN of Palantir Technologies Inc. from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: SEC EDGAR, Palantir Technologies Inc. Form 10-K for FY2025, https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 68-0551851'; XBRL R1: 'Entity Tax Identification Number | 68-0551851'; US DOL EFAST2 Form 5500 filings with EIN 680551851"
         }
       ],
       "validation": [
@@ -254364,6 +254622,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: stale. The entry quotes the Wikidata value 'Palo Alto'; sources.wikidata.headquarters is now 'Miami' (block retrieved 2026-06-03). Crunchbase 'Denver, Colorado, United States' matches GLEIF LEI record 549300UVN46B3BBDHO85 (PALANTIR TECHNOLOGIES INC., the LEI given on Wikidata and found by the ISIN US69608A1088; registration ISSUED, last updated 2026-02-18, retrieved 2026-12-02), which gives the headquarters address \"1200 17th Street, Floor 15, Denver, US\". Wikidata 'Miami' matches at metropolitan area level the address of principal executive offices \"19505 Biscayne Blvd., Suite 2350 Aventura, Florida\" on the cover of the quarterly reports on Form 10-Q for the periods ended 2026-03-31, 2026-06-30 and 2026-09-30 (the last one https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm, filed as of 2026-11-03 according to its EDGAR header; all read 2026-12-02 through a search engine copy, not reopened): Aventura and Miami are both cities in Miami-Dade County, Florida (Wikidata Q790541 and Q8652, read 2026-12-02). The GLEIF record was last updated before the end of the first of those quarterly periods. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "81-5460515 is not the EIN of Palantir Technologies Inc.; the Form 10-K cover gives 68-0551851 (that value was on IN-1252 Anduril and is removed there first). No source found for 81-5460515. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of Palantir Technologies Inc. from the cover page of its Form 10-K. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "SEC EDGAR, Palantir Technologies Inc. Form 10-K for FY2025, https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm (read via Exa copy, 2026-12-04): 'Delaware | 68-0551851'; XBRL R1: 'Entity Tax Identification Number | 68-0551851'; US DOL EFAST2 Form 5500 filings with EIN 680551851",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -255654,7 +255931,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Israel",
-          "tax_id": "511252931",
+          "tax_id": "520042185",
           "main_focus": "Missile Systems (Iron Dome, Spike), Active Protection.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Rafael_Advanced_Defense_Systems"
         },
@@ -255780,6 +256057,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q154610)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q154610)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "511252931",
+          "new": null,
+          "description": "511252931 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); Rafael Advanced Defense Systems Ltd is company number 520042185. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "520042185",
+          "description": "Company number of Rafael Advanced Defense Systems Ltd in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 520042185 'RAFAEL ADVANCED DEFENSE SYSTEMS LTD.', active, government company, Haifa (2026-12-04); GLEIF 549300GTHDKIZL3XIO17 registeredAs 520042185"
         }
       ],
       "validation": [
@@ -255848,6 +256143,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: the entry quotes the Wikidata value 'Kiryat Bialik'; sources.wikidata.headquarters is now 'Kiryat Yam' (block retrieved 2026-06-03). Crunchbase 'Haifa, Hefa, Israel' matches GLEIF LEI record 549300GTHDKIZL3XIO17 (alternative-language legal name RAFAEL ADVANCED DEFENSE SYSTEMS LTD, registration number 520042185, the LEI given on Wikidata; registration ISSUED, last updated 2026-03-25, retrieved 2026-12-02), which gives \"דרך עכו, חיפה, IL\" (Haifa) as both legal and headquarters address. Wikidata 'Kiryat Yam' is not the address in that record; on Wikidata (Q154610, read 2026-12-02) the headquarters statements are Kiryat Yam, Israel and Haifa. The compatible_sources entry of 2026-04-23 refers to the earlier Kiryat Bialik value and was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "511252931 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); Rafael Advanced Defense Systems Ltd is company number 520042185. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Company number of Rafael Advanced Defense Systems Ltd in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 520042185 'RAFAEL ADVANCED DEFENSE SYSTEMS LTD.', active, government company, Haifa (2026-12-04); GLEIF 549300GTHDKIZL3XIO17 registeredAs 520042185",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -256224,7 +256538,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "France",
-          "tax_id": "FR53428751522 (VAT)",
+          "tax_id": "FR0G542097704",
           "main_focus": "Gallium",
           "wikipedia_url": null
         },
@@ -256353,6 +256667,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q30292359)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q30292359)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR53428751522 (VAT)",
+          "new": null,
+          "description": "FR53428751522 is malformed (the VAT key for SIREN 428751522 would be 46) and SIREN 428751522 does not exist in Sirene (2026-12-04). Recylex SA is SIREN 542097704, VAT FR0G542097704. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR0G542097704",
+          "description": "Intra-EU VAT number of Recylex SA (SIREN 542097704); the key is alphanumeric. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: VIES (European Commission), FR0G542097704 valid, 'SA RECYLEX SA, 6 PL DE LA MADELEINE 75008 PARIS' (2026-12-04); annuaire-entreprises.data.gouv.fr/entreprise/542097704: 'N° TVA Intracommunautaire - FR0G 542 097 704'"
         }
       ],
       "validation": [
@@ -256421,6 +256753,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Paris, Ile-de-France, France' matches the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=542097704, read 2026-12-02), which for RECYLEX SA, SIREN 542097704, gives the head office address \"6 PLACE DE LA MADELEINE 75008 PARIS\" (head office establishment created on 2004-01-19), and GLEIF LEI record 969500N70Q1WX29Z2675 (RECYLEX SA, registration number 542097704, found by name; registration LAPSED, renewal due 2023-01-06, last updated 2024-05-22, retrieved 2026-12-02), which gives \"6 PLACE DE LA MADELEINE, PARIS, FR\" as both legal and headquarters address. Wikidata 'Suresnes' is not the address in those records; the Wikidata item (Q30292359) gives no company identifier. The field_conflict_resolved entry of 2026-04-23, which says the company is registered in Suresnes, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "FR53428751522 is malformed (the VAT key for SIREN 428751522 would be 46) and SIREN 428751522 does not exist in Sirene (2026-12-04). Recylex SA is SIREN 542097704, VAT FR0G542097704. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Intra-EU VAT number of Recylex SA (SIREN 542097704); the key is alphanumeric. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "VIES (European Commission), FR0G542097704 valid, 'SA RECYLEX SA, 6 PL DE LA MADELEINE 75008 PARIS' (2026-12-04); annuaire-entreprises.data.gouv.fr/entreprise/542097704: 'N° TVA Intracommunautaire - FR0G 542 097 704'",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -261173,7 +261524,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Russia",
-          "tax_id": "7805432655",
+          "tax_id": "7838395215",
           "main_focus": "Nuclear Submarines and Surface Vessels.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/United_Shipbuilding_Corporation"
         },
@@ -261294,6 +261645,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q4330413)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q4330413)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "7805432655",
+          "new": null,
+          "description": "INN 7805432655 belongs to OOO 'STROYINVEST' in EGRUL (2026-12-04), another company. United Shipbuilding Corporation is INN 7838395215. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "7838395215",
+          "description": "INN of JSC United Shipbuilding Corporation. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: EGRUL (egrul.nalog.ru), search 2026-12-04: AO 'OBYEDINENNAYA SUDOSTROITELNAYA KORPORATSIYA', INN 7838395215, OGRN 1079847085966"
         }
       ],
       "validation": [
@@ -261368,6 +261737,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Saint Petersburg' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the joint-stock company Объединенная судостроительная корпорация (INN 7838395215, OGRN 1079847085966) gives the legal address \"191119, Г.САНКТ-ПЕТЕРБУРГ, УЛ. МАРАТА, Д.90\". Crunchbase 'Moscow, Moscow City, Russian Federation' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "INN 7805432655 belongs to OOO 'STROYINVEST' in EGRUL (2026-12-04), another company. United Shipbuilding Corporation is INN 7838395215. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "INN of JSC United Shipbuilding Corporation. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "EGRUL (egrul.nalog.ru), search 2026-12-04: AO 'OBYEDINENNAYA SUDOSTROITELNAYA KORPORATSIYA', INN 7838395215, OGRN 1079847085966",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
@@ -261435,7 +261823,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Russia",
-          "tax_id": "6623029350",
+          "tax_id": "6623029538",
           "main_focus": "Main Battle Tanks (T-90, T-14 Armata).",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Uralvagonzavod"
         },
@@ -261562,6 +261950,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q1762250)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1762250)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "6623029350",
+          "new": null,
+          "description": "INN 6623029350 is not found in EGRUL (2026-12-04) and fails the INN checksum. Research and Production Corporation Uralvagonzavod (Nizhny Tagil, the entity of the card's QID) is INN 6623029538; the Moscow holding Concern Uralvagonzavod (INN 7706453206) is a different company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "6623029538",
+          "description": "INN of JSC Research and Production Corporation Uralvagonzavod (Nizhny Tagil), chosen because the card's QID describes this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: EGRUL (egrul.nalog.ru), search 2026-12-04: AO 'NAUCHNO-PROIZVODSTVENNAYA KORPORATSIYA \"URALVAGONZAVOD\" IMENI F.E. DZERZHINSKOGO', INN 6623029538, OGRN 1086623002190"
         }
       ],
       "validation": [
@@ -261630,6 +262036,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Wikidata 'Nizhny Tagil' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the joint-stock company Научно-производственная корпорация Уралвагонзавод имени Ф.Э. Дзержинского (INN 6623029538, OGRN 1086623002190) gives the legal address \"622007, СВЕРДЛОВСКАЯ ОБЛАСТЬ, Г. НИЖНИЙ ТАГИЛ, Ш. ВОСТОЧНОЕ, Д.28\". Crunchbase 'Moscow, Moscow City, Russian Federation' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "INN 6623029350 is not found in EGRUL (2026-12-04) and fails the INN checksum. Research and Production Corporation Uralvagonzavod (Nizhny Tagil, the entity of the card's QID) is INN 6623029538; the Moscow holding Concern Uralvagonzavod (INN 7706453206) is a different company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "INN of JSC Research and Production Corporation Uralvagonzavod (Nizhny Tagil), chosen because the card's QID describes this company. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "EGRUL (egrul.nalog.ru), search 2026-12-04: AO 'NAUCHNO-PROIZVODSTVENNAYA KORPORATSIYA \"URALVAGONZAVOD\" IMENI F.E. DZERZHINSKOGO', INN 6623029538, OGRN 1086623002190",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
