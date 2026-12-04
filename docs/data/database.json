@@ -217991,7 +217991,7 @@
       ],
       "name": "Thales Italia",
       "sector": null,
-      "wikidata_id": "Q24589941",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -218021,24 +218021,7 @@
           "wikipedia_url": null,
           "website": "https://www.thalesgroup.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Thales Italia Chieti Site",
-          "description": null,
-          "aliases": [
-            "Thales Italia"
-          ],
-          "instance_of": [
-            "company"
-          ],
-          "country": null,
-          "inception": null,
-          "headquarters": "Chieti",
-          "official_website": "https://www.thalesgroup.com/it/chi-siamo-storia-di-thales-italia/sito-di-chieti",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Thales%20Italia%20Chieti%20Site"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -218227,6 +218210,33 @@
           },
           "new": null,
           "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 995925967 of this card is THALES ITALIA SPA (Sesto Fiorentino, Italy), a separate legal entity: GLEIF record 52990022LWYAPEHEZZ10 (THALES ITALIA S.P.A., Sesto Fiorentino, registration ISSUED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q24589941",
+          "new": null,
+          "description": "QID Q24589941 removed: on Wikidata it is 'Thales Italia Chieti Site'. Why the entity had it: set on 2026-04-13 by search_missing_qids.py from a name search for 'Thales Italia' (the item has the English alias 'Thales Italia'). The entity is: THALES ITALIA S.P.A., the company of EDF PIC 995925967 (Via Provinciale Lucchese 33, Sesto Fiorentino) and of GLEIF LEI 52990022LWYAPEHEZZ10 (registered as 12628550159, same legal address, ACTIVE, last update 2026-07-28). A QID of the company exists: Q131652023 'Thalès Italia S.P.A.' carries SIREN 914619234, which Sirene gives to THALES ITALIA S.P.A., a foreign legal person with its seat at 33 Via Provinciale Lucchese, Sesto Fiorentino; to be set in a separate step. Decisive evidence: Wikidata Q24589941 (wbgetentities, read 2026-12-04): English label 'Thales Italia Chieti Site', headquarters Chieti (P159), official website the page of the Chieti site on thalesgroup.com, enwiki article 'Thales Italia Chieti Site', which describes the Chieti plant of Thales Italia; the item has no registry identifier. The EDF record of PIC 995925967 (rawdata/edf_calls.json) names THALES ITALIA SPA at Via Provinciale Lucchese 33, Sesto Fiorentino, the legal address of LEI 52990022LWYAPEHEZZ10 in GLEIF. Weak point: The item has P31 company (Q783794) with the label of a plant; no source read says whether the Chieti site was ever a separate legal entity.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Thales Italia Chieti Site",
+            "description": null,
+            "aliases": [
+              "Thales Italia"
+            ],
+            "instance_of": [
+              "company"
+            ],
+            "country": null,
+            "inception": null,
+            "headquarters": "Chieti",
+            "official_website": "https://www.thalesgroup.com/it/chi-siamo-storia-di-thales-italia/sito-di-chieti",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Thales%20Italia%20Chieti%20Site"
+          }
         }
       ],
       "validation": [
@@ -218293,6 +218303,14 @@
           "cb_url_removed": "https://www.crunchbase.com/organization/thales-group",
           "description": "The Crunchbase block (profile thales-group) is the profile of the Thales group, not of this company. The block (imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) has headquarters Paris, website thalesgroup.com, founding date 1893-01-01, cb_rank 9358 and the description \"Thales is a technology in the aerospace, transportation and defense and security markets\", identical on IN-1135, IN-1136, IN-1137, IN-1138, IN-1139, IN-1142, IN-1143, IN-1144, IN-1147, IN-1148 and on the group card IN-1132 (Thales, QID Q1161666, EDF PIC 999751938 THALES, Meudon), where the same block stays. Decisive evidence: Wikidata Q1161666 (THALES, SIREN 552059024, LEI 529900FNDVTQJOVVPZ19), the QID of IN-1132, gives the Crunchbase organization ID thales-group (P2088, read 2026-12-04); the EDF PIC 995925967 of this card is THALES ITALIA SPA (Sesto Fiorentino, Italy), a separate legal entity: GLEIF record 52990022LWYAPEHEZZ10 (THALES ITALIA S.P.A., Sesto Fiorentino, registration ISSUED, read 2026-12-04) gives as direct and ultimate parent THALES (LEI 529900FNDVTQJOVVPZ19, Meudon); GLEIF parent links are accounting consolidation links. Weak point: the profile was not opened live on Crunchbase on 2026-12-04; the identification rests on Wikidata P2088 and on the block being identical to the one on IN-1132. Case of group Crunchbase blocks on subsidiary cards (B3-METODO 4(a)): the group has its own card, IN-1132, so the block is removed here and nothing is moved. The investment relationship created from this profile was removed first. Old block kept in this history entry; the company's own profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q24589941",
+          "wikidata_label": "Thales Italia Chieti Site",
+          "description": "QID Q24589941 removed: on Wikidata it is 'Thales Italia Chieti Site'. Why the entity had it: set on 2026-04-13 by search_missing_qids.py from a name search for 'Thales Italia' (the item has the English alias 'Thales Italia'). The entity is: THALES ITALIA S.P.A., the company of EDF PIC 995925967 (Via Provinciale Lucchese 33, Sesto Fiorentino) and of GLEIF LEI 52990022LWYAPEHEZZ10 (registered as 12628550159, same legal address, ACTIVE, last update 2026-07-28). A QID of the company exists: Q131652023 'Thalès Italia S.P.A.' carries SIREN 914619234, which Sirene gives to THALES ITALIA S.P.A., a foreign legal person with its seat at 33 Via Provinciale Lucchese, Sesto Fiorentino; to be set in a separate step. Decisive evidence: Wikidata Q24589941 (wbgetentities, read 2026-12-04): English label 'Thales Italia Chieti Site', headquarters Chieti (P159), official website the page of the Chieti site on thalesgroup.com, enwiki article 'Thales Italia Chieti Site', which describes the Chieti plant of Thales Italia; the item has no registry identifier. The EDF record of PIC 995925967 (rawdata/edf_calls.json) names THALES ITALIA SPA at Via Provinciale Lucchese 33, Sesto Fiorentino, the legal address of LEI 52990022LWYAPEHEZZ10 in GLEIF. Weak point: The item has P31 company (Q783794) with the label of a plant; no source read says whether the Chieti site was ever a separate legal entity.",
+          "author": "patch_qid_removed.py",
           "datestamp": "2026-12-04"
         }
       ],
