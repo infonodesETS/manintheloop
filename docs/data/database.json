@@ -254979,7 +254979,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "91110000100001046A",
+          "tax_id": "91110000710924910P (USCC)",
           "main_focus": "Land Systems, Tanks, Artillery, Small Arms.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Norinco"
         },
@@ -255134,6 +255134,24 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91110000100001046A",
+          "new": null,
+          "description": "91110000100001046A is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be P, not A; the organization code inside it (characters 9-17, 100001046) fails the GB 11714 check (expected 3, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China North Industries Group Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "91110000710924910P (USCC)",
+          "description": "Unified Social Credit Code of 中国兵器工业集团有限公司 (China North Industries Group Corporation Limited), the company of this entity (QID Q1538336, Crunchbase norincogroup). Decisive evidence: GLEIF LEI 30030087I1P19EBAPA25 '中国兵器工业集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710924910P, Beijing, Xicheng (https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25, read 2026-12-04). Wikidata Q1538336 gives the same code (P6795). Same code in a legal opinion on the Shanghai Stock Exchange (https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202501/a67b6d_20250116_ACP2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. NORINCO also names the trading company China North Industries Corporation (中国北方工业有限公司), a different legal entity; this entity is the group. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25"
         }
       ],
       "validation": [
@@ -255192,6 +255210,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q1538336). label='China North Industries Group Corporation Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91110000100001046A is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be P, not A; the organization code inside it (characters 9-17, 100001046) fails the GB 11714 check (expected 3, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The code of China North Industries Group Corporation Limited is written in the next history entry. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Unified Social Credit Code of 中国兵器工业集团有限公司 (China North Industries Group Corporation Limited), the company of this entity (QID Q1538336, Crunchbase norincogroup). Decisive evidence: GLEIF LEI 30030087I1P19EBAPA25 '中国兵器工业集团有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91110000710924910P, Beijing, Xicheng (https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25, read 2026-12-04). Wikidata Q1538336 gives the same code (P6795). Same code in a legal opinion on the Shanghai Stock Exchange (https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202501/a67b6d_20250116_ACP2.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. NORINCO also names the trading company China North Industries Corporation (中国北方工业有限公司), a different legal entity; this entity is the group. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/30030087I1P19EBAPA25",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
