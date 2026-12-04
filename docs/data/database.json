@@ -266360,7 +266360,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "China",
-          "tax_id": "91110000710935393L",
+          "tax_id": null,
           "main_focus": "Military Aircraft (J-20, J-10), Transport, Engines.",
           "wikipedia_url": null
         },
@@ -266438,6 +266438,15 @@
           "old": "extracted_at=2026-03-07, source=unknown",
           "new": "extracted_at=2026-04-13, source=crunchbase-export-matches-csv-4-13-2026.csv",
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv. Changed fields: description_full, cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91110000710935393L",
+          "new": null,
+          "description": "91110000710935393L is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not L; the organization code inside it (characters 9-17, 710935393) fails the GB 11714 check (expected 6, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the list row was 'AVIC' (military aircraft J-20, J-10), while this record is named AVICOPTER PLC and carries the Crunchbase profile avicopter-plc, so which legal entity it describes is undecided. AVICOPTER PLC (中航直升机股份有限公司) has USCC 912301997028500774 (annual report 2025 on cninfo, http://static.cninfo.com.cn/finalpage/2026-03-28/1225048520.PDF). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -266482,6 +266491,15 @@
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv (2026-04-13). Changed: description_full, cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-13"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91110000710935393L is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not L; the organization code inside it (characters 9-17, 710935393) fails the GB 11714 check (expected 6, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the list row was 'AVIC' (military aircraft J-20, J-10), while this record is named AVICOPTER PLC and carries the Crunchbase profile avicopter-plc, so which legal entity it describes is undecided. AVICOPTER PLC (中航直升机股份有限公司) has USCC 912301997028500774 (annual report 2025 on cninfo, http://static.cninfo.com.cn/finalpage/2026-03-28/1225048520.PDF). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
