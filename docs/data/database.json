@@ -242350,7 +242350,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "France",
-          "tax_id": "FR01712034157",
+          "tax_id": "FR73712042456",
           "main_focus": "Fighter Jets (Rafale)",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Dassault_Aviation"
         },
@@ -242490,6 +242490,24 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999957675, 1 projects, €5,200,000 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR01712034157",
+          "new": null,
+          "description": "FR01712034157 is not the VAT number of Dassault Aviation: SIREN 712034157 does not exist in Sirene and the key does not match (2026-12-04). Dassault Aviation is SIREN 712042456, VAT FR73712042456. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR73712042456",
+          "description": "Intra-EU VAT number of Dassault Aviation SA (SIREN 712042456). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: VIES (European Commission), FR73712042456 valid, 'SA DASSAULT AVIATION, 78 QUAI MARCEL DASSAULT 92210 ST CLOUD' (2026-12-04); annuaire-entreprises.data.gouv.fr/entreprise/dassault-aviation-712042456: 'N° TVA Intracommunautaire - FR73 712 042 456'"
         }
       ],
       "validation": [
@@ -242558,6 +242576,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Saint-cloud, Ile-de-France, France' matches GLEIF LEI record 969500CVFTUT88V8QN95 (DASSAULT AVIATION, the LEI given on Wikidata; registration ISSUED, last updated 2026-09-26, retrieved 2026-12-02), which gives \"78 QUAI MARCEL DASSAULT, SAINT-CLOUD, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=712042456, read 2026-12-02), which for DASSAULT AVIATION, SIREN 712042456 (the SIREN given on Wikidata), gives the head office address \"78 QUAI MARCEL DASSAULT 92210 SAINT-CLOUD\". Wikidata 'Paris' is not the address in those records; on Wikidata (Q460487, read 2026-12-02) one Paris headquarters statement has the street address \"9 rond point des Champs Elysées- Marcel Dassault\". The compatible_sources entry of 2026-04-23, which calls Paris the official registered address, was not checked against a source. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "FR01712034157 is not the VAT number of Dassault Aviation: SIREN 712034157 does not exist in Sirene and the key does not match (2026-12-04). Dassault Aviation is SIREN 712042456, VAT FR73712042456. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Intra-EU VAT number of Dassault Aviation SA (SIREN 712042456). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "VIES (European Commission), FR73712042456 valid, 'SA DASSAULT AVIATION, 78 QUAI MARCEL DASSAULT 92210 ST CLOUD' (2026-12-04); annuaire-entreprises.data.gouv.fr/entreprise/dassault-aviation-712042456: 'N° TVA Intracommunautaire - FR73 712 042 456'",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
