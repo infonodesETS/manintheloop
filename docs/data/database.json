@@ -250275,10 +250275,10 @@
         "infonodes": {
           "extracted_at": "2026-03-07",
           "sector": "Mining",
-          "country": "Poland",
+          "country": null,
           "tax_id": null,
           "main_focus": "Copper",
-          "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź"
+          "wikipedia_url": null
         },
         "wikidata": null
       },
@@ -250429,6 +250429,24 @@
           "new": null,
           "wikidata_id_removed": "Q1476710",
           "description": "Orphan sources.wikidata block removed: the wikidata_id Q1476710 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'KGHM Polska Miedź', not this entity; on Wikidata Q1476710 is 'KGHM Polska Miedź'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q1476710, which was removed from this card on 2026-04-23 because the card is the Canadian subsidiary; the block was left behind. The entity is: KGHM International Ltd., a British Columbia company (GLEIF 549300ISL8SW1DHU1321, registration BC1059630), subsidiary of KGHM Polska Miedź, which has its own entity IN-0198. Wikidata Q7268296 'Quadra FNX Mining' (Polish sitelink 'KGHM International', owned by KGHM Polska Miedź) is a candidate, not verified. Decisive evidence: GLEIF 549300ISL8SW1DHU1321 (read 2026-12-04): KGHM INTERNATIONAL LTD., entity ACTIVE, registration ISSUED, registered as BC1059630 in CA-BC, legal address Vancouver, headquarters Vaughan; the block's label is KGHM Polska Miedź, headquarters Lubin. Weak point: GLEIF reports no parent for KGHM International Ltd.; the ownership by KGHM Polska Miedź is taken from the note of 2026-04-23 and from Wikidata. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Poland",
+          "new": null,
+          "description": "sources.infonodes.country 'Poland' and wikipedia_url https://en.wikipedia.org/wiki/KGHM_Polska_Miedź describe the parent KGHM Polska Miedz S.A., which has its own card IN-0198 (its QID Q1476710 was removed from this card on 2026-04-23). KGHM International Ltd. is a British Columbia company: BC Corporate Registry (OrgBook BC, read 2026-12-04) BC1059630 KGHM INTERNATIONAL LTD., home jurisdiction BC, active; GLEIF LEI 549300ISL8SW1DHU1321. No replacement is written. Weak point: both values came with the migration of 2026-03-14 without a source (the country was normalised from 'Polonia' on 2026-03-28). Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź",
+          "new": null,
+          "description": "sources.infonodes.country 'Poland' and wikipedia_url https://en.wikipedia.org/wiki/KGHM_Polska_Miedź describe the parent KGHM Polska Miedz S.A., which has its own card IN-0198 (its QID Q1476710 was removed from this card on 2026-04-23). KGHM International Ltd. is a British Columbia company: BC Corporate Registry (OrgBook BC, read 2026-12-04) BC1059630 KGHM INTERNATIONAL LTD., home jurisdiction BC, active; GLEIF LEI 549300ISL8SW1DHU1321. No replacement is written. Weak point: both values came with the migration of 2026-03-14 without a source (the country was normalised from 'Polonia' on 2026-03-28). Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -250522,6 +250540,16 @@
           "qid_removed_on": "2026-04-23",
           "description": "Orphan sources.wikidata block removed: the wikidata_id Q1476710 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'KGHM Polska Miedź', not this entity; on Wikidata Q1476710 is 'KGHM Polska Miedź'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q1476710, which was removed from this card on 2026-04-23 because the card is the Canadian subsidiary; the block was left behind. The entity is: KGHM International Ltd., a British Columbia company (GLEIF 549300ISL8SW1DHU1321, registration BC1059630), subsidiary of KGHM Polska Miedź, which has its own entity IN-0198. Wikidata Q7268296 'Quadra FNX Mining' (Polish sitelink 'KGHM International', owned by KGHM Polska Miedź) is a candidate, not verified. Decisive evidence: GLEIF 549300ISL8SW1DHU1321 (read 2026-12-04): KGHM INTERNATIONAL LTD., entity ACTIVE, registration ISSUED, registered as BC1059630 in CA-BC, legal address Vancouver, headquarters Vaughan; the block's label is KGHM Polska Miedź, headquarters Lubin. Weak point: GLEIF reports no parent for KGHM International Ltd.; the ownership by KGHM Polska Miedź is taken from the note of 2026-04-23 and from Wikidata. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country",
+            "wikipedia_url"
+          ],
+          "description": "sources.infonodes.country 'Poland' and wikipedia_url https://en.wikipedia.org/wiki/KGHM_Polska_Miedź describe the parent KGHM Polska Miedz S.A., which has its own card IN-0198 (its QID Q1476710 was removed from this card on 2026-04-23). KGHM International Ltd. is a British Columbia company: BC Corporate Registry (OrgBook BC, read 2026-12-04) BC1059630 KGHM INTERNATIONAL LTD., home jurisdiction BC, active; GLEIF LEI 549300ISL8SW1DHU1321. No replacement is written. Weak point: both values came with the migration of 2026-03-14 without a source (the country was normalised from 'Polonia' on 2026-03-28). Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
         }
       ],
