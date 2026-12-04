@@ -235938,7 +235938,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Tech",
           "country": "United States",
-          "tax_id": "68-0551851",
+          "tax_id": "82-1277526 (EIN)",
           "main_focus": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/Anduril_Industries"
         },
@@ -236059,6 +236059,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q61918830)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q61918830)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "68-0551851",
+          "new": null,
+          "description": "68-0551851 is the EIN of Palantir Technologies Inc. (Form 10-K cover), not of Anduril. Anduril Industries, Inc. is EIN 82-1277526. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "82-1277526 (EIN)",
+          "description": "EIN of Anduril Industries, Inc. from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor ANDURIL INDUSTRIES INC, EIN 821277526, 16 filings 2018-2025; Florida Division of Corporations (Sunbiz), ANDURIL INDUSTRIES, INC., document F24000004507: 'FEI/EIN Number 82-1277526' (read via Exa copy)"
         }
       ],
       "validation": [
@@ -236109,6 +236127,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q61918830). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "68-0551851 is the EIN of Palantir Technologies Inc. (Form 10-K cover), not of Anduril. Anduril Industries, Inc. is EIN 82-1277526. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of Anduril Industries, Inc. from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor ANDURIL INDUSTRIES INC, EIN 821277526, 16 filings 2018-2025; Florida Division of Corporations (Sunbiz), ANDURIL INDUSTRIES, INC., document F24000004507: 'FEI/EIN Number 82-1277526' (read via Exa copy)",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
