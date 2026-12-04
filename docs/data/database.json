@@ -266969,7 +266969,7 @@
           "extracted_at": "2026-04-12",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91510000727497163M (USCC)",
+          "tax_id": null,
           "main_focus": "Lithium",
           "wikipedia_url": null,
           "website": null
@@ -267075,6 +267075,15 @@
           "old": "Q56404682",
           "new": null,
           "description": "Sichuan Yahua — QID Q56404682 was confirmed wrong in refactoring/ DB via Playwright verification (resolved to Bo Bedre, a Norwegian magazine). Re-applied during migration in error. Nulled out pending correct QID lookup."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91510000727497163M (USCC)",
+          "new": null,
+          "description": "91510000727497163M is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 0, not M; the organization code inside it (characters 9-17, 727497163) fails the GB 11714 check (expected 9, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No replacement code is written: this entity has no QID, Crunchbase profile or website that ties it to one registered company. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -267113,6 +267122,15 @@
           "description": "wikidata_id nulled: Sichuan Yahua — QID Q56404682 was confirmed wrong in refactoring/ DB via Playwright verification (resolved to Bo Bedre, a Norwegian magazine). Re-applied during migration in error. Nulled out pending correct QID lookup.",
           "author": "manual",
           "datestamp": "2026-04-13"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91510000727497163M is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 0, not M; the organization code inside it (characters 9-17, 727497163) fails the GB 11714 check (expected 9, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No replacement code is written: this entity has no QID, Crunchbase profile or website that ties it to one registered company. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
