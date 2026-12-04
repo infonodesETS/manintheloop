@@ -21144,50 +21144,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/commercial-metals",
-          "stage": "",
-          "description": "Commercial Metals Ltd recycles and trades ferrous and non-ferrous scrap metals, offering collection and processing services.",
-          "description_full": null,
-          "website": "https://commercialmetals.co.nz",
-          "cb_rank": 225249,
-          "headquarters": "Penrose, Wellington, New Zealand",
-          "headquarters_regions": "Asia-Pacific (APAC), Australasia",
-          "operating_status": "Active",
-          "founded_date": "1968-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Sustainability"
-          ],
-          "industries": [
-            "Recycling",
-            "Sustainability",
-            "Waste Management"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -21290,6 +21247,58 @@
           "old": null,
           "new": "sources.wikidata populated (Q5152510)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5152510)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/commercial-metals",
+            "stage": "",
+            "description": "Commercial Metals Ltd recycles and trades ferrous and non-ferrous scrap metals, offering collection and processing services.",
+            "description_full": null,
+            "website": "https://commercialmetals.co.nz",
+            "cb_rank": 225249,
+            "headquarters": "Penrose, Wellington, New Zealand",
+            "headquarters_regions": "Asia-Pacific (APAC), Australasia",
+            "operating_status": "Active",
+            "founded_date": "1968-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Sustainability"
+            ],
+            "industries": [
+              "Recycling",
+              "Sustainability",
+              "Waste Management"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile commercial-metals) is not Commercial Metals Company (QID Q5152510, website cmc.com, Irving, Texas), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Commercial Metals, Ltd.\", Auckland phone number, email at commercialmetals.co.nz, 11-50 employees; the saved block has the same website and headquarters \"Penrose, Wellington, New Zealand\". It is a family-owned New Zealand scrap metal recycler founded in 1968 (its own website), not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"CB description and profile match Commercial Metals\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -21358,6 +21367,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q5152510). label='Commercial Metals Company'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/commercial-metals",
+          "description": "The Crunchbase block (profile commercial-metals) is not Commercial Metals Company (QID Q5152510, website cmc.com, Irving, Texas), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Commercial Metals, Ltd.\", Auckland phone number, email at commercialmetals.co.nz, 11-50 employees; the saved block has the same website and headquarters \"Penrose, Wellington, New Zealand\". It is a family-owned New Zealand scrap metal recycler founded in 1968 (its own website), not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"CB description and profile match Commercial Metals\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
