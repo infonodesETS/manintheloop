@@ -253261,7 +253261,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "France",
-          "tax_id": "FR31 750439374",
+          "tax_id": "FR69751230681",
           "main_focus": "formed largely by former Amesys executives and took over the \"Eagle\" surveillance software. It has frequently operated in tandem with a Dubai-based entity called Advanced Middle East Systems",
           "wikipedia_url": null
         },
@@ -253408,6 +253408,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q2843137)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2843137)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR31 750439374",
+          "new": null,
+          "description": "SIREN 750439374 is the 'CLUB DES ENTREPRISES OUEST COTES D'ARMOR' in Sirene (2026-12-04), another entity; Nexa Technologies is SIREN 751230681 (now named RB 42; GLEIF previous legal name NEXA TECHNOLOGIES). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR69751230681",
+          "description": "Intra-EU VAT number of the company formerly named Nexa Technologies (now RB 42). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: VIES (European Commission), FR69751230681 valid, 'SAS RB 42' (2026-12-04); Sirene SIREN 751230681 'RB 42', 30 RUE GALILEE 75016 PARIS; GLEIF 969500THO4YSDHO3B082 'RB 42', previous legal name 'NEXA TECHNOLOGIES'"
         }
       ],
       "validation": [
@@ -253495,6 +253513,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q2843137). label='Amesys'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "SIREN 750439374 is the 'CLUB DES ENTREPRISES OUEST COTES D'ARMOR' in Sirene (2026-12-04), another entity; Nexa Technologies is SIREN 751230681 (now named RB 42; GLEIF previous legal name NEXA TECHNOLOGIES). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Intra-EU VAT number of the company formerly named Nexa Technologies (now RB 42). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "VIES (European Commission), FR69751230681 valid, 'SAS RB 42' (2026-12-04); Sirene SIREN 751230681 'RB 42', 30 RUE GALILEE 75016 PARIS; GLEIF 969500THO4YSDHO3B082 'RB 42', previous legal name 'NEXA TECHNOLOGIES'",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
