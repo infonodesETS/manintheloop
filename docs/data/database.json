@@ -259090,7 +259090,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "France",
-          "tax_id": "FR09562012257",
+          "tax_id": "FR60562082909",
           "main_focus": "Propulsion / Equipment",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Safran"
         },
@@ -259313,6 +259313,24 @@
               "board": []
             }
           }
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "FR09562012257",
+          "new": null,
+          "description": "The value FR09562012257 is not a valid VAT number: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn); Safran SA is SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616). The correct number is written in the next step. Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR60562082909",
+          "description": "The old value FR09562012257 is not valid: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn). The French VAT key of SIREN 562082909 is (12 + 3 * (562082909 mod 97)) mod 97 = 60, so the number is FR60562082909, which a Safran supplier document also gives. Weak point: VIES did not answer for FR60562082909 on 2026-12-04 (MS_MAX_CONCURRENT_REQ). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04. Source: Safran SA, SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616); FR60562082909 in a Safran supplier document on safran-group.com (reopened 2026-12-04)"
         }
       ],
       "validation": [
@@ -259393,6 +259411,25 @@
           "status": "merged_from",
           "description": "Entity IN-1361 (Safran SA) merged into this one on 2026-12-04 and left as a retired entity.",
           "author": "merge_entities.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "The value FR09562012257 is not a valid VAT number: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn); Safran SA is SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616). The correct number is written in the next step. Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "The old value FR09562012257 is not valid: VIES answers INVALID and 562012257 fails the SIREN check digit (Luhn). The French VAT key of SIREN 562082909 is (12 + 3 * (562082909 mod 97)) mod 97 = 60, so the number is FR60562082909, which a Safran supplier document also gives. Weak point: VIES did not answer for FR60562082909 on 2026-12-04 (MS_MAX_CONCURRENT_REQ). Proposed by Claude (agent Dotto), reviewed by an independent agent (Eolo), approved by Nelson on 2026-12-04.",
+          "source_ref": "Safran SA, SIREN 562082909 (Sirene, GLEIF 969500UIC89GT3UL7L24, Wikidata Q1886126 P1616); FR60562082909 in a Safran supplier document on safran-group.com (reopened 2026-12-04)",
+          "author": "patch_set_infonodes.py",
           "datestamp": "2026-12-04"
         }
       ],
