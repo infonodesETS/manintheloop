@@ -24096,53 +24096,7 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/delta-electronics",
-          "stage": "",
-          "description": "Delta Electronics provides cable assembly, electroplating, microwave, and millimeter wave interconnect solutions for versatile industries.",
-          "description_full": null,
-          "website": "https://www.deltarf.com",
-          "cb_rank": 202404,
-          "headquarters": "Beverly, Massachusetts, United States",
-          "headquarters_regions": "Greater Boston Area, East Coast, New England",
-          "operating_status": "Active",
-          "founded_date": "1955-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Manufacturing",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Electronics",
-            "Industrial Engineering",
-            "Manufacturing"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -24247,6 +24201,61 @@
           "old": null,
           "new": "sources.wikidata populated (Q5254620)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5254620)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/delta-electronics",
+            "stage": "",
+            "description": "Delta Electronics provides cable assembly, electroplating, microwave, and millimeter wave interconnect solutions for versatile industries.",
+            "description_full": null,
+            "website": "https://www.deltarf.com",
+            "cb_rank": 202404,
+            "headquarters": "Beverly, Massachusetts, United States",
+            "headquarters_regions": "Greater Boston Area, East Coast, New England",
+            "operating_status": "Active",
+            "founded_date": "1955-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Manufacturing",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Electronics",
+              "Industrial Engineering",
+              "Manufacturing"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile delta-electronics) is not Delta Electronics, Inc. (QID Q5254620, website deltaww.com, Taipei), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Delta Electronics Mfg. Corp.\", email at deltarf.com, Massachusetts phone number, 51-100 employees; the saved block has website deltarf.com, headquarters Beverly, Massachusetts, founding date 1955 and RF/microwave interconnect products. It is an unrelated American company with a similar name, not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Delta Electronics US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -24315,6 +24324,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q5254620). label='Delta Electronics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/delta-electronics",
+          "description": "The Crunchbase block (profile delta-electronics) is not Delta Electronics, Inc. (QID Q5254620, website deltaww.com, Taipei), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Delta Electronics Mfg. Corp.\", email at deltarf.com, Massachusetts phone number, 51-100 employees; the saved block has website deltarf.com, headquarters Beverly, Massachusetts, founding date 1955 and RF/microwave interconnect products. It is an unrelated American company with a similar name, not a subsidiary. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Delta Electronics US entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
