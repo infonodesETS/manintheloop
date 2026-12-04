@@ -25507,56 +25507,7 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/dowa-322c",
-          "stage": "",
-          "description": "Dowa produces handcrafted crochet bags, emphasizing Indonesian craftsmanship.",
-          "description_full": "Dowa specializes in producing and selling handcrafted crochet bags. The company collaborates with local artisans to create fashion items that reflect Indonesian craftsmanship. Their product range includes various styles and designs, catering to different fashion preferences.",
-          "website": "https://www.dowabag.co.id",
-          "cb_rank": 900547,
-          "headquarters": "Yogyakarta, Yogyakarta, Indonesia",
-          "headquarters_regions": "Asia-Pacific (APAC), Association of Southeast Asian Nations (ASEAN), Southeast Asia",
-          "operating_status": "Active",
-          "founded_date": "2008-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Clothing and Apparel",
-            "Commerce and Shopping",
-            "Consumer Goods",
-            "Design"
-          ],
-          "industries": [
-            "Consumer Goods",
-            "E-Commerce",
-            "Fashion",
-            "Handmade"
-          ],
-          "founders": [
-            "Delia Murwihartini"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -25657,6 +25608,64 @@
           "old": null,
           "new": "sources.wikidata populated (Q5302643)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5302643)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/dowa-322c",
+            "stage": "",
+            "description": "Dowa produces handcrafted crochet bags, emphasizing Indonesian craftsmanship.",
+            "description_full": "Dowa specializes in producing and selling handcrafted crochet bags. The company collaborates with local artisans to create fashion items that reflect Indonesian craftsmanship. Their product range includes various styles and designs, catering to different fashion preferences.",
+            "website": "https://www.dowabag.co.id",
+            "cb_rank": 900547,
+            "headquarters": "Yogyakarta, Yogyakarta, Indonesia",
+            "headquarters_regions": "Asia-Pacific (APAC), Association of Southeast Asian Nations (ASEAN), Southeast Asia",
+            "operating_status": "Active",
+            "founded_date": "2008-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Clothing and Apparel",
+              "Commerce and Shopping",
+              "Consumer Goods",
+              "Design"
+            ],
+            "industries": [
+              "Consumer Goods",
+              "E-Commerce",
+              "Fashion",
+              "Handmade"
+            ],
+            "founders": [
+              "Delia Murwihartini"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile dowa-322c) is not DOWA Holdings (QID Q5302643, website dowa.co.jp, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"PT. Dowa Hanandy Utama\", handcrafted crochet bags, Yogyakarta phone number, email at dowabag.co.id; the saved block has the same website and description. It is an unrelated Indonesian company with the same short name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"DOWA Indonesia subsidiary\") is superseded. Wikidata gives the Crunchbase ID dowa (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -25719,6 +25728,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q5302643). label='Dowa Holdings'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/dowa-322c",
+          "description": "The Crunchbase block (profile dowa-322c) is not DOWA Holdings (QID Q5302643, website dowa.co.jp, Tokyo), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"PT. Dowa Hanandy Utama\", handcrafted crochet bags, Yogyakarta phone number, email at dowabag.co.id; the saved block has the same website and description. It is an unrelated Indonesian company with the same short name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"DOWA Indonesia subsidiary\") is superseded. Wikidata gives the Crunchbase ID dowa (not opened). Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
