@@ -6,9 +6,12 @@ Confronta docs/data/database.json del working tree con quello di un riferimento 
 e verifica che il branch abbia fatto SOLO quello che deve:
   1. nessuna entita aggiunta o rimossa (le schede ritirate restano nel database);
   2. ogni entita cambiata e o una scheda ritirata nuova, o un suo canonico, o una con una voce qid_removed nuova,
-     o una con una voce relationships_removed nuova (patch_remove_relationships.py, 2026-12-03);
+     o una con una voce relationships_removed nuova (patch_remove_relationships.py, 2026-12-03),
+     o una con una voce cb_wrong_entity nuova (patch_clear_crunchbase.py, 2026-12-04);
      le schede attese solo per relationships_removed possono cambiare solo history e validation, quelle per qid_removed
-     anche wikidata_id e sources.wikidata;
+     anche wikidata_id e sources.wikidata, quelle per cb_wrong_entity anche sources.crunchbase, che deve passare da un
+     blocco a null con il blocco di prima intero nel campo old di una sola voce di history nuova e l'URL del profilo
+     in cb_url_removed;
   3. per ogni entita cambiata, la history e la validation di prima sono un PREFISSO di quelle di ora (append-only);
   4. ogni scheda ritirata nuova: contenuto originale (nome, wikidata_id, sources) invariato; canonical esistente, attivo e non scheda ritirata;
   5. nessuna relazione punta a una scheda ritirata;
@@ -67,17 +70,20 @@ def main():
     nstat = lambda e, st: sum(1 for v in e.get("validation", []) if v.get("status") == st)
     qid_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "qid_removed") > nstat(E0[i], "qid_removed"))
     rel_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "relationships_removed") > nstat(E0[i], "relationships_removed"))
-    expected = set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem)
+    cb_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "cb_wrong_entity") > nstat(E0[i], "cb_wrong_entity"))
+    expected = set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem) | set(cb_rem)
     changed = sorted(i for i in E1 if i in E0 and E1[i] != E0[i])
     for i in changed:
         if i not in expected:
-            errs.append("%s e cambiata ma non e scheda ritirata, canonico, qid_removed o relationships_removed" % i)
+            errs.append("%s e cambiata ma non e scheda ritirata, canonico, qid_removed, relationships_removed o cb_wrong_entity" % i)
     for i in expected:
         if i in E1 and i not in changed:
             errs.append("%s e attesa cambiata ma e identica a prima" % i)
     # 2b (2026-12-03, revisione di Brontolo E1): le schede attese SOLO per relationships_removed possono cambiare
     # soltanto history e validation (le relazioni stanno nella lista globale, controllo 6); quelle attese per
-    # qid_removed anche wikidata_id e sources.wikidata. Schede ritirate nuove e canonici: come prima (controllo 4).
+    # qid_removed anche wikidata_id e sources.wikidata; quelle per cb_wrong_entity anche sources.crunchbase
+    # (2026-12-04). Una scheda con piu stati nuovi somma i campi ammessi. Schede ritirate nuove e canonici: come
+    # prima (controllo 4).
     for i in changed:
         if i in new_ret or i in winners or i not in expected:
             continue
@@ -86,7 +92,10 @@ def main():
         if i in qid_rem:
             ok.add("wikidata_id")
             ok_src.add("wikidata")
-        why = "qid_removed" if i in qid_rem else "relationships_removed"
+        if i in cb_rem:
+            ok_src.add("crunchbase")
+        why = "+".join(s for s, l in (("qid_removed", qid_rem), ("relationships_removed", rel_rem),
+                                      ("cb_wrong_entity", cb_rem)) if i in l)
         for k in sorted(set(E0[i]) | set(E1[i])):
             if k in ok or k == "sources" or E0[i].get(k) == E1[i].get(k):
                 continue
@@ -95,6 +104,30 @@ def main():
         for k in sorted(set(s0) | set(s1)):
             if k not in ok_src and s0.get(k) != s1.get(k):
                 errs.append("%s (%s): campo sources.%s cambiato, non ammesso per questo stato" % (i, why, k))
+    # 2c (2026-12-04): cb_wrong_entity nuova = blocco tolto con patch_clear_crunchbase.py. Prima c'era un blocco,
+    # ora sources.crunchbase e null; il blocco di prima e INTERO nel campo old di UNA voce di history nuova
+    # (field sources.crunchbase, new null) e l'URL del profilo e in cb_url_removed della voce di validation nuova.
+    # Canonici e schede ritirate nuove sono esclusi: il loro blocco puo essere cambiato con l'unione.
+    for i in cb_rem:
+        if i in new_ret or i in winners:
+            continue
+        b0 = (E0[i].get("sources") or {}).get("crunchbase")
+        s1 = E1[i].get("sources") or {}
+        if not isinstance(b0, dict) or not b0:
+            errs.append("%s (cb_wrong_entity): prima non aveva un blocco sources.crunchbase da togliere" % i)
+            continue
+        if "crunchbase" not in s1 or s1["crunchbase"] is not None:
+            errs.append("%s (cb_wrong_entity): sources.crunchbase non e null" % i)
+        if nstat(E1[i], "cb_wrong_entity") - nstat(E0[i], "cb_wrong_entity") != 1:
+            errs.append("%s (cb_wrong_entity): piu di una voce cb_wrong_entity nuova" % i)
+        hs = [h for h in E1[i].get("history", [])[len(E0[i].get("history", [])):] if h.get("field") == "sources.crunchbase"]
+        if len(hs) != 1 or hs[0].get("old") != b0 or hs[0].get("new") is not None:
+            errs.append("%s (cb_wrong_entity): serve una sola voce di history nuova sources.crunchbase con old = blocco "
+                        "di prima intero e new null (trovate %d)" % (i, len(hs)))
+        vs = [v for v in E1[i].get("validation", [])[len(E0[i].get("validation", [])):] if v.get("status") == "cb_wrong_entity"]
+        if vs and vs[0].get("cb_url_removed") != b0.get("profile_url"):
+            errs.append("%s (cb_wrong_entity): cb_url_removed %r diverso dal profile_url di prima %r"
+                        % (i, vs[0].get("cb_url_removed"), b0.get("profile_url")))
 
     for i in changed:
         for k in ("history", "validation"):
@@ -201,8 +234,9 @@ def main():
     print("Base: %s | entita %d -> %d | attive %d -> %d | relazioni %d -> %d"
           % (a.base, len(E0), len(E1), act0, act1, len(old["relationships"]), len(new["relationships"])))
     print("Schede ritirate nuove (%d): %s" % (len(new_ret), ", ".join("%s->%s" % (i, redirect[i]) for i in new_ret)))
-    print("Canonici (%d): %s | qid_removed (%d): %s | relationships_removed (%d): %s" % (
-        len(winners), ", ".join(winners), len(qid_rem), ", ".join(qid_rem), len(rel_rem), ", ".join(rel_rem)))
+    print("Canonici (%d): %s | qid_removed (%d): %s | relationships_removed (%d): %s | cb_wrong_entity (%d): %s" % (
+        len(winners), ", ".join(winners), len(qid_rem), ", ".join(qid_rem), len(rel_rem), ", ".join(rel_rem),
+        len(cb_rem), ", ".join(cb_rem)))
     print("Entita cambiate: %d (attese %d)" % (len(changed), len(expected)))
     for n in notes:
         print("Nota:", n)
