@@ -248188,7 +248188,7 @@
       ],
       "name": "IMI Systems",
       "sector": "Defence",
-      "wikidata_id": null,
+      "wikidata_id": "Q1148423",
       "sources": {
         "ishares": null,
         "edf": null,
@@ -248251,7 +248251,23 @@
           "main_focus": "Munitions, Tank Armament, Small Arms.",
           "wikipedia_url": null
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-04",
+          "label": "IMI Systems",
+          "description": "Ex company israelian of defense",
+          "aliases": [],
+          "instance_of": [
+            "business",
+            "enterprise"
+          ],
+          "country": "Israel",
+          "inception": "1933",
+          "headquarters": "Ramat HaSharon",
+          "official_website": "http://www.imisystems.com/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/IMI%20Systems"
+        }
       },
       "history": [
         {
@@ -248406,6 +248422,24 @@
           "old": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries",
           "new": null,
           "description": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries is the article of Israel Weapon Industries (Wikidata Q2660084, register number 513582585), not of IMI Systems Ltd (515218436), the company of this card; the article of IMI Systems is https://en.wikipedia.org/wiki/IMI_Systems (enwiki sitelink of Wikidata Q1148423, read 2026-12-04). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1148423",
+          "description": "wikidata_id set via search: label='IMI Systems', description='Ex company israelian of defense'. Search name used: 'IMI Systems'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1148423)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1148423)"
         }
       ],
       "validation": [
@@ -248497,6 +248531,24 @@
           ],
           "description": "https://en.wikipedia.org/wiki/Israel_Weapon_Industries is the article of Israel Weapon Industries (Wikidata Q2660084, register number 513582585), not of IMI Systems Ltd (515218436), the company of this card; the article of IMI Systems is https://en.wikipedia.org/wiki/IMI_Systems (enwiki sitelink of Wikidata Q1148423, read 2026-12-04). Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1148423 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1148423). label='IMI Systems'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "wikidata_id Q1148423 (Wikidata label 'IMI Systems') checked: it is the company of this card, IMI Systems Ltd. Decisive evidence: Wikidata Q1148423 (wbgetentities, read 2026-12-04) carries the Crunchbase ID 'imi-systems' (P2088), the profile in sources.crunchbase of this card, the website imisystems.com (P856), the website of that profile, headquarters Ramat HaSharon (P159), owner and parent organization Elbit Systems (P127, P749), and its English Wikipedia article is 'IMI Systems'; no other Wikidata item carries the Crunchbase ID imi-systems (query.wikidata.org, read 2026-12-04). The Israeli Registrar of Companies record 515218436 'IMI SYSTEMS LTD' (the tax_id of this card, entry of 2026-12-04) is at 64 Bialik Blvd, Ramat HaSharon. Weak point: the Wikidata item has no registry number and covers the history of Israel Military Industries since 1933 (inception 1933, Polish label 'Israel Military Industries', description 'Ex company israelian of defense'), while IMI Systems Ltd (515218436) was incorporated on 2015-03-04 as its successor; English Wikipedia says that after the acquisition of 2018-11-25 Elbit renamed it Elbit Systems Land, while the register still gives the legal name IMI SYSTEMS LTD, and Elbit Systems Land has no Wikidata item: the link between the item and the company number rests on the name, the Crunchbase ID, the website and the headquarters town. sources.infonodes.wikipedia_url stays empty because no script writes that field; the English Wikipedia link of the item is in sources.wikidata. The history entry of 2026-12-04 written by search_missing_qids.py says 'set via search': the QID was found by the Crunchbase ID match above and written by hand into qid_candidates.json. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-04.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-04)",
           "datestamp": "2026-12-04"
         }
       ],
