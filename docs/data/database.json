@@ -190472,7 +190472,7 @@
       ],
       "name": "Rockwell Collins Deutschland",
       "sector": null,
-      "wikidata_id": "Q358594",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -190539,23 +190539,7 @@
           "wikipedia_url": null,
           "website": "https://www.collinsaerospace.com"
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Collins Aerospace",
-          "description": "American aerospace manufacturer",
-          "aliases": [],
-          "instance_of": [
-            "aerospace manufacturer",
-            "defense contractor"
-          ],
-          "country": "United States",
-          "inception": "2018",
-          "headquarters": "Charlotte",
-          "official_website": "https://www.collinsaerospace.com/",
-          "isin": null,
-          "employees": 68000,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Collins%20Aerospace"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -190656,6 +190640,32 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 893286193, 1 projects, €767,500 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q358594",
+          "new": null,
+          "description": "QID Q358594 removed: on Wikidata it is 'Collins Aerospace'. Why the entity had it: set on 2026-04-13 from the name search 'Rockwell Collins Deutschland', which returned the item of the US business Collins Aerospace. The entity is: the German company Rockwell Collins Deutschland GmbH, Heidelberg (HRB 335524, previous legal name TELDIX GmbH), EDF participant with PIC 893286193. A QID for Rockwell Collins Deutschland GmbH was not searched. GLEIF gives RTX Corporation (LEI I07WOS4YJ0N7YRFE7309, card IN-1324) as its direct and ultimate accounting consolidation parent. Decisive evidence: GLEIF LEI record 5493000C2VL32PVJ7J78 (Rockwell Collins Deutschland GmbH, previous legal name TELDIX GmbH; entity ACTIVE, registration ISSUED, last updated 2026-11-24, read 2026-12-04) gives registration HRB 335524 and the legal address Grenzhöfer Weg 36, 69123 Heidelberg, DE, and the relationship IS_DIRECTLY_CONSOLIDATED_BY RTX CORPORATION; Wikidata Q358594 (read 2026-12-04) is Collins Aerospace, 'American aerospace manufacturer', country United States, headquarters Charlotte, parent organization Q89368734 (RTX). Weak point: The German commercial register was not opened; the registry number is read in GLEIF. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Collins Aerospace",
+            "description": "American aerospace manufacturer",
+            "aliases": [],
+            "instance_of": [
+              "aerospace manufacturer",
+              "defense contractor"
+            ],
+            "country": "United States",
+            "inception": "2018",
+            "headquarters": "Charlotte",
+            "official_website": "https://www.collinsaerospace.com/",
+            "isin": null,
+            "employees": 68000,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Collins%20Aerospace"
+          }
         }
       ],
       "validation": [
@@ -190718,6 +190728,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q358594). label='Collins Aerospace'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q358594",
+          "wikidata_label": "Collins Aerospace",
+          "description": "QID Q358594 removed: on Wikidata it is 'Collins Aerospace'. Why the entity had it: set on 2026-04-13 from the name search 'Rockwell Collins Deutschland', which returned the item of the US business Collins Aerospace. The entity is: the German company Rockwell Collins Deutschland GmbH, Heidelberg (HRB 335524, previous legal name TELDIX GmbH), EDF participant with PIC 893286193. A QID for Rockwell Collins Deutschland GmbH was not searched. GLEIF gives RTX Corporation (LEI I07WOS4YJ0N7YRFE7309, card IN-1324) as its direct and ultimate accounting consolidation parent. Decisive evidence: GLEIF LEI record 5493000C2VL32PVJ7J78 (Rockwell Collins Deutschland GmbH, previous legal name TELDIX GmbH; entity ACTIVE, registration ISSUED, last updated 2026-11-24, read 2026-12-04) gives registration HRB 335524 and the legal address Grenzhöfer Weg 36, 69123 Heidelberg, DE, and the relationship IS_DIRECTLY_CONSOLIDATED_BY RTX CORPORATION; Wikidata Q358594 (read 2026-12-04) is Collins Aerospace, 'American aerospace manufacturer', country United States, headquarters Charlotte, parent organization Q89368734 (RTX). Weak point: The German commercial register was not opened; the registry number is read in GLEIF. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
