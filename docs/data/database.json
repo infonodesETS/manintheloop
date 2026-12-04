@@ -191460,56 +191460,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/rosenbauer",
-          "stage": "",
-          "description": "Rosenbauer an IT service provider and security consultant.",
-          "description_full": "Rosenbauer is a security consultant and a provider of IT services. They maintain reliable support systems. They offer digital transformation, IT infrastructure, IT security, burglary protection, intrusion detection technology, physical security technology, and training.",
-          "website": "https://www.it-rosenbauer.de",
-          "cb_rank": 3482053,
-          "headquarters": "Anhausen, Rheinland-Pfalz, Germany",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": null,
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Consumer Electronics",
-            "Hardware",
-            "Information Technology",
-            "Media and Entertainment",
-            "Professional Services"
-          ],
-          "industries": [
-            "Advice",
-            "Computer",
-            "Consulting",
-            "Hardware",
-            "Information Technology"
-          ],
-          "founders": [],
-          "num_funding_rounds": null,
-          "funding_status": null,
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -191635,6 +191586,64 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 972434992, 1 projects, €500,200 EU contribution"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/rosenbauer",
+            "stage": "",
+            "description": "Rosenbauer an IT service provider and security consultant.",
+            "description_full": "Rosenbauer is a security consultant and a provider of IT services. They maintain reliable support systems. They offer digital transformation, IT infrastructure, IT security, burglary protection, intrusion detection technology, physical security technology, and training.",
+            "website": "https://www.it-rosenbauer.de",
+            "cb_rank": 3482053,
+            "headquarters": "Anhausen, Rheinland-Pfalz, Germany",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": null,
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Consumer Electronics",
+              "Hardware",
+              "Information Technology",
+              "Media and Entertainment",
+              "Professional Services"
+            ],
+            "industries": [
+              "Advice",
+              "Computer",
+              "Consulting",
+              "Hardware",
+              "Information Technology"
+            ],
+            "founders": [],
+            "num_funding_rounds": null,
+            "funding_status": null,
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase block (profile rosenbauer) is not Rosenbauer International AG (QID Q459825, EDF PIC 972434992, website rosenbauer.com, Leonding), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Rosenbauer GmbH\", IT services and security consultant, phone number of Anhausen, Germany, email at it-rosenbauer.de, 1-10 employees; the saved block has the same website and headquarters Anhausen. It is an unrelated German company with the same name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Rosenbauer Germany entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -191703,6 +191712,13 @@
           "description": "sources.wikidata populated from Wikidata API (Q459825). label='Rosenbauer'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/rosenbauer",
+          "description": "The Crunchbase block (profile rosenbauer) is not Rosenbauer International AG (QID Q459825, EDF PIC 972434992, website rosenbauer.com, Leonding), the company of this card. Opened live on 2026-12-04 (Claude in Chrome): legal name \"Rosenbauer GmbH\", IT services and security consultant, phone number of Anhausen, Germany, email at it-rosenbauer.de, 1-10 employees; the saved block has the same website and headquarters Anhausen. It is an unrelated German company with the same name. The cb_hq_mismatch_subsidiary entry of 2026-04-24 (\"Rosenbauer Germany entity\") is superseded. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
