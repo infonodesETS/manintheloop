@@ -249106,28 +249106,7 @@
           "main_focus": "Copper",
           "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź"
         },
-        "wikidata": {
-          "retrieved_at": "2026-04-13",
-          "label": "KGHM Polska Miedź",
-          "description": "company listed on the Polish Stock Exchange",
-          "aliases": [
-            "KGHM Polska Miedź (Poland)",
-            "Kombinat Górniczo-Hutniczy Miedzi",
-            "KGHM"
-          ],
-          "instance_of": [
-            "business",
-            "enterprise",
-            "public company"
-          ],
-          "country": "Poland",
-          "inception": "1961",
-          "headquarters": "Lubin",
-          "official_website": "https://kghm.com",
-          "isin": "PLKGHM000017",
-          "employees": 33568,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM%20Polska%20Mied%C5%BA"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -249245,6 +249224,37 @@
           "old": "PL6920000013 (VAT)",
           "new": null,
           "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-04-13",
+            "label": "KGHM Polska Miedź",
+            "description": "company listed on the Polish Stock Exchange",
+            "aliases": [
+              "KGHM Polska Miedź (Poland)",
+              "Kombinat Górniczo-Hutniczy Miedzi",
+              "KGHM"
+            ],
+            "instance_of": [
+              "business",
+              "enterprise",
+              "public company"
+            ],
+            "country": "Poland",
+            "inception": "1961",
+            "headquarters": "Lubin",
+            "official_website": "https://kghm.com",
+            "isin": "PLKGHM000017",
+            "employees": 33568,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/KGHM%20Polska%20Mied%C5%BA"
+          },
+          "new": null,
+          "wikidata_id_removed": "Q1476710",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q1476710 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'KGHM Polska Miedź', not this entity; on Wikidata Q1476710 is 'KGHM Polska Miedź'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q1476710, which was removed from this card on 2026-04-23 because the card is the Canadian subsidiary; the block was left behind. The entity is: KGHM International Ltd., a British Columbia company (GLEIF 549300ISL8SW1DHU1321, registration BC1059630), subsidiary of KGHM Polska Miedź, which has its own entity IN-0198. Wikidata Q7268296 'Quadra FNX Mining' (Polish sitelink 'KGHM International', owned by KGHM Polska Miedź) is a candidate, not verified. Decisive evidence: GLEIF 549300ISL8SW1DHU1321 (read 2026-12-04): KGHM INTERNATIONAL LTD., entity ACTIVE, registration ISSUED, registered as BC1059630 in CA-BC, legal address Vancouver, headquarters Vaughan; the block's label is KGHM Polska Miedź, headquarters Lubin. Weak point: GLEIF reports no parent for KGHM International Ltd.; the ownership by KGHM Polska Miedź is taken from the note of 2026-04-23 and from Wikidata. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -249328,6 +249338,16 @@
           ],
           "description": "PL6920000013 is the VAT number (NIP 6920000013) of the parent KGHM Polska Miedz S.A. (Polish Ministry of Finance white list and VIES, 2026-12-04), which has its own entity IN-0198. KGHM International Ltd. is a British Columbia company (GLEIF 549300ISL8SW1DHU1321, BC1059630); no replacement is written. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q1476710",
+          "wikidata_label": "KGHM Polska Miedź",
+          "orphan_block": true,
+          "qid_removed_on": "2026-04-23",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q1476710 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'KGHM Polska Miedź', not this entity; on Wikidata Q1476710 is 'KGHM Polska Miedź'. Why the entity had it: the sources.wikidata block was written for the parent's QID Q1476710, which was removed from this card on 2026-04-23 because the card is the Canadian subsidiary; the block was left behind. The entity is: KGHM International Ltd., a British Columbia company (GLEIF 549300ISL8SW1DHU1321, registration BC1059630), subsidiary of KGHM Polska Miedź, which has its own entity IN-0198. Wikidata Q7268296 'Quadra FNX Mining' (Polish sitelink 'KGHM International', owned by KGHM Polska Miedź) is a candidate, not verified. Decisive evidence: GLEIF 549300ISL8SW1DHU1321 (read 2026-12-04): KGHM INTERNATIONAL LTD., entity ACTIVE, registration ISSUED, registered as BC1059630 in CA-BC, legal address Vancouver, headquarters Vaughan; the block's label is KGHM Polska Miedź, headquarters Lubin. Weak point: GLEIF reports no parent for KGHM International Ltd.; the ownership by KGHM Polska Miedź is taken from the note of 2026-04-23 and from Wikidata. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_qid_removed.py",
           "datestamp": "2026-12-04"
         }
       ],
