@@ -248716,7 +248716,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Defence",
           "country": "Israel",
-          "tax_id": "520023611",
+          "tax_id": "520027194",
           "main_focus": "Missile Defense (Arrow), Satellites, Aviation MRO.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Israel_Aerospace_Industries"
         },
@@ -248841,6 +248841,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q876017)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q876017)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "520023611",
+          "new": null,
+          "description": "520023611 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); Israel Aerospace Industries Ltd is company number 520027194. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "520027194",
+          "description": "Company number of Israel Aerospace Industries Ltd in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 520027194 'ISRAEL AEROSPACE INDUSTRIES LTD.', active, government company, bond company, Ben Gurion Airport (2026-12-04); TASE/ISA MAYA filing https://mayafiles.tase.co.il/RHtm/288001-289000/H288244.htm (Hebrew): 'ISRAEL AEROSPACE INDUSTRIES LTD | [public] | [registry number]: 520027194'; GLEIF 213800NHLDOM1LVCYX17 (the LEI listed on Wikidata Q876017) registeredAs 520027194"
         }
       ],
       "validation": [
@@ -248891,6 +248909,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q876017). label='Israel Aerospace Industries Ltd'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "520023611 fails the Israeli check digit and is not found in the Israeli Registrar of Companies (data.gov.il company register, 2026-12-04); Israel Aerospace Industries Ltd is company number 520027194. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Company number of Israel Aerospace Industries Ltd in the Israeli Registrar of Companies. No official source was found stating that it is also the tax file number; it is written as the registry number. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "Israeli Registrar of Companies, open company register on data.gov.il (resource f004176c-b85f-4542-8901-7b3176f9a054), record 520027194 'ISRAEL AEROSPACE INDUSTRIES LTD.', active, government company, bond company, Ben Gurion Airport (2026-12-04); TASE/ISA MAYA filing https://mayafiles.tase.co.il/RHtm/288001-289000/H288244.htm (Hebrew): 'ISRAEL AEROSPACE INDUSTRIES LTD | [public] | [registry number]: 520027194'; GLEIF 213800NHLDOM1LVCYX17 (the LEI listed on Wikidata Q876017) registeredAs 520027194",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
