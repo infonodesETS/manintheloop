@@ -249440,7 +249440,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "United States",
-          "tax_id": "US 1907824",
+          "tax_id": "82-5490437 (EIN)",
           "main_focus": "Use of AI to find metals",
           "wikipedia_url": null
         },
@@ -249560,6 +249560,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q61982942)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q61982942)"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "US 1907824",
+          "new": null,
+          "description": "'US 1907824' is the SEC CIK of KoBold Metals Co (0001907824), not a tax id. KoBold Metals Company is EIN 82-5490437. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "82-5490437 (EIN)",
+          "description": "EIN of KoBold Metals Company from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor KOBOLD METALS COMPANY, EIN 825490437, 8 filings 2019-2025; Florida Division of Corporations (Sunbiz), KOBOLD METALS COMPANY, document F24000003641: 'FEI/EIN Number 82-5490437' (read via Exa copy)"
         }
       ],
       "validation": [
@@ -249628,6 +249646,25 @@
           "description": "Headquarters field_conflict of 2026-04-13 reviewed: Crunchbase 'Berkeley, California, United States' matches the amended Form D of KoBold Metals Co (CIK 1907824), filed with the SEC on 2026-01-02 (https://www.sec.gov/Archives/edgar/data/1907824/000114036126000173/0001140361-26-000173.txt, read 2026-12-02 through a search engine copy), which gives as principal place of business \"2021 Shattuck Avenue\", \"Suite 210\", Berkeley, CA 94704. Wikidata 'Silicon Valley' is not the address in that filing. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "'US 1907824' is the SEC CIK of KoBold Metals Co (0001907824), not a tax id. KoBold Metals Company is EIN 82-5490437. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "EIN of KoBold Metals Company from its Form 5500 filings, confirmed by the Florida Division of Corporations. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "source_ref": "US Department of Labor EFAST2 Form 5500 search (2026-12-04): plan sponsor KOBOLD METALS COMPANY, EIN 825490437, 8 filings 2019-2025; Florida Division of Corporations (Sunbiz), KOBOLD METALS COMPANY, document F24000003641: 'FEI/EIN Number 82-5490437' (read via Exa copy)",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
