@@ -245547,7 +245547,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "China",
-          "tax_id": "91320500785867375H (USCC)",
+          "tax_id": null,
           "main_focus": "Silicon",
           "wikipedia_url": null
         },
@@ -245702,6 +245702,15 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-04",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "91320500785867375H (USCC)",
+          "new": null,
+          "description": "91320500785867375H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not H. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is GCL Technology Holdings Limited (QID Q124670561, HKEX 3800), whose 2025 annual report places its registered office in the Cayman Islands (see the confirmed entry of 2026-12-02), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
         }
       ],
       "validation": [
@@ -245772,6 +245781,15 @@
           "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Hong Kong' matches the 2025 annual report of GCL Technology Holdings Limited (stock code 3800, https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042903515.pdf, read 2026-12-02), which places the registered office in Grand Cayman and says that \"the principal place of business is at Units 1703B–1706, Level 17, International Commerce Centre, 1 Austin Road West, Kowloon, Hong Kong\". Crunchbase 'Suzhou, Jiangsu, China' is not an address in that report's corporate information. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "91320500785867375H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not H. It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). This entity is GCL Technology Holdings Limited (QID Q124670561, HKEX 3800), whose 2025 annual report places its registered office in the Cayman Islands (see the confirmed entry of 2026-12-02), so a Chinese Unified Social Credit Code cannot be its own code. No value is written. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-04"
         }
       ],
       "tags": []
