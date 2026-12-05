@@ -34,7 +34,7 @@ All screenshots taken during Playwright sessions must be saved to `tmp/playwrigh
 | `python3 scripts/add_parte_di.py FIGLIA CAPOGRUPPO …` | Dry-run di default: aggiunge UN legame `parte_di` con `--author` (approvazione) e `--history-letta --apply` (vedi `UPDATE_PROTOCOL.md`, *Group links*) | Dry-run yes; `--apply` no (id nuovo) |
 | `python3 scripts/parse_ishares.py <csv>` | Prints normalised rows to stdout | Yes |
 | `python3 scripts/audit_quality.py --dry-run` | Audit B+C report only — never modifies DB | Yes |
-| `python3 scripts/enrich_wikidata.py --dry-run` | Fetch + print Wikidata data, no DB writes (`--help`/`-h`: usage only, no network) | Yes |
+| `python3 scripts/enrich_wikidata.py --dry-run [--ids ID,...] [--db PATH]` | Fetch + print Wikidata data, no DB writes (`--help`/`-h`: usage only, no network, works with `python3 -OO` too) | Yes |
 
 ### Wikidata enrichment
 
@@ -47,11 +47,27 @@ python3 scripts/enrich_wikidata.py [--dry-run]
 # Force re-enrichment of ALL entities (including already-enriched) — use after bulk QID updates
 python3 scripts/enrich_wikidata.py --force [--dry-run]
 
+# Re-enrich only some cards (e.g. after correcting their items on Wikidata); --ids can be repeated
+python3 scripts/enrich_wikidata.py --ids IN-0497,IN-0673 --force --diff --dry-run
+python3 scripts/enrich_wikidata.py --ids IN-0497,IN-0673 --force --diff
+
+# Try a run on a copy of the database
+python3 scripts/enrich_wikidata.py --db /path/to/copy.json [...]
+python3 scripts/validate.py /path/to/copy.json
+
 # Validate
 python3 scripts/validate.py
 ```
 
 Re-run safety: without `--force`, skips entities that already have `sources.wikidata` → safe to re-run after new QIDs are applied.
+
+Opzioni aggiunte il 2026-12-05 (Brontolo 4, branch `code/enrich-wikidata-schede`):
+- `--ids ID,...` (anche ripetuta): lavora solo su quelle schede, nell'ordine dato; con `--force` riscrive solo quelle (una voce `history` e una `wikidata_enriched` per scheda, nessuna sulle altre). Un ID che non esiste o senza `wikidata_id` ferma lo script con exit 2 prima di chiamare Wikidata e prima di scrivere. Non si combina con `--types`. Una scheda ritirata con QID è accettata, come senza `--ids`.
+- `--db PATH`: legge e scrive quel file invece di `docs/data/database.json`; stampa una riga `Database: PATH`.
+- Argomenti sconosciuti, abbreviati (`--dry`) o senza valore (`--types` da solo) sono un errore (argparse, exit 2); prima venivano ignorati. `--types` ripetuta: vale l'ultima (prima valeva la prima).
+- Senza le opzioni nuove l'uscita e il file scritto sono identici a prima (prova del 2026-12-05 su copie: dry-run completo `--force --diff` e scrittura senza `--force`).
+
+Trappole note (non cambiate): con `--force` senza `--ids` rilegge tutte le schede con QID (909 il 2026-12-05) e porta dentro ogni cambiamento di Wikidata, compreso il rinvio di `IN-0808` (Q131885373 → Q131788147: paese «France», fondazione 2008 della SAS francese); la voce `history` scritta ha `old: null`, quindi il blocco precedente non resta registrato; `languages=en` (etichette solo in inglese); per P17 e P571 prende il primo valore tra i preferiti, altrimenti tra i normali (un valore giusto aggiunto come normale accanto a uno sbagliato normale non basta).
 
 ### Data quality audit
 

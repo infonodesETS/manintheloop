@@ -17,8 +17,10 @@ Uses wbgetentities API (batches of 50, 2 s delay between batches).
 On HTTP 429: exponential backoff [5, 10, 20] s before retrying the batch.
 
 Usage:
-  python3 scripts/enrich_wikidata.py [--dry-run] [--force] [--diff] [--types TYPE,...]
-  python3 scripts/enrich_wikidata.py --help    (or -h: print this text and exit; no network, no DB read)
+  python3 scripts/enrich_wikidata.py [--dry-run] [--force] [--diff]
+                                     [--types TYPE,... | --ids ID,...] [--db PATH]
+  python3 scripts/enrich_wikidata.py --help    (or -h: print the options and exit; no network, no DB read;
+                                                works with python3 -OO too)
 
   --dry-run         Fetch from Wikidata and print what would be written; no DB changes.
   --force           Re-enrich entities that already have sources.wikidata populated.
@@ -28,10 +30,19 @@ Usage:
                     of which fields changed most. Works with --dry-run too.
   --types TYPE,...  Comma-separated list of entity types to restrict enrichment to.
                     Example: --types investor,fund,public_fund
+  --ids ID,...      Comma-separated entity IDs (the option can be repeated): work only on
+                    these cards; with --force only these are re-enriched. An ID that does
+                    not exist or has no wikidata_id stops the script before any network
+                    call or write (exit 2). Cannot be combined with --types.
+                    Example: --ids IN-0497,IN-0673 --force --diff --dry-run
+  --db PATH         Database file to read and write (default: docs/data/database.json).
+                    Use it to try a run on a copy.
 
+Unknown arguments are an error (exit 2).
 Safe to re-run without --force: skips entities that already have sources.wikidata.
 """
 
+import argparse
 import json
 import os
 import re
@@ -202,16 +213,70 @@ def parse_entity(ent: dict, item_labels: dict) -> dict:
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
-def _parse_types_arg(argv: list[str]) -> set[str] | None:
-    """Return a set of type strings from --types TYPE,... or None if not specified."""
-    for arg in argv:
-        if arg.startswith("--types="):
-            return {t.strip() for t in arg[len("--types="):].split(",") if t.strip()}
-        if arg == "--types":
-            idx = argv.index(arg)
-            if idx + 1 < len(argv):
-                return {t.strip() for t in argv[idx + 1].split(",") if t.strip()}
-    return None
+def _split_csv(value: str) -> list[str]:
+    """Split a comma-separated option value, dropping blanks."""
+    return [t.strip() for t in value.split(",") if t.strip()]
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    """Parse command-line options. Unknown arguments are an error (exit 2).
+    Help text is built here, not from __doc__, so --help also works under python3 -OO.
+    """
+    parser = argparse.ArgumentParser(
+        prog="enrich_wikidata.py",
+        description=(
+            "Fetch Wikidata (wbgetentities) for entities with a wikidata_id and write "
+            "sources.wikidata, plus one history[] and one validation[wikidata_enriched] "
+            "entry per entity, into the database."
+        ),
+        epilog="Safe to re-run without --force: entities that already have sources.wikidata are skipped.",
+        allow_abbrev=False,
+    )
+    parser.add_argument("--dry-run", action="store_true",
+                        help="fetch from Wikidata and print what would be written; no DB changes")
+    parser.add_argument("--force", action="store_true",
+                        help="re-enrich entities that already have sources.wikidata")
+    parser.add_argument("--diff", action="store_true",
+                        help="print field-level changes (old -> new) and a summary of changed fields")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--types", metavar="TYPE,...",
+                       help="comma-separated entity types to restrict enrichment to")
+    group.add_argument("--ids", metavar="ID,...", action="append",
+                       help=("comma-separated entity IDs (repeatable): work only on these cards; "
+                             "an ID that does not exist or has no wikidata_id is an error"))
+    parser.add_argument("--db", metavar="PATH", default=None,
+                        help="database file to read and write (default: docs/data/database.json)")
+    args = parser.parse_args(argv)
+
+    args.type_filter = set(_split_csv(args.types)) if args.types is not None else None
+    if args.ids is not None:
+        ids: list[str] = []
+        for value in args.ids:
+            for eid in _split_csv(value):
+                if eid not in ids:
+                    ids.append(eid)
+        if not ids:
+            parser.error("--ids: no entity ID given")
+        args.id_filter = ids
+    else:
+        args.id_filter = None
+    return args
+
+
+def select_by_ids(entities: list[dict], ids: list[str]) -> tuple[list[dict], list[str]]:
+    """Return (entities in the order of ids, errors). An ID that does not exist or
+    has no wikidata_id is an error."""
+    by_id = {e["id"]: e for e in entities}
+    selected, errors = [], []
+    for eid in ids:
+        entity = by_id.get(eid)
+        if entity is None:
+            errors.append(f"{eid}: no such entity")
+        elif not entity.get("wikidata_id"):
+            errors.append(f"{eid} {entity.get('name')!r}: no wikidata_id")
+        else:
+            selected.append(entity)
+    return selected, errors
 
 
 def _diff_wd(old: dict | None, new: dict) -> list[tuple[str, object, object]]:
@@ -234,26 +299,39 @@ def _diff_wd(old: dict | None, new: dict) -> list[tuple[str, object, object]]:
 
 
 def main():
-    # --help/-h: print usage and exit before reading the database or touching the network
-    if "--help" in sys.argv[1:] or "-h" in sys.argv[1:]:
-        print(__doc__.strip())
-        return
-    dry_run    = "--dry-run" in sys.argv
-    force      = "--force"   in sys.argv
-    show_diff  = "--diff"    in sys.argv
-    type_filter = _parse_types_arg(sys.argv)
+    # argparse handles --help/-h before the database is read or the network is touched
+    args = parse_args(sys.argv[1:])
+    dry_run     = args.dry_run
+    force       = args.force
+    show_diff   = args.diff
+    type_filter = args.type_filter
+    id_filter   = args.id_filter
+    db_path     = args.db if args.db is not None else DATABASE_PATH
 
     if dry_run:
         print("DRY RUN — no changes will be written to database.json")
+    if args.db is not None:
+        print(f"Database: {db_path}")
     if type_filter:
         print(f"Type filter: {sorted(type_filter)}")
+    if id_filter:
+        print(f"ID filter: {id_filter}")
     print("=" * 60)
 
-    with open(DATABASE_PATH, encoding="utf-8") as f:
+    with open(db_path, encoding="utf-8") as f:
         db = json.load(f)
 
-    # All entity types (company, institution, government_agency, …) with a wikidata_id
-    all_with_qid = [e for e in db["entities"] if e.get("wikidata_id")]
+    if id_filter:
+        all_with_qid, errors = select_by_ids(db["entities"], id_filter)
+        if errors:
+            for err in errors:
+                print(f"ERROR --ids {err}", file=sys.stderr)
+            print("Stopped: nothing fetched, nothing written.", file=sys.stderr)
+            sys.exit(2)
+        print(f"Entities with wikidata_id (ID-filtered): {len(all_with_qid)}")
+    else:
+        # All entity types (company, institution, government_agency, …) with a wikidata_id
+        all_with_qid = [e for e in db["entities"] if e.get("wikidata_id")]
 
     if type_filter:
         all_with_qid = [e for e in all_with_qid if e.get("type") in type_filter]
@@ -369,7 +447,7 @@ def main():
 
     if not dry_run:
         db["_updated"] = TODAY
-        with open(DATABASE_PATH, "w", encoding="utf-8") as f:
+        with open(db_path, "w", encoding="utf-8") as f:
             json.dump(db, f, ensure_ascii=False, indent=2)
 
     # ── Diff report ───────────────────────────────────────────────────────────
