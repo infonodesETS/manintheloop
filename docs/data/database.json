@@ -235118,7 +235118,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "Canada",
-          "tax_id": "10006-2598-RT0001 (BN)",
+          "tax_id": "889122453 (BN)",
           "main_focus": "High-grade Gold mining (Canada, Finland, Mexico).",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Agnico_Eagle"
         },
@@ -235273,6 +235273,24 @@
               "extracted_at": "2026-04-22"
             }
           }
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "10006-2598-RT0001 (BN)",
+          "new": null,
+          "description": "10006-2598-RT0001 (BN) is not a valid Canadian Business Number: its 9-digit root 100062598 fails the Luhn (mod 10) check digit that business numbers carry (expected check digit 5, not 8). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) without a source, and no registry record read carries it. The business number of Agnico Eagle Mines Limited is written in the next history entry. Weak point: the Luhn rule is not stated in an official CRA text; it is inferred from the 19 distinct business numbers read on 2026-12-05 in OrgBook BC and in Canada's Business Registries, which all pass it (as do the others read by earlier checks, such as 865389662 of IN-1300). Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "889122453 (BN)",
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of AGNICO EAGLE MINES LIMITED / MINES AGNICO EAGLE LIMITEE, Ontario corporation 1000751228, the company of this entity (QID Q38676, head office 145 King Street East, Toronto). Decisive evidence: Canada's Business Registries (Government of Canada, ISED, federated search of the provincial and federal registries, read 2026-12-05) gives business number 889122453 to the active Ontario corporation 1000751228 'AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITEE', dated 2024-01-01, and to the earlier Ontario corporations of the same name that it continues by amalgamation (1162372, 1495447, 1840787, 1886737, 5027847, 1000056065); the 2025 Annual Information Form filed with the SEC (Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/2809/000110465926032153/aem-20251231xex99d1.htm, read 2026-12-05 through a search engine copy, Exa) states 'On January 1, 2024, the Company amalgamated with Kirkland Lake Gold Ltd. (\"KLG\") and St. Andrew Goldfields Ltd.'; Ontario corporation number 1886737 is printed on the Articles of Amalgamation effective 1 January 2013 filed with the SEC (Exhibit 1.01, https://www.sec.gov/Archives/edgar/data/2809/000104746913003581/a2211934zex-1_01.htm, read through Exa); GLEIF LEI 254900BFJ2DOHPMEXN45 'Agnico Eagle Mines Limited', registration authority RA000079 (Ontario), registeredAs 1000751228, ISSUED. The same number is on the British Columbia extraprovincial registrations of the company from 2007 to 2026 (OrgBook BC, A0072487 to A0121911) and on a federal contribution agreement of Natural Resources Canada of March 2026 (G2-26-01994, Meliadine, recipient legal name 'AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITÉE', Recipient Business Number 889122453, https://search.open.canada.ca/grants/record/nrcan-rncan%2C115-2025-2026-Q4-18552%2Ccurrent). The number passes the Luhn check digit. Weak point: these are publications of registry and program data, not a Canada Revenue Agency source; the current British Columbia extraprovincial registration A0141983 (2026-05-13) shows no business number yet; the original 1972 corporation (Ontario 256823, inactive) has another number, 876710658. The value is the 9-digit BN without a program account, as for IN-1300. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04. Source: Canada's Business Registries (ISED), https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=Agnico+Eagle+Mines&lang=en (read 2026-12-05): ON_1000751228 AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITEE, Active, BN 889122453; GLEIF 254900BFJ2DOHPMEXN45 registeredAs 1000751228"
         }
       ],
       "validation": [
@@ -235323,6 +235341,25 @@
           "description": "Entity IV-0015 (Agnico-Eagle Mines Limited) merged into this one on 2026-11-15 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "10006-2598-RT0001 (BN) is not a valid Canadian Business Number: its 9-digit root 100062598 fails the Luhn (mod 10) check digit that business numbers carry (expected check digit 5, not 8). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) without a source, and no registry record read carries it. The business number of Agnico Eagle Mines Limited is written in the next history entry. Weak point: the Luhn rule is not stated in an official CRA text; it is inferred from the 19 distinct business numbers read on 2026-12-05 in OrgBook BC and in Canada's Business Registries, which all pass it (as do the others read by earlier checks, such as 865389662 of IN-1300). Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-05"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of AGNICO EAGLE MINES LIMITED / MINES AGNICO EAGLE LIMITEE, Ontario corporation 1000751228, the company of this entity (QID Q38676, head office 145 King Street East, Toronto). Decisive evidence: Canada's Business Registries (Government of Canada, ISED, federated search of the provincial and federal registries, read 2026-12-05) gives business number 889122453 to the active Ontario corporation 1000751228 'AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITEE', dated 2024-01-01, and to the earlier Ontario corporations of the same name that it continues by amalgamation (1162372, 1495447, 1840787, 1886737, 5027847, 1000056065); the 2025 Annual Information Form filed with the SEC (Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/2809/000110465926032153/aem-20251231xex99d1.htm, read 2026-12-05 through a search engine copy, Exa) states 'On January 1, 2024, the Company amalgamated with Kirkland Lake Gold Ltd. (\"KLG\") and St. Andrew Goldfields Ltd.'; Ontario corporation number 1886737 is printed on the Articles of Amalgamation effective 1 January 2013 filed with the SEC (Exhibit 1.01, https://www.sec.gov/Archives/edgar/data/2809/000104746913003581/a2211934zex-1_01.htm, read through Exa); GLEIF LEI 254900BFJ2DOHPMEXN45 'Agnico Eagle Mines Limited', registration authority RA000079 (Ontario), registeredAs 1000751228, ISSUED. The same number is on the British Columbia extraprovincial registrations of the company from 2007 to 2026 (OrgBook BC, A0072487 to A0121911) and on a federal contribution agreement of Natural Resources Canada of March 2026 (G2-26-01994, Meliadine, recipient legal name 'AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITÉE', Recipient Business Number 889122453, https://search.open.canada.ca/grants/record/nrcan-rncan%2C115-2025-2026-Q4-18552%2Ccurrent). The number passes the Luhn check digit. Weak point: these are publications of registry and program data, not a Canada Revenue Agency source; the current British Columbia extraprovincial registration A0141983 (2026-05-13) shows no business number yet; the original 1972 corporation (Ontario 256823, inactive) has another number, 876710658. The value is the 9-digit BN without a program account, as for IN-1300. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "Canada's Business Registries (ISED), https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=Agnico+Eagle+Mines&lang=en (read 2026-12-05): ON_1000751228 AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITEE, Active, BN 889122453; GLEIF 254900BFJ2DOHPMEXN45 registeredAs 1000751228",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
