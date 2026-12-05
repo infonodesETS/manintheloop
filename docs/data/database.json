@@ -116079,54 +116079,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/bull-9322",
-          "stage": "",
-          "description": "Bull is a modular credit platform that turns customers into revenue through fast, secure Workers' Loans.",
-          "description_full": null,
-          "website": "https://www.bullcredtech.com/",
-          "cb_rank": 29563,
-          "headquarters": "São Paulo, Sao Paulo, Brazil",
-          "headquarters_regions": "Latin America",
-          "operating_status": "Active",
-          "founded_date": "2025-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Information Technology"
-          ],
-          "industries": [
-            "Information Technology"
-          ],
-          "founders": [],
-          "num_funding_rounds": 1,
-          "funding_status": "Seed",
-          "last_funding_date": "2025-10-13",
-          "last_funding_amount_usd": 1829592,
-          "last_funding_type": "Pre-Seed",
-          "total_equity_funding_usd": 1829592,
-          "total_funding_usd": 1829592,
-          "total_funding_native": {
-            "amount": 10000000,
-            "currency": "BRL"
-          },
-          "top_investors": [
-            "Canary",
-            "Scale-Up Ventures"
-          ],
-          "num_investors": 2,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -116192,6 +116145,62 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 996058081, 1 projects, €156,712 EU contribution"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/bull-9322",
+            "stage": "",
+            "description": "Bull is a modular credit platform that turns customers into revenue through fast, secure Workers' Loans.",
+            "description_full": null,
+            "website": "https://www.bullcredtech.com/",
+            "cb_rank": 29563,
+            "headquarters": "São Paulo, Sao Paulo, Brazil",
+            "headquarters_regions": "Latin America",
+            "operating_status": "Active",
+            "founded_date": "2025-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Information Technology"
+            ],
+            "industries": [
+              "Information Technology"
+            ],
+            "founders": [],
+            "num_funding_rounds": 1,
+            "funding_status": "Seed",
+            "last_funding_date": "2025-10-13",
+            "last_funding_amount_usd": 1829592,
+            "last_funding_type": "Pre-Seed",
+            "total_equity_funding_usd": 1829592,
+            "total_funding_usd": 1829592,
+            "total_funding_native": {
+              "amount": 10000000,
+              "currency": "BRL"
+            },
+            "top_investors": [
+              "Canary",
+              "Scale-Up Ventures"
+            ],
+            "num_investors": 2,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase profile bull-9322 describes Bull Credit Technology LTDA, a Brazilian credit-tech start-up founded in 2025 in Sao Paulo (website bullcredtech.com, white-label payroll loans), not BULL SAS, the company of this card (EDF PIC 996058081: BULL SAS, Rue Jean Jaures 68, 78340 Les Clayes-sous-Bois, France, web link www.bull.com; SIREN 642058739). Evidence: the block itself (headquarters Sao Paulo, founded 2025-01-01, website bullcredtech.com, description 'modular credit platform that turns customers into revenue through fast, secure Workers' Loans', total funding BRL 10 million); a copy of the profile read through a search engine (Exa, 2026-12-05) gives 'Legal Name: Bull Credit Technology LTDA'; Bloomberg Linea (2025-10-13) and LatamList (2025-10-16) describe the same fintech and its R$10 million round led by Canary with Scale Up Ventures. The block came from crunchbase-export-matches-csv-4-13-2026.csv (row 198), matched on the exact name 'Bull' by import_crunchbase_csv.py on 2026-04-13. The Wikidata item Q1004175 (Bull), whose data mix BULL SAS and the former listed parent Bull SA, carries the Crunchbase ID bull (P2088); it is not imported here. Live profile opened in Chrome by the coordinator on 2026-12-05: 'Legal Name Bull Credit Technology LTDA', headquarters São Paulo, Brazil, two rounds (Pre-Seed R$10M Oct 2025 led by Canary with Scale-Up Ventures; Seed R$20M 2026); the news list on the same page mixes in press about the French Bull. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -116218,6 +116227,13 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/bull-9322",
+          "description": "The Crunchbase profile bull-9322 describes Bull Credit Technology LTDA, a Brazilian credit-tech start-up founded in 2025 in Sao Paulo (website bullcredtech.com, white-label payroll loans), not BULL SAS, the company of this card (EDF PIC 996058081: BULL SAS, Rue Jean Jaures 68, 78340 Les Clayes-sous-Bois, France, web link www.bull.com; SIREN 642058739). Evidence: the block itself (headquarters Sao Paulo, founded 2025-01-01, website bullcredtech.com, description 'modular credit platform that turns customers into revenue through fast, secure Workers' Loans', total funding BRL 10 million); a copy of the profile read through a search engine (Exa, 2026-12-05) gives 'Legal Name: Bull Credit Technology LTDA'; Bloomberg Linea (2025-10-13) and LatamList (2025-10-16) describe the same fintech and its R$10 million round led by Canary with Scale Up Ventures. The block came from crunchbase-export-matches-csv-4-13-2026.csv (row 198), matched on the exact name 'Bull' by import_crunchbase_csv.py on 2026-04-13. The Wikidata item Q1004175 (Bull), whose data mix BULL SAS and the former listed parent Bull SA, carries the Crunchbase ID bull (P2088); it is not imported here. Live profile opened in Chrome by the coordinator on 2026-12-05: 'Legal Name Bull Credit Technology LTDA', headquarters São Paulo, Brazil, two rounds (Pre-Seed R$10M Oct 2025 led by Canary with Scale-Up Ventures; Seed R$20M 2026); the news list on the same page mixes in press about the French Bull. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
