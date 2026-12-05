@@ -18243,6 +18243,13 @@
           "value": "China",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-1265 (China Northern Rare Earth). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-0082 'China Northern RARE Earth ()' and IN-1265 'China Northern Rare Earth' are the same legal entity, China Northern Rare Earth (Group) High-Tech Co.,Ltd (Chinese name 中国北方稀土（集团）高科技股份有限公司, USCC 91150000701463622D, A shares listed on the Shanghai Stock Exchange as 600111). IN-0082 was created on 2026-04-01 by build_database.py from the iShares PICK row '600111, CHINA NORTHERN RARE EARTH (GROUP), Shanghai Stock Exchange' (rawdata/ishares_metals_mining_gics151040.csv, line 120); the name lost the word GROUP inside the brackets. IN-1265 came from the infonodes list (investments.json v1, old id IN-0036) with QID Q55697404. Decisive evidence: the 2025 annual report of the company (cninfo, PDF downloaded and read 2026-12-05) gives company code 600111 on the Shanghai Stock Exchange, the English name 'China Northern Rare Earth (Group) High-Tech Co.,Ltd' and the website www.reht.com; Wikidata Q55697404 has that English label, the Chinese full name as alias, the website reht.com and the Crunchbase ID china-northern-rare-earth-high-tech, the profile that both cards carry (identical blocks, matched on the website reht.com); GLEIF LEI 300300CY5TYMU38UDM49 (registration authority RA000092) gives the same Chinese name and registeredAs 91150000701463622D, the tax_id of IN-1265. IN-1265 wins because its QID, its tax_id and its Crunchbase profile belong to this company; IN-0082 brings the iShares block. History and validation of both cards were read: no qid_removed, cb_wrong_entity, share_class_variant or retired entry; the company has one listed share class (A shares, 600111), so the share-class rule does not apply. Weak point: Q55697404 has no stock exchange, ticker or registry number statement; the link between the item and the listed company rests on the names, the website and the Crunchbase ID. Neither card has relationships or EDF PICs. The GLEIF registration of LEI 300300CY5TYMU38UDM49 is LAPSED; its data match the 2025 annual report. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); approved by Nelson on 2026-12-05.",
+          "canonical": "IN-1265",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "validation": [
@@ -18263,6 +18270,13 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-1265 (China Northern Rare Earth). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-0082 'China Northern RARE Earth ()' and IN-1265 'China Northern Rare Earth' are the same legal entity, China Northern Rare Earth (Group) High-Tech Co.,Ltd (Chinese name 中国北方稀土（集团）高科技股份有限公司, USCC 91150000701463622D, A shares listed on the Shanghai Stock Exchange as 600111). IN-0082 was created on 2026-04-01 by build_database.py from the iShares PICK row '600111, CHINA NORTHERN RARE EARTH (GROUP), Shanghai Stock Exchange' (rawdata/ishares_metals_mining_gics151040.csv, line 120); the name lost the word GROUP inside the brackets. IN-1265 came from the infonodes list (investments.json v1, old id IN-0036) with QID Q55697404. Decisive evidence: the 2025 annual report of the company (cninfo, PDF downloaded and read 2026-12-05) gives company code 600111 on the Shanghai Stock Exchange, the English name 'China Northern Rare Earth (Group) High-Tech Co.,Ltd' and the website www.reht.com; Wikidata Q55697404 has that English label, the Chinese full name as alias, the website reht.com and the Crunchbase ID china-northern-rare-earth-high-tech, the profile that both cards carry (identical blocks, matched on the website reht.com); GLEIF LEI 300300CY5TYMU38UDM49 (registration authority RA000092) gives the same Chinese name and registeredAs 91150000701463622D, the tax_id of IN-1265. IN-1265 wins because its QID, its tax_id and its Crunchbase profile belong to this company; IN-0082 brings the iShares block. History and validation of both cards were read: no qid_removed, cb_wrong_entity, share_class_variant or retired entry; the company has one listed share class (A shares, 600111), so the share-class rule does not apply. Weak point: Q55697404 has no stock exchange, ticker or registry number statement; the link between the item and the listed company rests on the names, the website and the Crunchbase ID. Neither card has relationships or EDF PICs. The GLEIF registration of LEI 300300CY5TYMU38UDM49 is LAPSED; its data match the 2025 annual report. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); approved by Nelson on 2026-12-05.",
+          "canonical": "IN-1265",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -240482,7 +240496,21 @@
       "sector": "Mining",
       "wikidata_id": "Q55697404",
       "sources": {
-        "ishares": null,
+        "ishares": [
+          {
+            "extracted_at": "2026-04-01",
+            "etf_name": "iShares MSCI Global Metals & Mining Producers ETF",
+            "etf_ticker": "PICK",
+            "gics_code": "151040",
+            "stock_ticker": "600111",
+            "stock_sector": "Materials",
+            "weight_pct": 0.1,
+            "location": "China",
+            "exchange": "Shanghai Stock Exchange",
+            "currency": "USD",
+            "source_file": "ishares_metals_mining_gics151040.csv"
+          }
+        ],
         "edf": null,
         "crunchbase": {
           "extracted_at": "2026-04-24",
@@ -240692,6 +240720,58 @@
           "old": null,
           "new": "91150000701463622D (USCC)",
           "description": "Unified Social Credit Code of 中国北方稀土（集团）高科技股份有限公司 (China Northern Rare Earth (Group) High-Tech Co., Ltd.), the company of this entity (QID Q55697404, website reht.com). Decisive evidence: GLEIF LEI 300300CY5TYMU38UDM49 '中国北方稀土（集团）高科技股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91150000701463622D, address in Baotou (https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49, read 2026-12-04). Same code in a document of the company (http://notice.10jqka.com.cn/api/pdf/91642bc792d1d3f4.pdf) and in a HKEX announcement naming it (https://www.hkexnews.hk/listedco/listconews/sehk/2026/0624/2026062401286_c.pdf), both read 2026-12-04 through a search engine copy, Exa. The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. GLEIF gives the city as Hulunbuir while its address line is in Baotou. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49"
+        },
+        {
+          "date": "2026-04-01",
+          "source": "ishares",
+          "author": "build_database.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from iShares MSCI Global Metals & Mining Producers ETF (GICS 151040, ishares_metals_mining_gics151040.csv)",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-04-12",
+          "source": "websearch",
+          "author": "manual_web_enrichment",
+          "field": "sources.infonodes.website",
+          "old": null,
+          "new": "https://www.reht.com",
+          "description": "Official website added via web research",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-04-24",
+          "source": "crunchbase",
+          "author": "import_crunchbase_csv.py",
+          "field": "sources.crunchbase",
+          "old": null,
+          "new": "extracted_at=2026-04-24, source=companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "description": "sources.crunchbase populated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-06-18",
+          "action": "field_set",
+          "field": "sources.infonodes.country",
+          "value": "China",
+          "source": "crunchbase_headquarters",
+          "by": "patch_country_from_cb_hq.py",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-0082",
+          "note": "Unita IN-0082 (China Northern RARE Earth ()) in questa entita. Motivo: IN-0082 'China Northern RARE Earth ()' and IN-1265 'China Northern Rare Earth' are the same legal entity, China Northern Rare Earth (Group) High-Tech Co.,Ltd (Chinese name 中国北方稀土（集团）高科技股份有限公司, USCC 91150000701463622D, A shares listed on the Shanghai Stock Exchange as 600111). IN-0082 was created on 2026-04-01 by build_database.py from the iShares PICK row '600111, CHINA NORTHERN RARE EARTH (GROUP), Shanghai Stock Exchange' (rawdata/ishares_metals_mining_gics151040.csv, line 120); the name lost the word GROUP inside the brackets. IN-1265 came from the infonodes list (investments.json v1, old id IN-0036) with QID Q55697404. Decisive evidence: the 2025 annual report of the company (cninfo, PDF downloaded and read 2026-12-05) gives company code 600111 on the Shanghai Stock Exchange, the English name 'China Northern Rare Earth (Group) High-Tech Co.,Ltd' and the website www.reht.com; Wikidata Q55697404 has that English label, the Chinese full name as alias, the website reht.com and the Crunchbase ID china-northern-rare-earth-high-tech, the profile that both cards carry (identical blocks, matched on the website reht.com); GLEIF LEI 300300CY5TYMU38UDM49 (registration authority RA000092) gives the same Chinese name and registeredAs 91150000701463622D, the tax_id of IN-1265. IN-1265 wins because its QID, its tax_id and its Crunchbase profile belong to this company; IN-0082 brings the iShares block. History and validation of both cards were read: no qid_removed, cb_wrong_entity, share_class_variant or retired entry; the company has one listed share class (A shares, 600111), so the share-class rule does not apply. Weak point: Q55697404 has no stock exchange, ticker or registry number statement; the link between the item and the listed company rests on the names, the website and the Crunchbase ID. Neither card has relationships or EDF PICs. The GLEIF registration of LEI 300300CY5TYMU38UDM49 is LAPSED; its data match the 2025 annual report. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); approved by Nelson on 2026-12-05.",
+          "absorbed": [
+            "sources.ishares: +1 voci (PICK/600111)"
+          ],
+          "loser_name": "China Northern RARE Earth ()"
         }
       ],
       "validation": [
@@ -240767,6 +240847,12 @@
           "source_ref": "https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49",
           "author": "patch_set_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-0082 (China Northern RARE Earth ()) merged into this one on 2026-12-05 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
