@@ -131376,12 +131376,12 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ecole Royale Militaire Koninklijke Militaire School",
+      "name": "Patrimoine de l'Ecole royale militaire",
       "sector": null,
       "wikidata_id": null,
       "sources": {
         "edf": {
-          "extracted_at": "2026-04-01",
+          "extracted_at": "2026-10-19",
           "pic": "999831575",
           "eu_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details/999831575",
           "activity_type": "HSE",
@@ -131391,9 +131391,9 @@
           "country_code": "BE",
           "city": "Bruxelles / Brussel",
           "web_link": "www.rma.ac.be",
-          "total_eu_contribution": 2946972.45,
-          "project_count": 5,
-          "call_count": 5,
+          "total_eu_contribution": 3716278.82,
+          "project_count": 7,
+          "call_count": 7,
           "coordinator_count": 0,
           "source_file": "edf_calls.json"
         },
@@ -131428,6 +131428,122 @@
           "old": null,
           "new": "https://www.rma.ac.be",
           "description": "Website URL imported from edf_orgs.json web_link field"
+        },
+        {
+          "date": "2026-06-03",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from EDF calls data: PIC 999831575, 4 projects, €2,946,972 EU contribution",
+          "from_entity": "IN-1439"
+        },
+        {
+          "date": "2026-06-17",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "sources.edf",
+          "old": null,
+          "new": null,
+          "description": "EDF participant data added: PIC 999831575, 5 projects, €2,946,972 EU contribution",
+          "from_entity": "IN-1439"
+        },
+        {
+          "date": "2026-10-19",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "sources.edf",
+          "old": null,
+          "new": null,
+          "description": "EDF participant data added: PIC 999831575, 7 projects, €3,716,279 EU contribution",
+          "from_entity": "IN-1439"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ecole Royale Militaire Koninklijke Militaire School",
+          "new_value": "Patrimoine de l'Ecole royale militaire",
+          "author": "merge_entities.py",
+          "note": "Nome aggiornato in occasione dell'unione con IN-1439 (Patrimoine De L'Ecole Royale Militaire Vermogen Van De Koninklijke Militaire School)."
+        },
+        {
+          "date": "2026-12-05",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-1439",
+          "note": "Unita IN-1439 (Patrimoine De L'Ecole Royale Militaire Vermogen Van De Koninklijke Militaire School) in questa entita. Motivo: Same legal entity: both cards carry EDF PIC 999831575. The EU Funding & Tenders portal (orgProfile API, read on 2026-12-05) lists one validated organisation for it, PATRIMOINE DE L'ECOLE ROYALE MILITAIRE - VERMOGEN VAN DE KONINKLIJKE MILITAIRE SCHOOL, Avenue de la Renaissance 30, 1000 Brussels. In the raw EDF data the same PIC, with the same projects, roles and amounts, is named ECOLE ROYALE MILITAIRE - KONINKLIJKE MILITAIRE SCHOOL up to the snapshot of 2026-04-15 (commit 2d4ddd9) and PATRIMOINE DE L'ECOLE ROYALE MILITAIRE from the snapshot of 2026-06-03 (commit b286776). Belgian register KBO/BCE: enterprise number 0209.460.513, legal person, public establishment, Avenue de la Renaissance 30, named Patrimoine de l'Ecole royale militaire / Vermogen van de Koninklijke Militaire School since 1 February 2026; GLEIF LEI 875500C53FNYKBEMD778, registered as 0209460513 and last updated on 2026-03-17, still gives the legal name Ecole royale militaire. VIES: BE0209460513 is valid, name Vermogen van de Koninklijke Militaire School. The law of 8 December 2025, in force on 1 February 2026, replaced article 11 of the organic law of 18 March 1838. Its explanatory memorandum (Chamber of Representatives, DOC 56 0990/001) says that article 11, as restored by the law of 22 March 2001, gave the school a legally autonomous patrimony but stated imprecisely that the school itself had legal personality; the new text makes clear that the legal person is the Patrimoine, while the school, as a teaching establishment, is part of the armed forces and of the State. The legal person behind the PIC is therefore the same before and after 1 February 2026; its name changed. The portal does not show the enterprise number of the PIC: the link rests on name, address and dates. IN-1439 was created by build_edf_entities.py on 2026-06-03 because the script matched by name only before commit d23f90e and the PIC name had changed. History and validation of both cards read: import and EDF update entries, needs_review and website_enriched; no QID, Crunchbase or iShares block. The relationships of IN-1439 to EDF-0006, EDF-0010, EDF-0012, EDF-0015 and EDF-0051 have the same role and EU contribution as those of IN-0636; those to EDF-0107 and EDF-0118 are moved. Winner: IN-0636, created on 2026-04-01, which has the website; renamed to the French name in the register. Proposed by Claude (agents Gongolo 2 and Eolo 2), reviewed by independent agents (Dotto 3 and Brontolo 3), GLEIF and KBO sampled by the coordinator; approved by Nelson on 2026-12-05.",
+          "absorbed": [
+            "sources.edf: tenuto il blocco piu recente del perdente (2026-10-19 contro 2026-04-01), il precedente conservato in history",
+            "nome del vincitore: 'Ecole Royale Militaire Koninklijke Militaire School' -> 'Patrimoine de l'Ecole royale militaire'",
+            "relazioni: 5 identiche a quelle del vincitore, tolte e conservate in history",
+            "relazioni: 2 spostate sul vincitore"
+          ],
+          "loser_name": "Patrimoine De L'Ecole Royale Militaire Vermogen Van De Koninklijke Militaire School",
+          "preserved": {
+            "sources.edf (versione precedente del vincitore)": {
+              "extracted_at": "2026-04-01",
+              "pic": "999831575",
+              "eu_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details/999831575",
+              "activity_type": "HSE",
+              "type_code": "HES",
+              "sme": false,
+              "country": "Belgium",
+              "country_code": "BE",
+              "city": "Bruxelles / Brussel",
+              "web_link": "www.rma.ac.be",
+              "total_eu_contribution": 2946972.45,
+              "project_count": 5,
+              "call_count": 5,
+              "coordinator_count": 0,
+              "source_file": "edf_calls.json"
+            },
+            "relationships_dropped": [
+              {
+                "source": "IN-1439",
+                "target": "EDF-0006",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 149773.7,
+                "created_at": "2026-06-03"
+              },
+              {
+                "source": "IN-1439",
+                "target": "EDF-0010",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 1444431.25,
+                "created_at": "2026-06-03"
+              },
+              {
+                "source": "IN-1439",
+                "target": "EDF-0012",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 298750.0,
+                "created_at": "2026-06-03"
+              },
+              {
+                "source": "IN-1439",
+                "target": "EDF-0015",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 1054017.5,
+                "created_at": "2026-06-03"
+              },
+              {
+                "source": "IN-1439",
+                "target": "EDF-0051",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 0.0,
+                "created_at": "2026-06-17"
+              }
+            ]
+          }
         }
       ],
       "validation": [
@@ -131442,6 +131558,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-1439 (Patrimoine De L'Ecole Royale Militaire Vermogen Van De Koninklijke Militaire School) merged into this one on 2026-12-05 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -327772,6 +327894,13 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999831575, 7 projects, €3,716,279 EU contribution"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-0636 (Patrimoine de l'Ecole royale militaire). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity: both cards carry EDF PIC 999831575. The EU Funding & Tenders portal (orgProfile API, read on 2026-12-05) lists one validated organisation for it, PATRIMOINE DE L'ECOLE ROYALE MILITAIRE - VERMOGEN VAN DE KONINKLIJKE MILITAIRE SCHOOL, Avenue de la Renaissance 30, 1000 Brussels. In the raw EDF data the same PIC, with the same projects, roles and amounts, is named ECOLE ROYALE MILITAIRE - KONINKLIJKE MILITAIRE SCHOOL up to the snapshot of 2026-04-15 (commit 2d4ddd9) and PATRIMOINE DE L'ECOLE ROYALE MILITAIRE from the snapshot of 2026-06-03 (commit b286776). Belgian register KBO/BCE: enterprise number 0209.460.513, legal person, public establishment, Avenue de la Renaissance 30, named Patrimoine de l'Ecole royale militaire / Vermogen van de Koninklijke Militaire School since 1 February 2026; GLEIF LEI 875500C53FNYKBEMD778, registered as 0209460513 and last updated on 2026-03-17, still gives the legal name Ecole royale militaire. VIES: BE0209460513 is valid, name Vermogen van de Koninklijke Militaire School. The law of 8 December 2025, in force on 1 February 2026, replaced article 11 of the organic law of 18 March 1838. Its explanatory memorandum (Chamber of Representatives, DOC 56 0990/001) says that article 11, as restored by the law of 22 March 2001, gave the school a legally autonomous patrimony but stated imprecisely that the school itself had legal personality; the new text makes clear that the legal person is the Patrimoine, while the school, as a teaching establishment, is part of the armed forces and of the State. The legal person behind the PIC is therefore the same before and after 1 February 2026; its name changed. The portal does not show the enterprise number of the PIC: the link rests on name, address and dates. IN-1439 was created by build_edf_entities.py on 2026-06-03 because the script matched by name only before commit d23f90e and the PIC name had changed. History and validation of both cards read: import and EDF update entries, needs_review and website_enriched; no QID, Crunchbase or iShares block. The relationships of IN-1439 to EDF-0006, EDF-0010, EDF-0012, EDF-0015 and EDF-0051 have the same role and EU contribution as those of IN-0636; those to EDF-0107 and EDF-0118 are moved. Winner: IN-0636, created on 2026-04-01, which has the website; renamed to the French name in the register. Proposed by Claude (agents Gongolo 2 and Eolo 2), reviewed by independent agents (Dotto 3 and Brontolo 3), GLEIF and KBO sampled by the coordinator; approved by Nelson on 2026-12-05.",
+          "canonical": "IN-0636",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "validation": [
@@ -327780,6 +327909,13 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-0636 (Patrimoine de l'Ecole royale militaire). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity: both cards carry EDF PIC 999831575. The EU Funding & Tenders portal (orgProfile API, read on 2026-12-05) lists one validated organisation for it, PATRIMOINE DE L'ECOLE ROYALE MILITAIRE - VERMOGEN VAN DE KONINKLIJKE MILITAIRE SCHOOL, Avenue de la Renaissance 30, 1000 Brussels. In the raw EDF data the same PIC, with the same projects, roles and amounts, is named ECOLE ROYALE MILITAIRE - KONINKLIJKE MILITAIRE SCHOOL up to the snapshot of 2026-04-15 (commit 2d4ddd9) and PATRIMOINE DE L'ECOLE ROYALE MILITAIRE from the snapshot of 2026-06-03 (commit b286776). Belgian register KBO/BCE: enterprise number 0209.460.513, legal person, public establishment, Avenue de la Renaissance 30, named Patrimoine de l'Ecole royale militaire / Vermogen van de Koninklijke Militaire School since 1 February 2026; GLEIF LEI 875500C53FNYKBEMD778, registered as 0209460513 and last updated on 2026-03-17, still gives the legal name Ecole royale militaire. VIES: BE0209460513 is valid, name Vermogen van de Koninklijke Militaire School. The law of 8 December 2025, in force on 1 February 2026, replaced article 11 of the organic law of 18 March 1838. Its explanatory memorandum (Chamber of Representatives, DOC 56 0990/001) says that article 11, as restored by the law of 22 March 2001, gave the school a legally autonomous patrimony but stated imprecisely that the school itself had legal personality; the new text makes clear that the legal person is the Patrimoine, while the school, as a teaching establishment, is part of the armed forces and of the State. The legal person behind the PIC is therefore the same before and after 1 February 2026; its name changed. The portal does not show the enterprise number of the PIC: the link rests on name, address and dates. IN-1439 was created by build_edf_entities.py on 2026-06-03 because the script matched by name only before commit d23f90e and the PIC name had changed. History and validation of both cards read: import and EDF update entries, needs_review and website_enriched; no QID, Crunchbase or iShares block. The relationships of IN-1439 to EDF-0006, EDF-0010, EDF-0012, EDF-0015 and EDF-0051 have the same role and EU contribution as those of IN-0636; those to EDF-0107 and EDF-0118 are moved. Winner: IN-0636, created on 2026-04-01, which has the website; renamed to the French name in the register. Proposed by Claude (agents Gongolo 2 and Eolo 2), reviewed by independent agents (Dotto 3 and Brontolo 3), GLEIF and KBO sampled by the coordinator; approved by Nelson on 2026-12-05.",
+          "canonical": "IN-0636",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -378393,38 +378529,6 @@
       "created_at": "2026-06-03"
     },
     {
-      "source": "IN-1439",
-      "target": "EDF-0006",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 149773.7,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1439",
-      "target": "EDF-0010",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 1444431.25,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1439",
-      "target": "EDF-0012",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 298750.0,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1439",
-      "target": "EDF-0015",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 1054017.5,
-      "created_at": "2026-06-03"
-    },
-    {
       "source": "IN-1430",
       "target": "EDF-0044",
       "type": "edf_participation",
@@ -378647,14 +378751,6 @@
       "role": "participant",
       "eu_contribution": 149854.66,
       "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1439",
-      "target": "EDF-0051",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 0.0,
-      "created_at": "2026-06-17"
     },
     {
       "source": "IV-0437",
@@ -382306,12 +382402,19 @@
       "created_at": "2026-10-19"
     },
     {
-      "source": "IN-1439",
+      "source": "IN-0636",
       "target": "EDF-0107",
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 298000.0,
-      "created_at": "2026-10-19"
+      "created_at": "2026-10-19",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IN-1439 -> IN-0636 (merge)"
+        }
+      ]
     },
     {
       "source": "IN-1614",
@@ -383185,12 +383288,19 @@
       "created_at": "2026-10-19"
     },
     {
-      "source": "IN-1439",
+      "source": "IN-0636",
       "target": "EDF-0118",
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 471306.37,
-      "created_at": "2026-10-19"
+      "created_at": "2026-10-19",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IN-1439 -> IN-0636 (merge)"
+        }
+      ]
     },
     {
       "source": "IN-1530",
