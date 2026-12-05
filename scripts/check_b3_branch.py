@@ -7,11 +7,22 @@ e verifica che il branch abbia fatto SOLO quello che deve:
   1. nessuna entita aggiunta o rimossa (le schede ritirate restano nel database);
   2. ogni entita cambiata e o una scheda ritirata nuova, o un suo canonico, o una con una voce qid_removed nuova,
      o una con una voce relationships_removed nuova (patch_remove_relationships.py, 2026-12-03),
-     o una con una voce cb_wrong_entity nuova (patch_clear_crunchbase.py, 2026-12-04);
+     o una con una voce cb_wrong_entity nuova (patch_clear_crunchbase.py, 2026-12-04),
+     o una con un QID messo (voce di history nuova wikidata_id da null a un QID, search_missing_qids.py, 2026-12-05),
+     o una con una voce infonodes_field_removed / infonodes_field_set nuova (patch_clear_infonodes.py,
+     patch_set_infonodes.py, 2026-12-05);
      le schede attese solo per relationships_removed possono cambiare solo history e validation, quelle per qid_removed
      anche wikidata_id e sources.wikidata, quelle per cb_wrong_entity anche sources.crunchbase, che deve passare da un
      blocco a null con il blocco di prima intero nel campo old di una sola voce di history nuova e l'URL del profilo
-     in cb_url_removed;
+     in cb_url_removed, oppure, se dopo c'e patch_set_crunchbase.py, al blocco nuovo della voce di history successiva
+     (old null) con una voce crunchbase_enriched nuova (2c); quelle con un QID messo anche wikidata_id e sources.wikidata;
+     quelle con campi di sources.infonodes tolti o messi anche sources.infonodes;
+     2c vale anche per i canonici, sulle sole voci cb_wrong_entity proprie (non copiate dall'unione, from_entity);
+     2d: wikidata_id cambiato solo come lo registrano le voci di history nuove (ogni QID tolto con la sua voce
+     qid_removed, ogni QID messo con la sua voce da null a QID: un qid_removed non giustifica un QID nuovo);
+     2e: sulle schede con un QID messo, sources.wikidata cambia solo con le voci di enrich_wikidata.py /
+     patch_qid_removed.py; 2f: ogni campo di sources.infonodes cambiato ha la sua voce di history, e le voci tolte e
+     messe corrispondono ai campi elencati nelle voci di validation nuove;
   3. per ogni entita cambiata, la history e la validation di prima sono un PREFISSO di quelle di ora (append-only);
   4. ogni scheda ritirata nuova: contenuto originale (nome, wikidata_id, sources) invariato; canonical esistente, attivo e non scheda ritirata;
   5. nessuna relazione punta a una scheda ritirata;
@@ -27,8 +38,8 @@ Exit 0 se tutto ok, 1 altrimenti. Non scrive nulla.
 
 Uso (dalla radice): python3 -I scripts/check_b3_branch.py [--base origin/main]
 """
-import argparse, json, subprocess, sys
-from collections import defaultdict
+import argparse, json, re, subprocess, sys
+from collections import Counter, defaultdict
 
 DB = "docs/data/database.json"
 EO = "docs/data/edf_orgs.json"
@@ -47,6 +58,11 @@ def canonical(e):
     for h in e.get("history", []):
         if h.get("action") == "entity_retired":
             return h.get("canonical")
+
+
+def own_new(e0, e1, k):
+    """Voci nuove (in coda) di history o validation, senza quelle copiate da un'unione (from_entity)."""
+    return [x for x in e1.get(k, [])[len(e0.get(k, [])):] if not x.get("from_entity")]
 
 
 def main():
@@ -71,11 +87,20 @@ def main():
     qid_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "qid_removed") > nstat(E0[i], "qid_removed"))
     rel_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "relationships_removed") > nstat(E0[i], "relationships_removed"))
     cb_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "cb_wrong_entity") > nstat(E0[i], "cb_wrong_entity"))
-    expected = set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem) | set(cb_rem)
+    # (2026-12-05) QID messo: voce di history nuova propria con field wikidata_id da null a un QID (search_missing_qids.py
+    # --apply); campi di sources.infonodes tolti o messi: voce di validation nuova (patch_clear_infonodes.py,
+    # patch_set_infonodes.py)
+    qid_set = sorted(i for i in E1 if i in E0 and any(
+        h.get("field") == "wikidata_id" and h.get("old") is None and h.get("new")
+        for h in own_new(E0[i], E1[i], "history")))
+    inf_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "infonodes_field_removed") > nstat(E0[i], "infonodes_field_removed"))
+    inf_set = sorted(i for i in E1 if i in E0 and nstat(E1[i], "infonodes_field_set") > nstat(E0[i], "infonodes_field_set"))
+    expected = set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem) | set(cb_rem) | set(qid_set) | set(inf_rem) | set(inf_set)
     changed = sorted(i for i in E1 if i in E0 and E1[i] != E0[i])
     for i in changed:
         if i not in expected:
-            errs.append("%s e cambiata ma non e scheda ritirata, canonico, qid_removed, relationships_removed o cb_wrong_entity" % i)
+            errs.append("%s e cambiata ma non e scheda ritirata, canonico, qid_removed, relationships_removed o cb_wrong_entity"
+                        " (ne QID messo, ne infonodes_field_removed/infonodes_field_set)" % i)
     for i in expected:
         if i in E1 and i not in changed:
             errs.append("%s e attesa cambiata ma e identica a prima" % i)
@@ -94,8 +119,14 @@ def main():
             ok_src.add("wikidata")
         if i in cb_rem:
             ok_src.add("crunchbase")
+        if i in qid_set:
+            ok.add("wikidata_id")
+            ok_src.add("wikidata")
+        if i in inf_rem or i in inf_set:
+            ok_src.add("infonodes")
         why = "+".join(s for s, l in (("qid_removed", qid_rem), ("relationships_removed", rel_rem),
-                                      ("cb_wrong_entity", cb_rem)) if i in l)
+                                      ("cb_wrong_entity", cb_rem), ("qid_set", qid_set),
+                                      ("infonodes_field_removed", inf_rem), ("infonodes_field_set", inf_set)) if i in l)
         for k in sorted(set(E0[i]) | set(E1[i])):
             if k in ok or k == "sources" or E0[i].get(k) == E1[i].get(k):
                 continue
@@ -107,27 +138,182 @@ def main():
     # 2c (2026-12-04): cb_wrong_entity nuova = blocco tolto con patch_clear_crunchbase.py. Prima c'era un blocco,
     # ora sources.crunchbase e null; il blocco di prima e INTERO nel campo old di UNA voce di history nuova
     # (field sources.crunchbase, new null) e l'URL del profilo e in cb_url_removed della voce di validation nuova.
-    # Canonici e schede ritirate nuove sono esclusi: il loro blocco puo essere cambiato con l'unione.
+    # (2026-12-05) Dopo la voce di rimozione puo esserci UNA voce di patch_set_crunchbase.py (old null, new = blocco
+    # nuovo): allora sources.crunchbase e quel blocco, con una voce crunchbase_enriched nuova che ne porta l'URL in
+    # cb_url, e il profilo messo non e quello tolto.
+    # Canonici (2026-12-05, «2c sui canonici»): l'unione copia dal perdente le voci di validation con stati che il
+    # vincitore non ha (con from_entity) e puo copiare il blocco Crunchbase del perdente; si guardano solo le voci
+    # cb_wrong_entity proprie del canonico: una sola, con una sola voce di history propria sources.crunchbase new null
+    # il cui old e il blocco intero del canonico o di un suo perdente di questo branch, l'URL in cb_url_removed, e il
+    # profilo tolto non deve essere (di nuovo) in sources.crunchbase. Le schede ritirate nuove restano escluse.
     for i in cb_rem:
-        if i in new_ret or i in winners:
+        if i in new_ret:
             continue
         b0 = (E0[i].get("sources") or {}).get("crunchbase")
         s1 = E1[i].get("sources") or {}
+        hs = [h for h in own_new(E0[i], E1[i], "history") if h.get("field") == "sources.crunchbase"]
+        vs = [v for v in own_new(E0[i], E1[i], "validation") if v.get("status") == "cb_wrong_entity"]
+        if i in winners:
+            if not vs:
+                continue
+            olds = [b0] + [(E0[j].get("sources") or {}).get("crunchbase") for j in new_ret if canonical(E1[j]) == i]
+            olds = [b for b in olds if isinstance(b, dict) and b]
+            if len(vs) != 1:
+                errs.append("%s (canonico, cb_wrong_entity): piu di una voce cb_wrong_entity nuova" % i)
+            cl = [h for h in hs if h.get("new") is None]
+            if len(cl) != 1 or cl[0].get("old") not in olds:
+                errs.append("%s (canonico, cb_wrong_entity): serve una sola voce di history nuova sources.crunchbase con "
+                            "new null e old = blocco intero del canonico o di un suo perdente (trovate %d)" % (i, len(cl)))
+                continue
+            gone = cl[0]["old"].get("profile_url")
+            if vs[0].get("cb_url_removed") != gone:
+                errs.append("%s (canonico, cb_wrong_entity): cb_url_removed %r diverso dal profile_url del blocco tolto %r"
+                            % (i, vs[0].get("cb_url_removed"), gone))
+            b1 = s1.get("crunchbase")
+            if isinstance(b1, dict) and b1.get("profile_url") == gone:
+                errs.append("%s (canonico, cb_wrong_entity): il profilo tolto %r e ancora in sources.crunchbase" % (i, gone))
+            continue
         if not isinstance(b0, dict) or not b0:
             errs.append("%s (cb_wrong_entity): prima non aveva un blocco sources.crunchbase da togliere" % i)
             continue
-        if "crunchbase" not in s1 or s1["crunchbase"] is not None:
+        if len(hs) == 2 and hs[1].get("old") is None and isinstance(hs[1].get("new"), dict) and hs[1]["new"]:
+            blk = hs[1]["new"]
+            if s1.get("crunchbase") != blk:
+                errs.append("%s (cb_wrong_entity + patch_set_crunchbase): sources.crunchbase diverso dal blocco nuovo "
+                            "della voce di history" % i)
+            ce = [v for v in own_new(E0[i], E1[i], "validation") if v.get("status") == "crunchbase_enriched"]
+            if len(ce) != 1 or ce[0].get("cb_url") != blk.get("profile_url"):
+                errs.append("%s (cb_wrong_entity + patch_set_crunchbase): serve una sola voce crunchbase_enriched nuova "
+                            "con cb_url = profile_url del blocco messo %r" % (i, blk.get("profile_url")))
+            if blk.get("profile_url") == b0.get("profile_url"):
+                errs.append("%s (cb_wrong_entity + patch_set_crunchbase): il blocco messo e dello stesso profilo tolto %r"
+                            % (i, b0.get("profile_url")))
+            hs = hs[:1]
+        elif "crunchbase" not in s1 or s1["crunchbase"] is not None:
             errs.append("%s (cb_wrong_entity): sources.crunchbase non e null" % i)
         if nstat(E1[i], "cb_wrong_entity") - nstat(E0[i], "cb_wrong_entity") != 1:
             errs.append("%s (cb_wrong_entity): piu di una voce cb_wrong_entity nuova" % i)
-        hs = [h for h in E1[i].get("history", [])[len(E0[i].get("history", [])):] if h.get("field") == "sources.crunchbase"]
         if len(hs) != 1 or hs[0].get("old") != b0 or hs[0].get("new") is not None:
             errs.append("%s (cb_wrong_entity): serve una sola voce di history nuova sources.crunchbase con old = blocco "
                         "di prima intero e new null (trovate %d)" % (i, len(hs)))
-        vs = [v for v in E1[i].get("validation", [])[len(E0[i].get("validation", [])):] if v.get("status") == "cb_wrong_entity"]
         if vs and vs[0].get("cb_url_removed") != b0.get("profile_url"):
             errs.append("%s (cb_wrong_entity): cb_url_removed %r diverso dal profile_url di prima %r"
                         % (i, vs[0].get("cb_url_removed"), b0.get("profile_url")))
+
+    # 2d (2026-12-05): wikidata_id. Sulle schede attese (non ritirate nuove, non canonici: l'unione puo adottare il
+    # QID del perdente) il valore di ora deve essere quello a cui portano, in ordine, le voci di history nuove con
+    # field wikidata_id: ogni voce parte dal valore di quel momento; una rimozione (new null) ha la sua voce
+    # qid_removed nuova con wikidata_id_removed uguale; un QID nuovo ha la sua voce (old null, new QID). Cosi un QID
+    # cambiato senza voce, o messo dopo un qid_removed senza una sua voce, e un errore.
+    for i in changed:
+        if i in new_ret or i in winners or i not in expected:
+            continue
+        q0, q1 = E0[i].get("wikidata_id"), E1[i].get("wikidata_id")
+        hq = [h for h in own_new(E0[i], E1[i], "history") if h.get("field") == "wikidata_id"]
+        if q0 == q1 and not hq:
+            continue
+        rq = Counter(v.get("wikidata_id_removed") for v in own_new(E0[i], E1[i], "validation")
+                     if v.get("status") == "qid_removed")
+        cur = q0
+        for h in hq:
+            if h.get("old") != cur:
+                errs.append("%s: voce di history wikidata_id con old %r, ma il QID in quel momento era %r" % (i, h.get("old"), cur))
+            if h.get("new") is None:
+                if rq[h.get("old")] < 1:
+                    errs.append("%s: QID %s tolto senza una voce qid_removed nuova che lo nomini" % (i, h.get("old")))
+                rq[h.get("old")] -= 1
+            elif h.get("old") is not None:
+                errs.append("%s: QID cambiato direttamente da %s a %s: va tolto (qid_removed) e poi messo" % (i, h.get("old"), h.get("new")))
+            cur = h.get("new")
+        if cur != q1:
+            errs.append("%s: wikidata_id di ora %r (prima %r), ma le voci di history nuove portano a %r (QID cambiato senza "
+                        "voce che lo registri; un qid_removed non giustifica un QID nuovo)" % (i, q1, q0, cur))
+
+    # 2e (2026-12-05): sources.wikidata sulle schede con un QID messo. Le voci nuove, in ordine: patch_qid_removed.py
+    # --clear-wikidata-block (voce wikidata_id con old_sources_wikidata = blocco intero) e --orphan-wikidata-block
+    # (field sources.wikidata, old = blocco intero, new null) lo portano a null; enrich_wikidata.py (field
+    # sources.wikidata, old null, new "sources.wikidata populated (QID)") lo scrive per il QID di quel momento, solo se
+    # prima non c'era un blocco (con --force il blocco vecchio si perderebbe), con una voce wikidata_enriched nuova.
+    # Senza voci il blocco resta com'e; se resta un blocco di prima su un QID nuovo, e una nota.
+    for i in qid_set:
+        if i in new_ret or i in winners or i not in changed:
+            continue
+        b0 = (E0[i].get("sources") or {}).get("wikidata")
+        b1 = (E1[i].get("sources") or {}).get("wikidata")
+        curb, curq, enriched = b0, E0[i].get("wikidata_id"), 0
+        # dopo una voce di enrich_wikidata.py il blocco scritto non e nella history (new e un testo): una rimozione
+        # successiva (revisione di Dotto 2, F1) va bene se conserva un blocco intero non vuoto
+        same = lambda old, cb: old == cb if cb != "scritto" else (isinstance(old, dict) and bool(old))
+        for h in own_new(E0[i], E1[i], "history"):
+            f = h.get("field")
+            if f == "wikidata_id":
+                if "old_sources_wikidata" in h:
+                    if not same(h["old_sources_wikidata"], curb):
+                        errs.append("%s (qid_set): old_sources_wikidata della voce wikidata_id diverso dal blocco di quel momento" % i)
+                    curb = None
+                curq = h.get("new")
+            elif f == "sources.wikidata" and h.get("new") is None:
+                if not curb or not same(h.get("old"), curb):
+                    errs.append("%s (qid_set): voce sources.wikidata -> null con old diverso dal blocco di quel momento" % i)
+                curb = None
+            elif f == "sources.wikidata":
+                if curb:
+                    errs.append("%s (qid_set): sources.wikidata riscritto su un blocco esistente senza conservarlo" % i)
+                if not curq or not re.search(r"\(%s\)" % re.escape(curq), str(h.get("new"))):
+                    errs.append("%s (qid_set): voce sources.wikidata %r non e per il QID di quel momento %r" % (i, h.get("new"), curq))
+                curb, enriched = "scritto", enriched + 1
+        if curb == "scritto":
+            if not isinstance(b1, dict) or not b1:
+                errs.append("%s (qid_set): la history dice sources.wikidata scritto, ma il blocco e vuoto" % i)
+            nv = sum(1 for v in own_new(E0[i], E1[i], "validation") if v.get("status") == "wikidata_enriched")
+            if nv < enriched:
+                errs.append("%s (qid_set): voci enrich_wikidata.py nella history %d, voci wikidata_enriched nuove %d" % (i, enriched, nv))
+        elif curb != b1:
+            errs.append("%s (qid_set): sources.wikidata cambiato senza una voce di history che lo registri" % i)
+        elif isinstance(b1, dict) and b1:
+            notes.append("%s: QID messo (%s) ma sources.wikidata e ancora il blocco di prima (label %r): "
+                         "enrich_wikidata.py non lo riscrive senza --force" % (i, E1[i].get("wikidata_id"), b1.get("label")))
+
+    # 2f (2026-12-05): sources.infonodes sulle schede con infonodes_field_removed / infonodes_field_set nuove (non
+    # canonici: l'unione copia campi del perdente senza voce di campo). Ogni campo arriva al valore di ora con le voci
+    # di history nuove "sources.infonodes.<campo>", in ordine, ciascuna dal valore di quel momento: tolta (new null,
+    # patch_clear_infonodes.py) o messa su un campo vuoto (old null, patch_set_infonodes.py). Le voci tolte e messe
+    # sono quelle elencate in fields_removed / fields_set delle voci di validation nuove, ne piu ne meno.
+    for i in sorted(set(inf_rem) | set(inf_set)):
+        if i in new_ret or i in winners or i not in changed:
+            continue
+        f0 = (E0[i].get("sources") or {}).get("infonodes") or {}
+        f1 = (E1[i].get("sources") or {}).get("infonodes") or {}
+        vrem, vset, hrem, hset = Counter(), Counter(), Counter(), Counter()
+        for v in own_new(E0[i], E1[i], "validation"):
+            if v.get("status") == "infonodes_field_removed":
+                vrem.update(v.get("fields_removed") or [])
+            elif v.get("status") == "infonodes_field_set":
+                vset.update(v.get("fields_set") or [])
+        cur = dict(f0)
+        for h in own_new(E0[i], E1[i], "history"):
+            f = h.get("field") or ""
+            if not f.startswith("sources.infonodes."):
+                continue
+            k = f[len("sources.infonodes."):]
+            if h.get("old") != cur.get(k):
+                errs.append("%s: voce di history %s con old %r, ma il campo in quel momento era %r" % (i, f, h.get("old"), cur.get(k)))
+            if h.get("new") is None and h.get("old") is not None:
+                hrem[k] += 1
+            elif h.get("old") is None and h.get("new") is not None:
+                hset[k] += 1
+            else:
+                errs.append("%s: voce di history %s da %r a %r: va tolto (patch_clear_infonodes.py) e poi messo "
+                            "(patch_set_infonodes.py)" % (i, f, h.get("old"), h.get("new")))
+            cur[k] = h.get("new")
+        for k in sorted(set(cur) | set(f1)):
+            if cur.get(k) != f1.get(k):
+                errs.append("%s: sources.infonodes.%s cambiato (%r -> %r) senza una voce di history che lo registri"
+                            % (i, k, f0.get(k), f1.get(k)))
+        if hrem != vrem:
+            errs.append("%s: campi tolti nella history %s, in infonodes_field_removed %s" % (i, dict(hrem), dict(vrem)))
+        if hset != vset:
+            errs.append("%s: campi messi nella history %s, in infonodes_field_set %s" % (i, dict(hset), dict(vset)))
 
     for i in changed:
         for k in ("history", "validation"):
@@ -237,6 +423,10 @@ def main():
     print("Canonici (%d): %s | qid_removed (%d): %s | relationships_removed (%d): %s | cb_wrong_entity (%d): %s" % (
         len(winners), ", ".join(winners), len(qid_rem), ", ".join(qid_rem), len(rel_rem), ", ".join(rel_rem),
         len(cb_rem), ", ".join(cb_rem)))
+    if qid_set or inf_rem or inf_set:
+        # riga solo se ci sono casi nuovi (2026-12-05): l'uscita dei casi di prima resta identica
+        print("QID messi (%d): %s | infonodes_field_removed (%d): %s | infonodes_field_set (%d): %s" % (
+            len(qid_set), ", ".join(qid_set), len(inf_rem), ", ".join(inf_rem), len(inf_set), ", ".join(inf_set)))
     print("Entita cambiate: %d (attese %d)" % (len(changed), len(expected)))
     for n in notes:
         print("Nota:", n)
