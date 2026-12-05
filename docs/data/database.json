@@ -261413,7 +261413,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "ThyssenKrupp Marine Systems",
+      "name": "TKMS AG & Co. KGaA",
       "sector": "Defence",
       "wikidata_id": "Q551068",
       "sources": {
@@ -261599,6 +261599,15 @@
           "old": "DE811124479",
           "new": null,
           "description": "DE811124479 is not the VAT number of TKMS GmbH (formerly thyssenkrupp Marine Systems GmbH, Kiel, HRB 6960 KI), which is DE 221174497 per its imprint, nor of thyssenkrupp AG (DE 812 656 084); its owner was not identified. Card not merged with IN-1150: identity of the entity (company or group) still to be decided."
+        },
+        {
+          "date": "2026-12-05",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "ThyssenKrupp Marine Systems",
+          "new_value": "TKMS AG & Co. KGaA",
+          "author": "patch_rename_entity.py",
+          "note": "Name corrected to the legal name of the listed parent of the TKMS group. On 2026-11-20 Nelson decided that this card is the listed group TKMS AG & Co. KGaA and keeps Q551068 (the QID was removed from IN-1150); the rename was left as a separate step. Sources reopened on 2026-12-05: the imprint of tkmsgroup.com ('Für die Internetseite von https://www.tkmsgroup.com ist die TKMS AG & Co. KGaA verantwortlich.' ... 'Sitz der Gesellschaft: Essen' ... 'Handelsregister: Amtsgericht Essen, HRB 37039'); GLEIF LEI 529900W81B194B0E0078, legal name 'TKMS AG & Co. KGaA', registered as HRB 37039, legal address Essen; Wikidata Q551068, official name (P1448) 'TKMS AG & Co. KGaA', LEI (P1278) 529900W81B194B0E0078, ISIN (P946) DE000TKMS001. The operating company TKMS GmbH (Kiel, HRB 6960 KI) is IN-1150. Weak point: the KGaA was entered in the register in July 2025, while the Crunchbase block of this card (profile thyssenkrupp-marine-systems, founded 2005-01-05, Kiel, the former name of the operating company) and the inception on Wikidata (2005-01-05) describe the business since 2005. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), GLEIF reopened by the coordinator; approved by Nelson on 2026-12-05."
         }
       ],
       "validation": [
@@ -261670,6 +261679,12 @@
           "description": "DE811124479 is not the VAT number of TKMS GmbH (formerly thyssenkrupp Marine Systems GmbH, Kiel, HRB 6960 KI), which is DE 221174497 per its imprint, nor of thyssenkrupp AG (DE 812 656 084); its owner was not identified. Card not merged with IN-1150: identity of the entity (company or group) still to be decided.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'ThyssenKrupp Marine Systems' -> 'TKMS AG & Co. KGaA'. Name corrected to the legal name of the listed parent of the TKMS group. On 2026-11-20 Nelson decided that this card is the listed group TKMS AG & Co. KGaA and keeps Q551068 (the QID was removed from IN-1150); the rename was left as a separate step. Sources reopened on 2026-12-05: the imprint of tkmsgroup.com ('Für die Internetseite von https://www.tkmsgroup.com ist die TKMS AG & Co. KGaA verantwortlich.' ... 'Sitz der Gesellschaft: Essen' ... 'Handelsregister: Amtsgericht Essen, HRB 37039'); GLEIF LEI 529900W81B194B0E0078, legal name 'TKMS AG & Co. KGaA', registered as HRB 37039, legal address Essen; Wikidata Q551068, official name (P1448) 'TKMS AG & Co. KGaA', LEI (P1278) 529900W81B194B0E0078, ISIN (P946) DE000TKMS001. The operating company TKMS GmbH (Kiel, HRB 6960 KI) is IN-1150. Weak point: the KGaA was entered in the register in July 2025, while the Crunchbase block of this card (profile thyssenkrupp-marine-systems, founded 2005-01-05, Kiel, the former name of the operating company) and the inception on Wikidata (2005-01-05) describe the business since 2005. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), GLEIF reopened by the coordinator; approved by Nelson on 2026-12-05.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
