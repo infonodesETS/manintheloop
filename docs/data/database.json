@@ -255312,7 +255312,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "Canada",
-          "tax_id": "10003-8276-RT0001 (BN)",
+          "tax_id": "794865089 (BN)",
           "main_focus": "Neodimio | Gallium",
           "wikipedia_url": null
         },
@@ -255432,6 +255432,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q131896252)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q131896252)"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "10003-8276-RT0001 (BN)",
+          "new": null,
+          "description": "10003-8276-RT0001 (BN) is not a valid Canadian Business Number: its 9-digit root 100038276 fails the Luhn (mod 10) check digit that business numbers carry (expected check digit 2, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5; rows 'Neo Performance Mat.' and 'Neo Performance (Gallium)') without a source, and no registry record read carries it. The business number of Neo Performance Materials Inc. is written in the next history entry. Weak point: the Luhn rule is not stated in an official CRA text; it is inferred from the 19 distinct business numbers read on 2026-12-05 in OrgBook BC and in Canada's Business Registries, which all pass it (as do the others read by earlier checks, such as 865389662 of IN-1300). Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "794865089 (BN)",
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of NEO PERFORMANCE MATERIALS INC., Ontario corporation 2596319, the company of this entity (QID Q131896252 'Neo Performance Materials Inc.', ISIN CA64046G1063, website neomaterials.com). Decisive evidence: Canada's Business Registries (Government of Canada, ISED, federated search of the provincial and federal registries, read 2026-12-05) gives business number 794865089 to the active Ontario corporation 2596319 'NEO PERFORMANCE MATERIALS INC.', incorporated 2017-09-12; the Certificate of Incorporation published by the company (https://www.neomaterials.com/wp-content/uploads/2020/02/NPM-Inc-Certificate-and-Articles-of-Incorporatoin.pdf, downloaded and read 2026-12-05) certifies that 'NEO PERFORMANCE MATERIALS INC.', Ontario Corporation No. 002596319, was incorporated under the laws of Ontario effective 12 September 2017; the 2026 Annual Information Form states that the company 'was incorporated under the OBCA on September 12, 2017' and is listed on the TSX as NEO; GLEIF LEI 984500E2A5I396CB6D96 'NEO PERFORMANCE MATERIALS INC.', Toronto, registration authority RA000079 (Ontario), registeredAs 2596319, ISSUED. The number passes the Luhn check digit. Weak point: only one source gives the business number (Canada's Business Registries); the Ontario registry was not read directly and the CRA does not publish business numbers of corporations. Neo Performance Materials ULC (British Columbia BC1088033, business number 104365390) is a subsidiary and is not this entity. The value is the 9-digit BN without a program account, as for IN-1300. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04. Source: Canada's Business Registries (ISED), https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=Neo+Performance+Materials&lang=en (read 2026-12-05): ON_2596319 NEO PERFORMANCE MATERIALS INC., Active, incorporated 2017-09-12, BN 794865089; GLEIF 984500E2A5I396CB6D96 registeredAs 2596319"
         }
       ],
       "validation": [
@@ -255494,6 +255512,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q131896252). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "10003-8276-RT0001 (BN) is not a valid Canadian Business Number: its 9-digit root 100038276 fails the Luhn (mod 10) check digit that business numbers carry (expected check digit 2, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5; rows 'Neo Performance Mat.' and 'Neo Performance (Gallium)') without a source, and no registry record read carries it. The business number of Neo Performance Materials Inc. is written in the next history entry. Weak point: the Luhn rule is not stated in an official CRA text; it is inferred from the 19 distinct business numbers read on 2026-12-05 in OrgBook BC and in Canada's Business Registries, which all pass it (as do the others read by earlier checks, such as 865389662 of IN-1300). Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-05"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of NEO PERFORMANCE MATERIALS INC., Ontario corporation 2596319, the company of this entity (QID Q131896252 'Neo Performance Materials Inc.', ISIN CA64046G1063, website neomaterials.com). Decisive evidence: Canada's Business Registries (Government of Canada, ISED, federated search of the provincial and federal registries, read 2026-12-05) gives business number 794865089 to the active Ontario corporation 2596319 'NEO PERFORMANCE MATERIALS INC.', incorporated 2017-09-12; the Certificate of Incorporation published by the company (https://www.neomaterials.com/wp-content/uploads/2020/02/NPM-Inc-Certificate-and-Articles-of-Incorporatoin.pdf, downloaded and read 2026-12-05) certifies that 'NEO PERFORMANCE MATERIALS INC.', Ontario Corporation No. 002596319, was incorporated under the laws of Ontario effective 12 September 2017; the 2026 Annual Information Form states that the company 'was incorporated under the OBCA on September 12, 2017' and is listed on the TSX as NEO; GLEIF LEI 984500E2A5I396CB6D96 'NEO PERFORMANCE MATERIALS INC.', Toronto, registration authority RA000079 (Ontario), registeredAs 2596319, ISSUED. The number passes the Luhn check digit. Weak point: only one source gives the business number (Canada's Business Registries); the Ontario registry was not read directly and the CRA does not publish business numbers of corporations. Neo Performance Materials ULC (British Columbia BC1088033, business number 104365390) is a subsidiary and is not this entity. The value is the 9-digit BN without a program account, as for IN-1300. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "Canada's Business Registries (ISED), https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=Neo+Performance+Materials&lang=en (read 2026-12-05): ON_2596319 NEO PERFORMANCE MATERIALS INC., Active, incorporated 2017-09-12, BN 794865089; GLEIF 984500E2A5I396CB6D96 registeredAs 2596319",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
