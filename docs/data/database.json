@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-04",
+  "_updated": "2026-12-05",
   "entities": [
     {
       "id": "IN-0001",
@@ -13029,6 +13029,39 @@
           "value": "United Kingdom",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0499",
+              "target": "IN-0059",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0013",
+              "target": "IN-0059",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0049",
+              "target": "IN-0059",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "3 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0499, IV-0013, IV-0049. Investment relationships from IV-0499 (Sekunjalo Group), IV-0013 (African Equity Empowerment Investments) and IV-0049 (AYO Technology Solutions) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile bt (BT Group plc, London), which is the right profile for this card, but none of the three invested in BT Group plc. BT Group plc Form 6-K of 2008-12-01 (SEC copy read via Exa): 'BT today announced it has entered into an agreement with Sekunjalo Investments Limited, under which Sekunjalo will become a 30 per cent shareholder in BT's South African business.' Sekunjalo Investments Limited is the former name of AEEI (JSE SENS of 2015-05-19: 'African Equity Empowerment Investments Limited (Formerly Sekunjalo Investments Limited)'). JSE SENS of 2018-05-29: AEEI 'holds, via its wholly-owned subsidiary, Kilomax, 100% of the issued shares of Kilomix who, in turn, holds 30% of BTSA' (BT Communications Services South Africa). BT, quoted by ITWeb on 2021-06-03: 'the 30% stake in BT South Africa was held by AEEI holding company through its subsidiary, KiloMIX Investments, and the transfer of BT shares to AYO Technology Solutions never took place.' News24 (2023-09-28): the Sekunjalo subsidiary agreed 'to transfer its 30% stake in BT Communications Services SA (BT-SA) back to the telecoms group'. No card for BTSA exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the bt profile were not opened; the end of the stake in 2023 rests on a news report, not on a filing. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05."
         }
       ],
       "validation": [
@@ -13055,6 +13088,18 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0499",
+            "IV-0013",
+            "IV-0049"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0499, IV-0013, IV-0049. Investment relationships from IV-0499 (Sekunjalo Group), IV-0013 (African Equity Empowerment Investments) and IV-0049 (AYO Technology Solutions) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile bt (BT Group plc, London), which is the right profile for this card, but none of the three invested in BT Group plc. BT Group plc Form 6-K of 2008-12-01 (SEC copy read via Exa): 'BT today announced it has entered into an agreement with Sekunjalo Investments Limited, under which Sekunjalo will become a 30 per cent shareholder in BT's South African business.' Sekunjalo Investments Limited is the former name of AEEI (JSE SENS of 2015-05-19: 'African Equity Empowerment Investments Limited (Formerly Sekunjalo Investments Limited)'). JSE SENS of 2018-05-29: AEEI 'holds, via its wholly-owned subsidiary, Kilomax, 100% of the issued shares of Kilomix who, in turn, holds 30% of BTSA' (BT Communications Services South Africa). BT, quoted by ITWeb on 2021-06-03: 'the 30% stake in BT South Africa was held by AEEI holding company through its subsidiary, KiloMIX Investments, and the transfer of BT shares to AYO Technology Solutions never took place.' News24 (2023-09-28): the Sekunjalo subsidiary agreed 'to transfer its 30% stake in BT Communications Services SA (BT-SA) back to the telecoms group'. No card for BTSA exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the bt profile were not opened; the end of the stake in 2023 rests on a news report, not on a filing. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -18198,6 +18243,13 @@
           "value": "China",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-1265 (China Northern Rare Earth). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-0082 'China Northern RARE Earth ()' and IN-1265 'China Northern Rare Earth' are the same legal entity, China Northern Rare Earth (Group) High-Tech Co.,Ltd (Chinese name 中国北方稀土（集团）高科技股份有限公司, USCC 91150000701463622D, A shares listed on the Shanghai Stock Exchange as 600111). IN-0082 was created on 2026-04-01 by build_database.py from the iShares PICK row '600111, CHINA NORTHERN RARE EARTH (GROUP), Shanghai Stock Exchange' (rawdata/ishares_metals_mining_gics151040.csv, line 120); the name lost the word GROUP inside the brackets. IN-1265 came from the infonodes list (investments.json v1, old id IN-0036) with QID Q55697404. Decisive evidence: the 2025 annual report of the company (cninfo, PDF downloaded and read 2026-12-05) gives company code 600111 on the Shanghai Stock Exchange, the English name 'China Northern Rare Earth (Group) High-Tech Co.,Ltd' and the website www.reht.com; Wikidata Q55697404 has that English label, the Chinese full name as alias, the website reht.com and the Crunchbase ID china-northern-rare-earth-high-tech, the profile that both cards carry (identical blocks, matched on the website reht.com); GLEIF LEI 300300CY5TYMU38UDM49 (registration authority RA000092) gives the same Chinese name and registeredAs 91150000701463622D, the tax_id of IN-1265. IN-1265 wins because its QID, its tax_id and its Crunchbase profile belong to this company; IN-0082 brings the iShares block. History and validation of both cards were read: no qid_removed, cb_wrong_entity, share_class_variant or retired entry; the company has one listed share class (A shares, 600111), so the share-class rule does not apply. Weak point: Q55697404 has no stock exchange, ticker or registry number statement; the link between the item and the listed company rests on the names, the website and the Crunchbase ID. Neither card has relationships or EDF PICs. The GLEIF registration of LEI 300300CY5TYMU38UDM49 is LAPSED; its data match the 2025 annual report. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); approved by Nelson on 2026-12-05.",
+          "canonical": "IN-1265",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "validation": [
@@ -18218,6 +18270,13 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-1265 (China Northern Rare Earth). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: IN-0082 'China Northern RARE Earth ()' and IN-1265 'China Northern Rare Earth' are the same legal entity, China Northern Rare Earth (Group) High-Tech Co.,Ltd (Chinese name 中国北方稀土（集团）高科技股份有限公司, USCC 91150000701463622D, A shares listed on the Shanghai Stock Exchange as 600111). IN-0082 was created on 2026-04-01 by build_database.py from the iShares PICK row '600111, CHINA NORTHERN RARE EARTH (GROUP), Shanghai Stock Exchange' (rawdata/ishares_metals_mining_gics151040.csv, line 120); the name lost the word GROUP inside the brackets. IN-1265 came from the infonodes list (investments.json v1, old id IN-0036) with QID Q55697404. Decisive evidence: the 2025 annual report of the company (cninfo, PDF downloaded and read 2026-12-05) gives company code 600111 on the Shanghai Stock Exchange, the English name 'China Northern Rare Earth (Group) High-Tech Co.,Ltd' and the website www.reht.com; Wikidata Q55697404 has that English label, the Chinese full name as alias, the website reht.com and the Crunchbase ID china-northern-rare-earth-high-tech, the profile that both cards carry (identical blocks, matched on the website reht.com); GLEIF LEI 300300CY5TYMU38UDM49 (registration authority RA000092) gives the same Chinese name and registeredAs 91150000701463622D, the tax_id of IN-1265. IN-1265 wins because its QID, its tax_id and its Crunchbase profile belong to this company; IN-0082 brings the iShares block. History and validation of both cards were read: no qid_removed, cb_wrong_entity, share_class_variant or retired entry; the company has one listed share class (A shares, 600111), so the share-class rule does not apply. Weak point: Q55697404 has no stock exchange, ticker or registry number statement; the link between the item and the listed company rests on the names, the website and the Crunchbase ID. Neither card has relationships or EDF PICs. The GLEIF registration of LEI 300300CY5TYMU38UDM49 is LAPSED; its data match the 2025 annual report. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); approved by Nelson on 2026-12-05.",
+          "canonical": "IN-1265",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -116020,54 +116079,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/bull-9322",
-          "stage": "",
-          "description": "Bull is a modular credit platform that turns customers into revenue through fast, secure Workers' Loans.",
-          "description_full": null,
-          "website": "https://www.bullcredtech.com/",
-          "cb_rank": 29563,
-          "headquarters": "São Paulo, Sao Paulo, Brazil",
-          "headquarters_regions": "Latin America",
-          "operating_status": "Active",
-          "founded_date": "2025-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Information Technology"
-          ],
-          "industries": [
-            "Information Technology"
-          ],
-          "founders": [],
-          "num_funding_rounds": 1,
-          "funding_status": "Seed",
-          "last_funding_date": "2025-10-13",
-          "last_funding_amount_usd": 1829592,
-          "last_funding_type": "Pre-Seed",
-          "total_equity_funding_usd": 1829592,
-          "total_funding_usd": 1829592,
-          "total_funding_native": {
-            "amount": 10000000,
-            "currency": "BRL"
-          },
-          "top_investors": [
-            "Canary",
-            "Scale-Up Ventures"
-          ],
-          "num_investors": 2,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -116133,6 +116145,88 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 996058081, 1 projects, €156,712 EU contribution"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/bull-9322",
+            "stage": "",
+            "description": "Bull is a modular credit platform that turns customers into revenue through fast, secure Workers' Loans.",
+            "description_full": null,
+            "website": "https://www.bullcredtech.com/",
+            "cb_rank": 29563,
+            "headquarters": "São Paulo, Sao Paulo, Brazil",
+            "headquarters_regions": "Latin America",
+            "operating_status": "Active",
+            "founded_date": "2025-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Information Technology"
+            ],
+            "industries": [
+              "Information Technology"
+            ],
+            "founders": [],
+            "num_funding_rounds": 1,
+            "funding_status": "Seed",
+            "last_funding_date": "2025-10-13",
+            "last_funding_amount_usd": 1829592,
+            "last_funding_type": "Pre-Seed",
+            "total_equity_funding_usd": 1829592,
+            "total_funding_usd": 1829592,
+            "total_funding_native": {
+              "amount": 10000000,
+              "currency": "BRL"
+            },
+            "top_investors": [
+              "Canary",
+              "Scale-Up Ventures"
+            ],
+            "num_investors": 2,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "The Crunchbase profile bull-9322 describes Bull Credit Technology LTDA, a Brazilian credit-tech start-up founded in 2025 in Sao Paulo (website bullcredtech.com, white-label payroll loans), not BULL SAS, the company of this card (EDF PIC 996058081: BULL SAS, Rue Jean Jaures 68, 78340 Les Clayes-sous-Bois, France, web link www.bull.com; SIREN 642058739). Evidence: the block itself (headquarters Sao Paulo, founded 2025-01-01, website bullcredtech.com, description 'modular credit platform that turns customers into revenue through fast, secure Workers' Loans', total funding BRL 10 million); a copy of the profile read through a search engine (Exa, 2026-12-05) gives 'Legal Name: Bull Credit Technology LTDA'; Bloomberg Linea (2025-10-13) and LatamList (2025-10-16) describe the same fintech and its R$10 million round led by Canary with Scale Up Ventures. The block came from crunchbase-export-matches-csv-4-13-2026.csv (row 198), matched on the exact name 'Bull' by import_crunchbase_csv.py on 2026-04-13. The Wikidata item Q1004175 (Bull), whose data mix BULL SAS and the former listed parent Bull SA, carries the Crunchbase ID bull (P2088); it is not imported here. Live profile opened in Chrome by the coordinator on 2026-12-05: 'Legal Name Bull Credit Technology LTDA', headquarters São Paulo, Brazil, two rounds (Pre-Seed R$10M Oct 2025 led by Canary with Scale-Up Ventures; Seed R$20M 2026); the news list on the same page mixes in press about the French Bull. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0100",
+              "target": "IN-0542",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0490",
+              "target": "IN-0542",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0100, IV-0490. Both relationships were created on 2026-04-22 by import_investors_crunchbase.py from sources.crunchbase.top_investors ['Canary', 'Scale-Up Ventures'] of the wrong Crunchbase profile bull-9322 (Bull Credit Technology LTDA, Sao Paulo, Brazil), removed from this card in the previous history entry (patch_clear_crunchbase.py). Canary led and Scale Up Ventures joined the R$10 million round of that Brazilian fintech in October 2025 (Bloomberg Linea, 2025-10-13; LatamList, 2025-10-16); no source read links either investor to BULL SAS (SIREN 642058739). After the removal IV-0100 and IV-0490 have no relationships. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo), live profile opened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -116159,6 +116253,24 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/bull-9322",
+          "description": "The Crunchbase profile bull-9322 describes Bull Credit Technology LTDA, a Brazilian credit-tech start-up founded in 2025 in Sao Paulo (website bullcredtech.com, white-label payroll loans), not BULL SAS, the company of this card (EDF PIC 996058081: BULL SAS, Rue Jean Jaures 68, 78340 Les Clayes-sous-Bois, France, web link www.bull.com; SIREN 642058739). Evidence: the block itself (headquarters Sao Paulo, founded 2025-01-01, website bullcredtech.com, description 'modular credit platform that turns customers into revenue through fast, secure Workers' Loans', total funding BRL 10 million); a copy of the profile read through a search engine (Exa, 2026-12-05) gives 'Legal Name: Bull Credit Technology LTDA'; Bloomberg Linea (2025-10-13) and LatamList (2025-10-16) describe the same fintech and its R$10 million round led by Canary with Scale Up Ventures. The block came from crunchbase-export-matches-csv-4-13-2026.csv (row 198), matched on the exact name 'Bull' by import_crunchbase_csv.py on 2026-04-13. The Wikidata item Q1004175 (Bull), whose data mix BULL SAS and the former listed parent Bull SA, carries the Crunchbase ID bull (P2088); it is not imported here. Live profile opened in Chrome by the coordinator on 2026-12-05: 'Legal Name Bull Credit Technology LTDA', headquarters São Paulo, Brazil, two rounds (Pre-Seed R$10M Oct 2025 led by Canary with Scale-Up Ventures; Seed R$20M 2026); the news list on the same page mixes in press about the French Bull. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-05"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0100",
+            "IV-0490"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0100, IV-0490. Both relationships were created on 2026-04-22 by import_investors_crunchbase.py from sources.crunchbase.top_investors ['Canary', 'Scale-Up Ventures'] of the wrong Crunchbase profile bull-9322 (Bull Credit Technology LTDA, Sao Paulo, Brazil), removed from this card in the previous history entry (patch_clear_crunchbase.py). Canary led and Scale Up Ventures joined the R$10 million round of that Brazilian fintech in October 2025 (Bloomberg Linea, 2025-10-13; LatamList, 2025-10-16); no source read links either investor to BULL SAS (SIREN 642058739). After the removal IV-0100 and IV-0490 have no relationships. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo), live profile opened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -219837,7 +219949,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Tkms",
+      "name": "TKMS GmbH",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -220057,6 +220169,15 @@
             "employees": 3700,
             "wikipedia_url": "https://en.wikipedia.org/wiki/TKMS"
           }
+        },
+        {
+          "date": "2026-12-05",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Tkms",
+          "new_value": "TKMS GmbH",
+          "author": "patch_rename_entity.py",
+          "note": "Name corrected to the legal name of the entity behind EDF PIC 950773049 ('TKMS GMBH', Kiel). Source reopened on 2026-12-05: GLEIF LEI 5493003XNIESVWCMK748, legal name 'TKMS GmbH', registered as HRB 6960 KI, legal address Werftstraße 112-114, Kiel, previous legal names THYSSENKRUPP MARINE SYSTEMS GMBH and HOWALDTSWERKE-DEUTSCHE WERFT GMBH. This is the operating company of the TKMS group; the listed parent TKMS AG & Co. KGaA is IN-1335. Weak point: the Crunchbase profile tkms of this card gives the legal name ThyssenKrupp Marine Systems GmbH (Exa copy of the page, 2026-12-05), but its description covers activities of the whole group, such as the ATLAS ELEKTRONIK segment. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), GLEIF reopened by the coordinator; approved by Nelson on 2026-12-05."
         }
       ],
       "validation": [
@@ -220128,6 +220249,12 @@
           "description": "QID Q551068 removed: on Wikidata it is 'TKMS'. Why the entity had it: set by search_missing_qids.py on 2026-04-12, removed on 2026-04-23 (manual patch: IN-1335 canonical), set again on 2026-06-18 by search_missing_qids.py --apply from an older accepted candidate. The entity is: TKMS GmbH (formerly thyssenkrupp Marine Systems GmbH, originally Howaldtswerke-Deutsche Werft GmbH), Kiel, Amtsgericht Kiel HRB 6960 KI, VAT ID DE 221 174 497, LEI 5493003XNIESVWCMK748, the operating company of the TKMS group, whose listed ultimate parent is TKMS AG & Co. KGaA (Amtsgericht Essen, HRB 37039); the QID stays on IN-1335. No separate Wikidata item for TKMS GmbH was found (searches for 'TKMS GmbH' and 'thyssenkrupp Marine Systems GmbH'): a correct QID may not exist. Decisive evidence: GLEIF LEI 5493003XNIESVWCMK748 is 'TKMS GmbH', registeredAs 'HRB 6960 KI', Kiel, other names THYSSENKRUPP MARINE SYSTEMS GMBH and HOWALDTSWERKE-DEUTSCHE WERFT GMBH; the EDF PIC 950773049 legal name is 'TKMS GMBH' (Kiel). Q551068 carries P1448 'TKMS AG & Co. KGaA', LEI 529900W81B194B0E0078 (GLEIF: TKMS AG & Co. KGaA, HRB 37039, Essen) and ISIN DE000TKMS001, and its GmbH legal form is deprecated with end 2025. TKMS annual report 2024/25: 'the group with TKMS AG & Co. KGaA as the ultimate parent company'; imprint: 'Kiel District Court (\"Amtsgericht\") HRB 6960 KI VAT ID No.: DE 221 174 497'. Weak point: Q551068 is a mixed item: its inception (P571 2005-01-05) and old website come from the GmbH era and the Italian label is 'ThyssenKrupp Marine Systems'; the current stake of the KGaA in the GmbH was not verified (the annual report mentions the purchase of the remaining 10.1%).",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-20"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Tkms' -> 'TKMS GmbH'. Name corrected to the legal name of the entity behind EDF PIC 950773049 ('TKMS GMBH', Kiel). Source reopened on 2026-12-05: GLEIF LEI 5493003XNIESVWCMK748, legal name 'TKMS GmbH', registered as HRB 6960 KI, legal address Werftstraße 112-114, Kiel, previous legal names THYSSENKRUPP MARINE SYSTEMS GMBH and HOWALDTSWERKE-DEUTSCHE WERFT GMBH. This is the operating company of the TKMS group; the listed parent TKMS AG & Co. KGaA is IN-1335. Weak point: the Crunchbase profile tkms of this card gives the legal name ThyssenKrupp Marine Systems GmbH (Exa copy of the page, 2026-12-05), but its description covers activities of the whole group, such as the ATLAS ELEKTRONIK segment. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), GLEIF reopened by the coordinator; approved by Nelson on 2026-12-05.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -240422,7 +240549,21 @@
       "sector": "Mining",
       "wikidata_id": "Q55697404",
       "sources": {
-        "ishares": null,
+        "ishares": [
+          {
+            "extracted_at": "2026-04-01",
+            "etf_name": "iShares MSCI Global Metals & Mining Producers ETF",
+            "etf_ticker": "PICK",
+            "gics_code": "151040",
+            "stock_ticker": "600111",
+            "stock_sector": "Materials",
+            "weight_pct": 0.1,
+            "location": "China",
+            "exchange": "Shanghai Stock Exchange",
+            "currency": "USD",
+            "source_file": "ishares_metals_mining_gics151040.csv"
+          }
+        ],
         "edf": null,
         "crunchbase": {
           "extracted_at": "2026-04-24",
@@ -240632,6 +240773,58 @@
           "old": null,
           "new": "91150000701463622D (USCC)",
           "description": "Unified Social Credit Code of 中国北方稀土（集团）高科技股份有限公司 (China Northern Rare Earth (Group) High-Tech Co., Ltd.), the company of this entity (QID Q55697404, website reht.com). Decisive evidence: GLEIF LEI 300300CY5TYMU38UDM49 '中国北方稀土（集团）高科技股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 91150000701463622D, address in Baotou (https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49, read 2026-12-04). Same code in a document of the company (http://notice.10jqka.com.cn/api/pdf/91642bc792d1d3f4.pdf) and in a HKEX announcement naming it (https://www.hkexnews.hk/listedco/listconews/sehk/2026/0624/2026062401286_c.pdf), both read 2026-12-04 through a search engine copy, Exa. The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. GLEIF gives the city as Hulunbuir while its address line is in Baotou. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49"
+        },
+        {
+          "date": "2026-04-01",
+          "source": "ishares",
+          "author": "build_database.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from iShares MSCI Global Metals & Mining Producers ETF (GICS 151040, ishares_metals_mining_gics151040.csv)",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-04-12",
+          "source": "websearch",
+          "author": "manual_web_enrichment",
+          "field": "sources.infonodes.website",
+          "old": null,
+          "new": "https://www.reht.com",
+          "description": "Official website added via web research",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-04-24",
+          "source": "crunchbase",
+          "author": "import_crunchbase_csv.py",
+          "field": "sources.crunchbase",
+          "old": null,
+          "new": "extracted_at=2026-04-24, source=companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "description": "sources.crunchbase populated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-06-18",
+          "action": "field_set",
+          "field": "sources.infonodes.country",
+          "value": "China",
+          "source": "crunchbase_headquarters",
+          "by": "patch_country_from_cb_hq.py",
+          "from_entity": "IN-0082"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-0082",
+          "note": "Unita IN-0082 (China Northern RARE Earth ()) in questa entita. Motivo: IN-0082 'China Northern RARE Earth ()' and IN-1265 'China Northern Rare Earth' are the same legal entity, China Northern Rare Earth (Group) High-Tech Co.,Ltd (Chinese name 中国北方稀土（集团）高科技股份有限公司, USCC 91150000701463622D, A shares listed on the Shanghai Stock Exchange as 600111). IN-0082 was created on 2026-04-01 by build_database.py from the iShares PICK row '600111, CHINA NORTHERN RARE EARTH (GROUP), Shanghai Stock Exchange' (rawdata/ishares_metals_mining_gics151040.csv, line 120); the name lost the word GROUP inside the brackets. IN-1265 came from the infonodes list (investments.json v1, old id IN-0036) with QID Q55697404. Decisive evidence: the 2025 annual report of the company (cninfo, PDF downloaded and read 2026-12-05) gives company code 600111 on the Shanghai Stock Exchange, the English name 'China Northern Rare Earth (Group) High-Tech Co.,Ltd' and the website www.reht.com; Wikidata Q55697404 has that English label, the Chinese full name as alias, the website reht.com and the Crunchbase ID china-northern-rare-earth-high-tech, the profile that both cards carry (identical blocks, matched on the website reht.com); GLEIF LEI 300300CY5TYMU38UDM49 (registration authority RA000092) gives the same Chinese name and registeredAs 91150000701463622D, the tax_id of IN-1265. IN-1265 wins because its QID, its tax_id and its Crunchbase profile belong to this company; IN-0082 brings the iShares block. History and validation of both cards were read: no qid_removed, cb_wrong_entity, share_class_variant or retired entry; the company has one listed share class (A shares, 600111), so the share-class rule does not apply. Weak point: Q55697404 has no stock exchange, ticker or registry number statement; the link between the item and the listed company rests on the names, the website and the Crunchbase ID. Neither card has relationships or EDF PICs. The GLEIF registration of LEI 300300CY5TYMU38UDM49 is LAPSED; its data match the 2025 annual report. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); approved by Nelson on 2026-12-05.",
+          "absorbed": [
+            "sources.ishares: +1 voci (PICK/600111)"
+          ],
+          "loser_name": "China Northern RARE Earth ()"
         }
       ],
       "validation": [
@@ -240707,6 +240900,12 @@
           "source_ref": "https://api.gleif.org/api/v1/lei-records/300300CY5TYMU38UDM49",
           "author": "patch_set_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-0082 (China Northern RARE Earth ()) merged into this one on 2026-12-05 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -250471,7 +250670,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": null,
-          "tax_id": null,
+          "tax_id": "865389662 (BN)",
           "main_focus": "Copper",
           "wikipedia_url": null
         },
@@ -250642,6 +250841,15 @@
           "old": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź",
           "new": null,
           "description": "sources.infonodes.country 'Poland' and wikipedia_url https://en.wikipedia.org/wiki/KGHM_Polska_Miedź describe the parent KGHM Polska Miedz S.A., which has its own card IN-0198 (its QID Q1476710 was removed from this card on 2026-04-23). KGHM International Ltd. is a British Columbia company: BC Corporate Registry (OrgBook BC, read 2026-12-04) BC1059630 KGHM INTERNATIONAL LTD., home jurisdiction BC, active; GLEIF LEI 549300ISL8SW1DHU1321. No replacement is written. Weak point: both values came with the migration of 2026-03-14 without a source (the country was normalised from 'Polonia' on 2026-03-28). Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "865389662 (BN)",
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of KGHM INTERNATIONAL LTD., British Columbia company BC1059630, the company of this entity (entries of 2026-12-04: GLEIF 549300ISL8SW1DHU1321, registered as BC1059630). Decisive evidence: the BC Corporate Registry record BC1059630 'KGHM INTERNATIONAL LTD.' (OrgBook BC, read 2026-12-05) is active, was formed by amalgamation (registry date 2016-01-01 UTC, effective 2015-12-31 Pacific time) and carries business number 865389662; the amalgamated predecessor BC0647630 (Quadra Resources Ltd. 2002, Quadra Mining Ltd. 2003, Quadra FNX Mining Ltd. 2010, KGHM International Ltd. 2012) carries the same number. GLEIF 549300ISL8SW1DHU1321 (read 2026-12-05): KGHM INTERNATIONAL LTD., registration authority RA000074 (British Columbia), registeredAs BC1059630, registration ISSUED. The number passes the Luhn check digit. Weak point: OrgBook BC is the province's publication of registry data, not a Canada Revenue Agency source, and the CRA does not publish business numbers of corporations; the value is the 9-digit BN without a program account (such as RC0001), because the registry gives only the BN. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), source reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04. Source: BC Corporate Registry credentials published in OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1080992/credential-set (read 2026-12-05): BC1059630 'KGHM INTERNATIONAL LTD.', entity_status ACT, registration_date 2016-01-01 (Filing:AMALR), business_number 865389662; https://orgbook.gov.bc.ca/api/v4/topic/667399/credential-set: BC0647630 (QUADRA RESOURCES LTD. 2002, QUADRA MINING LTD. 2003, QUADRA FNX MINING LTD. 2010, KGHM INTERNATIONAL LTD. 2012; historical since 2016-01-01), business_number 865389662"
         }
       ],
       "validation": [
@@ -250746,6 +250954,16 @@
           "description": "sources.infonodes.country 'Poland' and wikipedia_url https://en.wikipedia.org/wiki/KGHM_Polska_Miedź describe the parent KGHM Polska Miedz S.A., which has its own card IN-0198 (its QID Q1476710 was removed from this card on 2026-04-23). KGHM International Ltd. is a British Columbia company: BC Corporate Registry (OrgBook BC, read 2026-12-04) BC1059630 KGHM INTERNATIONAL LTD., home jurisdiction BC, active; GLEIF LEI 549300ISL8SW1DHU1321. No replacement is written. Weak point: both values came with the migration of 2026-03-14 without a source (the country was normalised from 'Polonia' on 2026-03-28). Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of KGHM INTERNATIONAL LTD., British Columbia company BC1059630, the company of this entity (entries of 2026-12-04: GLEIF 549300ISL8SW1DHU1321, registered as BC1059630). Decisive evidence: the BC Corporate Registry record BC1059630 'KGHM INTERNATIONAL LTD.' (OrgBook BC, read 2026-12-05) is active, was formed by amalgamation (registry date 2016-01-01 UTC, effective 2015-12-31 Pacific time) and carries business number 865389662; the amalgamated predecessor BC0647630 (Quadra Resources Ltd. 2002, Quadra Mining Ltd. 2003, Quadra FNX Mining Ltd. 2010, KGHM International Ltd. 2012) carries the same number. GLEIF 549300ISL8SW1DHU1321 (read 2026-12-05): KGHM INTERNATIONAL LTD., registration authority RA000074 (British Columbia), registeredAs BC1059630, registration ISSUED. The number passes the Luhn check digit. Weak point: OrgBook BC is the province's publication of registry data, not a Canada Revenue Agency source, and the CRA does not publish business numbers of corporations; the value is the 9-digit BN without a program account (such as RC0001), because the registry gives only the BN. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), source reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "BC Corporate Registry credentials published in OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1080992/credential-set (read 2026-12-05): BC1059630 'KGHM INTERNATIONAL LTD.', entity_status ACT, registration_date 2016-01-01 (Filing:AMALR), business_number 865389662; https://orgbook.gov.bc.ca/api/v4/topic/667399/credential-set: BC0647630 (QUADRA RESOURCES LTD. 2002, QUADRA MINING LTD. 2003, QUADRA FNX MINING LTD. 2010, KGHM INTERNATIONAL LTD. 2012; historical since 2016-01-01), business_number 865389662",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -259852,6 +260070,32 @@
               }
             ]
           }
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0499",
+              "target": "IN-1329",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0013",
+              "target": "IN-1329",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0499, IV-0013. Investment relationships from IV-0499 (Sekunjalo Group) and IV-0013 (African Equity Empowerment Investments) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile saab (Saab AB, Stockholm), which is the right profile for this card, but the stakes were in South African subsidiaries, not in Saab AB, and ended in 2020. JSE SENS of AEEI of 2015-05-19: the Company 'will dispose of its entire shareholding in Saab, comprising 313 \"B\" shares and 59 \"C\" shares (\"the Disposal\"), being an effective 5% shareholding in Saab', where Saab is 'SAAB South Africa Proprietary Limited', and a vehicle 60% owned by AEEI 'will acquire 25% plus one share (\"the Subject Shares\") of the issued share capital of SGD' (SAAB Grintek Defence Proprietary Limited). JSE SENS of AEEI of 2020-12-07: SAAB exercised its call option and the shares were sold to SAAB 'at an agreed price of R150 million payable in cash', effective 3 December 2020; the same notice names Sekunjalo Investment Holdings as 'a 61% shareholder in AEEI'. No card for these subsidiaries exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the saab profile were not opened. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05."
         }
       ],
       "validation": [
@@ -259923,6 +260167,17 @@
           "description": "Entita IN-1014 (Saab Aktiebolag) unita in questa il 2026-11-15 e lasciata come lapide.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0499",
+            "IV-0013"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0499, IV-0013. Investment relationships from IV-0499 (Sekunjalo Group) and IV-0013 (African Equity Empowerment Investments) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile saab (Saab AB, Stockholm), which is the right profile for this card, but the stakes were in South African subsidiaries, not in Saab AB, and ended in 2020. JSE SENS of AEEI of 2015-05-19: the Company 'will dispose of its entire shareholding in Saab, comprising 313 \"B\" shares and 59 \"C\" shares (\"the Disposal\"), being an effective 5% shareholding in Saab', where Saab is 'SAAB South Africa Proprietary Limited', and a vehicle 60% owned by AEEI 'will acquire 25% plus one share (\"the Subject Shares\") of the issued share capital of SGD' (SAAB Grintek Defence Proprietary Limited). JSE SENS of AEEI of 2020-12-07: SAAB exercised its call option and the shares were sold to SAAB 'at an agreed price of R150 million payable in cash', effective 3 December 2020; the same notice names Sekunjalo Investment Holdings as 'a 61% shareholder in AEEI'. No card for these subsidiaries exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the saab profile were not opened. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -261394,7 +261649,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "ThyssenKrupp Marine Systems",
+      "name": "TKMS AG & Co. KGaA",
       "sector": "Defence",
       "wikidata_id": "Q551068",
       "sources": {
@@ -261580,6 +261835,15 @@
           "old": "DE811124479",
           "new": null,
           "description": "DE811124479 is not the VAT number of TKMS GmbH (formerly thyssenkrupp Marine Systems GmbH, Kiel, HRB 6960 KI), which is DE 221174497 per its imprint, nor of thyssenkrupp AG (DE 812 656 084); its owner was not identified. Card not merged with IN-1150: identity of the entity (company or group) still to be decided."
+        },
+        {
+          "date": "2026-12-05",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "ThyssenKrupp Marine Systems",
+          "new_value": "TKMS AG & Co. KGaA",
+          "author": "patch_rename_entity.py",
+          "note": "Name corrected to the legal name of the listed parent of the TKMS group. On 2026-11-20 Nelson decided that this card is the listed group TKMS AG & Co. KGaA and keeps Q551068 (the QID was removed from IN-1150); the rename was left as a separate step. Sources reopened on 2026-12-05: the imprint of tkmsgroup.com ('Für die Internetseite von https://www.tkmsgroup.com ist die TKMS AG & Co. KGaA verantwortlich.' ... 'Sitz der Gesellschaft: Essen' ... 'Handelsregister: Amtsgericht Essen, HRB 37039'); GLEIF LEI 529900W81B194B0E0078, legal name 'TKMS AG & Co. KGaA', registered as HRB 37039, legal address Essen; Wikidata Q551068, official name (P1448) 'TKMS AG & Co. KGaA', LEI (P1278) 529900W81B194B0E0078, ISIN (P946) DE000TKMS001. The operating company TKMS GmbH (Kiel, HRB 6960 KI) is IN-1150. Weak point: the KGaA was entered in the register in July 2025, while the Crunchbase block of this card (profile thyssenkrupp-marine-systems, founded 2005-01-05, Kiel, the former name of the operating company) and the inception on Wikidata (2005-01-05) describe the business since 2005. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), GLEIF reopened by the coordinator; approved by Nelson on 2026-12-05."
         }
       ],
       "validation": [
@@ -261651,6 +261915,12 @@
           "description": "DE811124479 is not the VAT number of TKMS GmbH (formerly thyssenkrupp Marine Systems GmbH, Kiel, HRB 6960 KI), which is DE 221174497 per its imprint, nor of thyssenkrupp AG (DE 812 656 084); its owner was not identified. Card not merged with IN-1150: identity of the entity (company or group) still to be decided.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'ThyssenKrupp Marine Systems' -> 'TKMS AG & Co. KGaA'. Name corrected to the legal name of the listed parent of the TKMS group. On 2026-11-20 Nelson decided that this card is the listed group TKMS AG & Co. KGaA and keeps Q551068 (the QID was removed from IN-1150); the rename was left as a separate step. Sources reopened on 2026-12-05: the imprint of tkmsgroup.com ('Für die Internetseite von https://www.tkmsgroup.com ist die TKMS AG & Co. KGaA verantwortlich.' ... 'Sitz der Gesellschaft: Essen' ... 'Handelsregister: Amtsgericht Essen, HRB 37039'); GLEIF LEI 529900W81B194B0E0078, legal name 'TKMS AG & Co. KGaA', registered as HRB 37039, legal address Essen; Wikidata Q551068, official name (P1448) 'TKMS AG & Co. KGaA', LEI (P1278) 529900W81B194B0E0078, ISIN (P946) DE000TKMS001. The operating company TKMS GmbH (Kiel, HRB 6960 KI) is IN-1150. Weak point: the KGaA was entered in the register in July 2025, while the Crunchbase block of this card (profile thyssenkrupp-marine-systems, founded 2005-01-05, Kiel, the former name of the operating company) and the inception on Wikidata (2005-01-05) describe the business since 2005. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), GLEIF reopened by the coordinator; approved by Nelson on 2026-12-05.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -268938,7 +269208,7 @@
       ],
       "name": "Alchemy",
       "sector": null,
-      "wikidata_id": "Q17081246",
+      "wikidata_id": null,
       "sources": {
         "edf": null,
         "ishares": null,
@@ -268952,25 +269222,7 @@
           "wikipedia_url": null,
           "website": null
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Alchemy",
-          "description": "film production company",
-          "aliases": [
-            "Millennium Entertainment",
-            "Millennium Films"
-          ],
-          "instance_of": [
-            "film production company"
-          ],
-          "country": "United States",
-          "inception": "2010",
-          "headquarters": "Los Angeles",
-          "official_website": "http://www.millenniumentertainment.me",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Alchemy%20%28company%29"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -269017,6 +269269,34 @@
           "old": null,
           "new": "sources.wikidata populated (Q17081246)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q17081246)"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q17081246",
+          "new": null,
+          "description": "QID Q17081246 removed: on Wikidata it is 'Alchemy'. Why the entity had it: set on 2026-04-22 by import_investors_crunchbase.py through a Wikidata SPARQL label search on 'Alchemy' (label match only; the history records it under the field sources.wikidata). The entity is: Alchemy, an investor in the seed round of Coherent, the New York blockchain data startup (2022-08-04), the only investment from which this card was created; most likely the web3 developer platform Alchemy that Coherent named as its strategic partner, not the film production company. A Wikidata item for the web3 platform Alchemy may exist; not searched in this pass. Decisive evidence: Wikidata Q17081246 (reopened 2026-12-05): description 'film production company', aliases 'Millennium Entertainment' and 'Millennium Films', official website millenniumentertainment.me, dissolved (P576) 2016-06-30, so it could not invest in a round of 2022. The round: The Block (2022-08-04, reopened 2026-12-05) 'The round was co-led by Kindred Ventures, Matchstick Ventures and Foundry Group, with Coinbase Ventures, Alchemy, Chapter One and Dan Romero, an early employee at Coinbase, participating'; Coherent's own announcement (paragraph.com/@coherentapi/coherent, reopened 2026-12-05) 'We've also entered into a strategic partnership with Alchemy, where our team will be working closely with the Alchemy team to develop and distribute our API products'. Weak point: The identity of the investor Alchemy as the web3 platform rests on The Block and on Coherent's announcement, which calls Alchemy a strategic partner and does not list it among the investors; Crunchbase was not reopened. The card has no relationships since 2026-12-04, so the change only affects the card's own page. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), Wikidata item reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Alchemy",
+            "description": "film production company",
+            "aliases": [
+              "Millennium Entertainment",
+              "Millennium Films"
+            ],
+            "instance_of": [
+              "film production company"
+            ],
+            "country": "United States",
+            "inception": "2010",
+            "headquarters": "Los Angeles",
+            "official_website": "http://www.millenniumentertainment.me",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Alchemy%20%28company%29"
+          }
         }
       ],
       "validation": [
@@ -269043,6 +269323,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q17081246). label='Alchemy'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q17081246",
+          "wikidata_label": "Alchemy",
+          "description": "QID Q17081246 removed: on Wikidata it is 'Alchemy'. Why the entity had it: set on 2026-04-22 by import_investors_crunchbase.py through a Wikidata SPARQL label search on 'Alchemy' (label match only; the history records it under the field sources.wikidata). The entity is: Alchemy, an investor in the seed round of Coherent, the New York blockchain data startup (2022-08-04), the only investment from which this card was created; most likely the web3 developer platform Alchemy that Coherent named as its strategic partner, not the film production company. A Wikidata item for the web3 platform Alchemy may exist; not searched in this pass. Decisive evidence: Wikidata Q17081246 (reopened 2026-12-05): description 'film production company', aliases 'Millennium Entertainment' and 'Millennium Films', official website millenniumentertainment.me, dissolved (P576) 2016-06-30, so it could not invest in a round of 2022. The round: The Block (2022-08-04, reopened 2026-12-05) 'The round was co-led by Kindred Ventures, Matchstick Ventures and Foundry Group, with Coinbase Ventures, Alchemy, Chapter One and Dan Romero, an early employee at Coinbase, participating'; Coherent's own announcement (paragraph.com/@coherentapi/coherent, reopened 2026-12-05) 'We've also entered into a strategic partnership with Alchemy, where our team will be working closely with the Alchemy team to develop and distribute our API products'. Weak point: The identity of the investor Alchemy as the web3 platform rests on The Block and on Coherent's announcement, which calls Alchemy a strategic partner and does not list it among the investors; Crunchbase was not reopened. The card has no relationships since 2026-12-04, so the change only affects the card's own page. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), Wikidata item reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -357378,13 +357666,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0499",
-      "target": "IN-0059",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0022",
       "target": "IN-0059",
       "type": "investment",
@@ -357392,21 +357673,7 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0013",
-      "target": "IN-0059",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0439",
-      "target": "IN-0059",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0049",
       "target": "IN-0059",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
@@ -360508,20 +360775,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0100",
-      "target": "IN-0542",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0490",
-      "target": "IN-0542",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0195",
       "target": "IN-0552",
       "type": "investment",
@@ -363042,13 +363295,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0499",
-      "target": "IN-1329",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0099",
       "target": "IN-1329",
       "type": "investment",
@@ -363057,13 +363303,6 @@
     },
     {
       "source": "IV-0593",
-      "target": "IN-1329",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0013",
       "target": "IN-1329",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
