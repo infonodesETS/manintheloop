@@ -116201,6 +116201,32 @@
           },
           "new": null,
           "description": "The Crunchbase profile bull-9322 describes Bull Credit Technology LTDA, a Brazilian credit-tech start-up founded in 2025 in Sao Paulo (website bullcredtech.com, white-label payroll loans), not BULL SAS, the company of this card (EDF PIC 996058081: BULL SAS, Rue Jean Jaures 68, 78340 Les Clayes-sous-Bois, France, web link www.bull.com; SIREN 642058739). Evidence: the block itself (headquarters Sao Paulo, founded 2025-01-01, website bullcredtech.com, description 'modular credit platform that turns customers into revenue through fast, secure Workers' Loans', total funding BRL 10 million); a copy of the profile read through a search engine (Exa, 2026-12-05) gives 'Legal Name: Bull Credit Technology LTDA'; Bloomberg Linea (2025-10-13) and LatamList (2025-10-16) describe the same fintech and its R$10 million round led by Canary with Scale Up Ventures. The block came from crunchbase-export-matches-csv-4-13-2026.csv (row 198), matched on the exact name 'Bull' by import_crunchbase_csv.py on 2026-04-13. The Wikidata item Q1004175 (Bull), whose data mix BULL SAS and the former listed parent Bull SA, carries the Crunchbase ID bull (P2088); it is not imported here. Live profile opened in Chrome by the coordinator on 2026-12-05: 'Legal Name Bull Credit Technology LTDA', headquarters São Paulo, Brazil, two rounds (Pre-Seed R$10M Oct 2025 led by Canary with Scale-Up Ventures; Seed R$20M 2026); the news list on the same page mixes in press about the French Bull. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0100",
+              "target": "IN-0542",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0490",
+              "target": "IN-0542",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0100, IV-0490. Both relationships were created on 2026-04-22 by import_investors_crunchbase.py from sources.crunchbase.top_investors ['Canary', 'Scale-Up Ventures'] of the wrong Crunchbase profile bull-9322 (Bull Credit Technology LTDA, Sao Paulo, Brazil), removed from this card in the previous history entry (patch_clear_crunchbase.py). Canary led and Scale Up Ventures joined the R$10 million round of that Brazilian fintech in October 2025 (Bloomberg Linea, 2025-10-13; LatamList, 2025-10-16); no source read links either investor to BULL SAS (SIREN 642058739). After the removal IV-0100 and IV-0490 have no relationships. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo), live profile opened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -116233,6 +116259,17 @@
           "cb_url_removed": "https://www.crunchbase.com/organization/bull-9322",
           "description": "The Crunchbase profile bull-9322 describes Bull Credit Technology LTDA, a Brazilian credit-tech start-up founded in 2025 in Sao Paulo (website bullcredtech.com, white-label payroll loans), not BULL SAS, the company of this card (EDF PIC 996058081: BULL SAS, Rue Jean Jaures 68, 78340 Les Clayes-sous-Bois, France, web link www.bull.com; SIREN 642058739). Evidence: the block itself (headquarters Sao Paulo, founded 2025-01-01, website bullcredtech.com, description 'modular credit platform that turns customers into revenue through fast, secure Workers' Loans', total funding BRL 10 million); a copy of the profile read through a search engine (Exa, 2026-12-05) gives 'Legal Name: Bull Credit Technology LTDA'; Bloomberg Linea (2025-10-13) and LatamList (2025-10-16) describe the same fintech and its R$10 million round led by Canary with Scale Up Ventures. The block came from crunchbase-export-matches-csv-4-13-2026.csv (row 198), matched on the exact name 'Bull' by import_crunchbase_csv.py on 2026-04-13. The Wikidata item Q1004175 (Bull), whose data mix BULL SAS and the former listed parent Bull SA, carries the Crunchbase ID bull (P2088); it is not imported here. Live profile opened in Chrome by the coordinator on 2026-12-05: 'Legal Name Bull Credit Technology LTDA', headquarters São Paulo, Brazil, two rounds (Pre-Seed R$10M Oct 2025 led by Canary with Scale-Up Ventures; Seed R$20M 2026); the news list on the same page mixes in press about the French Bull. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-05"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0100",
+            "IV-0490"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0100, IV-0490. Both relationships were created on 2026-04-22 by import_investors_crunchbase.py from sources.crunchbase.top_investors ['Canary', 'Scale-Up Ventures'] of the wrong Crunchbase profile bull-9322 (Bull Credit Technology LTDA, Sao Paulo, Brazil), removed from this card in the previous history entry (patch_clear_crunchbase.py). Canary led and Scale Up Ventures joined the R$10 million round of that Brazilian fintech in October 2025 (Bloomberg Linea, 2025-10-13; LatamList, 2025-10-16); no source read links either investor to BULL SAS (SIREN 642058739). After the removal IV-0100 and IV-0490 have no relationships. Proposed by Claude (agent Dotto), reviewed by an independent agent (Mammolo), live profile opened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
           "datestamp": "2026-12-05"
         }
       ],
@@ -360733,20 +360770,6 @@
     {
       "source": "IV-0173",
       "target": "IN-0540",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0100",
-      "target": "IN-0542",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0490",
-      "target": "IN-0542",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
