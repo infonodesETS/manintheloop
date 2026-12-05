@@ -105159,12 +105159,12 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Akmon Symvouloi Epicheiriseon Antiprosopeies Emporiki Exagogiki Eisagogiki Kataskevastiki Kai Vi",
+      "name": "Akmon Viomichaniki kai Emporiki S.A.",
       "sector": null,
       "wikidata_id": null,
       "sources": {
         "edf": {
-          "extracted_at": "2026-04-01",
+          "extracted_at": "2026-10-19",
           "pic": "892315223",
           "eu_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details/892315223",
           "activity_type": "Other",
@@ -105172,12 +105172,12 @@
           "sme": true,
           "country": "Greece",
           "country_code": "EL",
-          "city": "ATHINA",
+          "city": "ATHENS",
           "web_link": "www.akmonsa.gr",
-          "total_eu_contribution": 246600.0,
-          "project_count": 1,
-          "call_count": 1,
-          "coordinator_count": 0,
+          "total_eu_contribution": 2226710.92,
+          "project_count": 5,
+          "call_count": 5,
+          "coordinator_count": 1,
           "source_file": "edf_calls.json"
         },
         "ishares": null,
@@ -105211,6 +105211,98 @@
           "old": null,
           "new": "https://www.akmonsa.gr",
           "description": "Website URL imported from edf_orgs.json web_link field"
+        },
+        {
+          "date": "2026-06-03",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from EDF calls data: PIC 892315223, 2 projects, €739,096 EU contribution",
+          "from_entity": "IN-1417"
+        },
+        {
+          "date": "2026-06-17",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "sources.edf",
+          "old": null,
+          "new": null,
+          "description": "EDF participant data added: PIC 892315223, 2 projects, €739,096 EU contribution",
+          "from_entity": "IN-1417"
+        },
+        {
+          "date": "2026-10-19",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "sources.edf",
+          "old": null,
+          "new": null,
+          "description": "EDF participant data added: PIC 892315223, 5 projects, €2,226,711 EU contribution",
+          "from_entity": "IN-1417"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Akmon Symvouloi Epicheiriseon Antiprosopeies Emporiki Exagogiki Eisagogiki Kataskevastiki Kai Vi",
+          "new_value": "Akmon Viomichaniki kai Emporiki S.A.",
+          "author": "merge_entities.py",
+          "note": "Nome aggiornato in occasione dell'unione con IN-1417 (Akmon Industrial And Commercial)."
+        },
+        {
+          "date": "2026-12-05",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-1417",
+          "note": "Unita IN-1417 (Akmon Industrial And Commercial) in questa entita. Motivo: Same legal entity. Both cards carry EDF PIC 892315223. The EU Funding & Tenders participant register (orgProfile API, read on 2026-12-05, status VALIDATED) gives for this PIC the legal name AKMON VIOMICHANIKI KAI EMPORIKI ANONYMI ETAIREIA, business name AKMON SA, address 44TH ST NUMBER 4 ANO LIOSIA INDUSTRIAL AREA, 133 41. VIES (read on 2026-12-05) gives VAT EL099756037 as valid, name ΑΚΜΩΝ ΒΙΟΜΗΧΑΝΙΚΗ ΚΑΙ ΕΜΠΟΡΙΚΗ ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ, same street in Ano Liosia. The company's reporting policy (akmonsa.gr, PDF of January 2024, read) names it \"ΑΚΜΩΝ Σύμβουλοι Επιχειρήσεων – Αντιπροσωπείες, Εμπορική, Εξαγωγική - Εισαγωγική, Κατασκευαστική και Βιομηχανική Ανώνυμη Εταιρεία\", GEMI 003749701000, VAT EL099756037: the long name on IN-0482. GLEIF LEI 213800G2CN7HGH3JL176, registered as GEMI 003749701000, already had the new legal name at its first registration on 2026-03-27, so the company was renamed between January 2024 and March 2026 (the GEMI filing was not read). In rawdata/edf_calls.json the PIC appears once in each of 5 projects, as AKMON VIOMICHANIKI KAI EMPORIKI ANONYMI ETAIREIA (2) and AKMON INDUSTRIAL AND COMMERCIAL SOCIETE ANONYME (3). IN-1417 was created on 2026-06-03 by build_edf_entities.py, which until commit d23f90e (2026-10-19) matched organisations by name only. History and validation of both cards read in full: EDF import entries, the website from the EDF web_link on IN-0482, needs_review and website_enriched; no QID, no Crunchbase or iShares block, no signal. The relationships of IN-1417 to EDF-0017 and EDF-0083 are identical to those of IN-0482; those to EDF-0095, EDF-0103 and EDF-0105 move. IN-0482 is kept because no card holds data of another company, IN-0482 has the website, and its ID has been in use since April (as for IN-0642, 2026-11-21). Its truncated former name is replaced by the current legal name in Latin letters, as GLEIF gives it in English (AKMON VIOMICHANIKI KAI EMPORIKI S.A.) and as the EU register gives it. Proposed by Claude (agents Gongolo 2 and Eolo 2), reviewed by independent agents (Dotto 3 and Brontolo 3), GLEIF and KBO sampled by the coordinator; approved by Nelson on 2026-12-05.",
+          "absorbed": [
+            "sources.edf: tenuto il blocco piu recente del perdente (2026-10-19 contro 2026-04-01), il precedente conservato in history",
+            "nome del vincitore: 'Akmon Symvouloi Epicheiriseon Antiprosopeies Emporiki Exagogiki Eisagogiki Kataskevastiki Kai Vi' -> 'Akmon Viomichaniki kai Emporiki S.A.'",
+            "relazioni: 2 identiche a quelle del vincitore, tolte e conservate in history",
+            "relazioni: 3 spostate sul vincitore"
+          ],
+          "loser_name": "Akmon Industrial And Commercial",
+          "preserved": {
+            "sources.edf (versione precedente del vincitore)": {
+              "extracted_at": "2026-04-01",
+              "pic": "892315223",
+              "eu_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details/892315223",
+              "activity_type": "Other",
+              "type_code": "PRC",
+              "sme": true,
+              "country": "Greece",
+              "country_code": "EL",
+              "city": "ATHINA",
+              "web_link": "www.akmonsa.gr",
+              "total_eu_contribution": 246600.0,
+              "project_count": 1,
+              "call_count": 1,
+              "coordinator_count": 0,
+              "source_file": "edf_calls.json"
+            },
+            "relationships_dropped": [
+              {
+                "source": "IN-1417",
+                "target": "EDF-0017",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 246600.0,
+                "created_at": "2026-06-03"
+              },
+              {
+                "source": "IN-1417",
+                "target": "EDF-0083",
+                "type": "edf_participation",
+                "role": "coordinator",
+                "eu_contribution": 492496.03,
+                "created_at": "2026-06-03"
+              }
+            ]
+          }
         }
       ],
       "validation": [
@@ -105225,6 +105317,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-1417 (Akmon Industrial And Commercial) merged into this one on 2026-12-05 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -325800,6 +325898,13 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 892315223, 5 projects, €2,226,711 EU contribution"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-0482 (Akmon Viomichaniki kai Emporiki S.A.). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Both cards carry EDF PIC 892315223. The EU Funding & Tenders participant register (orgProfile API, read on 2026-12-05, status VALIDATED) gives for this PIC the legal name AKMON VIOMICHANIKI KAI EMPORIKI ANONYMI ETAIREIA, business name AKMON SA, address 44TH ST NUMBER 4 ANO LIOSIA INDUSTRIAL AREA, 133 41. VIES (read on 2026-12-05) gives VAT EL099756037 as valid, name ΑΚΜΩΝ ΒΙΟΜΗΧΑΝΙΚΗ ΚΑΙ ΕΜΠΟΡΙΚΗ ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ, same street in Ano Liosia. The company's reporting policy (akmonsa.gr, PDF of January 2024, read) names it \"ΑΚΜΩΝ Σύμβουλοι Επιχειρήσεων – Αντιπροσωπείες, Εμπορική, Εξαγωγική - Εισαγωγική, Κατασκευαστική και Βιομηχανική Ανώνυμη Εταιρεία\", GEMI 003749701000, VAT EL099756037: the long name on IN-0482. GLEIF LEI 213800G2CN7HGH3JL176, registered as GEMI 003749701000, already had the new legal name at its first registration on 2026-03-27, so the company was renamed between January 2024 and March 2026 (the GEMI filing was not read). In rawdata/edf_calls.json the PIC appears once in each of 5 projects, as AKMON VIOMICHANIKI KAI EMPORIKI ANONYMI ETAIREIA (2) and AKMON INDUSTRIAL AND COMMERCIAL SOCIETE ANONYME (3). IN-1417 was created on 2026-06-03 by build_edf_entities.py, which until commit d23f90e (2026-10-19) matched organisations by name only. History and validation of both cards read in full: EDF import entries, the website from the EDF web_link on IN-0482, needs_review and website_enriched; no QID, no Crunchbase or iShares block, no signal. The relationships of IN-1417 to EDF-0017 and EDF-0083 are identical to those of IN-0482; those to EDF-0095, EDF-0103 and EDF-0105 move. IN-0482 is kept because no card holds data of another company, IN-0482 has the website, and its ID has been in use since April (as for IN-0642, 2026-11-21). Its truncated former name is replaced by the current legal name in Latin letters, as GLEIF gives it in English (AKMON VIOMICHANIKI KAI EMPORIKI S.A.) and as the EU register gives it. Proposed by Claude (agents Gongolo 2 and Eolo 2), reviewed by independent agents (Dotto 3 and Brontolo 3), GLEIF and KBO sampled by the coordinator; approved by Nelson on 2026-12-05.",
+          "canonical": "IN-0482",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "validation": [
@@ -325808,6 +325913,13 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-0482 (Akmon Viomichaniki kai Emporiki S.A.). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Both cards carry EDF PIC 892315223. The EU Funding & Tenders participant register (orgProfile API, read on 2026-12-05, status VALIDATED) gives for this PIC the legal name AKMON VIOMICHANIKI KAI EMPORIKI ANONYMI ETAIREIA, business name AKMON SA, address 44TH ST NUMBER 4 ANO LIOSIA INDUSTRIAL AREA, 133 41. VIES (read on 2026-12-05) gives VAT EL099756037 as valid, name ΑΚΜΩΝ ΒΙΟΜΗΧΑΝΙΚΗ ΚΑΙ ΕΜΠΟΡΙΚΗ ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ, same street in Ano Liosia. The company's reporting policy (akmonsa.gr, PDF of January 2024, read) names it \"ΑΚΜΩΝ Σύμβουλοι Επιχειρήσεων – Αντιπροσωπείες, Εμπορική, Εξαγωγική - Εισαγωγική, Κατασκευαστική και Βιομηχανική Ανώνυμη Εταιρεία\", GEMI 003749701000, VAT EL099756037: the long name on IN-0482. GLEIF LEI 213800G2CN7HGH3JL176, registered as GEMI 003749701000, already had the new legal name at its first registration on 2026-03-27, so the company was renamed between January 2024 and March 2026 (the GEMI filing was not read). In rawdata/edf_calls.json the PIC appears once in each of 5 projects, as AKMON VIOMICHANIKI KAI EMPORIKI ANONYMI ETAIREIA (2) and AKMON INDUSTRIAL AND COMMERCIAL SOCIETE ANONYME (3). IN-1417 was created on 2026-06-03 by build_edf_entities.py, which until commit d23f90e (2026-10-19) matched organisations by name only. History and validation of both cards read in full: EDF import entries, the website from the EDF web_link on IN-0482, needs_review and website_enriched; no QID, no Crunchbase or iShares block, no signal. The relationships of IN-1417 to EDF-0017 and EDF-0083 are identical to those of IN-0482; those to EDF-0095, EDF-0103 and EDF-0105 move. IN-0482 is kept because no card holds data of another company, IN-0482 has the website, and its ID has been in use since April (as for IN-0642, 2026-11-21). Its truncated former name is replaced by the current legal name in Latin letters, as GLEIF gives it in English (AKMON VIOMICHANIKI KAI EMPORIKI S.A.) and as the EU register gives it. Proposed by Claude (agents Gongolo 2 and Eolo 2), reviewed by independent agents (Dotto 3 and Brontolo 3), GLEIF and KBO sampled by the coordinator; approved by Nelson on 2026-12-05.",
+          "canonical": "IN-0482",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -378132,14 +378244,6 @@
       "created_at": "2026-06-03"
     },
     {
-      "source": "IN-1417",
-      "target": "EDF-0017",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 246600.0,
-      "created_at": "2026-06-03"
-    },
-    {
       "source": "IN-1415",
       "target": "EDF-0041",
       "type": "edf_participation",
@@ -378305,14 +378409,6 @@
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 462632.56,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1417",
-      "target": "EDF-0083",
-      "type": "edf_participation",
-      "role": "coordinator",
-      "eu_contribution": 492496.03,
       "created_at": "2026-06-03"
     },
     {
@@ -381026,12 +381122,19 @@
       "created_at": "2026-10-19"
     },
     {
-      "source": "IN-1417",
+      "source": "IN-0482",
       "target": "EDF-0095",
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 753099.89,
-      "created_at": "2026-10-19"
+      "created_at": "2026-10-19",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IN-1417 -> IN-0482 (merge)"
+        }
+      ]
     },
     {
       "source": "IN-1508",
@@ -381530,12 +381633,19 @@
       "created_at": "2026-10-19"
     },
     {
-      "source": "IN-1417",
+      "source": "IN-0482",
       "target": "EDF-0103",
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 236646.0,
-      "created_at": "2026-10-19"
+      "created_at": "2026-10-19",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IN-1417 -> IN-0482 (merge)"
+        }
+      ]
     },
     {
       "source": "IN-1592",
@@ -381826,12 +381936,19 @@
       "created_at": "2026-10-19"
     },
     {
-      "source": "IN-1417",
+      "source": "IN-0482",
       "target": "EDF-0105",
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 497869.0,
-      "created_at": "2026-10-19"
+      "created_at": "2026-10-19",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IN-1417 -> IN-0482 (merge)"
+        }
+      ]
     },
     {
       "source": "IN-0663",
