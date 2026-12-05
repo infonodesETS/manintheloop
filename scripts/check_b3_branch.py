@@ -241,16 +241,19 @@ def main():
         b0 = (E0[i].get("sources") or {}).get("wikidata")
         b1 = (E1[i].get("sources") or {}).get("wikidata")
         curb, curq, enriched = b0, E0[i].get("wikidata_id"), 0
+        # dopo una voce di enrich_wikidata.py il blocco scritto non e nella history (new e un testo): una rimozione
+        # successiva (revisione di Dotto 2, F1) va bene se conserva un blocco intero non vuoto
+        same = lambda old, cb: old == cb if cb != "scritto" else (isinstance(old, dict) and bool(old))
         for h in own_new(E0[i], E1[i], "history"):
             f = h.get("field")
             if f == "wikidata_id":
                 if "old_sources_wikidata" in h:
-                    if h["old_sources_wikidata"] != curb:
+                    if not same(h["old_sources_wikidata"], curb):
                         errs.append("%s (qid_set): old_sources_wikidata della voce wikidata_id diverso dal blocco di quel momento" % i)
                     curb = None
                 curq = h.get("new")
             elif f == "sources.wikidata" and h.get("new") is None:
-                if h.get("old") != curb or not curb:
+                if not curb or not same(h.get("old"), curb):
                     errs.append("%s (qid_set): voce sources.wikidata -> null con old diverso dal blocco di quel momento" % i)
                 curb = None
             elif f == "sources.wikidata":
