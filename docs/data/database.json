@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-04",
+  "_updated": "2026-12-05",
   "entities": [
     {
       "id": "IN-0001",
@@ -250471,7 +250471,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": null,
-          "tax_id": null,
+          "tax_id": "865389662 (BN)",
           "main_focus": "Copper",
           "wikipedia_url": null
         },
@@ -250642,6 +250642,15 @@
           "old": "https://en.wikipedia.org/wiki/KGHM_Polska_Miedź",
           "new": null,
           "description": "sources.infonodes.country 'Poland' and wikipedia_url https://en.wikipedia.org/wiki/KGHM_Polska_Miedź describe the parent KGHM Polska Miedz S.A., which has its own card IN-0198 (its QID Q1476710 was removed from this card on 2026-04-23). KGHM International Ltd. is a British Columbia company: BC Corporate Registry (OrgBook BC, read 2026-12-04) BC1059630 KGHM INTERNATIONAL LTD., home jurisdiction BC, active; GLEIF LEI 549300ISL8SW1DHU1321. No replacement is written. Weak point: both values came with the migration of 2026-03-14 without a source (the country was normalised from 'Polonia' on 2026-03-28). Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "865389662 (BN)",
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of KGHM INTERNATIONAL LTD., British Columbia company BC1059630, the company of this entity (entries of 2026-12-04: GLEIF 549300ISL8SW1DHU1321, registered as BC1059630). Decisive evidence: the BC Corporate Registry record BC1059630 'KGHM INTERNATIONAL LTD.' (OrgBook BC, read 2026-12-05) is active, was formed by amalgamation (registry date 2016-01-01 UTC, effective 2015-12-31 Pacific time) and carries business number 865389662; the amalgamated predecessor BC0647630 (Quadra Resources Ltd. 2002, Quadra Mining Ltd. 2003, Quadra FNX Mining Ltd. 2010, KGHM International Ltd. 2012) carries the same number. GLEIF 549300ISL8SW1DHU1321 (read 2026-12-05): KGHM INTERNATIONAL LTD., registration authority RA000074 (British Columbia), registeredAs BC1059630, registration ISSUED. The number passes the Luhn check digit. Weak point: OrgBook BC is the province's publication of registry data, not a Canada Revenue Agency source, and the CRA does not publish business numbers of corporations; the value is the 9-digit BN without a program account (such as RC0001), because the registry gives only the BN. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), source reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04. Source: BC Corporate Registry credentials published in OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1080992/credential-set (read 2026-12-05): BC1059630 'KGHM INTERNATIONAL LTD.', entity_status ACT, registration_date 2016-01-01 (Filing:AMALR), business_number 865389662; https://orgbook.gov.bc.ca/api/v4/topic/667399/credential-set: BC0647630 (QUADRA RESOURCES LTD. 2002, QUADRA MINING LTD. 2003, QUADRA FNX MINING LTD. 2010, KGHM INTERNATIONAL LTD. 2012; historical since 2016-01-01), business_number 865389662"
         }
       ],
       "validation": [
@@ -250746,6 +250755,16 @@
           "description": "sources.infonodes.country 'Poland' and wikipedia_url https://en.wikipedia.org/wiki/KGHM_Polska_Miedź describe the parent KGHM Polska Miedz S.A., which has its own card IN-0198 (its QID Q1476710 was removed from this card on 2026-04-23). KGHM International Ltd. is a British Columbia company: BC Corporate Registry (OrgBook BC, read 2026-12-04) BC1059630 KGHM INTERNATIONAL LTD., home jurisdiction BC, active; GLEIF LEI 549300ISL8SW1DHU1321. No replacement is written. Weak point: both values came with the migration of 2026-03-14 without a source (the country was normalised from 'Polonia' on 2026-03-28). Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of KGHM INTERNATIONAL LTD., British Columbia company BC1059630, the company of this entity (entries of 2026-12-04: GLEIF 549300ISL8SW1DHU1321, registered as BC1059630). Decisive evidence: the BC Corporate Registry record BC1059630 'KGHM INTERNATIONAL LTD.' (OrgBook BC, read 2026-12-05) is active, was formed by amalgamation (registry date 2016-01-01 UTC, effective 2015-12-31 Pacific time) and carries business number 865389662; the amalgamated predecessor BC0647630 (Quadra Resources Ltd. 2002, Quadra Mining Ltd. 2003, Quadra FNX Mining Ltd. 2010, KGHM International Ltd. 2012) carries the same number. GLEIF 549300ISL8SW1DHU1321 (read 2026-12-05): KGHM INTERNATIONAL LTD., registration authority RA000074 (British Columbia), registeredAs BC1059630, registration ISSUED. The number passes the Luhn check digit. Weak point: OrgBook BC is the province's publication of registry data, not a Canada Revenue Agency source, and the CRA does not publish business numbers of corporations; the value is the 9-digit BN without a program account (such as RC0001), because the registry gives only the BN. Proposed by Claude (agent Brontolo), reviewed by an independent agent (Gongolo), source reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "BC Corporate Registry credentials published in OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1080992/credential-set (read 2026-12-05): BC1059630 'KGHM INTERNATIONAL LTD.', entity_status ACT, registration_date 2016-01-01 (Filing:AMALR), business_number 865389662; https://orgbook.gov.bc.ca/api/v4/topic/667399/credential-set: BC0647630 (QUADRA RESOURCES LTD. 2002, QUADRA MINING LTD. 2003, QUADRA FNX MINING LTD. 2010, KGHM INTERNATIONAL LTD. 2012; historical since 2016-01-01), business_number 865389662",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
