@@ -8,6 +8,10 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-05 · #186 · enrich_wikidata.py: opzioni --ids e --db, errore sugli argomenti sconosciuti
+- 2026-12-05 · #182 · B3: check_b3_branch.py riconosce QID messi, campi di sources.infonodes e Crunchbase tolto e rimesso
+- 2026-12-05 · #185 · B3: schede doppie con lo stesso PIC EDF (INCAS, Akmon, Demokritos, École royale militaire, Hensoldt), Business Number canadesi, Crunchbase di NeoPerformance (2026-12-05)
+- 2026-12-05 · #184 · docs(refactoringDB): chiusura della sessione del 2026-12-05
 - 2026-12-05 · #183 · B3: KGHM International, Alchemy, TKMS, Sekunjalo, Bull, China Northern Rare Earth (2026-12-05)
 - 2026-12-04 · #181 · docs(refactoringDB): chiusura della seconda sessione del 2026-12-04
 - 2026-12-04 · #180 · B3: Chinalco Rare Earth & Metals (IN-1268), dati di Chalco tolti e nome corretto (2026-12-04)
