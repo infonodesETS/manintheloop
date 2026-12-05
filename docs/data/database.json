@@ -238951,7 +238951,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Mining",
           "country": "Canada",
-          "tax_id": "10042-6136-RT0001 (BN)",
+          "tax_id": "895173987 (BN)",
           "main_focus": "Gold and Copper (Tier One mining assets).",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Barrick_Mining"
         },
@@ -239064,6 +239064,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q808908)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q808908)"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "10042-6136-RT0001 (BN)",
+          "new": null,
+          "description": "10042-6136-RT0001 (BN) is not a valid Canadian Business Number: its 9-digit root 100426136 fails the Luhn (mod 10) check digit that business numbers carry (expected check digit 9, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) without a source, and no registry record read carries it. The business number of Barrick Mining Corporation is written in the next history entry. Weak point: the Luhn rule is not stated in an official CRA text; it is inferred from the 19 distinct business numbers read on 2026-12-05 in OrgBook BC and in Canada's Business Registries, which all pass it (as do the others read by earlier checks, such as 865389662 of IN-1300). Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "895173987 (BN)",
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of BARRICK MINING CORPORATION / SOCIETE MINIERE BARRICK, British Columbia company C1188150, the company of this entity (QID Q808908, 'Barrick Mining Corporation'). Decisive evidence: the BC Corporate Registry record C1188150 (OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1389081/credential-set, read 2026-12-05) is active, was continued into British Columbia on 2018-11-27 as 'BARRICK GOLD CORPORATION/SOCIETE AURIFERE BARRICK' (Filing:CONTI), took its current name on 2025-05-06 and carries business number 895173987; the certificate of change of name filed by the company with the SEC (Exhibit 99.3, https://www.sec.gov/Archives/edgar/data/756894/000119312525113917/d33942dex993.htm, read 2026-12-05 through a search engine copy, Exa) reads 'Number: C1188150 ... BARRICK GOLD CORPORATION/SOCIETE AURIFERE BARRICK changed its name to BARRICK MINING CORPORATION/SOCIETE MINIERE BARRICK on May 6, 2025'; GLEIF LEI 0O4KBQCJZX82UKGCBV73 'BARRICK MINING CORPORATION', Vancouver, registration authority RA000074 (British Columbia), registeredAs C1188150, ISSUED. Canada's Business Registries (ISED, read 2026-12-05) gives the same number to C1188150 and to the earlier Ontario corporations named Barrick Gold Corporation. The number passes the Luhn check digit. Weak point: OrgBook BC is the province's publication of registry data, not a Canada Revenue Agency source; Barrick Gold Inc. (Ontario, business number 121053581) is another company of the group and is not this entity. The value is the 9-digit BN without a program account, as for IN-1300. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04. Source: BC Corporate Registry credentials published in OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1389081/credential-set (read 2026-12-05): C1188150 BARRICK MINING CORPORATION/SOCIETE MINIERE BARRICK, entity_status ACT, business_number 895173987; GLEIF 0O4KBQCJZX82UKGCBV73 registeredAs C1188150"
         }
       ],
       "validation": [
@@ -239108,6 +239126,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q808908). label='Barrick Mining Corporation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "10042-6136-RT0001 (BN) is not a valid Canadian Business Number: its 9-digit root 100426136 fails the Luhn (mod 10) check digit that business numbers carry (expected check digit 9, not 6). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) without a source, and no registry record read carries it. The business number of Barrick Mining Corporation is written in the next history entry. Weak point: the Luhn rule is not stated in an official CRA text; it is inferred from the 19 distinct business numbers read on 2026-12-05 in OrgBook BC and in Canada's Business Registries, which all pass it (as do the others read by earlier checks, such as 865389662 of IN-1300). Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-05"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of BARRICK MINING CORPORATION / SOCIETE MINIERE BARRICK, British Columbia company C1188150, the company of this entity (QID Q808908, 'Barrick Mining Corporation'). Decisive evidence: the BC Corporate Registry record C1188150 (OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1389081/credential-set, read 2026-12-05) is active, was continued into British Columbia on 2018-11-27 as 'BARRICK GOLD CORPORATION/SOCIETE AURIFERE BARRICK' (Filing:CONTI), took its current name on 2025-05-06 and carries business number 895173987; the certificate of change of name filed by the company with the SEC (Exhibit 99.3, https://www.sec.gov/Archives/edgar/data/756894/000119312525113917/d33942dex993.htm, read 2026-12-05 through a search engine copy, Exa) reads 'Number: C1188150 ... BARRICK GOLD CORPORATION/SOCIETE AURIFERE BARRICK changed its name to BARRICK MINING CORPORATION/SOCIETE MINIERE BARRICK on May 6, 2025'; GLEIF LEI 0O4KBQCJZX82UKGCBV73 'BARRICK MINING CORPORATION', Vancouver, registration authority RA000074 (British Columbia), registeredAs C1188150, ISSUED. Canada's Business Registries (ISED, read 2026-12-05) gives the same number to C1188150 and to the earlier Ontario corporations named Barrick Gold Corporation. The number passes the Luhn check digit. Weak point: OrgBook BC is the province's publication of registry data, not a Canada Revenue Agency source; Barrick Gold Inc. (Ontario, business number 121053581) is another company of the group and is not this entity. The value is the 9-digit BN without a program account, as for IN-1300. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "BC Corporate Registry credentials published in OrgBook BC, https://orgbook.gov.bc.ca/api/v4/topic/1389081/credential-set (read 2026-12-05): C1188150 BARRICK MINING CORPORATION/SOCIETE MINIERE BARRICK, entity_status ACT, business_number 895173987; GLEIF 0O4KBQCJZX82UKGCBV73 registeredAs C1188150",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
