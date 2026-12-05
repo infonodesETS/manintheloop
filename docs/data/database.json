@@ -268957,7 +268957,7 @@
       ],
       "name": "Alchemy",
       "sector": null,
-      "wikidata_id": "Q17081246",
+      "wikidata_id": null,
       "sources": {
         "edf": null,
         "ishares": null,
@@ -268971,25 +268971,7 @@
           "wikipedia_url": null,
           "website": null
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Alchemy",
-          "description": "film production company",
-          "aliases": [
-            "Millennium Entertainment",
-            "Millennium Films"
-          ],
-          "instance_of": [
-            "film production company"
-          ],
-          "country": "United States",
-          "inception": "2010",
-          "headquarters": "Los Angeles",
-          "official_website": "http://www.millenniumentertainment.me",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Alchemy%20%28company%29"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -269036,6 +269018,34 @@
           "old": null,
           "new": "sources.wikidata populated (Q17081246)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q17081246)"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q17081246",
+          "new": null,
+          "description": "QID Q17081246 removed: on Wikidata it is 'Alchemy'. Why the entity had it: set on 2026-04-22 by import_investors_crunchbase.py through a Wikidata SPARQL label search on 'Alchemy' (label match only; the history records it under the field sources.wikidata). The entity is: Alchemy, an investor in the seed round of Coherent, the New York blockchain data startup (2022-08-04), the only investment from which this card was created; most likely the web3 developer platform Alchemy that Coherent named as its strategic partner, not the film production company. A Wikidata item for the web3 platform Alchemy may exist; not searched in this pass. Decisive evidence: Wikidata Q17081246 (reopened 2026-12-05): description 'film production company', aliases 'Millennium Entertainment' and 'Millennium Films', official website millenniumentertainment.me, dissolved (P576) 2016-06-30, so it could not invest in a round of 2022. The round: The Block (2022-08-04, reopened 2026-12-05) 'The round was co-led by Kindred Ventures, Matchstick Ventures and Foundry Group, with Coinbase Ventures, Alchemy, Chapter One and Dan Romero, an early employee at Coinbase, participating'; Coherent's own announcement (paragraph.com/@coherentapi/coherent, reopened 2026-12-05) 'We've also entered into a strategic partnership with Alchemy, where our team will be working closely with the Alchemy team to develop and distribute our API products'. Weak point: The identity of the investor Alchemy as the web3 platform rests on The Block and on Coherent's announcement, which calls Alchemy a strategic partner and does not list it among the investors; Crunchbase was not reopened. The card has no relationships since 2026-12-04, so the change only affects the card's own page. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), Wikidata item reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Alchemy",
+            "description": "film production company",
+            "aliases": [
+              "Millennium Entertainment",
+              "Millennium Films"
+            ],
+            "instance_of": [
+              "film production company"
+            ],
+            "country": "United States",
+            "inception": "2010",
+            "headquarters": "Los Angeles",
+            "official_website": "http://www.millenniumentertainment.me",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Alchemy%20%28company%29"
+          }
         }
       ],
       "validation": [
@@ -269062,6 +269072,14 @@
           "description": "sources.wikidata populated from Wikidata API (Q17081246). label='Alchemy'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q17081246",
+          "wikidata_label": "Alchemy",
+          "description": "QID Q17081246 removed: on Wikidata it is 'Alchemy'. Why the entity had it: set on 2026-04-22 by import_investors_crunchbase.py through a Wikidata SPARQL label search on 'Alchemy' (label match only; the history records it under the field sources.wikidata). The entity is: Alchemy, an investor in the seed round of Coherent, the New York blockchain data startup (2022-08-04), the only investment from which this card was created; most likely the web3 developer platform Alchemy that Coherent named as its strategic partner, not the film production company. A Wikidata item for the web3 platform Alchemy may exist; not searched in this pass. Decisive evidence: Wikidata Q17081246 (reopened 2026-12-05): description 'film production company', aliases 'Millennium Entertainment' and 'Millennium Films', official website millenniumentertainment.me, dissolved (P576) 2016-06-30, so it could not invest in a round of 2022. The round: The Block (2022-08-04, reopened 2026-12-05) 'The round was co-led by Kindred Ventures, Matchstick Ventures and Foundry Group, with Coinbase Ventures, Alchemy, Chapter One and Dan Romero, an early employee at Coinbase, participating'; Coherent's own announcement (paragraph.com/@coherentapi/coherent, reopened 2026-12-05) 'We've also entered into a strategic partnership with Alchemy, where our team will be working closely with the Alchemy team to develop and distribute our API products'. Weak point: The identity of the investor Alchemy as the web3 platform rests on The Block and on Coherent's announcement, which calls Alchemy a strategic partner and does not list it among the investors; Crunchbase was not reopened. The card has no relationships since 2026-12-04, so the change only affects the card's own page. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo), Wikidata item reopened by the coordinator; applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
