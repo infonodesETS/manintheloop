@@ -8,6 +8,8 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-05 · #183 · B3: KGHM International, Alchemy, TKMS, Sekunjalo, Bull, China Northern Rare Earth (2026-12-05)
+- 2026-12-04 · #181 · docs(refactoringDB): chiusura della seconda sessione del 2026-12-04
 - 2026-12-04 · #180 · B3: Chinalco Rare Earth & Metals (IN-1268), dati di Chalco tolti e nome corretto (2026-12-04)
 - 2026-12-04 · #179 · B3: QID di STMicroelectronics N.V. e codici fiscali non validi tolti alle due Chinalco (2026-12-04)
 - 2026-12-04 · #178 · B3: relazione IDEaS → Thales, QID e dati sbagliati di Thales Italia, Amesys, KGHM International e STMicroelectronics (2026-12-04)
