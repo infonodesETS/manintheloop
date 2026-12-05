@@ -13029,6 +13029,39 @@
           "value": "United Kingdom",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0499",
+              "target": "IN-0059",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0013",
+              "target": "IN-0059",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0049",
+              "target": "IN-0059",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "3 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0499, IV-0013, IV-0049. Investment relationships from IV-0499 (Sekunjalo Group), IV-0013 (African Equity Empowerment Investments) and IV-0049 (AYO Technology Solutions) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile bt (BT Group plc, London), which is the right profile for this card, but none of the three invested in BT Group plc. BT Group plc Form 6-K of 2008-12-01 (SEC copy read via Exa): 'BT today announced it has entered into an agreement with Sekunjalo Investments Limited, under which Sekunjalo will become a 30 per cent shareholder in BT's South African business.' Sekunjalo Investments Limited is the former name of AEEI (JSE SENS of 2015-05-19: 'African Equity Empowerment Investments Limited (Formerly Sekunjalo Investments Limited)'). JSE SENS of 2018-05-29: AEEI 'holds, via its wholly-owned subsidiary, Kilomax, 100% of the issued shares of Kilomix who, in turn, holds 30% of BTSA' (BT Communications Services South Africa). BT, quoted by ITWeb on 2021-06-03: 'the 30% stake in BT South Africa was held by AEEI holding company through its subsidiary, KiloMIX Investments, and the transfer of BT shares to AYO Technology Solutions never took place.' News24 (2023-09-28): the Sekunjalo subsidiary agreed 'to transfer its 30% stake in BT Communications Services SA (BT-SA) back to the telecoms group'. No card for BTSA exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the bt profile were not opened; the end of the stake in 2023 rests on a news report, not on a filing. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05."
         }
       ],
       "validation": [
@@ -13055,6 +13088,18 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0499",
+            "IV-0013",
+            "IV-0049"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0499, IV-0013, IV-0049. Investment relationships from IV-0499 (Sekunjalo Group), IV-0013 (African Equity Empowerment Investments) and IV-0049 (AYO Technology Solutions) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile bt (BT Group plc, London), which is the right profile for this card, but none of the three invested in BT Group plc. BT Group plc Form 6-K of 2008-12-01 (SEC copy read via Exa): 'BT today announced it has entered into an agreement with Sekunjalo Investments Limited, under which Sekunjalo will become a 30 per cent shareholder in BT's South African business.' Sekunjalo Investments Limited is the former name of AEEI (JSE SENS of 2015-05-19: 'African Equity Empowerment Investments Limited (Formerly Sekunjalo Investments Limited)'). JSE SENS of 2018-05-29: AEEI 'holds, via its wholly-owned subsidiary, Kilomax, 100% of the issued shares of Kilomix who, in turn, holds 30% of BTSA' (BT Communications Services South Africa). BT, quoted by ITWeb on 2021-06-03: 'the 30% stake in BT South Africa was held by AEEI holding company through its subsidiary, KiloMIX Investments, and the transfer of BT shares to AYO Technology Solutions never took place.' News24 (2023-09-28): the Sekunjalo subsidiary agreed 'to transfer its 30% stake in BT Communications Services SA (BT-SA) back to the telecoms group'. No card for BTSA exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the bt profile were not opened; the end of the stake in 2023 rests on a news report, not on a filing. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -259886,6 +259931,32 @@
               }
             ]
           }
+        },
+        {
+          "date": "2026-12-05",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0499",
+              "target": "IN-1329",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0013",
+              "target": "IN-1329",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0499, IV-0013. Investment relationships from IV-0499 (Sekunjalo Group) and IV-0013 (African Equity Empowerment Investments) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile saab (Saab AB, Stockholm), which is the right profile for this card, but the stakes were in South African subsidiaries, not in Saab AB, and ended in 2020. JSE SENS of AEEI of 2015-05-19: the Company 'will dispose of its entire shareholding in Saab, comprising 313 \"B\" shares and 59 \"C\" shares (\"the Disposal\"), being an effective 5% shareholding in Saab', where Saab is 'SAAB South Africa Proprietary Limited', and a vehicle 60% owned by AEEI 'will acquire 25% plus one share (\"the Subject Shares\") of the issued share capital of SGD' (SAAB Grintek Defence Proprietary Limited). JSE SENS of AEEI of 2020-12-07: SAAB exercised its call option and the shares were sold to SAAB 'at an agreed price of R150 million payable in cash', effective 3 December 2020; the same notice names Sekunjalo Investment Holdings as 'a 61% shareholder in AEEI'. No card for these subsidiaries exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the saab profile were not opened. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05."
         }
       ],
       "validation": [
@@ -259957,6 +260028,17 @@
           "description": "Entita IN-1014 (Saab Aktiebolag) unita in questa il 2026-11-15 e lasciata come lapide.",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0499",
+            "IV-0013"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0499, IV-0013. Investment relationships from IV-0499 (Sekunjalo Group) and IV-0013 (African Equity Empowerment Investments) removed: they were created on 2026-04-22 (commit 0049df3) from the top_investors list of the Crunchbase profile saab (Saab AB, Stockholm), which is the right profile for this card, but the stakes were in South African subsidiaries, not in Saab AB, and ended in 2020. JSE SENS of AEEI of 2015-05-19: the Company 'will dispose of its entire shareholding in Saab, comprising 313 \"B\" shares and 59 \"C\" shares (\"the Disposal\"), being an effective 5% shareholding in Saab', where Saab is 'SAAB South Africa Proprietary Limited', and a vehicle 60% owned by AEEI 'will acquire 25% plus one share (\"the Subject Shares\") of the issued share capital of SGD' (SAAB Grintek Defence Proprietary Limited). JSE SENS of AEEI of 2020-12-07: SAAB exercised its call option and the shares were sold to SAAB 'at an agreed price of R150 million payable in cash', effective 3 December 2020; the same notice names Sekunjalo Investment Holdings as 'a 61% shareholder in AEEI'. No card for these subsidiaries exists, so the relationships are not moved. Weak point: the Crunchbase funding rounds of the saab profile were not opened. Rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Eolo); approved by Nelson on 2026-12-05.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -357445,13 +357527,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0499",
-      "target": "IN-0059",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0022",
       "target": "IN-0059",
       "type": "investment",
@@ -357459,21 +357534,7 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0013",
-      "target": "IN-0059",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0439",
-      "target": "IN-0059",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0049",
       "target": "IN-0059",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
@@ -363109,13 +363170,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0499",
-      "target": "IN-1329",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0099",
       "target": "IN-1329",
       "type": "investment",
@@ -363124,13 +363178,6 @@
     },
     {
       "source": "IV-0593",
-      "target": "IN-1329",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0013",
       "target": "IN-1329",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
