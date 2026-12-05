@@ -147353,12 +147353,12 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Hensoldt Analytics",
+      "name": "Hensoldt Austria",
       "sector": null,
       "wikidata_id": null,
       "sources": {
         "edf": {
-          "extracted_at": "2026-04-01",
+          "extracted_at": "2026-10-19",
           "pic": "997511626",
           "eu_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details/997511626",
           "activity_type": "Private for profit organisation",
@@ -147367,7 +147367,7 @@
           "country": "Austria",
           "country_code": "AT",
           "city": "WIEN",
-          "web_link": "www.hensoldt-analytics.com",
+          "web_link": "www.hensoldt.net",
           "total_eu_contribution": 857868.9,
           "project_count": 2,
           "call_count": 2,
@@ -147457,6 +147457,97 @@
           "old": null,
           "new": "extracted_at=2026-04-13, source=crunchbase-export-matches-csv-4-13-2026.csv",
           "description": "sources.crunchbase populated from crunchbase-export-matches-csv-4-13-2026.csv"
+        },
+        {
+          "date": "2026-06-03",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from EDF calls data: PIC 997511626, 2 projects, €857,869 EU contribution",
+          "from_entity": "IN-1430"
+        },
+        {
+          "date": "2026-06-17",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "sources.edf",
+          "old": null,
+          "new": null,
+          "description": "EDF participant data added: PIC 997511626, 2 projects, €857,869 EU contribution",
+          "from_entity": "IN-1430"
+        },
+        {
+          "date": "2026-10-19",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "sources.edf",
+          "old": null,
+          "new": null,
+          "description": "EDF participant data added: PIC 997511626, 2 projects, €857,869 EU contribution",
+          "from_entity": "IN-1430"
+        },
+        {
+          "date": "2026-12-05",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Hensoldt Analytics",
+          "new_value": "Hensoldt Austria",
+          "author": "merge_entities.py",
+          "note": "Nome aggiornato in occasione dell'unione con IN-1430 (Hensoldt Austria)."
+        },
+        {
+          "date": "2026-12-05",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-1430",
+          "note": "Unita IN-1430 (Hensoldt Austria) in questa entita. Motivo: Same legal entity: HENSOLDT Austria GmbH, Vienna, Austrian company register (Firmenbuch) number FN 178813k, registered on 28.01.1999, called HENSOLDT Analytics GmbH until a name change entered in the register on 6 March 2026. Decisive evidence: both cards carry the same EDF participant PIC 997511626, which the EU Funding & Tenders Portal assigns to one legal entity; in the EDF data the organisation name of this PIC was 'HENSOLDT ANALYTICS GMBH' before the import of 2026-06-03 and 'HENSOLDT Austria GMBH' from that import on (edf_orgs.json, then at refactoringDB/data/edf_orgs.json, before and after commit 5ff354e, which also moved the PIC from IN-0726 to IN-1430), with the same two projects (EDF-0044, EDF-0054) and the same EU contributions (445,000.00 and 412,868.90 euro). The register page of the Austrian Ministry of Justice (https://www.evi.gv.at/f/178813k, read 2026-12-05) gives 'HENSOLDT Austria GmbH', Firmenbuchnummer 178813k, Sitz Wien, Eintragungsdatum 28.01.1999, shareholder HENSOLDT Holding Germany GmbH, and lists 'Adressänderung, Namensänderung, Beschluss: Eingetragen im Firmenbuch am 06.03.2026'. GLEIF has no LEI for this company under either name (searched 2026-12-05). History read: IN-0726 was created on 2026-04-01 by build_edf_entities.py from PIC 997511626, with the website from the EDF web_link (hensoldt-analytics.com) and the Crunchbase profile hensoldt-analytics (Vienna, founded 1999-01-01, website hensoldt-analytics.com), which matches this company under its former name; IN-1430 was created on 2026-06-03 by the same script from the same PIC with the new name, and edf_orgs.json was pointed to it (match_method auto_name). Neither card has a signal entry (qid_removed, cb_wrong_entity, field_conflict, merged_from) and neither has a QID. The two edf_participation relationships of IN-1430 are identical to those of IN-0726 and are removed. The card is renamed to the current name. Weak point: the register page read does not show the former name; the link between FN 178813k and the name HENSOLDT Analytics GmbH (from 2021 to March 2026) comes from secondary copies of the register data (Firmenatlas, Firmenmonitor) and from the EDF data of the same PIC; the Crunchbase profile was read only as stored on the card. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent (Pisolo 3); approved by Nelson on 2026-12-05.",
+          "absorbed": [
+            "sources.edf: tenuto il blocco piu recente del perdente (2026-10-19 contro 2026-04-01), il precedente conservato in history",
+            "nome del vincitore: 'Hensoldt Analytics' -> 'Hensoldt Austria'",
+            "relazioni: 2 identiche a quelle del vincitore, tolte e conservate in history"
+          ],
+          "loser_name": "Hensoldt Austria",
+          "preserved": {
+            "sources.edf (versione precedente del vincitore)": {
+              "extracted_at": "2026-04-01",
+              "pic": "997511626",
+              "eu_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details/997511626",
+              "activity_type": "Private for profit organisation",
+              "type_code": "PRC",
+              "sme": false,
+              "country": "Austria",
+              "country_code": "AT",
+              "city": "WIEN",
+              "web_link": "www.hensoldt-analytics.com",
+              "total_eu_contribution": 857868.9,
+              "project_count": 2,
+              "call_count": 2,
+              "coordinator_count": 0,
+              "source_file": "edf_calls.json"
+            },
+            "relationships_dropped": [
+              {
+                "source": "IN-1430",
+                "target": "EDF-0044",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 445000.0,
+                "created_at": "2026-06-03"
+              },
+              {
+                "source": "IN-1430",
+                "target": "EDF-0054",
+                "type": "edf_participation",
+                "role": "participant",
+                "eu_contribution": 412868.9,
+                "created_at": "2026-06-03"
+              }
+            ]
+          }
         }
       ],
       "validation": [
@@ -147483,6 +147574,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-1430 (Hensoldt Austria) merged into this one on 2026-12-05 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -327358,6 +327455,13 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 997511626, 2 projects, €857,869 EU contribution"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-0726 (Hensoldt Austria). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity: HENSOLDT Austria GmbH, Vienna, Austrian company register (Firmenbuch) number FN 178813k, registered on 28.01.1999, called HENSOLDT Analytics GmbH until a name change entered in the register on 6 March 2026. Decisive evidence: both cards carry the same EDF participant PIC 997511626, which the EU Funding & Tenders Portal assigns to one legal entity; in the EDF data the organisation name of this PIC was 'HENSOLDT ANALYTICS GMBH' before the import of 2026-06-03 and 'HENSOLDT Austria GMBH' from that import on (edf_orgs.json, then at refactoringDB/data/edf_orgs.json, before and after commit 5ff354e, which also moved the PIC from IN-0726 to IN-1430), with the same two projects (EDF-0044, EDF-0054) and the same EU contributions (445,000.00 and 412,868.90 euro). The register page of the Austrian Ministry of Justice (https://www.evi.gv.at/f/178813k, read 2026-12-05) gives 'HENSOLDT Austria GmbH', Firmenbuchnummer 178813k, Sitz Wien, Eintragungsdatum 28.01.1999, shareholder HENSOLDT Holding Germany GmbH, and lists 'Adressänderung, Namensänderung, Beschluss: Eingetragen im Firmenbuch am 06.03.2026'. GLEIF has no LEI for this company under either name (searched 2026-12-05). History read: IN-0726 was created on 2026-04-01 by build_edf_entities.py from PIC 997511626, with the website from the EDF web_link (hensoldt-analytics.com) and the Crunchbase profile hensoldt-analytics (Vienna, founded 1999-01-01, website hensoldt-analytics.com), which matches this company under its former name; IN-1430 was created on 2026-06-03 by the same script from the same PIC with the new name, and edf_orgs.json was pointed to it (match_method auto_name). Neither card has a signal entry (qid_removed, cb_wrong_entity, field_conflict, merged_from) and neither has a QID. The two edf_participation relationships of IN-1430 are identical to those of IN-0726 and are removed. The card is renamed to the current name. Weak point: the register page read does not show the former name; the link between FN 178813k and the name HENSOLDT Analytics GmbH (from 2021 to March 2026) comes from secondary copies of the register data (Firmenatlas, Firmenmonitor) and from the EDF data of the same PIC; the Crunchbase profile was read only as stored on the card. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent (Pisolo 3); approved by Nelson on 2026-12-05.",
+          "canonical": "IN-0726",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "validation": [
@@ -327366,6 +327470,13 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-0726 (Hensoldt Austria). Unita il 2026-12-05: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity: HENSOLDT Austria GmbH, Vienna, Austrian company register (Firmenbuch) number FN 178813k, registered on 28.01.1999, called HENSOLDT Analytics GmbH until a name change entered in the register on 6 March 2026. Decisive evidence: both cards carry the same EDF participant PIC 997511626, which the EU Funding & Tenders Portal assigns to one legal entity; in the EDF data the organisation name of this PIC was 'HENSOLDT ANALYTICS GMBH' before the import of 2026-06-03 and 'HENSOLDT Austria GMBH' from that import on (edf_orgs.json, then at refactoringDB/data/edf_orgs.json, before and after commit 5ff354e, which also moved the PIC from IN-0726 to IN-1430), with the same two projects (EDF-0044, EDF-0054) and the same EU contributions (445,000.00 and 412,868.90 euro). The register page of the Austrian Ministry of Justice (https://www.evi.gv.at/f/178813k, read 2026-12-05) gives 'HENSOLDT Austria GmbH', Firmenbuchnummer 178813k, Sitz Wien, Eintragungsdatum 28.01.1999, shareholder HENSOLDT Holding Germany GmbH, and lists 'Adressänderung, Namensänderung, Beschluss: Eingetragen im Firmenbuch am 06.03.2026'. GLEIF has no LEI for this company under either name (searched 2026-12-05). History read: IN-0726 was created on 2026-04-01 by build_edf_entities.py from PIC 997511626, with the website from the EDF web_link (hensoldt-analytics.com) and the Crunchbase profile hensoldt-analytics (Vienna, founded 1999-01-01, website hensoldt-analytics.com), which matches this company under its former name; IN-1430 was created on 2026-06-03 by the same script from the same PIC with the new name, and edf_orgs.json was pointed to it (match_method auto_name). Neither card has a signal entry (qid_removed, cb_wrong_entity, field_conflict, merged_from) and neither has a QID. The two edf_participation relationships of IN-1430 are identical to those of IN-0726 and are removed. The card is renamed to the current name. Weak point: the register page read does not show the former name; the link between FN 178813k and the name HENSOLDT Analytics GmbH (from 2021 to March 2026) comes from secondary copies of the register data (Firmenatlas, Firmenmonitor) and from the EDF data of the same PIC; the Crunchbase profile was read only as stored on the card. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent (Pisolo 3); approved by Nelson on 2026-12-05.",
+          "canonical": "IN-0726",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-05"
         }
       ],
       "tags": []
@@ -378693,27 +378804,11 @@
       "created_at": "2026-06-03"
     },
     {
-      "source": "IN-1430",
-      "target": "EDF-0044",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 445000.0,
-      "created_at": "2026-06-03"
-    },
-    {
       "source": "IN-1420",
       "target": "EDF-0050",
       "type": "edf_participation",
       "role": "thirdParty",
       "eu_contribution": 118750.0,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1430",
-      "target": "EDF-0054",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 412868.9,
       "created_at": "2026-06-03"
     },
     {
