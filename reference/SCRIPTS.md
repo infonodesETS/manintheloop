@@ -34,8 +34,8 @@ All screenshots taken during Playwright sessions must be saved to `tmp/playwrigh
 | `python3 scripts/add_parte_di.py FIGLIA CAPOGRUPPO …` | Dry-run di default: aggiunge UN legame `parte_di` con `--author` (approvazione) e `--history-letta --apply` (vedi `UPDATE_PROTOCOL.md`, *Group links*) | Dry-run yes; `--apply` no (id nuovo) |
 | `python3 scripts/add_investment.py INVESTITORE TARGET --source-ref URL …` | Dry-run di default: aggiunge UNA relazione `investment` con fonte primaria (URL in `source_ref`), `--author` (approvazione) e `--history-letta --apply`; avvisa se la coppia non era mai stata tolta prima o se esiste la relazione inversa (vedi `UPDATE_PROTOCOL.md`, *Adding an investment relationship*) | Dry-run yes; `--apply` no |
 | `python3 scripts/parse_ishares.py <csv>` | Prints normalised rows to stdout | Yes |
-| `python3 scripts/audit_quality.py --dry-run` | Audit B+C report only — never modifies DB | Yes |
-| `python3 scripts/enrich_wikidata.py --dry-run [--ids ID,...] [--db PATH]` | Fetch + print Wikidata data, no DB writes (`--help`/`-h`: usage only, no network, works with `python3 -OO` too) | Yes |
+| `python3 scripts/audit_quality.py --dry-run` | Audit B+C+D report only — never modifies DB; skips retired cards (`entity_retired`) in every audit, Audit D counts shared QIDs among active cards only (2026-12-06) | Yes |
+| `python3 scripts/enrich_wikidata.py --dry-run [--ids ID,...] [--db PATH]` | Fetch + print Wikidata data, no DB writes (`--help`/`-h`: usage only, no network, works with `python3 -OO` too); never enriches retired cards (`entity_retired`), also with `--force` (2026-12-06) | Yes |
 
 ### Wikidata enrichment
 
@@ -63,25 +63,32 @@ python3 scripts/validate.py
 Re-run safety: without `--force`, skips entities that already have `sources.wikidata` → safe to re-run after new QIDs are applied.
 
 Opzioni aggiunte il 2026-12-05 (Brontolo 4, branch `code/enrich-wikidata-schede`):
-- `--ids ID,...` (anche ripetuta): lavora solo su quelle schede, nell'ordine dato; con `--force` riscrive solo quelle (una voce `history` e una `wikidata_enriched` per scheda, nessuna sulle altre). Un ID che non esiste o senza `wikidata_id` ferma lo script con exit 2 prima di chiamare Wikidata e prima di scrivere. Non si combina con `--types`. Una scheda ritirata con QID è accettata, come senza `--ids`.
+- `--ids ID,...` (anche ripetuta): lavora solo su quelle schede, nell'ordine dato; con `--force` riscrive solo quelle (una voce `history` e una `wikidata_enriched` per scheda, nessuna sulle altre). Un ID che non esiste o senza `wikidata_id` ferma lo script con exit 2 prima di chiamare Wikidata e prima di scrivere. Non si combina con `--types`. Dal 2026-12-06 anche una scheda ritirata ferma lo script con exit 2 (vedi sotto).
 - `--db PATH`: legge e scrive quel file invece di `docs/data/database.json`; stampa una riga `Database: PATH`.
 - Argomenti sconosciuti, abbreviati (`--dry`) o senza valore (`--types` da solo) sono un errore (argparse, exit 2); prima venivano ignorati. `--types` ripetuta: vale l'ultima (prima valeva la prima).
 - Senza le opzioni nuove l'uscita e il file scritto sono identici a prima (prova del 2026-12-05 su copie: dry-run completo `--force --diff` e scrittura senza `--force`).
 
-Trappole note (non cambiate): con `--force` senza `--ids` rilegge tutte le schede con QID (909 il 2026-12-05) e porta dentro ogni cambiamento di Wikidata, compreso il rinvio di `IN-0808` (Q131885373 → Q131788147: paese «France», fondazione 2008 della SAS francese); la voce `history` scritta ha `old: null`, quindi il blocco precedente non resta registrato; `languages=en` (etichette solo in inglese); per P17 e P571 prende il primo valore tra i preferiti, altrimenti tra i normali (un valore giusto aggiunto come normale accanto a uno sbagliato normale non basta).
+Schede ritirate (2026-12-06, decisione di Nelson, opzione B): lo script non arricchisce mai una scheda ritirata (`history[].action == "entity_retired"`, la regola di `list_retired.py`), in nessuna modalità, `--force` compreso; la lapide resta com'era al ritiro, `wikidata_id` e `sources` compresi. Senza `--ids` stampa `Retired cards with wikidata_id (skipped): N`, contate dopo il filtro `--types`. Con `--ids` una ritirata ferma lo script con exit 2 e il messaggio `retired card (entity_retired), never enriched`, prima della rete; il controllo viene prima di quello sul QID, quindi vale anche per una ritirata senza QID.
+
+Trappole note (non cambiate): con `--force` senza `--ids` rilegge tutte le schede attive con QID (909 il 2026-12-05 contando le 23 ritirate, 886 dal 2026-12-06) e porta dentro ogni cambiamento di Wikidata, compreso il rinvio di `IN-0808` (Q131885373 → Q131788147: paese «France», fondazione 2008 della SAS francese); la voce `history` scritta ha `old: null`, quindi il blocco precedente non resta registrato; `languages=en` (etichette solo in inglese); per P17 e P571 prende il primo valore tra i preferiti, altrimenti tra i normali (un valore giusto aggiunto come normale accanto a uno sbagliato normale non basta).
 
 ### Data quality audit
 
 ```bash
-# Run audit (adds reconciliation_documented and field_conflict validation entries)
+# Run audit (adds reconciliation_documented, field_conflict and duplicate_wikidata_id validation entries)
 #   Audit B: documents cross-dataset reconciliation basis for 165 multi-source entities
 #   Audit C: flags field-level conflicts across sources (country, headquarters)
+#   Audit D: flags entities whose wikidata_id is shared with another active entity
+#   Retired cards (entity_retired) are skipped by every audit (2026-12-06): no entry on them,
+#   and they do not count in Audit D groups. Fixed path docs/data/database.json (no --db).
 #   Safe to re-run: skips entities that already have the relevant validation status
 python3 scripts/audit_quality.py [--dry-run]
 
 # Validate
 python3 scripts/validate.py
 ```
+
+Schede ritirate negli altri script (2026-12-06): il filtro è stato aggiunto solo agli script ancora in uso (`enrich_wikidata.py`, `audit_quality.py`; lo avevano già `search_missing_qids.py`, `patch_qid_removed.py`, `add_validation.py`, `add_parte_di.py`, `merge_entities.py`, `patch_set_crunchbase.py`, `patch_set_infonodes.py`, `patch_rename_entity.py`, `patch_clear_infonodes.py`, `patch_remove_relationships.py`, `patch_cb_remove_investors.py`, `check_b3_branch.py`). Gli import e le patch una tantum di aprile non filtrano le ritirate e non vanno rilanciati senza aggiungerlo: `build_database.py`, `build_edf_entities.py`, `dedup_entities.py`, `fetch_edf_bulk.py`, `fetch_wikidata_websites.py`, `import_by_wikidata.py`, `import_crunchbase_csv.py`, `import_edf_projects.py`, `import_edf_websites.py`, `import_investors_csv.py`, `import_ishares_aerospace.py`, `import_mintl_companies.py`, `import_startups.py`, `merge_edf_calls.py`, `migrate_old_db_investors.py`, `parse_ishares.py`, `patch_country_from_cb_hq.py`, `patch_country_quality.py`, `patch_edf_objectives.py`, `patch_hq_conflicts.py`, `patch_hq_conflicts2.py`, `patch_investor_countries.py`, `patch_iv_countries_*.py`, `reprocess_skipped_qids.py`, `sparql_search_qids.py` (elenco della revisione del 2026-12-06).
 
 ### Website enrichment pipeline
 
