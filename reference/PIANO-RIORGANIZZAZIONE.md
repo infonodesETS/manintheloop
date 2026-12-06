@@ -16,7 +16,7 @@
 
 ### 0.1 All'avvio della sessione
 
-L'avvio è descritto in un solo posto: la sezione «Avvio della sessione» di `STATUS.md` (hook, `scripts/misura_stato.py`, letture d'avvio, risposta a Nelson, poi ci si ferma in attesa; regole di Nelson del 2026-11-21, riviste il 2026-12-01). Due regole restano qui perché valgono per ogni task:
+L'avvio è descritto in un solo posto: la sezione «Avvio della sessione» di `STATUS.md` (hook, `scripts/misura_stato.py`, letture d'avvio, risposta a Nelson con una proposta di lotto agentico sui dati, poi ci si ferma in attesa; regole di Nelson del 2026-11-21, riviste il 2026-12-01 e il 2026-12-06). Due regole restano qui perché valgono per ogni task:
 
 1. Il primo task da proporre è il primo non completato (☐ o ◐) in ordine di fase, salvo diversa indicazione della «Ripartenza». Non si saltano task e non si anticipano task distruttivi o verso l'esterno.
 2. Se l'hook di avvio segnala un branch divergente, **non risolverlo da solo**: riferiscilo e proponi.
