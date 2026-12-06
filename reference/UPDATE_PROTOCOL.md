@@ -113,6 +113,25 @@ Model and rules: `reference/SCHEMA.md` and `reference/S6-GESTORI.md`. One link p
 
 ---
 
+## Adding an investment relationship
+
+**Rule (Nelson, 2026-12-05):** an `investment` relationship that was removed because it was "not found" in any source is put back when a primary source, reopened, names both parties. Dropping out of the Crunchbase Top 5 is not a reason to remove an `investment` relationship: the Top 5 is a ranking and changes between exports (case `IV-0625` Entropy Industrial Capital → `IN-1233` Delian, removed on 2026-03-28 after the export of 2026-03-06 had replaced it in the Top 5). The rule is about relationships removed in the past; adding an investor that was never linked to the company is a different case and goes to Nelson first.
+
+One relationship per case:
+
+1. **Source.** A primary source has been reopened (a statement by the investor, by the company, or by a co-investor in the same round; not Crunchbase or an aggregator) and the sentence that names both parties has been copied. The investor card is checked to be that investor (name, website, country), and the history of the target card is read for the removal being reversed.
+2. **Dry-run:** `python3 -I scripts/add_investment.py INVESTOR TARGET --source-ref URL --as-of YYYY-MM-DD --why "text in English" --author "nelsonmau (proposed by Claude, approved YYYY-MM-DD)"`. It prints `history[]` and `validation[]` of both cards and the entries of the target's history about relationships removed with that investor. `--why` names the removal it reverses, the decisive evidence (quoted) and the weak point. `--as-of` (optional) is the date of the source.
+3. **Apply** with `--history-letta --apply`. The script writes:
+   - the relationship, with the fields of today's `investment` relationships: `source`, `target`, `type`, `source_ref` (the URL), `created_at`; plus `as_of` if given and a `history` with one `{date, author, description}` entry. No `id` (`investment` relationships have none; the key is `(source, target, type)`) and no `details.lead`;
+   - on the **target** card one `history[]` entry (`field: "relationships"`, `old: null`, `new`: the whole relationship, `source_ref`) and one `confirmed` `validation[]` entry with `source_ref`;
+   - `_updated` set to the day of the run.
+
+   It refuses (exit 1, nothing written): a card that does not exist or is retired; an investor that is not an `IV-` or `IN-` card with role `investor`; a target that is not an `IN-` card; the same card twice; an `investment` relationship that already exists for the pair (whatever its `source_ref`: the script does not change existing relationships); a `--source-ref` that is not an `http(s)://` URL; an `--author` without the approval; `--apply` without `--history-letta`.
+4. **Checks:** `python3 scripts/validate.py` must pass. `check_b3_branch.py` and `check_parte_di_branch.py` do not accept an added `investment` relationship (the first reports the target card as unexpected and the relationship as "relazione nuova non prevista"): do not use them for this commit. Read the diff instead: one card with one `history[]` and one `validation[]` entry at the end, one relationship more at the end of `relationships`, `_updated`. One commit per relationship, naming both IDs.
+5. **Site:** the relationship shows as an investment on both cards (investors of the target, portfolio of the investor) and in the networks page; the site does not show `source_ref` or `as_of` of `investment` relationships. To undo: `python3 -I scripts/patch_remove_relationships.py TARGET --source-ref URL --only INVESTOR --why "..."` (dry-run, then `--history-letta --apply`).
+
+---
+
 ## Updating an existing entity field
 
 1. Locate the entity by `id`.
@@ -146,7 +165,7 @@ Model and rules: `reference/SCHEMA.md` and `reference/S6-GESTORI.md`. One link p
    | `website_enriched` | `sources.infonodes.website` added from EDF, Wikidata P856, or web research |
    | `crunchbase_enriched` | Crunchbase CSV import applied to this entity |
    | `wikidata_enriched` | Wikidata QID or `sources.wikidata` block written |
-   | `confirmed` | Human review confirmed a specific field (e.g., QID, merge) |
+   | `confirmed` | Human review confirmed a specific field (e.g., QID, merge), a group link (`add_parte_di.py`) or an `investment` relationship added from a primary source named in `source_ref` (`add_investment.py`, see *Adding an investment relationship*) |
    | `merged_from` | Set on the **winner** entity: records which loser ID was absorbed (set by `merge_entities.py`; before 2026-11-12 by `dedup_entities.py`) |
    | `merged_duplicate` | Legacy alias for `merged_from` — do not use for new merges |
    | `reconciliation_documented` | Cross-dataset match basis documented (set by `audit_quality.py` Audit B) |
