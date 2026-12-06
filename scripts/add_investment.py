@@ -22,7 +22,10 @@ Controlli (exit 1 se falliscono): le due schede esistono e non sono ritirate (en
 l'investitore e una scheda IV- o IN- con "investor" in roles (cosi e per 1127 delle 1128 investment del 2026-12-06;
 l'eccezione IN-0053 e un dato vecchio, non un modello); il target e una scheda IN-; investitore e target non
 coincidono; nessuna relazione `investment` con la stessa coppia (qualunque source_ref: questo script non modifica
-relazioni esistenti); --source-ref e un URL http(s); --as-of nel formato AAAA-MM-GG.
+relazioni esistenti); --source-ref e un URL http(s); --as-of una data vera AAAA-MM-GG, non nel futuro.
+Avvisi (non bloccano, stampati in evidenza nel dry-run e ripetuti dopo --apply): nessuna rimozione precedente della
+stessa coppia nella history del target (nuovo collegamento: secondo UPDATE_PROTOCOL va prima a Nelson); esiste gia
+la relazione inversa target -> investitore.
 
 Autore: --author e obbligatorio e porta l'approvazione di chi decide, nella forma gia usata nel database:
 "nelsonmau (proposed by Claude, approved AAAA-MM-GG)". Lo script non puo sapere se c'e stata: non la inventa.
@@ -65,8 +68,13 @@ def main():
     a = ap.parse_args()
     if a.apply and not a.history_letta:
         sys.exit("ERRORE: con --apply serve --history-letta (leggere prima history e validation delle due schede, che il dry-run stampa).")
-    if a.as_of and not DATE_RE.match(a.as_of):
-        sys.exit("ERRORE: --as-of deve essere AAAA-MM-GG.")
+    if a.as_of:  # data vera (non 2025-13-45) e non nel futuro (revisione di Eolo, P1)
+        try:
+            ok = bool(DATE_RE.match(a.as_of)) and date.fromisoformat(a.as_of) <= date.today()
+        except ValueError:
+            ok = False
+        if not ok:
+            sys.exit("ERRORE: --as-of deve essere una data vera AAAA-MM-GG, non nel futuro.")
     src_ref, why, author = a.source_ref.strip(), a.why.strip(), a.author.strip()
     if not src_ref or not why or not author:
         sys.exit("ERRORE: --source-ref, --why e --author non possono essere vuoti.")
@@ -105,6 +113,9 @@ def main():
         for m in errs:
             print("ERRORE:", m)
         sys.exit(1)
+    # relazione inversa (target -> investitore): non blocca, ma va vista (revisione di Eolo, P3)
+    inversa = [r for r in db["relationships"] if r.get("type") == "investment"
+               and r.get("source") == a.target and r.get("target") == a.investitore]
 
     for eid in (a.investitore, a.target):
         e = E[eid]
@@ -129,6 +140,16 @@ def main():
     n_inv = sum(1 for r in db["relationships"] if r.get("type") == "investment" and r.get("target") == a.target)
     n_por = sum(1 for r in db["relationships"] if r.get("type") == "investment" and r.get("source") == a.investitore)
     print("  Oggi: %s ha %d investitori; %s ha %d societa in portafoglio." % (a.target, n_inv, a.investitore, n_por))
+    avvisi = []
+    if not prima:  # revisione di Eolo, P2: non blocca, ma si vede
+        avvisi.append("nuovo collegamento: nella history di %s non c'e una rimozione precedente della coppia %s -> %s. "
+                      "Secondo UPDATE_PROTOCOL (Adding an investment relationship) va prima a Nelson."
+                      % (a.target, a.investitore, a.target))
+    if inversa:
+        avvisi.append("esiste gia la relazione inversa %s -> %s (source_ref %s): partecipazione incrociata?"
+                      % (a.target, a.investitore, inversa[0].get("source_ref")))
+    for m in avvisi:
+        print("\n" + "!" * 78 + "\n  AVVISO: " + m + "\n" + "!" * 78)
 
     rel = {"source": a.investitore, "target": a.target, "type": "investment", "source_ref": src_ref, "created_at": TODAY}
     if a.as_of:
@@ -155,6 +176,8 @@ def main():
     db["_updated"] = TODAY
     with open(a.db, "w", encoding="utf-8") as f:
         f.write(json.dumps(db, indent=2, ensure_ascii=False))
+    for m in avvisi:
+        print("AVVISO (scritto comunque): " + m)
     print("\nScritto %s. Ora: python3 scripts/validate.py %s" % (a.db, a.db))
 
 
