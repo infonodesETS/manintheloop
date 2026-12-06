@@ -233060,7 +233060,7 @@
           "country": "United Kingdom",
           "tax_id": "14992837 (company number)",
           "main_focus": "Designs and builds autonomous systems that detect, track, and respond to physical threats across land, air, and sea at machine speed, combining hardware (sensors, surveillance towers, vehicles) with advanced autonomy software.",
-          "wikipedia_url": "https://delian.ai"
+          "wikipedia_url": null
         },
         "wikidata": null
       },
@@ -233142,6 +233142,15 @@
           },
           "source_ref": "https://marathon.vc/blog/delian-series-a",
           "description": "Investment relationship added: IV-0625 Entropy Industrial Capital -> IN-1233 (add_investment.py). Restores the investment removed on 2026-03-28 (old REL-0094) as \"not found in any source (CSV Top 5 + Lead Investors)\": it came from the Top 5 Investors of the Crunchbase export startup-csv-2-24-2026.csv (git 0cb0014) and had only dropped out of the Top 5 in the export of 2026-03-06. Decisive evidence: Marathon Venture Capital, co-lead of the Series A, 2025-07-29: \"The round was also joined by repeat backers 201 Ventures, HCVC, Entropy Industrial Capital, and new investor Nebular.\"; the portfolio page of Entropy Industrial Capital (https://www.entropyindustrial.com/portfolio, read 2026-12-05) lists \"Delian Alliance Industries autonomy for defence GR\" without the asterisk that marks investments outside the fund. Weak point: amount and stake are not public; the Entropy page is undated; IV-0625 has no website or country, and a different firm named Entropy Capital exists."
+        },
+        {
+          "date": "2026-12-06",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://delian.ai",
+          "new": null,
+          "description": "sources.infonodes.wikipedia_url held 'https://delian.ai', the official website of Delian Alliance Industries itself (page title 'Delian Alliance Industries'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://www.delian.ai'). No Wikipedia article on the company was found (search 2026-12-06)."
         }
       ],
       "validation": [
@@ -233193,6 +233202,15 @@
           "description": "Investment from IV-0625 Entropy Industrial Capital confirmed by a primary source. Restores the investment removed on 2026-03-28 (old REL-0094) as \"not found in any source (CSV Top 5 + Lead Investors)\": it came from the Top 5 Investors of the Crunchbase export startup-csv-2-24-2026.csv (git 0cb0014) and had only dropped out of the Top 5 in the export of 2026-03-06. Decisive evidence: Marathon Venture Capital, co-lead of the Series A, 2025-07-29: \"The round was also joined by repeat backers 201 Ventures, HCVC, Entropy Industrial Capital, and new investor Nebular.\"; the portfolio page of Entropy Industrial Capital (https://www.entropyindustrial.com/portfolio, read 2026-12-05) lists \"Delian Alliance Industries autonomy for defence GR\" without the asterisk that marks investments outside the fund. Weak point: amount and stake are not public; the Entropy page is undated; IV-0625 has no website or country, and a different firm named Entropy Capital exists.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-06)",
           "source_ref": "https://marathon.vc/blog/delian-series-a",
+          "datestamp": "2026-12-06"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url"
+          ],
+          "description": "sources.infonodes.wikipedia_url held 'https://delian.ai', the official website of Delian Alliance Industries itself (page title 'Delian Alliance Industries'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://www.delian.ai'). No Wikipedia article on the company was found (search 2026-12-06).",
+          "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-06"
         }
       ],
