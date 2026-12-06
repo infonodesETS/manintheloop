@@ -233800,7 +233800,7 @@
           "country": "Netherlands",
           "tax_id": "NL862570098B01",
           "main_focus": "Advanced command-and-control software with embedded autonomy for unmanned systems (drones and unmanned vehicles)",
-          "wikipedia_url": "https://intelic.ai"
+          "wikipedia_url": null
         },
         "wikidata": null
       },
@@ -233831,6 +233831,15 @@
           "old": "extracted_at=2026-03-07, source=unknown",
           "new": "extracted_at=2026-04-13, source=crunchbase-export-matches-csv-4-13-2026.csv",
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv. Changed fields: cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board"
+        },
+        {
+          "date": "2026-12-06",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://intelic.ai",
+          "new": null,
+          "description": "sources.infonodes.wikipedia_url held 'https://intelic.ai', the official website of Intelic itself (page title 'Intelic - Building A Stronger Europe'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://www.intelic.ai/'). No Wikipedia article on the company was found (search 2026-12-06)."
         }
       ],
       "validation": [
@@ -233857,6 +233866,15 @@
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv (2026-04-13). Changed: cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-13"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url"
+          ],
+          "description": "sources.infonodes.wikipedia_url held 'https://intelic.ai', the official website of Intelic itself (page title 'Intelic - Building A Stronger Europe'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://www.intelic.ai/'). No Wikipedia article on the company was found (search 2026-12-06).",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-06"
         }
       ],
       "tags": []
