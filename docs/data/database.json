@@ -234953,7 +234953,8 @@
           "country": "Lithuania",
           "tax_id": "LT100015158716",
           "main_focus": "Designs and manufactures advanced UAV systems, including platforms for surveillance (ISTAR), loitering munitions, and autonomous solutions integrated into comprehensive warfare ecosystems. Develops command-and-control (C2) software and infrastructure, as well as technologies for drone swarm management.",
-          "wikipedia_url": "https://www.udefenses.com"
+          "wikipedia_url": null,
+          "website": "https://www.udefenses.com"
         },
         "wikidata": null
       },
@@ -234984,6 +234985,25 @@
           "old": "extracted_at=2026-03-07, source=unknown",
           "new": "extracted_at=2026-04-13, source=crunchbase-export-matches-csv-4-13-2026.csv",
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv. Changed fields: cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board"
+        },
+        {
+          "date": "2026-12-06",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.website",
+          "old": null,
+          "new": "https://www.udefenses.com",
+          "source_ref": "https://www.udefenses.com/contacts",
+          "description": "The official website of Unmanned Defense Systems was stored in sources.infonodes.wikipedia_url ('https://www.udefenses.com', cleared in the next entry). sources.crunchbase.domain is 'udefenses.com'; sources.crunchbase.website is 'https://www.unmands.com/', a second domain with the same home page, which on 2026-12-06 served that page in three Exa fetches and returned SSL errors in two others. Source reopened on 2026-12-06, https://www.udefenses.com/contacts (page title 'Unmanned Defense Systems - Contacts'): 'info@udefenses.com' and 'UAB Unmanned Defense Systems Mokslininkų St. 2A LT-08412, Vilnius, Lithuania Company code: 306079694'. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04. Source: https://www.udefenses.com/contacts"
+        },
+        {
+          "date": "2026-12-06",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://www.udefenses.com",
+          "new": null,
+          "description": "sources.infonodes.wikipedia_url held 'https://www.udefenses.com', the official website of Unmanned Defense Systems stored in the wrong field, not a Wikipedia article; the site showed it as a 'Wikipedia' link. It came with the startup import (sources.infonodes, extracted_at 2026-03-07). The old value stays in this history entry. The website is now in sources.infonodes.website ('https://www.udefenses.com', previous entry; source https://www.udefenses.com/contacts: 'UAB Unmanned Defense Systems Mokslininkų St. 2A LT-08412, Vilnius, Lithuania Company code: 306079694'). The English Wikipedia article 'UDS Partisan Recon' is about a product of the company, not the company; no article on the company was found (Exa search, 2026-12-06). Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -235010,6 +235030,25 @@
           "description": "sources.crunchbase updated from crunchbase-export-matches-csv-4-13-2026.csv (2026-04-13). Changed: cb_rank, headquarters_regions, operating_status, founded_date, company_type, num_funding_rounds, funding_status, last_funding_date, last_funding_amount_usd, last_funding_type, total_equity_funding_usd, top_investors, num_investors, board",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-13"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "website"
+          ],
+          "description": "The official website of Unmanned Defense Systems was stored in sources.infonodes.wikipedia_url ('https://www.udefenses.com', cleared in the next entry). sources.crunchbase.domain is 'udefenses.com'; sources.crunchbase.website is 'https://www.unmands.com/', a second domain with the same home page, which on 2026-12-06 served that page in three Exa fetches and returned SSL errors in two others. Source reopened on 2026-12-06, https://www.udefenses.com/contacts (page title 'Unmanned Defense Systems - Contacts'): 'info@udefenses.com' and 'UAB Unmanned Defense Systems Mokslininkų St. 2A LT-08412, Vilnius, Lithuania Company code: 306079694'. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://www.udefenses.com/contacts",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-06"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url"
+          ],
+          "description": "sources.infonodes.wikipedia_url held 'https://www.udefenses.com', the official website of Unmanned Defense Systems stored in the wrong field, not a Wikipedia article; the site showed it as a 'Wikipedia' link. It came with the startup import (sources.infonodes, extracted_at 2026-03-07). The old value stays in this history entry. The website is now in sources.infonodes.website ('https://www.udefenses.com', previous entry; source https://www.udefenses.com/contacts: 'UAB Unmanned Defense Systems Mokslininkų St. 2A LT-08412, Vilnius, Lithuania Company code: 306079694'). The English Wikipedia article 'UDS Partisan Recon' is about a product of the company, not the company; no article on the company was found (Exa search, 2026-12-06). Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-06"
         }
       ],
       "tags": []
