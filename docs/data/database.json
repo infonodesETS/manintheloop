@@ -288051,6 +288051,13 @@
           "old": null,
           "new": "Germany",
           "description": "Country assigned from curated known-investor lookup table"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IV-0630 (HTGF (High-Tech Gruenderfonds)). Unita il 2026-12-06: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same investor, imported twice: IV-0262 'HTGF (High-Tech Gruenderfonds)' was created on 2026-04-22 by import_investors_crunchbase.py from the Crunchbase top_investors name (Crunchbase profile crunchbase.com/organization/high-tech-gr%C3%BCnderfonds, Bonn, website htgf.de, legal name given there as High-Tech Grunderfonds Management GmbH; read through a search engine copy, not the live profile), and IV-0630 'HTGF' was migrated on 2026-04-22 from the legacy DB (old id IV-0117). Neither card carries a register number, LEI or Crunchbase block; both name the HTGF venture capital platform of Bonn, run by High-Tech Gruenderfonds Management GmbH (Bonn HRB 13863 per the htgf.de imprint; GLEIF LEI 391200ZVLDMDNFQTTF98). GLEIF also lists the fund vehicles High-Tech Gruenderfonds GmbH & Co. KG (HRA 6256), II (HRA 7844), III (HRA 8800) and IV (HRA 9754), all Bonn; the cards do not identify which vehicle made each investment. All five portfolio companies of the two cards (Emproof, Extoll, Ineratec, Reflex Aerospace, Alpine Eagle) have a portfolio page on htgf.de. Winner IV-0630 because it holds QID Q1617690 (Wikidata 'High-Tech Gruenderfonds', venture capital firm, headquarters Bonn, official website htgf.de), which belongs to this investor; the lower ID is not the rule. History and validation of both cards read in full: only creation, country (Germany, both from patch_investor_countries.py), Wikidata enrichment and needs_review entries; no signal. Both cards had an investment relationship to Alpine Eagle IN-1227; the HTGF press release of 2025-03-06 (htgf.de/en/htgf-seed-alpine-eagle) says the seed round was 'led by IQ Capital. HTGF, Expeditions Fund and Sentris Capital also participated', so the winner's version (details.lead false, source_ref legacy_db_migration) is kept with --prefer-winner and the loser's crunchbase_top_investors version is preserved. Name set to the Crunchbase form, which the site uses to link the investor buttons on company pages (sources.crunchbase.top_investors); htgf.de and Wikidata spell it Gründerfonds.",
+          "canonical": "IV-0630",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-06"
         }
       ],
       "validation": [
@@ -288059,6 +288066,13 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IV-0630 (HTGF (High-Tech Gruenderfonds)). Unita il 2026-12-06: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same investor, imported twice: IV-0262 'HTGF (High-Tech Gruenderfonds)' was created on 2026-04-22 by import_investors_crunchbase.py from the Crunchbase top_investors name (Crunchbase profile crunchbase.com/organization/high-tech-gr%C3%BCnderfonds, Bonn, website htgf.de, legal name given there as High-Tech Grunderfonds Management GmbH; read through a search engine copy, not the live profile), and IV-0630 'HTGF' was migrated on 2026-04-22 from the legacy DB (old id IV-0117). Neither card carries a register number, LEI or Crunchbase block; both name the HTGF venture capital platform of Bonn, run by High-Tech Gruenderfonds Management GmbH (Bonn HRB 13863 per the htgf.de imprint; GLEIF LEI 391200ZVLDMDNFQTTF98). GLEIF also lists the fund vehicles High-Tech Gruenderfonds GmbH & Co. KG (HRA 6256), II (HRA 7844), III (HRA 8800) and IV (HRA 9754), all Bonn; the cards do not identify which vehicle made each investment. All five portfolio companies of the two cards (Emproof, Extoll, Ineratec, Reflex Aerospace, Alpine Eagle) have a portfolio page on htgf.de. Winner IV-0630 because it holds QID Q1617690 (Wikidata 'High-Tech Gruenderfonds', venture capital firm, headquarters Bonn, official website htgf.de), which belongs to this investor; the lower ID is not the rule. History and validation of both cards read in full: only creation, country (Germany, both from patch_investor_countries.py), Wikidata enrichment and needs_review entries; no signal. Both cards had an investment relationship to Alpine Eagle IN-1227; the HTGF press release of 2025-03-06 (htgf.de/en/htgf-seed-alpine-eagle) says the seed round was 'led by IQ Capital. HTGF, Expeditions Fund and Sentris Capital also participated', so the winner's version (details.lead false, source_ref legacy_db_migration) is kept with --prefer-winner and the loser's crunchbase_top_investors version is preserved. Name set to the Crunchbase form, which the site uses to link the investor buttons on company pages (sources.crunchbase.top_investors); htgf.de and Wikidata spell it Gründerfonds.",
+          "canonical": "IV-0630",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-06"
         }
       ],
       "tags": []
@@ -315044,7 +315058,7 @@
       "roles": [
         "investor"
       ],
-      "name": "HTGF",
+      "name": "HTGF (High-Tech Gruenderfonds)",
       "sector": null,
       "wikidata_id": "Q1617690",
       "sources": {
@@ -315125,6 +315139,61 @@
           "old": null,
           "new": "sources.wikidata populated (Q1617690)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1617690)"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0262"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "infonodes",
+          "author": "patch_investor_countries.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "description": "Country assigned from curated known-investor lookup table",
+          "from_entity": "IV-0262"
+        },
+        {
+          "date": "2026-12-06",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "HTGF",
+          "new_value": "HTGF (High-Tech Gruenderfonds)",
+          "author": "merge_entities.py",
+          "note": "Nome aggiornato in occasione dell'unione con IV-0262 (HTGF (High-Tech Gruenderfonds))."
+        },
+        {
+          "date": "2026-12-06",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0262",
+          "note": "Unita IV-0262 (HTGF (High-Tech Gruenderfonds)) in questa entita. Motivo: Same investor, imported twice: IV-0262 'HTGF (High-Tech Gruenderfonds)' was created on 2026-04-22 by import_investors_crunchbase.py from the Crunchbase top_investors name (Crunchbase profile crunchbase.com/organization/high-tech-gr%C3%BCnderfonds, Bonn, website htgf.de, legal name given there as High-Tech Grunderfonds Management GmbH; read through a search engine copy, not the live profile), and IV-0630 'HTGF' was migrated on 2026-04-22 from the legacy DB (old id IV-0117). Neither card carries a register number, LEI or Crunchbase block; both name the HTGF venture capital platform of Bonn, run by High-Tech Gruenderfonds Management GmbH (Bonn HRB 13863 per the htgf.de imprint; GLEIF LEI 391200ZVLDMDNFQTTF98). GLEIF also lists the fund vehicles High-Tech Gruenderfonds GmbH & Co. KG (HRA 6256), II (HRA 7844), III (HRA 8800) and IV (HRA 9754), all Bonn; the cards do not identify which vehicle made each investment. All five portfolio companies of the two cards (Emproof, Extoll, Ineratec, Reflex Aerospace, Alpine Eagle) have a portfolio page on htgf.de. Winner IV-0630 because it holds QID Q1617690 (Wikidata 'High-Tech Gruenderfonds', venture capital firm, headquarters Bonn, official website htgf.de), which belongs to this investor; the lower ID is not the rule. History and validation of both cards read in full: only creation, country (Germany, both from patch_investor_countries.py), Wikidata enrichment and needs_review entries; no signal. Both cards had an investment relationship to Alpine Eagle IN-1227; the HTGF press release of 2025-03-06 (htgf.de/en/htgf-seed-alpine-eagle) says the seed round was 'led by IQ Capital. HTGF, Expeditions Fund and Sentris Capital also participated', so the winner's version (details.lead false, source_ref legacy_db_migration) is kept with --prefer-winner and the loser's crunchbase_top_investors version is preserved. Name set to the Crunchbase form, which the site uses to link the investor buttons on company pages (sources.crunchbase.top_investors); htgf.de and Wikidata spell it Gründerfonds.",
+          "absorbed": [
+            "nome del vincitore: 'HTGF' -> 'HTGF (High-Tech Gruenderfonds)'",
+            "relazioni: 4 spostate sul vincitore",
+            "relazioni doppie con contenuto diverso: 1 tenuta quella del vincitore (--prefer-winner), quella del perdente conservata in history"
+          ],
+          "loser_name": "HTGF (High-Tech Gruenderfonds)",
+          "preserved": {
+            "relationships_conflicting_dropped": [
+              {
+                "source": "IV-0262",
+                "target": "IN-1227",
+                "type": "investment",
+                "source_ref": "crunchbase_top_investors",
+                "created_at": "2026-04-22"
+              }
+            ]
+          }
         }
       ],
       "validation": [
@@ -315151,6 +315220,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1617690). label='High-Tech Gründerfonds'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0262 (HTGF (High-Tech Gruenderfonds)) merged into this one on 2026-12-06 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-06"
         }
       ],
       "tags": []
@@ -361984,11 +362059,18 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0262",
+      "source": "IV-0630",
       "target": "IN-0646",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
+      "created_at": "2026-04-22",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0262 -> IV-0630 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0561",
@@ -362173,11 +362255,18 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0262",
+      "source": "IV-0630",
       "target": "IN-0675",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
+      "created_at": "2026-04-22",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0262 -> IV-0630 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0162",
@@ -362264,11 +362353,18 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0262",
+      "source": "IV-0630",
       "target": "IN-0757",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
+      "created_at": "2026-04-22",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0262 -> IV-0630 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0546",
@@ -362782,11 +362878,18 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0262",
+      "source": "IV-0630",
       "target": "IN-0977",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
+      "created_at": "2026-04-22",
+      "history": [
+        {
+          "date": "2026-12-06",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0262 -> IV-0630 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0021",
@@ -363154,13 +363257,6 @@
     },
     {
       "source": "IV-0228",
-      "target": "IN-1227",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0262",
       "target": "IN-1227",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
