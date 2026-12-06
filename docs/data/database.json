@@ -233289,7 +233289,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Startup",
           "country": "Switzerland",
-          "tax_id": "NL06763536 (Safe number) 93018169 (camera di commercio)",
+          "tax_id": "NL867925735B01",
           "main_focus": "Autonomous flight and defense systems: design of aircraft systems, missiles, autonomous vehicles, and supersonic/hypersonic technologies.",
           "wikipedia_url": "https://en.wikipedia.org/wiki/Destinus"
         },
@@ -233409,6 +233409,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q117323559)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q117323559)"
+        },
+        {
+          "date": "2026-12-06",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": "NL06763536 (Safe number) 93018169 (camera di commercio)",
+          "new": null,
+          "description": "The tax_id \"NL06763536 (Safe number) 93018169 (camera di commercio)\" identifies Destinus NL B.V. (Haaksbergerstraat 71, Hengelo), one of several Dutch subsidiaries of the Destinus group, not the company this card describes; NL06763536 is not a public identifier but the internal \"safe number\" of the credit agency Creditsafe. Decisive evidence: the IND public register of recognised sponsors (https://ind.nl/en/public-register-recognised-sponsors/public-register-work, \"last updated on 1 December 2026\") lists \"Destinus NL B.V. | 93018169\" next to \"Destinus Energy B.V. | 89630777\" and \"Destinus OPRA B.V. | 89632966\"; Creditsafe states \"The company number for Destinus Nl B.V. is 93018169, with a safe number NL06763536\". The card describes the Destinus group (name \"Destinus\", Crunchbase profile \"destinus\", Wikidata Q117323559, whose English Wikipedia article is headed \"Destinus Group BV\"); its parent company is Destinus Group B.V., Valkenburg (KvK 97138606), whose VAT number is written in the next entry. The old value is kept in this history entry. Weak point: the card mixes data of the group, of the founding company Destinus SA (Payerne, UID CHE-263.598.691, still active) and of the Dutch parent; Crunchbase and the stored Wikidata snapshot still give Payerne. Proposed by Claude (agent Cucciolo), reviewed by an independent agent (Eolo), applied after Nelson's approval of 2026-12-06 (the identity certainty of the proposer was medium, so the autonomy rule did not apply)."
+        },
+        {
+          "date": "2026-12-06",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "NL867925735B01",
+          "description": "VAT number of Destinus Group B.V., Marinevliegkamp 356, 2236 ZZ Valkenburg (KvK 97138606), the parent company of the Destinus group described by this card. Decisive evidence: VIES, checked on 2026-12-06, returns for NL867925735B01 \"isValid\" : true, \"name\" : \"DESTINUS GROUP B.V.\", \"address\" : \"MARINEVLIEGKAMP 00356 2236ZZ VALKENBURG ZH\"; the company privacy notice on destinus.com (https://dhrdozzep8xot.cloudfront.net/documents/privacy-policy.pdf, \"Last updated: 03.09.2026\") states \"Destinus Group B.V. (\\\"Destinus\\\", \\\"we\\\", \\\"us\\\" or \\\"our\\\") is the controller of your personal data. We are a private European aerospace and defence company registered in the Netherlands.\" and \"Chamber of Commerce (KvK) number: 97138606\"; company press releases are datelined \"Katwijk, Netherlands\" (Daedalean, 5 August 2025) and \"Valkenburg, the Netherlands. Destinus Group B.V.\" (Perciv AI). Weak point: no primary source read states that Destinus SA (Payerne, CHE-263.598.691), the company founded in 2021 and named by Crunchbase, is held by Destinus Group B.V. (GLEIF only records that Destinus SA has an accounting parent without an LEI); sources.infonodes.country still says Switzerland, set on 2026-04-23 with a wrong note (\"headquartered in Geneva\"), and is not changed here. Proposed by Claude (agent Cucciolo), reviewed by an independent agent (Eolo), applied after Nelson's approval of 2026-12-06 (the identity certainty of the proposer was medium, so the autonomy rule did not apply). Source: https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/867925735B01 (VIES, 2026-12-06: DESTINUS GROUP B.V., Valkenburg); https://dhrdozzep8xot.cloudfront.net/documents/privacy-policy.pdf (Destinus privacy notice, KvK 97138606)"
         }
       ],
       "validation": [
@@ -233467,6 +233485,25 @@
           "description": "sources.wikidata populated from Wikidata API (Q117323559). label='Destinus'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "tax_id"
+          ],
+          "description": "The tax_id \"NL06763536 (Safe number) 93018169 (camera di commercio)\" identifies Destinus NL B.V. (Haaksbergerstraat 71, Hengelo), one of several Dutch subsidiaries of the Destinus group, not the company this card describes; NL06763536 is not a public identifier but the internal \"safe number\" of the credit agency Creditsafe. Decisive evidence: the IND public register of recognised sponsors (https://ind.nl/en/public-register-recognised-sponsors/public-register-work, \"last updated on 1 December 2026\") lists \"Destinus NL B.V. | 93018169\" next to \"Destinus Energy B.V. | 89630777\" and \"Destinus OPRA B.V. | 89632966\"; Creditsafe states \"The company number for Destinus Nl B.V. is 93018169, with a safe number NL06763536\". The card describes the Destinus group (name \"Destinus\", Crunchbase profile \"destinus\", Wikidata Q117323559, whose English Wikipedia article is headed \"Destinus Group BV\"); its parent company is Destinus Group B.V., Valkenburg (KvK 97138606), whose VAT number is written in the next entry. The old value is kept in this history entry. Weak point: the card mixes data of the group, of the founding company Destinus SA (Payerne, UID CHE-263.598.691, still active) and of the Dutch parent; Crunchbase and the stored Wikidata snapshot still give Payerne. Proposed by Claude (agent Cucciolo), reviewed by an independent agent (Eolo), applied after Nelson's approval of 2026-12-06 (the identity certainty of the proposer was medium, so the autonomy rule did not apply).",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-06"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "VAT number of Destinus Group B.V., Marinevliegkamp 356, 2236 ZZ Valkenburg (KvK 97138606), the parent company of the Destinus group described by this card. Decisive evidence: VIES, checked on 2026-12-06, returns for NL867925735B01 \"isValid\" : true, \"name\" : \"DESTINUS GROUP B.V.\", \"address\" : \"MARINEVLIEGKAMP 00356 2236ZZ VALKENBURG ZH\"; the company privacy notice on destinus.com (https://dhrdozzep8xot.cloudfront.net/documents/privacy-policy.pdf, \"Last updated: 03.09.2026\") states \"Destinus Group B.V. (\\\"Destinus\\\", \\\"we\\\", \\\"us\\\" or \\\"our\\\") is the controller of your personal data. We are a private European aerospace and defence company registered in the Netherlands.\" and \"Chamber of Commerce (KvK) number: 97138606\"; company press releases are datelined \"Katwijk, Netherlands\" (Daedalean, 5 August 2025) and \"Valkenburg, the Netherlands. Destinus Group B.V.\" (Perciv AI). Weak point: no primary source read states that Destinus SA (Payerne, CHE-263.598.691), the company founded in 2021 and named by Crunchbase, is held by Destinus Group B.V. (GLEIF only records that Destinus SA has an accounting parent without an LEI); sources.infonodes.country still says Switzerland, set on 2026-04-23 with a wrong note (\"headquartered in Geneva\"), and is not changed here. Proposed by Claude (agent Cucciolo), reviewed by an independent agent (Eolo), applied after Nelson's approval of 2026-12-06 (the identity certainty of the proposer was medium, so the autonomy rule did not apply).",
+          "source_ref": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/867925735B01 (VIES, 2026-12-06: DESTINUS GROUP B.V., Valkenburg); https://dhrdozzep8xot.cloudfront.net/documents/privacy-policy.pdf (Destinus privacy notice, KvK 97138606)",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-06"
         }
       ],
       "tags": []
