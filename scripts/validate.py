@@ -16,6 +16,10 @@ Checks:
      ownership, role, parte_di
  11. Fields of the new relationship types (ownership, role, parte_di) — schema B1,
      decisions S1-S7 in reference/S*.md. Not applied to older relationship types.
+ 13. Structure of the JSON (F5.7): keys allowed in the file, in an entity, in each `sources` block and in each
+     relationship type, with their types; an unknown key, a missing required key or a wrong type is an error.
+     `history` and `validation` entries only need to be objects with a date. Warnings (not errors): the same
+     country written in two ways in one field, entity names with line breaks or extra spaces.
  12. A wikidata_id removed from an entity (history `null_wikidata_id`, history field wikidata_id
      old=QID new=null, validation `qid_removed` / `qid_nulled_duplicate`) must not come back on an
      active entity (retired entities are skipped). Known cases from before B3 are listed in
@@ -86,6 +90,134 @@ def qid_rimessi(entities):
         if removed and sets and sets >= removed and not any(d >= removed for d in restored):
             out.append(f"{e['id']}:{cur}")
     return out
+
+
+# ── Structure (check 13, F5.7) ─────────────────────────────────────────────
+# Keys and types as they are in the database and in reference/SCHEMA.md. A key that is not listed here is an
+# error: a new field enters the database together with a line here and in SCHEMA.md.
+S, N, B, L, O, Z = "string", "number", "boolean", "list", "object", "null"
+TOP_KEYS = {"_schema": (S,), "_updated": (S,), "entities": (L,), "relationships": (L,)}
+ENTITY_KEYS = {"id": (S,), "type": (S,), "roles": (L,), "name": (S,), "sector": (S, Z), "wikidata_id": (S, Z),
+               "sources": (O,), "history": (L,), "validation": (L,), "tags": (L,)}   # all required
+SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list); keys inside are optional
+    "crunchbase": dict(
+        {k: (S, Z) for k in ("acquired_by", "acquired_by_url", "company_type", "description", "description_full",
+                             "domain", "extracted_at", "founded_date", "funding_status", "headquarters",
+                             "headquarters_regions", "investment_stage", "investor_type", "last_funding_date",
+                             "last_funding_type", "operating_status", "primary_industry", "primary_industry_url",
+                             "profile_url", "revenue_range", "source_file", "stage", "website")},
+        **{k: (N, Z) for k in ("cb_rank", "last_funding_amount_usd", "num_funding_rounds", "num_investors",
+                               "patents_granted", "total_equity_funding_usd", "total_funding_usd")},
+        **{k: (L,) for k in ("board", "founders", "industries", "industry_groups", "top_investors")},
+        total_funding_native=(O, Z)),
+    "edf": dict(
+        {k: (S,) for k in ("activity_type", "country", "country_code", "eu_url", "extracted_at", "pic",
+                           "source_file", "type_code")},
+        **{k: (N,) for k in ("call_count", "coordinator_count", "project_count", "total_eu_contribution")},
+        city=(S, Z), web_link=(S, Z), sme=(B,)),
+    "edf_project": {k: (S,) for k in ("acronym", "call_id", "call_title", "end_date", "eu_contribution", "objective",
+                                      "overall_budget", "project_id", "start_date", "status", "type_of_action", "url")},
+    "infonodes": dict({k: (S, Z) for k in ("country", "extracted_at", "main_focus", "sector", "tax_id", "website",
+                                           "wikipedia_url")},
+                      headquarters=(S,)),   # only IN-1249 (AMD) on 2026-12-06: to be decided
+    "ishares": {k: (S, N, Z) for k in ("extracted_at", "etf_name", "etf_ticker", "gics_code", "gics_sector",
+                                       "stock_ticker", "stock_sector", "weight_pct", "location", "exchange",
+                                       "currency", "source_file")},   # keys of each element of the list
+    "sec": {"release": (S,), "refs": (L,), "person_ids": (L,), "entity_ids": (L,), "ciks": (L,)},
+    "wikidata": dict({k: (S, Z) for k in ("country", "description", "headquarters", "inception", "isin", "label",
+                                          "official_website", "wikipedia_url")},
+                     aliases=(L,), employees=(N, Z), retrieved_at=(S,),
+                     instance_of=(L, Z)),   # null on 5 entities on 2026-12-06 (SCHEMA.md: never null for arrays)
+}
+REL_COMMON = {"source": (S,), "target": (S,), "type": (S,)}   # required on every relationship
+REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new types are checked in [11]
+    "edf_participation": ({"created_at": (S,), "role": (S,), "eu_contribution": (N,)}, {"history": (L,)}),
+    "investment": ({"created_at": (S,), "source_ref": (S,)}, {"as_of": (S,), "details": (O,), "history": (L,)}),
+    "board_membership": ({"created_at": (S,)}, {"source_ref": (S,), "history": (L,)}),
+    "ownership": ({}, {k: (S, N, B, L, O, Z) for k in (
+        "id", "source_ref", "created_at", "current", "history", "classe", "holder_type", "pct", "pct_voti", "shares",
+        "filing_date", "as_of", "as_of_origine", "release", "riga_documento")}),
+    "role": ({}, {k: (S, N, B, L, O, Z) for k in (
+        "id", "source_ref", "created_at", "current", "history", "roles", "as_of", "as_of_origine", "release")}),
+    "parte_di": ({}, {k: (S, N, B, L, O, Z) for k in (
+        "id", "source_ref", "created_at", "current", "history", "forma", "as_of", "fino_al", "diretta")}),
+}
+# same country written in two ways in one field (warning; the form to keep is a decision of Nelson)
+COUNTRY_SAME = [{"United States", "USA", "United States of America"}, {"Russia", "Russian Federation"},
+                {"Netherlands", "The Netherlands"}, {"Czechia", "Czech Republic"},
+                {"China", "People's Republic of China"}, {"United Kingdom", "UK"}]
+
+
+def type_of(v) -> str:
+    if v is None:
+        return Z
+    if isinstance(v, bool):
+        return B
+    if isinstance(v, (int, float)):
+        return N
+    return {str: S, list: L, dict: O}.get(type(v), type(v).__name__)
+
+
+def check_keys(where: str, obj: dict, allowed: dict, required=()) -> list[str]:
+    """Unknown keys, missing required keys and wrong types of one object."""
+    out = [f"{where}: unknown key '{k}'" for k in obj if k not in allowed]
+    out += [f"{where}: missing key '{k}'" for k in required if k not in obj]
+    out += [f"{where}.{k}: {type_of(v)}, expected {' or '.join(allowed[k])}"
+            for k, v in obj.items() if k in allowed and type_of(v) not in allowed[k]]
+    return out
+
+
+def check_structure(db: dict) -> tuple[list[str], list[str]]:
+    """Check 13: returns (errors, warnings)."""
+    errs = check_keys("file", db, TOP_KEYS, TOP_KEYS)
+    warns: list[str] = []
+    for i, e in enumerate(db.get("entities") or []):
+        if not isinstance(e, dict):
+            errs.append(f"entities[{i}]: {type_of(e)}, expected object")
+            continue
+        eid = e.get("id", f"entities[{i}]")
+        errs += check_keys(eid, e, ENTITY_KEYS, ENTITY_KEYS)
+        for b, blk in (e.get("sources") or {}).items() if isinstance(e.get("sources"), dict) else []:
+            if b not in SOURCE_BLOCKS:
+                errs.append(f"{eid}: unknown sources block '{b}'")
+            elif b == "ishares" and isinstance(blk, list):
+                for j, x in enumerate(blk):
+                    errs += (check_keys(f"{eid} sources.ishares[{j}]", x, SOURCE_BLOCKS[b]) if isinstance(x, dict)
+                             else [f"{eid} sources.ishares[{j}]: {type_of(x)}, expected object"])
+            elif isinstance(blk, dict) and b != "ishares":
+                errs += check_keys(f"{eid} sources.{b}", blk, SOURCE_BLOCKS[b])
+            elif blk is not None:
+                errs.append(f"{eid} sources.{b}: {type_of(blk)}, expected {'list' if b == 'ishares' else 'object'} or null")
+        for f, date_keys in (("history", ("date", "datestamp")), ("validation", ("datestamp", "date"))):
+            for j, h in enumerate(e.get(f) or []) if isinstance(e.get(f), list) else []:
+                if not isinstance(h, dict) or not any(isinstance(h.get(k), str) for k in date_keys):
+                    errs.append(f"{eid} {f}[{j}]: expected an object with '{date_keys[0]}'")
+        name = e.get("name")
+        if isinstance(name, str) and (name != name.strip() or "  " in name or re.search(r"[\n\r\t]", name)):
+            warns.append(f"{eid}: name with a line break or extra spaces: {name!r}")
+    for i, r in enumerate(db.get("relationships") or []):
+        if not isinstance(r, dict):
+            errs.append(f"relationships[{i}]: {type_of(r)}, expected object")
+            continue
+        where = f"relationship {r.get('id') or i} ({r.get('type')} {r.get('source')}->{r.get('target')})"
+        req, opt = REL_KEYS.get(r.get("type"), ({}, {}))   # an unknown type is reported by [10]
+        errs += check_keys(where, r, {**REL_COMMON, **req, **opt}, {**REL_COMMON, **req})
+        for j, h in enumerate(r.get("history") or []) if isinstance(r.get("history"), list) else []:
+            if not isinstance(h, dict) or not isinstance(h.get("date"), str):
+                errs.append(f"{where} history[{j}]: expected an object with 'date'")
+    for b in ("infonodes", "wikidata", "edf"):
+        seen: dict[str, int] = {}
+        for e in db.get("entities") or []:
+            blk = (e.get("sources") or {}).get(b) if isinstance(e, dict) and isinstance(e.get("sources"), dict) else None
+            v = blk.get("country") if isinstance(blk, dict) else None
+            if isinstance(v, str):
+                seen[v] = seen.get(v, 0) + 1
+        for grp in COUNTRY_SAME:
+            forms = sorted(f for f in grp if f in seen)
+            if len(forms) > 1:
+                warns.append(f"sources.{b}.country: the same country in {len(forms)} forms: "
+                             + ", ".join(f"{f!r} ({seen[f]})" for f in forms))
+    return errs, warns
 
 
 def err(msg: str):
@@ -548,6 +680,19 @@ def main():
     solved = len(known - now)
     if not new_cases:
         ok(f"no new cases ({len(now & known)} known cases from before B3 still to review in work/qid-rimessi-noti.json, {solved} solved)")
+
+    # ── 13. Structure of the JSON (F5.7) ──────────────────────────────────────
+    print("\n[13] Checking the structure of the JSON (keys and types)...")
+    s_errs, s_warns = check_structure(db)
+    for m in s_errs[:50]:
+        err(m)
+    if len(s_errs) > 50:
+        print(f"  ... and {len(s_errs) - 50} more")
+    errors += s_errs
+    if not s_errs:
+        ok("file, entities, sources blocks and relationships have only known keys, with the expected types")
+    for m in s_warns:
+        print(f"  ! {m}")
 
     # ── Summary ────────────────────────────────────────────────────────────────
     print("\n" + "─" * 60)

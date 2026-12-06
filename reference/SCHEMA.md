@@ -4,6 +4,8 @@
 
 `database.json` is a graph-based database integrating iShares ETF holdings (Mining, Tech, Comm Services) with EDF beneficiary data. It follows the same graph structure as the `refactoring/` v2.0 schema, extended with a `person` entity type and an `ishares` source block.
 
+**Structure check (F5.7, 2026-12-06).** `scripts/validate.py` (check 13) accepts only the keys listed in its tables `TOP_KEYS`, `ENTITY_KEYS`, `SOURCE_BLOCKS` and `REL_KEYS`, with their types: an unknown key, a missing required key or a wrong type is an error. A new field enters the database together with a line in those tables and in this file. Entries of `history` and `validation` only need to be objects with a date (`date` or `datestamp`).
+
 ---
 
 ## Top-level structure

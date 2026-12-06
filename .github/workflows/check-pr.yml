@@ -44,6 +44,9 @@ jobs:
           python-version: "3.12"
       - name: Validazione del database
         run: python3 scripts/validate.py
+      - name: Prova del controllo di struttura di validate.py
+        if: ${{ !cancelled() }}
+        run: python3 scripts/checks/test_validate_struttura.py
       # gira anche se il passo prima fallisce, così la PR mostra tutti gli errori
       - name: Riferimenti del sito
         if: ${{ !cancelled() }}

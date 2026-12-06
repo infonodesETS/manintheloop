@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""
+Prova del controllo [13] di scripts/validate.py (struttura del JSON, F5.7).
+
+Lancia validate.py sul database del repo, che deve passare, e su copie
+modificate in una cartella temporanea, una modifica per copia: ognuna deve
+fallire con il messaggio atteso. Il database del repo non viene toccato.
+
+Quando si aggiunge una chiave nelle tabelle di validate.py (TOP_KEYS,
+ENTITY_KEYS, SOURCE_BLOCKS, REL_KEYS) questa prova continua a passare; se un
+caso fallisce, il controllo [13] non ferma più quel tipo di errore.
+
+Uso, dalla radice del repo: python3 scripts/checks/test_validate_struttura.py
+Exit 0 se tutti i casi danno l'esito atteso, 1 altrimenti.
+"""
+import copy, json, pathlib, subprocess, sys, tempfile
+
+RADICE = pathlib.Path(__file__).resolve().parents[2]
+DB = RADICE / "docs/data/database.json"
+VALIDATE = RADICE / "scripts/validate.py"
+
+
+def scheda(db, tipo=None):
+    """Prima scheda (di quel tipo) che ha i blocchi sources usati dai casi."""
+    for e in db["entities"]:
+        if (tipo is None or e["type"] == tipo) and isinstance(e["sources"].get("edf"), dict) \
+                and isinstance(e["sources"].get("infonodes"), dict):
+            return e
+    sys.exit("nessuna scheda con i blocchi edf e infonodes: i casi vanno rivisti")
+
+
+def relazione(db, tipo):
+    return next(r for r in db["relationships"] if r["type"] == tipo)
+
+
+# (nome, modifica della copia, testo che deve comparire nell'output di validate.py)
+CASI = [
+    ("chiave sconosciuta in testa al file",
+     lambda db: db.update(extra=1), "file: unknown key 'extra'"),
+    ("chiave obbligatoria mancante in una scheda",
+     lambda db: scheda(db).pop("tags"), "missing key 'tags'"),
+    ("tipo sbagliato in una scheda",
+     lambda db: scheda(db).update(name=["x"]), ".name: list, expected string"),
+    ("blocco sources sconosciuto",
+     lambda db: scheda(db)["sources"].update(gleif={"lei": "x"}), "unknown sources block 'gleif'"),
+    ("chiave scritta male in un blocco sources",
+     lambda db: scheda(db)["sources"]["infonodes"].update(wikipedia_ulr=None), "unknown key 'wikipedia_ulr'"),
+    ("tipo sbagliato in un blocco sources",
+     lambda db: scheda(db)["sources"]["edf"].update(sme="false"), "sources.edf.sme: string, expected boolean"),
+    ("blocco sources che non è un oggetto",
+     lambda db: scheda(db)["sources"].update(wikidata="Q1"), "sources.wikidata: string, expected object or null"),
+    ("voce di history senza data",
+     lambda db: scheda(db)["history"].append({"note": "x"}), "expected an object with 'date'"),
+    ("chiave sconosciuta in una relazione vecchia",
+     lambda db: relazione(db, "investment").update(lead=True), "unknown key 'lead'"),
+    ("chiave obbligatoria mancante in una relazione vecchia",
+     lambda db: relazione(db, "edf_participation").pop("role"), "missing key 'role'"),
+    ("chiave sconosciuta in una relazione nuova",
+     lambda db: relazione(db, "ownership").update(nota="x"), "unknown key 'nota'"),
+]
+
+
+def lancia(percorso):
+    p = subprocess.run([sys.executable, str(VALIDATE), str(percorso)], capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+def main():
+    originale = json.loads(DB.read_text(encoding="utf-8"))
+    falliti = 0
+    codice, out = lancia(DB)
+    if codice == 0:
+        print("ok    database del repo: passa")
+    else:
+        falliti += 1
+        print("FAIL  database del repo: validate.py fallisce già senza modifiche, i casi non si possono leggere")
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, (nome, modifica, atteso) in enumerate(CASI, 1):
+            db = copy.deepcopy(originale)
+            modifica(db)
+            copia = pathlib.Path(tmp) / f"caso-{n}.json"
+            copia.write_text(json.dumps(db, ensure_ascii=False), encoding="utf-8")
+            codice, out = lancia(copia)
+            if codice == 1 and atteso in out:
+                print(f"ok    {nome}")
+            else:
+                falliti += 1
+                print(f"FAIL  {nome}: exit {codice}, atteso il messaggio «{atteso}»")
+    print(f"\n{len(CASI) + 1 - falliti} casi ok, {falliti} falliti")
+    sys.exit(1 if falliti else 0)
+
+
+if __name__ == "__main__":
+    main()
