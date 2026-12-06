@@ -232197,7 +232197,7 @@
           "country": "France",
           "tax_id": "FR51983352451",
           "main_focus": "Develops AI-based real-time detection, recognition, and identification systems (DRI/ISR) to analyze video streams from drones and other sensors without relying on internet or cloud connectivity, enhancing situational awareness.",
-          "wikipedia_url": "https://www.altaares.com"
+          "wikipedia_url": null
         },
         "wikidata": {
           "retrieved_at": "2026-06-03",
@@ -232288,6 +232288,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q131651659)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q131651659)"
+        },
+        {
+          "date": "2026-12-06",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://www.altaares.com",
+          "new": null,
+          "description": "sources.infonodes.wikipedia_url held 'https://www.altaares.com', the official website of Alta Ares itself ('Alta Ares develops autonomous defense systems adapted to modern warfare.'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://altaares.com/'). A French Wikipedia article exists (https://fr.wikipedia.org/wiki/Alta_Ares, website altaares.com in its infobox); it is not added here."
         }
       ],
       "validation": [
@@ -232344,6 +232353,15 @@
           "description": "sources.wikidata populated from Wikidata API (Q131651659). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url"
+          ],
+          "description": "sources.infonodes.wikipedia_url held 'https://www.altaares.com', the official website of Alta Ares itself ('Alta Ares develops autonomous defense systems adapted to modern warfare.'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://altaares.com/'). A French Wikipedia article exists (https://fr.wikipedia.org/wiki/Alta_Ares, website altaares.com in its infobox); it is not added here.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-06"
         }
       ],
       "tags": []
