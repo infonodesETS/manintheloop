@@ -8,6 +8,12 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-06 · #197 · B3: sito aziendale da wikipedia_url a website per Comand AI (IN-1232) e UDS (IN-1242)
+- 2026-12-06 · #196 · Strumento: patch_set_infonodes.py accetta anche website
+- 2026-12-06 · #195 · B3: tax_id di Destinus (IN-1234) con la partita IVA della capogruppo
+- 2026-12-06 · #194 · B3: wikipedia_url con il sito aziendale tolto da 11 schede di startup (regola di autonomia)
+- 2026-12-06 · #193 · docs(refactoringDB): chiusura della sessione del 2026-12-06
+- 2026-12-06 · #192 · B3: enrich_wikidata.py e audit_quality.py saltano le schede ritirate
 - 2026-12-06 · #191 · B3: rimessa la relazione Entropy IV-0625 verso Delian IN-1233
 - 2026-12-06 · #190 · B3: script add_investment.py e regola per rimettere le relazioni investment
 - 2026-12-06 · #189 · B3: unione HTGF, IV-0262 in IV-0630
