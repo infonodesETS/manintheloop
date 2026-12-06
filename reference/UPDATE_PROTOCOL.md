@@ -162,7 +162,7 @@ One relationship per case:
    | Status | When to use |
    |---|---|
    | `needs_review` | Initial import — entity added but not yet verified |
-   | `website_enriched` | `sources.infonodes.website` added from EDF, Wikidata P856, or web research |
+   | `website_enriched` | `sources.infonodes.website` added from EDF, Wikidata P856, or web research (enrichment scripts). A `website` written by `patch_set_infonodes.py` gets `infonodes_field_set` instead |
    | `crunchbase_enriched` | Crunchbase CSV import applied to this entity |
    | `wikidata_enriched` | Wikidata QID or `sources.wikidata` block written |
    | `confirmed` | Human review confirmed a specific field (e.g., QID, merge), a group link (`add_parte_di.py`) or an `investment` relationship added from a primary source named in `source_ref` (`add_investment.py`, see *Adding an investment relationship*) |
