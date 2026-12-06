@@ -8,7 +8,15 @@ Audit B: Add reconciliation_documented validation entries for entities
 Audit C: Add field_conflict validation entries for entities where the same
          semantic field has conflicting values across sources.
 
-Usage:
+Audit D: Add duplicate_wikidata_id validation entries for entities that share
+         their wikidata_id with another entity.
+
+Retired cards (history[] entry with action "entity_retired", same rule as
+scripts/list_retired.py) are skipped by every audit: no entry is written on them,
+and Audit D does not count them in the groups of shared wikidata_id. A retired card
+stays as it was when it was retired.
+
+Usage (from the repo root; the database path is fixed, relative to the current directory):
     python3 scripts/audit_quality.py [--dry-run]
 
 Flags:
@@ -29,7 +37,16 @@ TODAY = date.today().isoformat()
 DB_PATH = "docs/data/database.json"
 
 db = json.load(open(DB_PATH))
-entities = db["entities"]
+
+
+def is_retired(entity):
+    """Retired card (loser of a merge): history[] entry with action "entity_retired"."""
+    return any(h.get("action") == "entity_retired" for h in entity.get("history") or [])
+
+
+# Active cards only: retired cards are never audited (they keep their content as retired)
+entities = [e for e in db["entities"] if not is_retired(e)]
+n_retired = len(db["entities"]) - len(entities)
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -239,6 +256,9 @@ if not DRY_RUN:
 else:
     print("DRY RUN — no changes written.\n")
 
+print(f"Retired cards skipped (entity_retired): {n_retired}")
+print()
+
 print("=" * 60)
 print("AUDIT B — Reconciliation documentation")
 print("=" * 60)
@@ -262,5 +282,5 @@ print()
 print("=" * 60)
 print("AUDIT D — Duplicate wikidata_id detection")
 print("=" * 60)
-print(f"  QIDs shared by 2+ entities:                    {sum(1 for g in qid_groups.values() if len(g) > 1)}")
+print(f"  QIDs shared by 2+ active entities:             {sum(1 for g in qid_groups.values() if len(g) > 1)}")
 print(f"  entities flagged with duplicate_wikidata_id:   {d_counts['flagged']}")

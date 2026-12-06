@@ -16,6 +16,12 @@ Wikidata properties extracted:
 Uses wbgetentities API (batches of 50, 2 s delay between batches).
 On HTTP 429: exponential backoff [5, 10, 20] s before retrying the batch.
 
+Retired cards are never enriched, in any mode (also with --force): a card is retired
+if its history[] has an entry with action "entity_retired" (written by merge_entities.py
+on the loser of a merge; same rule as scripts/list_retired.py). A retired card stays as
+it was when it was retired, wikidata_id and sources included. A run without --ids prints
+how many retired cards with a wikidata_id were skipped (after the --types filter).
+
 Usage:
   python3 scripts/enrich_wikidata.py [--dry-run] [--force] [--diff]
                                      [--types TYPE,... | --ids ID,...] [--db PATH]
@@ -32,8 +38,9 @@ Usage:
                     Example: --types investor,fund,public_fund
   --ids ID,...      Comma-separated entity IDs (the option can be repeated): work only on
                     these cards; with --force only these are re-enriched. An ID that does
-                    not exist or has no wikidata_id stops the script before any network
-                    call or write (exit 2). Cannot be combined with --types.
+                    not exist, is a retired card (entity_retired) or has no wikidata_id
+                    stops the script before any network call or write (exit 2).
+                    Cannot be combined with --types.
                     Example: --ids IN-0497,IN-0673 --force --diff --dry-run
   --db PATH         Database file to read and write (default: docs/data/database.json).
                     Use it to try a run on a copy.
@@ -229,7 +236,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
             "sources.wikidata, plus one history[] and one validation[wikidata_enriched] "
             "entry per entity, into the database."
         ),
-        epilog="Safe to re-run without --force: entities that already have sources.wikidata are skipped.",
+        epilog=("Safe to re-run without --force: entities that already have sources.wikidata are skipped. "
+                "Retired cards (history action entity_retired) are always skipped, also with --force."),
         allow_abbrev=False,
     )
     parser.add_argument("--dry-run", action="store_true",
@@ -243,7 +251,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                        help="comma-separated entity types to restrict enrichment to")
     group.add_argument("--ids", metavar="ID,...", action="append",
                        help=("comma-separated entity IDs (repeatable): work only on these cards; "
-                             "an ID that does not exist or has no wikidata_id is an error"))
+                             "an ID that does not exist, is a retired card (entity_retired) "
+                             "or has no wikidata_id is an error (exit 2, before any network call)"))
     parser.add_argument("--db", metavar="PATH", default=None,
                         help="database file to read and write (default: docs/data/database.json)")
     args = parser.parse_args(argv)
@@ -263,15 +272,23 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     return args
 
 
+def is_retired(entity: dict) -> bool:
+    """Retired card (loser of a merge): its history[] has an entry with action
+    "entity_retired". Same rule as scripts/list_retired.py and merge_entities.py."""
+    return any(h.get("action") == "entity_retired" for h in entity.get("history") or [])
+
+
 def select_by_ids(entities: list[dict], ids: list[str]) -> tuple[list[dict], list[str]]:
-    """Return (entities in the order of ids, errors). An ID that does not exist or
-    has no wikidata_id is an error."""
+    """Return (entities in the order of ids, errors). An ID that does not exist,
+    is a retired card or has no wikidata_id is an error."""
     by_id = {e["id"]: e for e in entities}
     selected, errors = [], []
     for eid in ids:
         entity = by_id.get(eid)
         if entity is None:
             errors.append(f"{eid}: no such entity")
+        elif is_retired(entity):
+            errors.append(f"{eid} {entity.get('name')!r}: retired card (entity_retired), never enriched")
         elif not entity.get("wikidata_id"):
             errors.append(f"{eid} {entity.get('name')!r}: no wikidata_id")
         else:
@@ -330,12 +347,19 @@ def main():
             sys.exit(2)
         print(f"Entities with wikidata_id (ID-filtered): {len(all_with_qid)}")
     else:
-        # All entity types (company, institution, government_agency, …) with a wikidata_id
-        all_with_qid = [e for e in db["entities"] if e.get("wikidata_id")]
+        # All entity types (company, institution, government_agency, …) with a wikidata_id,
+        # retired cards excluded (counted below, after the --types filter)
+        with_qid = [e for e in db["entities"] if e.get("wikidata_id")]
+        retired_with_qid = [e for e in with_qid if is_retired(e)]
+        all_with_qid = [e for e in with_qid if not is_retired(e)]
 
     if type_filter:
         all_with_qid = [e for e in all_with_qid if e.get("type") in type_filter]
         print(f"Entities with wikidata_id (type-filtered): {len(all_with_qid)}")
+    if not id_filter:
+        if type_filter:
+            retired_with_qid = [e for e in retired_with_qid if e.get("type") in type_filter]
+        print(f"Retired cards with wikidata_id (skipped): {len(retired_with_qid)}")
 
     if force:
         targets = all_with_qid
