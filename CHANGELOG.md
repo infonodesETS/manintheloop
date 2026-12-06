@@ -8,6 +8,11 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-06 · #191 · B3: rimessa la relazione Entropy IV-0625 verso Delian IN-1233
+- 2026-12-06 · #190 · B3: script add_investment.py e regola per rimettere le relazioni investment
+- 2026-12-06 · #189 · B3: unione HTGF, IV-0262 in IV-0630
+- 2026-12-06 · #188 · B3: tax_id di Delian IN-1233 (9699090 omonimo, ora 14992837)
+- 2026-12-05 · #187 · docs(refactoringDB): chiusura del secondo giro del 2026-12-05
 - 2026-12-05 · #186 · enrich_wikidata.py: opzioni --ids e --db, errore sugli argomenti sconosciuti
 - 2026-12-05 · #182 · B3: check_b3_branch.py riconosce QID messi, campi di sources.infonodes e Crunchbase tolto e rimesso
 - 2026-12-05 · #185 · B3: schede doppie con lo stesso PIC EDF (INCAS, Akmon, Demokritos, École royale militaire, Hensoldt), Business Number canadesi, Crunchbase di NeoPerformance (2026-12-05)
