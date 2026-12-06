@@ -321,11 +321,12 @@ The authoritative list of statuses with their meaning and when to use them is in
 |---|---|---|
 | `source`, `target`, `type` | all | identify the relationship; key `(source, target, type)` is unique (check 2) |
 | `created_at` | all | `YYYY-MM-DD`. This is the date field of relationships (there is no `added_at`) |
-| `source_ref` | `investment` | provenance label (`crunchbase_top_investors` 1,083, `legacy_db_migration` 94) |
+| `source_ref` | `investment` | provenance: a label (`crunchbase_top_investors` 1,039, `legacy_db_migration` 89 on 2026-12-06; 1,083 and 94 when this table was written) or, for a relationship added from a primary source with `scripts/add_investment.py` (rule of Nelson, 2026-12-05), the **URL** of that source (`http://` or `https://`). A URL value means the relationship does not come from a Crunchbase import: `patch_remove_relationships.py --source-ref crunchbase_top_investors` does not touch it |
+| `as_of` | `investment` added by `add_investment.py` | optional, `YYYY-MM-DD`: date of the primary source in `source_ref` (not the date of the investment) |
 | `details` | 94 `investment` | free object, only `lead` is used |
 | `role` | `edf_participation` | `participant`, `thirdParty`, `coordinator`, `associatedPartner` |
 | `eu_contribution` | `edf_participation` | number |
-| `history` | 1 relationship | `[{date, author, description}]` (poorer than the form below; tolerated on old relationships) |
+| `history` | 49 `investment` (2026-12-06) | `[{date, author, description}]` (poorer than the form below; tolerated on old relationships). Written by `merge_entities.py` (redirects) and by `add_investment.py` (one entry; the reason is in the `history[]` and `validation[]` of the target card) |
 
 These relationships have **no `id`**. Do not assume `REL-NNNN` exists for them.
 
@@ -333,7 +334,7 @@ These relationships have **no `id`**. Do not assume `REL-NNNN` exists for them.
 
 | `type` | source → target | Description |
 |--------|-----------------|-------------|
-| `investment` | IV-* → IN-* | Investor holds stake in company (Crunchbase / legacy) |
+| `investment` | IV-* (or IN-* with role `investor`) → IN-* | Investor holds stake in company (Crunchbase / legacy / a primary source in `source_ref`, see *Adding an investment relationship* in `reference/UPDATE_PROTOCOL.md`) |
 | `board_membership` | PER-* → IN-* | Person on board of company (kept for compatibility; not used in the data yet) |
 | `edf_participation` | IN-* → EDF-* | Company participated in EDF project |
 | `ownership` | IV-* / IN-* / PER-* → IN-* | **New (S2).** Stake of ≥5% of capital or of votes (threshold S4) |
