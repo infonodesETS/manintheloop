@@ -274,7 +274,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         args.id_filter = None
     args.db_path = args.db if args.db is not None else DATABASE_PATH
     if not os.path.isfile(args.db_path):
-        parser.error(f"--db: database file not found: {args.db_path}")
+        if args.db is not None:
+            parser.error(f"--db: database file not found: {args.db_path}")
+        parser.error(f"default database file not found: {args.db_path}")
     return args
 
 

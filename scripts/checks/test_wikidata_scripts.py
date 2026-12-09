@@ -9,7 +9,8 @@ né scrive docs/data/. Le chiamate a Wikidata sono sostituite da funzioni finte
 una funzione vuota, così nessuna richiesta esce dal computer.
 
 enrich_wikidata.py
-  (a) --db su un file che non esiste: messaggio "database file not found", exit 2;
+  (a) --db su un file che non esiste: messaggio "--db: database file not found", exit 2;
+      se manca il database di default (senza --db): "default database file not found", exit 2;
   (b) --ids senza --force su schede già arricchite: elenca gli ID e chiede --force;
   (c) con --db la riga finale "Next:" nomina il file dato.
 fetch_wikidata_websites.py
@@ -123,6 +124,37 @@ class EnrichWikidata(Base):
         self.assertIn(f"Next: python3 scripts/validate.py {self.db}", out.getvalue())
         card = {e["id"]: e for e in self.load()["entities"]}["IN-0002"]
         self.assertEqual(card["sources"]["wikidata"]["label"], "Two")
+
+
+def _parse_with_missing_default(module, const):
+    """parse_args([]) with the default database path pointing to a missing file:
+    returns (exit code, stderr)."""
+    saved = getattr(module, const)
+    setattr(module, const, os.path.join(tempfile.gettempdir(), "no-such-dir-xyz", "database.json"))
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            module.parse_args([])
+        code = 0
+    except SystemExit as e:
+        code = e.code
+    finally:
+        setattr(module, const, saved)
+    return code, err.getvalue()
+
+
+class MissingDefaultDb(unittest.TestCase):
+    def test_enrich(self):
+        code, err = _parse_with_missing_default(enrich_wikidata, "DATABASE_PATH")
+        self.assertEqual(code, 2)
+        self.assertIn("default database file not found", err)
+        self.assertNotIn("--db:", err)
+
+    def test_fetch(self):
+        code, err = _parse_with_missing_default(fetch_wikidata_websites, "DB_PATH")
+        self.assertEqual(code, 2)
+        self.assertIn("default database file not found", err)
+        self.assertNotIn("--db:", err)
 
 
 class FetchWikidataWebsites(Base):
