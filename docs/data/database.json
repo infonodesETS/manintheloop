@@ -234896,6 +234896,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q24293069)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q24293069)"
+        },
+        {
+          "date": "2026-12-09",
+          "source": "manual",
+          "author": "patch_remove_edf_duplicates.py",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IN-1241",
+              "target": "EDF-0011",
+              "type": "edf_participation",
+              "role": "participant",
+              "eu_contribution": 1150990.16,
+              "created_at": "2026-06-03"
+            }
+          ],
+          "new": null,
+          "description": "1 edf_participation relationships removed: each is an identical copy (same project, role and EU contribution) of a relationship on another active card. The only Tekever participant in NEREUS (EDF-0011, grant 101224749) is TEKEVER UAS, S.A., PIC 899397387, Portugal, participant with an EU contribution of 1150990.16: it is the only Tekever row in the project's participant list in rawdata/edf_calls.json, and the European Commission factsheet lists \"TEKEVER UAS, S.A. Portugal\" among the members of the consortium (https://defence-industry-space.ec.europa.eu/document/download/856d35b9-f71d-4985-83c6-bb9f798eedfb_en?filename=FACTSHEET_EDF_2024_DA_NAVAL_FNP_101224749_NEREUS.pdf). In edf_orgs.json that PIC points to IN-1118 (Tekever Uas), which has had the same relationship since 2026-04-23. IN-1241 is the card of the Tekever group (Q24293069) and has no PIC; IN-1118 is a separate legal entity (NIF 515306452, history entry of 2026-11-16), not a duplicate. The card to clean was chosen from the PIC, not by the script: the script only checks that an identical relationship exists on another active card, and run on IN-1118 with --keep EDF-0090 it would remove the real relationship. How the copy was made: on 2026-04-16 (commit cffbe27) the PIC was pointed to IN-1241 after a merge of 2026-04-15; that merge was lost on 2026-04-23 with merge 209f788, which brought IN-1118 back while the PIC stayed on IN-1241; on 2026-06-03 import_edf_projects.py (commit b286776) followed that PIC and added this relationship to IN-1241, because it checks duplicates by (source, target, type) only; about an hour later (commit 5ff354e) build_edf_entities.py set the PIC back to IN-1118. After the removal EDF-0011 has 36 participation relationships, the number of participants in the raw data. Weak point: the PIC-to-IN-1118 link in edf_orgs.json has not been confirmed by hand (it is labelled auto_name, suggested, a label build_edf_entities.py also writes for cards it creates from a PIC); it rests on sources.edf of IN-1118, created from this PIC on 2026-04-01, on the legal name of the PIC and on the NIF entry of 2026-11-16, not on a registry that lists the PIC. Proposed by Claude (agent Dotto), reviewed by an independent agent (Brontolo), checked by a final agent (Pisolo), applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -234952,6 +234970,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q24293069). label='Tekever'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "description": "1 duplicate edf_participation relationships removed (full copies in history). Kept: none. The only Tekever participant in NEREUS (EDF-0011, grant 101224749) is TEKEVER UAS, S.A., PIC 899397387, Portugal, participant with an EU contribution of 1150990.16: it is the only Tekever row in the project's participant list in rawdata/edf_calls.json, and the European Commission factsheet lists \"TEKEVER UAS, S.A. Portugal\" among the members of the consortium (https://defence-industry-space.ec.europa.eu/document/download/856d35b9-f71d-4985-83c6-bb9f798eedfb_en?filename=FACTSHEET_EDF_2024_DA_NAVAL_FNP_101224749_NEREUS.pdf). In edf_orgs.json that PIC points to IN-1118 (Tekever Uas), which has had the same relationship since 2026-04-23. IN-1241 is the card of the Tekever group (Q24293069) and has no PIC; IN-1118 is a separate legal entity (NIF 515306452, history entry of 2026-11-16), not a duplicate. The card to clean was chosen from the PIC, not by the script: the script only checks that an identical relationship exists on another active card, and run on IN-1118 with --keep EDF-0090 it would remove the real relationship. How the copy was made: on 2026-04-16 (commit cffbe27) the PIC was pointed to IN-1241 after a merge of 2026-04-15; that merge was lost on 2026-04-23 with merge 209f788, which brought IN-1118 back while the PIC stayed on IN-1241; on 2026-06-03 import_edf_projects.py (commit b286776) followed that PIC and added this relationship to IN-1241, because it checks duplicates by (source, target, type) only; about an hour later (commit 5ff354e) build_edf_entities.py set the PIC back to IN-1118. After the removal EDF-0011 has 36 participation relationships, the number of participants in the raw data. Weak point: the PIC-to-IN-1118 link in edf_orgs.json has not been confirmed by hand (it is labelled auto_name, suggested, a label build_edf_entities.py also writes for cards it creates from a PIC); it rests on sources.edf of IN-1118, created from this PIC on 2026-04-01, on the legal name of the PIC and on the NIF entry of 2026-11-16, not on a registry that lists the PIC. Proposed by Claude (agent Dotto), reviewed by an independent agent (Brontolo), checked by a final agent (Pisolo), applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_edf_duplicates.py",
+          "datestamp": "2026-12-09"
         }
       ],
       "tags": []
@@ -378966,14 +378990,6 @@
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 3899922.01,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1241",
-      "target": "EDF-0011",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 1150990.16,
       "created_at": "2026-06-03"
     },
     {
