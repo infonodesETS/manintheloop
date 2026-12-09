@@ -8,6 +8,10 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-09 · #203 · code: enrich_wikidata.py e fetch_wikidata_websites.py, --db verificato, ritirate saltate, messaggi su --force
+- 2026-12-09 · #202 · code: check_investment_branch.py, controllo in sola lettura dei branch che aggiungono relazioni investment
+- 2026-12-09 · #201 · B3: tax_id di Alpine Eagle (IN-1227) e Comand AI (IN-1232), regola di autonomia
+- 2026-12-06 · #198 · docs(refactoringDB): chiusura della seconda sessione del 2026-12-06
 - 2026-12-06 · #197 · B3: sito aziendale da wikipedia_url a website per Comand AI (IN-1232) e UDS (IN-1242)
 - 2026-12-06 · #196 · Strumento: patch_set_infonodes.py accetta anche website
 - 2026-12-06 · #195 · B3: tax_id di Destinus (IN-1234) con la partita IVA della capogruppo
