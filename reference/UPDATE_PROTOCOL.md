@@ -117,6 +117,8 @@ Model and rules: `reference/SCHEMA.md` and `reference/S6-GESTORI.md`. One link p
 
 **Rule (Nelson, 2026-12-05):** an `investment` relationship that was removed because it was "not found" in any source is restored when a primary source, reopened, names both parties. Dropping out of the Crunchbase Top 5 is not a reason to remove an `investment` relationship: the Top 5 is a ranking and changes between exports (case `IV-0625` Entropy Industrial Capital → `IN-1233` Delian, removed on 2026-03-28 after the export of 2026-03-06 had replaced it in the Top 5). The rule is about relationships removed in the past; adding an investor that was never linked to the company is a different case and goes to Nelson first.
 
+A removed relationship comes back only this way. `import_investors_crunchbase.py` does not create again a pair whose `investment` relationship was removed and recorded in `history[]` (since 2026-12-09; the entries it reads are listed in `reference/SCRIPTS.md`, *Investor pipeline*), and lists the skipped pairs in its report. A pair put back with `add_investment.py` is no longer counted as removed.
+
 One relationship per case:
 
 1. **Source.** A primary source has been reopened (a statement by the investor, by the company, or by a co-investor in the same round; not Crunchbase or an aggregator) and the sentence that names both parties has been copied. The investor card is checked to be that investor (name, website, country), and the history of the target card is read for the removal being reversed.

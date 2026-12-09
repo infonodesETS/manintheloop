@@ -9,6 +9,8 @@
 # blocca se l'indice è rotto, avvisa senza bloccare se è solo vecchio.
 # scripts/checks/test_check_investment_branch.py, prova di check_investment_branch.py
 # su un database finto in una cartella temporanea, senza i dati veri (2026-12-09).
+# scripts/checks/test_import_investors_crunchbase.py, prova che l'import da Crunchbase
+# non ricrei le relazioni investment tolte (database finto, senza rete; 2026-12-09).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -65,3 +67,6 @@ jobs:
       - name: Prova di enrich_wikidata.py e fetch_wikidata_websites.py
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_wikidata_scripts.py
+      - name: Prova di import_investors_crunchbase.py (relazioni tolte)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_investors_crunchbase.py

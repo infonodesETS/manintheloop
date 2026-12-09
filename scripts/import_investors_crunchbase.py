@@ -17,15 +17,20 @@ WHAT IT DOES
      canonical entity as source, so no relationship ever points to a retired entity.
      The same applies to the target: a retired IN-* company is resolved to its winner.
      A relationship that would link an entity to itself is never created.
+     A pair whose investment relationship was removed earlier, and recorded in a
+     history[] entry, is NOT created again (see REMOVED RELATIONSHIPS below); the
+     report lists each skipped pair with the date and author of the removal.
   4. Optionally runs a Wikidata SPARQL search to find the QID + HQ country for
      each new investor (--wikidata flag). Results are stored in sources.wikidata
      so the map can draw cross-border arcs.
 
 USAGE
 ─────
-  python3 scripts/import_investors_crunchbase.py [--dry-run] [--wikidata]
+  python3 scripts/import_investors_crunchbase.py [--dry-run] [--wikidata] [--db PATH]
 
   --dry-run   Print what would be done; no DB changes.
+  --db PATH   Database file to read and write (default: docs/data/database.json).
+              A file that does not exist stops the script (exit 2).
   --wikidata  After creating IV entities, search Wikidata for each one to get
               the country/HQ. Adds ~2s delay per investor (rate-limit friendly).
               Skip if you only want the entities/relationships without geo data.
@@ -35,6 +40,33 @@ RE-RUN SAFETY
   Fully idempotent. Existing IV-* entities and relationships are never duplicated.
   On re-run with --wikidata, only investors without sources.wikidata are looked up
   (use --force-wikidata to re-fetch all).
+
+REMOVED RELATIONSHIPS (2026-12-09)
+──────────────────────────────────
+  Until 2026-12-09 a re-run created again the investment relationships that had been
+  removed on purpose (7 on that day: Sekunjalo, AEEI, AYO -> BT and Saab; Mirae Asset,
+  IMM -> POSCO), because the Crunchbase top_investors of the company still name them.
+  Now a pair (investor, company) is skipped when the history[] of the cards records
+  the removal of an investment relationship for that pair. Entries read:
+    (a) field "relationships", new null, old = one relationship or a list of them
+        (patch_remove_relationships.py, patch_move_relationships.py
+        "relationships_removed"): every old relationship of type "investment";
+    (b) action "relationships_moved_out" (patch_move_relationships.py): every id in
+        relationship_sources -> this card (the relationship now lives on another card);
+    (c) action "relationship_removed" on the INVESTOR card with a "target"
+        (patch_orange_cb.py, 2026-10-19): this card -> target;
+    (d) the entries of 2026-03-28 with field "relationships", new null and old = a
+        legacy id string ("REL-0009"): the investor is read from the description
+        "Removed spurious relationship: <name> not found ..." and matched to the IV-*
+        cards whose name contains <name> as whole words; if no card or more than one
+        canonical card matches, the entry is listed as unresolved and nothing is skipped.
+  Every id is resolved to its canonical card (merges), so a removal recorded on a card
+  that was later merged still counts. Relationships of other types are ignored.
+  A removal followed, later in history, by an entry that adds the same pair back
+  (field "relationships", old null, new = the relationship, as add_investment.py
+  writes it) no longer counts: a deliberate restore is never undone by this script.
+  Restoring a removed pair is done with add_investment.py (primary source), never by
+  this import; this script does not block it.
 """
 
 import argparse
@@ -56,12 +88,19 @@ TODAY = date.today().isoformat()
 # Flags are parsed with argparse so that --help and any unknown flag stop the script before it touches the
 # database (until 2026-11-19 sys.argv was searched by hand: `--help` ran the import and wrote the file).
 _ap = argparse.ArgumentParser(description="Create IV-* entities and investment relationships from "
-                                          "sources.crunchbase.top_investors (writes docs/data/database.json "
-                                          "unless --dry-run).")
+                                          "sources.crunchbase.top_investors (writes docs/data/database.json, "
+                                          "or the --db file, unless --dry-run). Pairs removed earlier and "
+                                          "recorded in history[] are skipped and listed.")
 _ap.add_argument("--dry-run", action="store_true", help="print what would be done; no DB changes")
 _ap.add_argument("--wikidata", action="store_true", help="search Wikidata (country/HQ) for the new investors (~2 s each)")
 _ap.add_argument("--force-wikidata", action="store_true", help="with --wikidata, re-fetch all investors, not only those without sources.wikidata")
+_ap.add_argument("--db", metavar="PATH", default=None,
+                 help="database file to read and write (default: docs/data/database.json)")
 _args = _ap.parse_args()
+if _args.db is not None:
+    DATABASE_PATH = os.path.abspath(_args.db)
+    if not os.path.isfile(DATABASE_PATH):
+        _ap.error(f"--db: database file not found: {_args.db}")   # exit 2, nothing written
 DRY_RUN        = _args.dry_run
 DO_WIKIDATA    = _args.wikidata
 FORCE_WIKIDATA = _args.force_wikidata
@@ -244,6 +283,60 @@ def canonical_of(e: dict, by_id: dict) -> dict:
     return e
 
 
+_LEGACY_REMOVED = re.compile(r"^Removed spurious relationship: (.+?) not found", re.IGNORECASE)
+
+
+def removed_investment_pairs(entities: list[dict], by_id: dict) -> tuple[dict, list]:
+    """Pairs (canonical investor id, canonical company id) whose investment relationship was removed
+    and not added back afterwards, read from history[] (rules in the module docstring, REMOVED
+    RELATIONSHIPS). Returns ({pair: info of the last removal}, [unresolved legacy entries])."""
+    def cid(x):
+        e = by_id.get(x)
+        return canonical_of(e, by_id)["id"] if e else x
+
+    iv_cards = [e for e in entities if e["id"].startswith("IV-")]
+    events: dict[tuple[str, str], tuple] = {}   # pair -> (order key, "removed"/"added", info)
+    unresolved: list[tuple[str, str]] = []
+    seq = 0
+
+    def note(pair, kind, card, h):
+        nonlocal seq
+        seq += 1
+        key = (str(h.get("date") or h.get("datestamp") or ""), seq)
+        if pair not in events or key >= events[pair][0]:
+            events[pair] = (key, kind, {"card": card, "date": h.get("date") or h.get("datestamp"),
+                                        "author": h.get("author"), "action": h.get("action")})
+
+    for e in entities:
+        for h in e.get("history") or []:
+            old, new = h.get("old"), h.get("new")
+            if h.get("field") == "relationships" and new is None and old is not None:
+                if isinstance(old, str):                                   # (d) legacy REL id, 2026-03-28
+                    m = _LEGACY_REMOVED.match(str(h.get("description") or ""))
+                    if not m:
+                        continue                                           # e.g. the Amazon self-loop
+                    pat = re.compile(r"(?<!\w)" + re.escape(m.group(1).strip()) + r"(?!\w)", re.IGNORECASE)
+                    hits = {cid(iv["id"]) for iv in iv_cards if pat.search(iv.get("name") or "")}
+                    if len(hits) == 1:
+                        note((hits.pop(), cid(e["id"])), "removed", e["id"], h)
+                    else:
+                        unresolved.append((e["id"], f"{old}: {m.group(1)!r} matches {len(hits)} IV-* cards"))
+                    continue
+                for r in (old if isinstance(old, list) else [old]):       # (a)
+                    if isinstance(r, dict) and r.get("type") == "investment" and r.get("source") and r.get("target"):
+                        note((cid(r["source"]), cid(r["target"])), "removed", e["id"], h)
+            elif h.get("action") == "relationships_moved_out":            # (b)
+                for s in h.get("relationship_sources") or []:
+                    note((cid(s), cid(e["id"])), "removed", e["id"], h)
+            elif h.get("action") == "relationship_removed" and h.get("target"):   # (c) on the investor card
+                note((cid(e["id"]), cid(h["target"])), "removed", e["id"], h)
+            elif (h.get("field") == "relationships" and old is None and isinstance(new, dict)
+                  and new.get("type") == "investment" and new.get("source") and new.get("target")):
+                note((cid(new["source"]), cid(new["target"])), "added", e["id"], h)   # add_investment.py
+
+    return {p: info for p, (_, kind, info) in events.items() if kind == "removed"}, unresolved
+
+
 def main():
     with open(DATABASE_PATH, encoding="utf-8") as f:
         db = json.load(f)
@@ -267,6 +360,9 @@ def main():
 
     # Build lookup: (inv_id, co_id) → existing relationship
     rel_pairs: set[tuple[str, str]] = {(r["source"], r["target"]) for r in relationships}
+    # Pairs removed on purpose and recorded in history[]: never created again here (2026-12-09)
+    removed_pairs, unresolved_removals = removed_investment_pairs(entities, by_id)
+    skipped_removed: list[tuple[str, str, dict]] = []
 
     new_entities: list[dict]      = []
     new_relationships: list[dict] = []
@@ -318,10 +414,23 @@ def main():
             pair = (iv_ent["id"], co["id"])
             if pair in rel_pairs:
                 continue
+            if pair in removed_pairs and iv_ent["id"] in by_id:   # a new IV-* has no history: never skipped
+                if all(p[:2] != pair for p in skipped_removed):
+                    skipped_removed.append((pair[0], pair[1], removed_pairs[pair]))
+                continue                            # removed earlier on purpose (history): not re-created
             new_relationships.append(make_relationship(iv_ent["id"], co["id"]))
             rel_pairs.add(pair)
 
     print(f"New relationships to create: {len(new_relationships)}")
+    print(f"Skipped, removed earlier (recorded in history[]): {len(skipped_removed)}")
+    for s, t, info in skipped_removed:
+        print(f"  - {s} ({by_id[s].get('name')}) -> {t} ({by_id[t].get('name')}): removed {info['date']} "
+              f"by {info['author']} (history of {info['card']})")
+    if unresolved_removals:
+        print(f"Legacy removal entries not resolved to one investor (nothing skipped for them): "
+              f"{len(unresolved_removals)}")
+        for card, why in unresolved_removals:
+            print(f"  - {card}: {why}")
     if possible_dual_role:
         print(f"Possible dual role (IV-* not created, same name as an active IN-*): {len(possible_dual_role)}")
         for n, i in possible_dual_role:
@@ -378,7 +487,8 @@ def main():
     with open(DATABASE_PATH, "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False, indent=2)
 
-    print(f"\nDB updated: +{len(new_entities)} IV entities, +{len(new_relationships)} relationships")
+    print(f"\nDB updated: +{len(new_entities)} IV entities, +{len(new_relationships)} relationships "
+          f"({len(skipped_removed)} removed earlier, skipped) -> {DATABASE_PATH}")
 
 
 if __name__ == "__main__":
