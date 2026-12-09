@@ -56,17 +56,30 @@ REMOVED RELATIONSHIPS (2026-12-09)
     (c) action "relationship_removed" on the INVESTOR card with a "target"
         (patch_orange_cb.py, 2026-10-19): this card -> target;
     (d) the entries of 2026-03-28 with field "relationships", new null and old = a
-        legacy id string ("REL-0009"): the investor is read from the description
-        "Removed spurious relationship: <name> not found ..." and matched to the IV-*
-        cards whose name contains <name> as whole words; if no card or more than one
-        canonical card matches, the entry is listed as unresolved and nothing is skipped.
+        legacy id string ("REL-0009"; these ids are NOT today's relationship ids).
+        The three known ones are in the fixed table LEGACY_REMOVALS (card, old id ->
+        investor, checked by hand on 2026-12-09); any other such entry is resolved
+        from the description "Removed spurious relationship: <name> not found ..."
+        against the IV-* cards whose name contains <name> as whole words; if no card or
+        more than one canonical card matches, the entry is listed as unresolved and
+        nothing is skipped.
   Every id is resolved to its canonical card (merges), so a removal recorded on a card
   that was later merged still counts. Relationships of other types are ignored.
   A removal followed, later in history, by an entry that adds the same pair back
   (field "relationships", old null, new = the relationship, as add_investment.py
   writes it) no longer counts: a deliberate restore is never undone by this script.
+  Order of the entries of a pair: date (or datestamp), then reading order (cards in
+  database order, entries in history order). On the same date, an entry on a card that
+  comes later in the database wins: e.g. a (c) removal on an IV-* card beats a restore
+  on the IN-* target written the same day, whatever the real order was.
   Restoring a removed pair is done with add_investment.py (primary source), never by
   this import; this script does not block it.
+  The report also lists: pairs skipped because the investor (or the company) is a
+  retired card without an active canonical card; and every new relationship towards
+  a company that has removed investors, with their names, so that a renamed investor
+  (another spelling on Crunchbase, hence a new IV-*) can be checked by a person.
+  When nothing changes (no new IV-*, no new relationship, no Wikidata match) the file
+  is not written, so _updated does not move.
 """
 
 import argparse
@@ -283,7 +296,21 @@ def canonical_of(e: dict, by_id: dict) -> dict:
     return e
 
 
+def is_retired(e: dict) -> bool:
+    return any(h.get("action") == "entity_retired" for h in e.get("history") or [])
+
+
 _LEGACY_REMOVED = re.compile(r"^Removed spurious relationship: (.+?) not found", re.IGNORECASE)
+
+# Form (d), known entries of 2026-03-28, resolved by hand on 2026-12-09 (Gongolo's review): (old legacy id,
+# name in the description) -> investor card. The legacy ids are those of the old database (today REL-0009 etc.
+# are other relationships), so the key also holds the name. The target is the card that carries the entry.
+# The 4th entry of that day (REL-0017, Amazon -> Amazon) is a self-loop and is not a removal to block.
+LEGACY_REMOVALS = {
+    ("REL-0009", "HTGF"):                        "IV-0630",   # -> IN-1227 Alpine Eagle
+    ("REL-0094", "Entropy Industrial Capital"):  "IV-0625",   # -> IN-1233 Delian (restored 2026-12-06)
+    ("REL-0134", "European Investment Fund"):    "IV-0196",   # -> IN-1235 ICEYE
+}
 
 
 def removed_investment_pairs(entities: list[dict], by_id: dict) -> tuple[dict, list]:
@@ -315,8 +342,12 @@ def removed_investment_pairs(entities: list[dict], by_id: dict) -> tuple[dict, l
                     m = _LEGACY_REMOVED.match(str(h.get("description") or ""))
                     if not m:
                         continue                                           # e.g. the Amazon self-loop
-                    pat = re.compile(r"(?<!\w)" + re.escape(m.group(1).strip()) + r"(?!\w)", re.IGNORECASE)
-                    hits = {cid(iv["id"]) for iv in iv_cards if pat.search(iv.get("name") or "")}
+                    fixed = LEGACY_REMOVALS.get((old, m.group(1).strip()))
+                    if fixed and fixed in by_id:
+                        hits = {cid(fixed)}                                # fixed table first
+                    else:
+                        pat = re.compile(r"(?<!\w)" + re.escape(m.group(1).strip()) + r"(?!\w)", re.IGNORECASE)
+                        hits = {cid(iv["id"]) for iv in iv_cards if pat.search(iv.get("name") or "")}
                     if len(hits) == 1:
                         note((hits.pop(), cid(e["id"])), "removed", e["id"], h)
                     else:
@@ -401,14 +432,22 @@ def main():
     print(f"New IV entities to create: {len(new_entities)}")
 
     # Create relationships
+    skipped_retired: list[tuple[str, str]] = []   # (investor id or name, company id): retired without canonical
     for co in companies_with_investors:
         co = canonical_of(co, by_id)   # retired IN-* (merged duplicate) -> its winner, which carries the same block
+        if is_retired(co):             # retired without an active canonical card: no relationship towards it
+            skipped_retired.append(("*", co["id"]))
+            continue
         for name in ((co["sources"].get("crunchbase") or {}).get("top_investors") or []):
             key    = name.strip().lower()
             iv_ent = name_to_iv.get(key)
             if not iv_ent:
                 continue
             iv_ent = canonical_of(iv_ent, by_id)   # retired IV-* -> its winner
+            if is_retired(iv_ent):                  # retired without canonical (e.g. IV-0388): never a source
+                if (iv_ent["id"], co["id"]) not in skipped_retired:
+                    skipped_retired.append((iv_ent["id"], co["id"]))
+                continue
             if iv_ent["id"] == co["id"]:
                 continue                            # never a self-loop (Amazon -> Amazon)
             pair = (iv_ent["id"], co["id"])
@@ -431,12 +470,32 @@ def main():
               f"{len(unresolved_removals)}")
         for card, why in unresolved_removals:
             print(f"  - {card}: {why}")
+    if skipped_retired:
+        print(f"Skipped, card retired without an active canonical card: {len(skipped_retired)}")
+        for s, t in skipped_retired:
+            print(f"  - {s} -> {t}" if s != "*" else f"  - company {t}: all its top_investors")
+    # Names that may be a removed investor under another spelling (a new IV-* escapes the id check)
+    removed_by_target: dict[str, list[str]] = {}
+    existing_pairs = {(r["source"], r["target"]) for r in relationships}   # before this run
+    for (s, t) in removed_pairs:
+        if (s, t) in existing_pairs:
+            continue                                # removed once, present again (e.g. HTGF -> Alpine Eagle)
+        removed_by_target.setdefault(t, []).append(s)
+    to_check = [r for r in new_relationships if r["target"] in removed_by_target]
+    print(f"New relationships towards a company with removed investors (check the name is not one of them): "
+          f"{len(to_check)}")
+    for r in to_check:
+        src = next((e for e in entities if e["id"] == r["source"]), {})
+        gone = ", ".join(f"{s} ({(by_id.get(s) or {}).get('name')})" for s in sorted(removed_by_target[r["target"]]))
+        print(f"  - {r['source']} ({src.get('name')}) -> {r['target']} ({by_id[r['target']].get('name')}); "
+              f"removed earlier: {gone}")
     if possible_dual_role:
         print(f"Possible dual role (IV-* not created, same name as an active IN-*): {len(possible_dual_role)}")
         for n, i in possible_dual_role:
             print(f"  - {n!r} = {i}")
 
     # Wikidata enrichment
+    matched = 0
     if DO_WIKIDATA:
         to_enrich = [
             e for e in (new_entities if not FORCE_WIKIDATA
@@ -444,7 +503,6 @@ def main():
             if not e.get("wikidata_id") and not (e.get("sources", {}).get("wikidata"))
         ]
         print(f"\nWikidata lookup for {len(to_enrich)} investors (~{len(to_enrich)*2}s)…")
-        matched = 0
         for i, iv in enumerate(to_enrich, 1):
             print(f"  [{i}/{len(to_enrich)}] {iv['name']}", end="", flush=True)
             time.sleep(DELAY)
@@ -478,6 +536,11 @@ def main():
 
     if DRY_RUN:
         print("\n[DRY RUN] No changes written.")
+        return
+
+    if not new_entities and not new_relationships and not matched:
+        print(f"\nNothing to write: +0 IV entities, +0 relationships ({len(skipped_removed)} removed earlier, "
+              f"skipped); {DATABASE_PATH} not rewritten, _updated unchanged")
         return
 
     # Commit (entities list is already mutated in-place via append above)

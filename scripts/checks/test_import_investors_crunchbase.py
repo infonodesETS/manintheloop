@@ -16,14 +16,24 @@ Casi (tutti sulla società IN-0001, salvo dove detto):
     ripristino la rimozione non conta più;
   - IV-0004 tolta come relazione di altro tipo (edf_participation) -> creata;
   - IV-0005 ritirata (fusa in IV-0006), la rimozione nomina IV-0005 -> saltata per IV-0006;
-  - IV-0007 voce del 2026-03-28 (old "REL-0001", nome nella descrizione) -> saltata;
-    la voce con un nome che non corrisponde a nessuna scheda IV- è elencata come non risolta;
-  - IV-0008 spostata via (relationships_moved_out, patch_move_relationships.py) -> saltata;
+  - forma D come nei dati veri (revisione di Gongolo, D1): voce del 2026-03-28 con il nome breve
+    «Inv Seven», che è solo una parte del nome di due schede, «Inv Seven (Holding)» IV-0007 attiva e
+    «Inv Seven (Old)» IV-0013 ritirata e fusa in IV-0007 (come «HTGF» per IV-0630 e IV-0262):
+    -> saltata per IV-0007; la voce con un nome che non corrisponde a nessuna scheda IV- è
+    elencata come non risolta;
+  - forma D della tabella fissa (M6): old "REL-0009" e nome «HTGF» -> IV-0630 «Table Investor»
+    saltata, anche se il nome non c'entra; «HTGF Opportunity Fund» IV-0014, che la ricerca per
+    nome troverebbe, è creata;
+  - IV-0008 spostata via (relationships_moved_out) dalla scheda IN-0003, poi ritirata e fusa in
+    IN-0001 -> saltata per IN-0001 (D1, X11);
   - IV-0009 voce `relationship_removed` sulla scheda dell'investitore (patch_orange_cb.py) -> saltata;
   - IV-0010 tolta da IN-0003, ritirata e fusa in IN-0001 -> saltata;
-  - «Brand New», senza scheda -> nuova IV-0012 e relazione creata.
-Inoltre: il dry-run non scrive; la seconda corsa non cambia nulla; --db su un file che non
-esiste esce con 2.
+  - IV-0015 ritirata senza canonica (come IV-0388) -> mai sorgente, elencata (D2); la società
+    IN-0004 ritirata senza canonica -> nessuna relazione verso di lei, elencata;
+  - «Brand New», senza scheda -> nuova IV-0631 e relazione creata; le 4 relazioni nuove verso
+    IN-0001, che ha investitori tolti, sono elencate per il controllo dei nomi (D3).
+Inoltre: il dry-run non scrive; la seconda corsa non riscrive il file (né `_updated`);
+--db su un file che non esiste esce con 2.
 
 Uso: python3 scripts/checks/test_import_investors_crunchbase.py   (exit 0 se tutto passa, 1 altrimenti)
 """
@@ -57,6 +67,12 @@ def _added(date, s, t):
             "new": _rel(s, t, ref="https://example.org/round"), "description": "added"}
 
 
+def _legacy(rel_id, name):
+    return {"date": "2026-03-28", "source": "manual", "author": "nelsonmau", "field": "relationships",
+            "old": rel_id, "new": None,
+            "description": f"Removed spurious relationship: {name} not found in any source (CSV Top 5 + Lead Investors)"}
+
+
 def _retired(canonical):
     return {"date": "2026-11-01", "action": "entity_retired", "canonical": canonical, "description": "merged"}
 
@@ -68,25 +84,20 @@ def _card(eid, name, *, top=None, history=None):
             "history": history or [], "validation": []}
 
 
-TOP = ["Inv One", "Inv Two", "Inv Three", "Inv Four", "Inv Five", "Inv Seven",
-       "Inv Eight", "Inv Nine", "Inv Ten", "Inv Eleven", "Brand New"]   # the winner IN-0001 carries the block of IN-0003
+TOP = ["Inv One", "Inv Two", "Inv Three", "Inv Four", "Inv Five", "Inv Seven (Old)",
+       "Inv Eight", "Inv Nine", "Inv Ten", "Inv Eleven", "Table Investor", "HTGF Opportunity Fund",
+       "Inv Gone", "Brand New"]   # the winner IN-0001 carries the block of IN-0003
 
 FAKE_DB = {
     "_updated": "2026-01-01",
     "entities": [
         _card("IN-0001", "Company A", top=TOP, history=[
-            {"date": "2026-03-28", "source": "manual", "author": "nelsonmau", "field": "relationships",
-             "old": "REL-0001", "new": None,
-             "description": "Removed spurious relationship: Inv Seven not found in any source (CSV Top 5 + Lead Investors)"},
-            {"date": "2026-03-28", "source": "manual", "author": "nelsonmau", "field": "relationships",
-             "old": "REL-0002", "new": None,
-             "description": "Removed spurious relationship: Ghost Capital not found in any source (CSV Top 5 + Lead Investors)"},
+            _legacy("REL-0001", "Inv Seven"),
+            _legacy("REL-0002", "Ghost Capital"),
+            _legacy("REL-0009", "HTGF"),
             _removed("2026-12-01", [_rel("IV-0001", "IN-0001"), _rel("IV-0002", "IN-0001"),
                                     _rel("IV-0003", "IN-0001"), _rel("IV-0005", "IN-0001")]),
             _removed("2026-12-01", [_rel("IV-0004", "IN-0001", type_="edf_participation")]),
-            {"date": "2026-12-02", "source": "manual", "author": "patch_move_relationships.py",
-             "action": "relationships_moved_out", "field": "relationships", "old": None, "new": None,
-             "relationship_sources": ["IV-0008"], "other_entity": "IN-0002", "description": "moved"},
             _added("2026-12-03", "IV-0002", "IN-0001"),
             _added("2026-12-03", "IV-0003", "IN-0001"),
             _removed("2026-12-01", [_rel("IV-0011", "IN-0001")]),
@@ -95,20 +106,29 @@ FAKE_DB = {
         ]),
         _card("IN-0002", "Company B", top=["Inv One"]),
         _card("IN-0003", "Company A old card", top=["Inv Ten"], history=[
-            _removed("2026-10-01", [_rel("IV-0010", "IN-0003")]), _retired("IN-0001")]),
+            _removed("2026-10-01", [_rel("IV-0010", "IN-0003")]),
+            {"date": "2026-10-02", "source": "manual", "author": "patch_move_relationships.py",
+             "action": "relationships_moved_out", "field": "relationships", "old": None, "new": None,
+             "relationship_sources": ["IV-0008"], "other_entity": "IN-0002", "description": "moved"},
+            _retired("IN-0001")]),
+        _card("IN-0004", "Company Gone", top=["Inv Four"], history=[_retired(None)]),
         _card("IV-0001", "Inv One"),
         _card("IV-0002", "Inv Two"),
         _card("IV-0003", "Inv Three"),
         _card("IV-0004", "Inv Four"),
         _card("IV-0005", "Inv Five", history=[_retired("IV-0006")]),
         _card("IV-0006", "Inv Five Holding"),
-        _card("IV-0007", "Inv Seven"),
+        _card("IV-0007", "Inv Seven (Holding)"),
         _card("IV-0008", "Inv Eight"),
         _card("IV-0009", "Inv Nine", history=[
             {"action": "relationship_removed", "target": "IN-0001", "note": "wrong CB block",
              "author": "patch_orange_cb.py", "datestamp": "2026-10-19"}]),
         _card("IV-0010", "Inv Ten"),
         _card("IV-0011", "Inv Eleven"),
+        _card("IV-0013", "Inv Seven (Old)", history=[_retired("IV-0007")]),
+        _card("IV-0014", "HTGF Opportunity Fund"),
+        _card("IV-0015", "Inv Gone", history=[_retired(None)]),
+        _card("IV-0630", "Table Investor"),
     ],
     "relationships": [
         _rel("IV-0002", "IN-0001", ref="https://example.org/round"),
@@ -116,8 +136,9 @@ FAKE_DB = {
 }
 
 SKIPPED = {("IV-0001", "IN-0001"), ("IV-0003", "IN-0001"), ("IV-0006", "IN-0001"), ("IV-0007", "IN-0001"),
-           ("IV-0008", "IN-0001"), ("IV-0009", "IN-0001"), ("IV-0010", "IN-0001")}
-CREATED = {("IV-0004", "IN-0001"), ("IV-0011", "IN-0001"), ("IV-0012", "IN-0001"), ("IV-0001", "IN-0002")}
+           ("IV-0008", "IN-0001"), ("IV-0009", "IN-0001"), ("IV-0010", "IN-0001"), ("IV-0630", "IN-0001")}
+CREATED = {("IV-0004", "IN-0001"), ("IV-0011", "IN-0001"), ("IV-0014", "IN-0001"), ("IV-0631", "IN-0001"),
+           ("IV-0001", "IN-0002")}
 
 
 def _md5(path):
@@ -165,26 +186,39 @@ class ImportInvestors(unittest.TestCase):
         self.assertEqual(self.raw(), before)
         out = r.stdout
         self.assertIn("New IV entities to create: 1", out)
-        self.assertIn("New relationships to create: 4", out)
-        self.assertIn("Skipped, removed earlier (recorded in history[]): 7", out)
+        self.assertIn("New relationships to create: 5", out)
+        self.assertIn("Skipped, removed earlier (recorded in history[]): 8", out)
         for s, t in SKIPPED:
             self.assertIn(f"  - {s} (", out)
         self.assertIn("IV-0001 (Inv One) -> IN-0001 (Company A): removed 2026-12-01 by "
                       "patch_remove_relationships.py (history of IN-0001)", out)
+        self.assertIn("IV-0007 (Inv Seven (Holding)) -> IN-0001 (Company A): removed 2026-03-28 by "
+                      "nelsonmau (history of IN-0001)", out)
+        self.assertIn("IV-0630 (Table Investor) -> IN-0001 (Company A): removed 2026-03-28", out)
+        self.assertIn("IV-0008 (Inv Eight) -> IN-0001 (Company A): removed 2026-10-02 by "
+                      "patch_move_relationships.py (history of IN-0003)", out)
         self.assertIn("IV-0009 (Inv Nine) -> IN-0001 (Company A): removed 2026-10-19 by "
                       "patch_orange_cb.py (history of IV-0009)", out)
         self.assertIn("IV-0010 (Inv Ten) -> IN-0001 (Company A): removed 2026-10-01 by "
                       "patch_remove_relationships.py (history of IN-0003)", out)
         self.assertNotIn("IV-0002 (Inv Two) ->", out)        # restored and present: not a skip
-        self.assertNotIn("IV-0004 (Inv Four) ->", out)       # removal of another type
+        self.assertNotIn("IV-0004 (Inv Four) -> IN-0001 (Company A): removed", out)   # another type
+        self.assertNotIn("IV-0014 (HTGF Opportunity Fund) -> IN-0001 (Company A): removed", out)
         self.assertIn("Legacy removal entries not resolved to one investor (nothing skipped for them): 1", out)
         self.assertIn("IN-0001: REL-0002: 'Ghost Capital' matches 0 IV-* cards", out)
+        self.assertIn("Skipped, card retired without an active canonical card: 2", out)
+        self.assertIn("  - IV-0015 -> IN-0001", out)
+        self.assertIn("  - company IN-0004: all its top_investors", out)
+        self.assertIn("New relationships towards a company with removed investors "
+                      "(check the name is not one of them): 4", out)
+        self.assertIn("  - IV-0631 (Brand New) -> IN-0001 (Company A); removed earlier: IV-0001 (Inv One), ", out)
+        self.assertNotIn("-> IN-0002 (Company B); removed earlier", out)
         self.assertIn("[DRY RUN] No changes written.", out)
 
     def test_apply_and_rerun(self):
         r = _run("--db", self.db)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("+1 IV entities, +4 relationships (7 removed earlier, skipped)", r.stdout)
+        self.assertIn("+1 IV entities, +5 relationships (8 removed earlier, skipped)", r.stdout)
         db = self.load()
         old = FAKE_DB["relationships"]
         self.assertEqual(db["relationships"][:len(old)], old)
@@ -192,15 +226,17 @@ class ImportInvestors(unittest.TestCase):
         self.assertEqual({(x["source"], x["target"]) for x in new}, CREATED)
         self.assertTrue(all(x["type"] == "investment" and x["source_ref"] == "crunchbase_top_investors" for x in new))
         self.assertFalse({(x["source"], x["target"]) for x in db["relationships"]} & SKIPPED)
+        self.assertFalse({x["source"] for x in db["relationships"]} & {"IV-0015", "IV-0013", "IV-0005"})
+        self.assertFalse({x["target"] for x in db["relationships"]} & {"IN-0003", "IN-0004"})
         ents = {e["id"]: e for e in db["entities"]}
-        self.assertEqual(ents["IV-0012"]["name"], "Brand New")
+        self.assertEqual(ents["IV-0631"]["name"], "Brand New")
         for e in FAKE_DB["entities"]:                       # existing cards untouched
             self.assertEqual(ents[e["id"]], e)
         before = self.raw()
         r2 = _run("--db", self.db)
         self.assertEqual(r2.returncode, 0, r2.stderr)
-        self.assertIn("+0 IV entities, +0 relationships (7 removed earlier, skipped)", r2.stdout)
-        self.assertEqual(json.loads(self.raw()), json.loads(before))
+        self.assertIn("Nothing to write: +0 IV entities, +0 relationships (8 removed earlier, skipped)", r2.stdout)
+        self.assertEqual(self.raw(), before)               # not rewritten: _updated unchanged
 
 
 if __name__ == "__main__":
