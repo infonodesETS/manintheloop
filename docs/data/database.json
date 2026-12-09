@@ -232939,7 +232939,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Startup",
           "country": "France",
-          "tax_id": null,
+          "tax_id": "FR82951510627",
           "main_focus": "Artificial intelligence software for command-and-control systems in defense and security operations.",
           "wikipedia_url": null,
           "website": "https://www.comand.ai"
@@ -232992,6 +232992,16 @@
           "old": "https://www.comand.ai/en",
           "new": null,
           "description": "sources.infonodes.wikipedia_url held 'https://www.comand.ai/en', the official website of Comand AI stored in the wrong field, not a Wikipedia article; the site showed it as a 'Wikipedia' link. It came with the startup import (sources.infonodes, extracted_at 2026-03-07). The old value stays in this history entry. The website is now in sources.infonodes.website ('https://www.comand.ai', previous entry; source https://www.comand.ai/news: 'Comand AI raises €32 million Series A to scale AI-native command-and-control platform across NATO'). No Wikipedia article on the company was found (Exa search, 2026-12-06). Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-09",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR82951510627",
+          "source_ref": "https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011",
+          "description": "VAT number of ENDURING DEFENSE SAS (SIREN 951510627, created 2023-04-06, NAF 62.01Z, 23 rue du Renard, 75004 Paris), the company that owns the Comand AI brand and is run by its CEO, described by this card (name Comand AI, website comand.ai, country France). Decisive evidence: the UK Intellectual Property Office register (https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011, read on 2026-12-09) records the trade mark 'COMAND AI', filed on 11 January 2024, with 'Owner(s) name ENDURING DEFENSE : 5 rue du Général Bertrand, Paris, 75007, France Country of Incorporation : France'; the Sirene register (https://recherche-entreprises.api.gouv.fr/search?q=951510627, read on 2026-12-09) gives SIREN 951510627 'ENDURING DEFENSE' with 'tva':['FR82951510627'] and president 'MOUGEOLLE LOÏC', 'Président de SAS', and its establishment 95151062700015 at '5 RUE DU GENERAL BERTRAND 75007 PARIS' as former head office, open from 2023-04-06 to 2024-11-25, so the trade mark was filed from that head office; Comand AI's own press release of 17 June 2026 (comand.ai/news, 'June 17, 2026, Paris - Comand AI today announced a €32 million Series A') names 'Loïc Mougeolle, co-founder and CEO of Comand AI'. VIES returns FR82951510627 valid with name 'SAS ENDURING DEFENSE', 23 rue du Renard, 75004 Paris. The VAT number is written, not the SIREN, because the other French cards of the database carry the French VAT number (7 of 7). Weak point: no page of Comand AI itself names ENDURING DEFENSE (the website has no legal notice); the link rests on the trade mark owner, the shared address in 2024 and the same president. Crunchbase gives Montreal as headquarters, but the company website states 'Offices in Paris, France and London, United Kingdom' and no Canadian company named Comand AI was found (search 2026-12-09). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04. Source: https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011"
         }
       ],
       "validation": [
@@ -233037,6 +233047,16 @@
           "description": "sources.infonodes.wikipedia_url held 'https://www.comand.ai/en', the official website of Comand AI stored in the wrong field, not a Wikipedia article; the site showed it as a 'Wikipedia' link. It came with the startup import (sources.infonodes, extracted_at 2026-03-07). The old value stays in this history entry. The website is now in sources.infonodes.website ('https://www.comand.ai', previous entry; source https://www.comand.ai/news: 'Comand AI raises €32 million Series A to scale AI-native command-and-control platform across NATO'). No Wikipedia article on the company was found (Exa search, 2026-12-06). Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-06"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "VAT number of ENDURING DEFENSE SAS (SIREN 951510627, created 2023-04-06, NAF 62.01Z, 23 rue du Renard, 75004 Paris), the company that owns the Comand AI brand and is run by its CEO, described by this card (name Comand AI, website comand.ai, country France). Decisive evidence: the UK Intellectual Property Office register (https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011, read on 2026-12-09) records the trade mark 'COMAND AI', filed on 11 January 2024, with 'Owner(s) name ENDURING DEFENSE : 5 rue du Général Bertrand, Paris, 75007, France Country of Incorporation : France'; the Sirene register (https://recherche-entreprises.api.gouv.fr/search?q=951510627, read on 2026-12-09) gives SIREN 951510627 'ENDURING DEFENSE' with 'tva':['FR82951510627'] and president 'MOUGEOLLE LOÏC', 'Président de SAS', and its establishment 95151062700015 at '5 RUE DU GENERAL BERTRAND 75007 PARIS' as former head office, open from 2023-04-06 to 2024-11-25, so the trade mark was filed from that head office; Comand AI's own press release of 17 June 2026 (comand.ai/news, 'June 17, 2026, Paris - Comand AI today announced a €32 million Series A') names 'Loïc Mougeolle, co-founder and CEO of Comand AI'. VIES returns FR82951510627 valid with name 'SAS ENDURING DEFENSE', 23 rue du Renard, 75004 Paris. The VAT number is written, not the SIREN, because the other French cards of the database carry the French VAT number (7 of 7). Weak point: no page of Comand AI itself names ENDURING DEFENSE (the website has no legal notice); the link rests on the trade mark owner, the shared address in 2024 and the same president. Crunchbase gives Montreal as headquarters, but the company website states 'Offices in Paris, France and London, United Kingdom' and no Canadian company named Comand AI was found (search 2026-12-09). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-09"
         }
       ],
       "tags": []
