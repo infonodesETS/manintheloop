@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-06",
+  "_updated": "2026-12-09",
   "entities": [
     {
       "id": "IN-0001",
@@ -232028,7 +232028,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Startup",
           "country": "Germany",
-          "tax_id": null,
+          "tax_id": "DE363258289",
           "main_focus": "Designs and develops the Sentinel system, an air-to-air platform that combines sensors, interceptors, and AI-based software to detect, classify, and neutralize hostile drones of various sizes, including small UAVs and loitering munitions.",
           "wikipedia_url": null
         },
@@ -232079,6 +232079,16 @@
           "old": "https://alpineeagle.com",
           "new": null,
           "description": "sources.infonodes.wikipedia_url held 'https://alpineeagle.com', the official website of Alpine Eagle itself (page title 'Airborne Counter-UAS Solutions | Alpine Eagle'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://alpineeagle.com/'). No Wikipedia article on the company was found (search 2026-12-06)."
+        },
+        {
+          "date": "2026-12-09",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "DE363258289",
+          "source_ref": "https://alpineeagle.com/imprint",
+          "description": "VAT identification number (USt-IdNr.) of Alpine Eagle GmbH, Prinzregentenstr. 54, 80538 München, registered at the Amtsgericht München under HRB 286074, the company this card describes (Munich counter-drone company founded in 2023, website alpineeagle.com). Decisive evidence: the legal notice on the company website (https://alpineeagle.com/imprint, read on 2026-12-09) states 'Alpine Eagle GmbH Prinzregentenstr. 54 80538 München', 'Handelsregister: HRB 286074 Registergericht: München' and 'Umsatzsteuer- Identifikationsnummer DE363258289'; VIES (EU VAT information exchange system), checked on 2026-12-09, returns 'isValid' : true for DE363258289. The VAT number is written, not the HRB number, because the other German cards of the database carry the USt-IdNr. (5 of 5). Weak point: Germany does not publish name and address through VIES, so the link between number and company rests on the company's own legal notice; the commercial register itself was read only through aggregators (handelsregister-online.de, openregister.de, northdata.de: Alpine Eagle GmbH, München, HRB 286074, founded 2023). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04. Source: https://alpineeagle.com/imprint"
         }
       ],
       "validation": [
@@ -232114,6 +232124,16 @@
           "description": "sources.infonodes.wikipedia_url held 'https://alpineeagle.com', the official website of Alpine Eagle itself (page title 'Airborne Counter-UAS Solutions | Alpine Eagle'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://alpineeagle.com/'). No Wikipedia article on the company was found (search 2026-12-06).",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-06"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "VAT identification number (USt-IdNr.) of Alpine Eagle GmbH, Prinzregentenstr. 54, 80538 München, registered at the Amtsgericht München under HRB 286074, the company this card describes (Munich counter-drone company founded in 2023, website alpineeagle.com). Decisive evidence: the legal notice on the company website (https://alpineeagle.com/imprint, read on 2026-12-09) states 'Alpine Eagle GmbH Prinzregentenstr. 54 80538 München', 'Handelsregister: HRB 286074 Registergericht: München' and 'Umsatzsteuer- Identifikationsnummer DE363258289'; VIES (EU VAT information exchange system), checked on 2026-12-09, returns 'isValid' : true for DE363258289. The VAT number is written, not the HRB number, because the other German cards of the database carry the USt-IdNr. (5 of 5). Weak point: Germany does not publish name and address through VIES, so the link between number and company rests on the company's own legal notice; the commercial register itself was read only through aggregators (handelsregister-online.de, openregister.de, northdata.de: Alpine Eagle GmbH, München, HRB 286074, founded 2023). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://alpineeagle.com/imprint",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-09"
         }
       ],
       "tags": []
