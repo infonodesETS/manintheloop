@@ -57,8 +57,9 @@ REMOVED RELATIONSHIPS (2026-12-09)
         (patch_orange_cb.py, 2026-10-19): this card -> target;
     (d) the entries of 2026-03-28 with field "relationships", new null and old = a
         legacy id string ("REL-0009"; these ids are NOT today's relationship ids).
-        The three known ones are in the fixed table LEGACY_REMOVALS (card, old id ->
-        investor, checked by hand on 2026-12-09); any other such entry is resolved
+        The three known ones are in the fixed table LEGACY_REMOVALS ((old id, name in
+        the description) -> investor, checked by hand on 2026-12-09; the company is
+        the card that carries the entry); any other such entry is resolved
         from the description "Removed spurious relationship: <name> not found ..."
         against the IV-* cards whose name contains <name> as whole words; if no card or
         more than one canonical card matches, the entry is listed as unresolved and
