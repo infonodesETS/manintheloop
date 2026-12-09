@@ -107,7 +107,7 @@ I controlli automatici sono due GitHub Action, nella cartella `.github/workflows
 | Controllo | Quando parte | Cosa verifica |
 |---|---|---|
 | «Segreti e percorsi» (`check-secrets.yml`) | a ogni PR verso `main` | che nei file non ci siano chiavi, token, email personali o percorsi di cartelle del proprio computer |
-| «Controlli PR» (`check-pr.yml`) | solo se la PR tocca `docs/`, `scripts/`, `rawdata/edf_calls.json`, `work/qid-rimessi-noti.json` o il file `check-pr.yml` | il database (`scripts/validate.py`); che i file richiamati dalle pagine esistano; che in `docs/` ci siano solo file del sito; che `docs/data/edf_calls.json` sia uguale a `rawdata/edf_calls.json`; l'indice del chatbot MARLA (se l'indice è solo vecchio dà un avviso, non il rosso) |
+| «Controlli PR» (`check-pr.yml`) | solo se la PR tocca `docs/`, `scripts/`, `rawdata/edf_calls.json`, `work/qid-rimessi-noti.json` o il file `check-pr.yml` | il database (`scripts/validate.py`); che i file richiamati dalle pagine esistano; che in `docs/` ci siano solo file del sito; che `docs/data/edf_calls.json` sia uguale a `rawdata/edf_calls.json`; l'indice del chatbot MARLA (se l'indice è solo vecchio dà un avviso, non il rosso); la prova di `check_investment_branch.py` (`scripts/checks/test_check_investment_branch.py`, su un database finto) |
 
 Una PR che cambia solo documenti, come questo file, mostra quindi un solo controllo. I controlli non sono obbligatori per il merge: GitHub non blocca una PR rossa. Decide chi la valuta (sezione 5).
 
