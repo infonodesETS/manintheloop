@@ -43,10 +43,13 @@ Usage:
                     Cannot be combined with --types.
                     Example: --ids IN-0497,IN-0673 --force --diff --dry-run
   --db PATH         Database file to read and write (default: docs/data/database.json).
-                    Use it to try a run on a copy.
+                    Use it to try a run on a copy. A file that does not exist is an error
+                    (exit 2). With --db, the final "Next:" line names this file.
 
 Unknown arguments are an error (exit 2).
 Safe to re-run without --force: skips entities that already have sources.wikidata.
+With --ids and without --force, the already-enriched cards among the given IDs are listed
+by ID, with a reminder that --force is needed to re-enrich them.
 """
 
 import argparse
@@ -269,6 +272,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         args.id_filter = ids
     else:
         args.id_filter = None
+    args.db_path = args.db if args.db is not None else DATABASE_PATH
+    if not os.path.isfile(args.db_path):
+        parser.error(f"--db: database file not found: {args.db_path}")
     return args
 
 
@@ -323,7 +329,7 @@ def main():
     show_diff   = args.diff
     type_filter = args.type_filter
     id_filter   = args.id_filter
-    db_path     = args.db if args.db is not None else DATABASE_PATH
+    db_path     = args.db_path
 
     if dry_run:
         print("DRY RUN — no changes will be written to database.json")
@@ -370,9 +376,17 @@ def main():
         print(f"Entities with wikidata_id:    {len(all_with_qid)}")
         print(f"  already enriched (skip):   {already}")
         print(f"  to enrich this run:        {len(targets)}")
+        if id_filter and already:
+            skipped_ids = [e["id"] for e in all_with_qid if e.get("sources", {}).get("wikidata")]
+            print(f"  already enriched, not re-enriched: {', '.join(skipped_ids)}")
+            print("  (use --force to re-enrich them)")
 
     if not targets:
-        print("\nNothing to do.")
+        if id_filter and not force:
+            print("\nNothing to do: all the given cards are already enriched. "
+                  "Use --force to re-enrich them.")
+        else:
+            print("\nNothing to do.")
         return
 
     qids = [e["wikidata_id"] for e in targets]
@@ -497,7 +511,10 @@ def main():
         print("Re-run without --dry-run to apply.")
     else:
         print(f"Enriched: {enriched}  |  not found on Wikidata: {skipped_missing}")
-        print(f"Next: python3 scripts/validate.py")
+        if args.db is not None:
+            print(f"Next: python3 scripts/validate.py {db_path}")
+        else:
+            print(f"Next: python3 scripts/validate.py")
 
 
 if __name__ == "__main__":

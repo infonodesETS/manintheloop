@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""
+Prova automatica, senza rete, dei ritocchi del 2026-12-09 a
+scripts/enrich_wikidata.py e scripts/fetch_wikidata_websites.py.
+
+Lavora solo su un database finto scritto in una cartella temporanea: non legge
+né scrive docs/data/. Le chiamate a Wikidata sono sostituite da funzioni finte
+(fetch_entities, resolve_item_labels, fetch_websites_for_qids) e time.sleep da
+una funzione vuota, così nessuna richiesta esce dal computer.
+
+enrich_wikidata.py
+  (a) --db su un file che non esiste: messaggio "database file not found", exit 2;
+  (b) --ids senza --force su schede già arricchite: elenca gli ID e chiede --force;
+  (c) con --db la riga finale "Next:" nomina il file dato.
+fetch_wikidata_websites.py
+  - select_targets salta le schede ritirate (history action entity_retired);
+  - --db su un file che non esiste: exit 2;
+  - una corsa con --db scrive solo sulla copia, solo sulle schede attive,
+    e la riga "Next:" nomina la copia; --dry-run non scrive.
+
+Uso: python3 scripts/checks/test_wikidata_scripts.py   (exit 0 se tutto passa, 1 altrimenti)
+"""
+
+import contextlib
+import copy
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SCRIPTS = os.path.join(ROOT, "scripts")
+sys.path.insert(0, SCRIPTS)
+
+import enrich_wikidata  # noqa: E402
+import fetch_wikidata_websites  # noqa: E402
+
+RETIRED = {"date": "2026-01-01", "action": "entity_retired", "description": "merged"}
+
+
+def _card(eid, qid, *, wd_block=None, retired=False, website=None, type_="company"):
+    return {
+        "id": eid,
+        "name": f"Card {eid}",
+        "type": type_,
+        "wikidata_id": qid,
+        "sources": {
+            "infonodes": {"website": website} if website else None,
+            "crunchbase": None,
+            "wikidata": wd_block,
+        },
+        "history": [dict(RETIRED)] if retired else [],
+        "validation": [],
+    }
+
+
+FAKE_DB = {
+    "_updated": "2026-01-01",
+    "entities": [
+        _card("IN-0001", "Q1", wd_block={"label": "One"}),       # già arricchita
+        _card("IN-0002", "Q2"),                                   # da arricchire, senza sito
+        _card("IN-0003", "Q3", retired=True),                     # ritirata, senza sito
+        _card("IN-0004", "Q4", website="https://example.org"),   # ha già un sito
+        _card("IV-0001", "Q5", type_="investor"),                 # non è una company
+    ],
+}
+
+
+def _run(script, *args):
+    return subprocess.run([sys.executable, "-B", "-I", os.path.join(SCRIPTS, script), *args],
+                          capture_output=True, text=True, timeout=60)
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tmp.name, "copy.json")
+        with open(self.db, "w", encoding="utf-8") as f:
+            json.dump(FAKE_DB, f, ensure_ascii=False, indent=2)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def raw(self):
+        with open(self.db, "rb") as f:
+            return f.read()
+
+    def load(self):
+        with open(self.db, encoding="utf-8") as f:
+            return json.load(f)
+
+
+class EnrichWikidata(Base):
+    def test_a_missing_db(self):
+        r = _run("enrich_wikidata.py", "--dry-run", "--db", os.path.join(self.tmp.name, "nope.json"))
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("database file not found", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+
+    def test_b_ids_already_enriched(self):
+        r = _run("enrich_wikidata.py", "--dry-run", "--ids", "IN-0001", "--db", self.db)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("already enriched, not re-enriched: IN-0001", r.stdout)
+        self.assertIn("Use --force to re-enrich them", r.stdout)
+
+    def test_c_next_line_names_db(self):
+        fake = {"Q2": {"id": "Q2", "labels": {"en": {"value": "Two"}}, "claims": {}}}
+        m = enrich_wikidata
+        saved = (m.fetch_entities, m.resolve_item_labels, m.time.sleep, sys.argv)
+        m.fetch_entities = lambda qids, *a, **k: {q: fake[q] for q in qids if q in fake}
+        m.resolve_item_labels = lambda qids: {}
+        m.time.sleep = lambda s: None
+        sys.argv = ["enrich_wikidata.py", "--ids", "IN-0002", "--db", self.db]
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                m.main()
+        finally:
+            m.fetch_entities, m.resolve_item_labels, m.time.sleep, sys.argv = saved
+        self.assertIn(f"Next: python3 scripts/validate.py {self.db}", out.getvalue())
+        card = {e["id"]: e for e in self.load()["entities"]}["IN-0002"]
+        self.assertEqual(card["sources"]["wikidata"]["label"], "Two")
+
+
+class FetchWikidataWebsites(Base):
+    def test_select_targets_skips_retired(self):
+        targets, retired = fetch_wikidata_websites.select_targets(copy.deepcopy(FAKE_DB["entities"]))
+        self.assertEqual([e["id"] for e in targets], ["IN-0001", "IN-0002"])
+        self.assertEqual([e["id"] for e in retired], ["IN-0003"])
+
+    def test_missing_db(self):
+        r = _run("fetch_wikidata_websites.py", "--dry-run", "--db", os.path.join(self.tmp.name, "nope.json"))
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("database file not found", r.stderr)
+
+    def _main(self, *args):
+        m = fetch_wikidata_websites
+        seen = []
+
+        def fake_fetch(qids):
+            seen.extend(qids)
+            return {q: f"https://{q.lower()}.example" for q in qids}
+
+        saved = (m.fetch_websites_for_qids, m.time.sleep)
+        m.fetch_websites_for_qids = fake_fetch
+        m.time.sleep = lambda s: None
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                m.main(list(args))
+        finally:
+            m.fetch_websites_for_qids, m.time.sleep = saved
+        return out.getvalue(), seen
+
+    def test_dry_run_does_not_write(self):
+        before = self.raw()
+        out, seen = self._main("--dry-run", "--db", self.db)
+        self.assertEqual(self.raw(), before)
+        self.assertNotIn("Q3", seen)
+        self.assertIn("Retired cards skipped (entity_retired): 1 (IN-0003)", out)
+
+    def test_write_on_copy(self):
+        out, seen = self._main("--db", self.db)
+        self.assertEqual(seen, ["Q1", "Q2"])
+        cards = {e["id"]: e for e in self.load()["entities"]}
+        self.assertEqual(cards["IN-0002"]["sources"]["infonodes"]["website"], "https://q2.example")
+        self.assertEqual(cards["IN-0002"]["history"][-1]["field"], "sources.infonodes.website")
+        self.assertEqual(cards["IN-0003"], FAKE_DB["entities"][2])   # ritirata intatta
+        self.assertEqual(cards["IN-0004"], FAKE_DB["entities"][3])
+        self.assertIn(f"Next: run python3 scripts/validate.py {self.db}", out)
+
+
+if __name__ == "__main__":
+    result = unittest.main(exit=False, verbosity=2).result
+    sys.exit(0 if result.wasSuccessful() else 1)
