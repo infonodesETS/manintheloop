@@ -8,6 +8,8 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-09 · #206 · import_investors_crunchbase.py non ricrea le relazioni investment tolte
+- 2026-12-09 · #210 · docs(refactoringDB): chiusura della continuazione della seconda sessione del 2026-12-09
 - 2026-12-09 · #208 · docs(refactoringDB): chiusura della seconda sessione del 2026-12-09
 - 2026-12-09 · #207 · B3: tolte le copie delle partecipazioni EDF di Nammo AS (IN-1312)
 - 2026-12-09 · #205 · B3: tolta la copia della partecipazione EDF di TEKEVER (IN-1241) a NEREUS
