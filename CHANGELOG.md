@@ -8,6 +8,9 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-09 · #207 · B3: tolte le copie delle partecipazioni EDF di Nammo AS (IN-1312)
+- 2026-12-09 · #205 · B3: tolta la copia della partecipazione EDF di TEKEVER (IN-1241) a NEREUS
+- 2026-12-09 · #204 · docs(refactoringDB): chiusura della sessione del 2026-12-08/09
 - 2026-12-09 · #203 · code: enrich_wikidata.py e fetch_wikidata_websites.py, --db verificato, ritirate saltate, messaggi su --force
 - 2026-12-09 · #202 · code: check_investment_branch.py, controllo in sola lettura dei branch che aggiungono relazioni investment
 - 2026-12-09 · #201 · B3: tax_id di Alpine Eagle (IN-1227) e Comand AI (IN-1232), regola di autonomia
