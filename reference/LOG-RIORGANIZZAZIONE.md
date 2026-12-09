@@ -1557,3 +1557,10 @@ Tutto in sola lettura (nessuna modifica a repo, GitHub o servizi). Script e risu
 - **Blocchi dei filtri di sicurezza:** nessuno.
 - **Contesto:** circa 300.000 token alla chiusura; 19 agenti nella sessione.
 - **Checklist §0.5:** log ☑; piano ☑ (riga B3, registro); `CHANGELOG.md` ☑ (#208); `STATUS.md` ☑; git: vedi la Ripartenza.
+
+### 2026-12-09, dopo la chiusura — fuse #210 e #206, tolti worktree e branch della #206 ☑ (branch `docs/chiusura-sessione-2026-12-09-d`)
+
+- **#210** (chiusura della continuazione) fusa dall'AI su richiesta di Nelson («chiudi e fondi tu la PR»), `45687fc`; branch remoto e locale cancellati.
+- **#206** fusa dall'AI su richiesta di Nelson («fondi tu anche la #206»), `1ccf24c`. Prima del merge: testa del branch remoto `7af61ea` uguale a quella rivista; check di GitHub verdi, nessun conflitto; prova dell'unione con `origin/main` in un worktree temporaneo, `test_import_investors_crunchbase.py` (3 test) e `validate.py` passati. Dopo: `misura_stato.py` coincide su tutti i valori.
+- **Pulizia con ok di Nelson:** il worktree `agent-a7c31a0f42cea0e04` aveva due file non tracciati; `RESOCONTO-mammolo.md` era già identico in `work/agenti-2026-12-09-b/mammolo/`, `REPLICA-mammolo.md` no ed è stato copiato lì prima di togliere il worktree. Cancellati i branch locali `code/import-cb-relazioni-tolte` e `worktree-agent-a7c31a0f42cea0e04` (`git branch -d`, entrambi fusi) e con Chrome il branch remoto `code/import-cb-relazioni-tolte`. Dopo: `--help` dello script e `validate.py` passati, `git ls-remote` senza il branch.
+- **Checklist §0.5:** log ☑; piano ☑ (riga B3, registro); `CHANGELOG.md` ☑ (#210, #206); `STATUS.md` ☑ (valori attesi, PR da fondere, note sui branch).
