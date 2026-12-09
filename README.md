@@ -72,7 +72,7 @@ Le regole sono quattro e sono spiegate, con i disegni, in [`WORKFLOW.md`](WORKFL
 
 Su ogni pull request verso `main` girano due controlli automatici (GitHub Actions in [`.github/workflows/`](.github/workflows/)):
 
-- [`check-pr.yml`](.github/workflows/check-pr.yml), «Controlli PR»: parte se la pull request tocca `docs/`, `scripts/`, `rawdata/edf_calls.json`, `work/qid-rimessi-noti.json` o il workflow stesso; lancia `validate.py`, controlla che i file richiamati dalle pagine esistano, che in `docs/` ci siano solo file del sito, che `docs/data/edf_calls.json` sia uguale a `rawdata/edf_calls.json` che l'indice di MARLA sia coerente con il database e lancia la prova di `check_investment_branch.py` (su un database finto);
+- [`check-pr.yml`](.github/workflows/check-pr.yml), «Controlli PR»: parte se la pull request tocca `docs/`, `scripts/`, `rawdata/edf_calls.json`, `work/qid-rimessi-noti.json` o il workflow stesso; lancia `validate.py`, controlla che i file richiamati dalle pagine esistano, che in `docs/` ci siano solo file del sito, che `docs/data/edf_calls.json` sia uguale a `rawdata/edf_calls.json` che l'indice di MARLA sia coerente con il database e lancia le prove di `check_investment_branch.py` e di `enrich_wikidata.py` e `fetch_wikidata_websites.py` (su database finti);
 - [`check-secrets.yml`](.github/workflows/check-secrets.yml), «Segreti e percorsi»: parte su tutte le pull request e cerca nei file tracciati percorsi personali, chiavi private, token ed email di provider personali del repository.
 
 Gli script dei controlli sono in [`scripts/checks/`](scripts/checks/) e si possono lanciare anche in locale prima di aprire la pull request.

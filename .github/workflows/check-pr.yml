@@ -62,3 +62,6 @@ jobs:
       - name: Prova di check_investment_branch.py
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_check_investment_branch.py
+      - name: Prova di enrich_wikidata.py e fetch_wikidata_websites.py
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_wikidata_scripts.py
