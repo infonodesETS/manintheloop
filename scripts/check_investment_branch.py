@@ -4,7 +4,9 @@ check_investment_branch.py - controllo, in sola lettura, di un branch che aggiun
 
 Gemello di check_parte_di_branch.py (che conosce solo i legami `parte_di`) e di check_b3_branch.py (unioni e
 pulizie di B3): tutti e due segnalano come errore una relazione `investment` aggiunta. Confronta
-docs/data/database.json del working tree con quello di un riferimento git (default origin/main) e verifica che
+docs/data/database.json del working tree con quello di un riferimento git (default: `git merge-base origin/main
+HEAD`, il punto da cui parte il branch, cosi le PR fuse su main nel frattempo non risultano come modifiche del
+branch; fare prima `git fetch`) e verifica che
 il branch abbia fatto SOLO quello che fa scripts/add_investment.py (reference/UPDATE_PROTOCOL.md, sezione
 "Adding an investment relationship"):
   1. stesse entita, nello stesso ordine (nessuna aggiunta, tolta o spostata);
@@ -19,13 +21,22 @@ il branch abbia fatto SOLO quello che fa scripts/add_investment.py (reference/UP
      `validation`, in sola aggiunta in coda; per ogni relazione nuova di quel target, nell'ordine, una voce di
      history (field "relationships", old null, new uguale alla relazione, stesso source_ref) e una voce di
      validation `confirmed` con lo stesso source_ref;
-  7. nessun cambio nei top-level a parte `_updated`.
+  7. contenuto delle voci nuove, come lo scrive add_investment.py: solo le chiavi che lo script scrive (voce di
+     history del target {date, source, author, field, old, new, source_ref, description} con source "manual";
+     validation {status, description, author, source_ref, datestamp}); stesso autore nelle tre voci (history della
+     relazione, history e validation del target), con l'approvazione ("approved"); stessa data in created_at, nella
+     history della relazione, nella voce di history (date) e di validation (datestamp) del target, data vera e non
+     futura; descrizioni non vuote; source_ref senza spazi o a capo;
+  8. nessun cambio nei top-level a parte `_updated`, che e una data vera, non futura, non precedente a quella della
+     base ne al created_at delle relazioni nuove.
 Avvisi (non fanno fallire, come in add_investment.py): nessuna rimozione precedente della coppia nella history
 del target (nuovo collegamento: secondo UPDATE_PROTOCOL va prima a Nelson); relazione inversa gia presente.
 Le regole sui campi le controlla anche scripts/validate.py (da lanciare prima).
-Exit 0 se tutto ok (anche con avvisi), 1 altrimenti. Non scrive nulla.
+Il testo di --why (nelle descrizioni) va comunque letto nel diff: lo script controlla solo che non sia vuoto.
+Exit 0 se tutto ok (anche con avvisi), 1 se trova errori, 2 se non riesce a leggere il riferimento git o i file.
+Non scrive nulla.
 
-Uso (dalla radice): python3 -I scripts/check_investment_branch.py [--base origin/main] [--db PERCORSO]
+Uso (dalla radice): python3 -I scripts/check_investment_branch.py [--base REF] [--db PERCORSO]
                     [--base-file PERCORSO]  (database di riferimento letto da file invece che da git, per le prove)
 """
 import argparse, json, re, subprocess, sys
@@ -33,17 +44,47 @@ from collections import defaultdict
 from datetime import date
 
 DB = "docs/data/database.json"
-URL_RE = re.compile(r"^https?://\S+$")
+URL_RE = re.compile(r"https?://\S+")  # con fullmatch: niente spazi o a capo ai lati
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SRC_RE = re.compile(r"^(IV|IN)-\d{4,}$")
 TGT_RE = re.compile(r"^IN-\d{4,}$")
 CAMPI_REL = {"source", "target", "type", "source_ref", "created_at", "as_of", "history"}
 CAMPI_STORIA = {"date", "author", "description"}
+CAMPI_HIST_TARGET = {"date", "source", "author", "field", "old", "new", "source_ref", "description"}
+CAMPI_VAL_TARGET = {"status", "description", "author", "source_ref", "datestamp"}
+
+
+def git_out(args):
+    try:
+        p = subprocess.run(["git"] + args, capture_output=True)
+    except OSError as e:
+        sys.stderr.write("ERRORE: git non si lancia: %s\n" % e)
+        sys.exit(2)
+    if p.returncode != 0:
+        sys.stderr.write("ERRORE: git %s non riesce: %s\n" % (" ".join(args), p.stderr.decode("utf-8", "replace").strip()))
+        sys.exit(2)
+    return p.stdout
 
 
 def git_json(ref, path):
-    out = subprocess.run(["git", "show", "%s:%s" % (ref, path)], capture_output=True, check=True).stdout
-    return json.loads(out.decode("utf-8"))
+    try:
+        return json.loads(git_out(["show", "%s:%s" % (ref, path)]).decode("utf-8"))
+    except ValueError as e:
+        sys.stderr.write("ERRORE: %s in %s non e JSON valido: %s\n" % (path, ref, e))
+        sys.exit(2)
+
+
+def leggi(percorso):
+    try:
+        with open(percorso, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        sys.stderr.write("ERRORE: non riesco a leggere %s: %s\n" % (percorso, e))
+        sys.exit(2)
+
+
+def testo(v):
+    return isinstance(v, str) and v.strip() != ""
 
 
 def retired(e):
@@ -65,18 +106,26 @@ def coppia(r):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="origin/main")
+    ap = argparse.ArgumentParser(
+        description="Controlla in sola lettura che il branch abbia solo aggiunto relazioni investment come "
+                    "add_investment.py. Exit 0 ok, 1 errori, 2 riferimento git o file illeggibile.")
+    ap.add_argument("--base", default=None,
+                    help="riferimento git del database di prima (default: git merge-base origin/main HEAD, "
+                         "il punto da cui parte il branch; fare prima git fetch)")
     ap.add_argument("--db", default=DB, help="database da controllare (per le prove su copie)")
     ap.add_argument("--base-file", default=None, help="database di riferimento da file invece che da --base (per le prove)")
     a = ap.parse_args()
     if a.base_file:
-        old = json.load(open(a.base_file, encoding="utf-8"))
+        old = leggi(a.base_file)
         base_nome = a.base_file
     else:
-        old = git_json(a.base, DB)
-        base_nome = a.base
-    new = json.load(open(a.db, encoding="utf-8"))
+        if a.base is None:
+            ref = git_out(["merge-base", "origin/main", "HEAD"]).decode("utf-8").strip()
+            base_nome = "merge-base origin/main HEAD = %s" % ref[:7]
+        else:
+            ref = base_nome = a.base
+        old = git_json(ref, DB)
+    new = leggi(a.db)
     errs, avvisi = [], []
     E0 = {e["id"]: e for e in old["entities"]}
     E1 = {e["id"]: e for e in new["entities"]}
@@ -107,8 +156,8 @@ def main():
         extra = sorted(set(r) - CAMPI_REL)
         if extra:
             errs.append("relazione nuova %s ha campi non previsti: %s" % (nome, extra))
-        if not URL_RE.match(str(r.get("source_ref") or "")):
-            errs.append("relazione nuova %s: source_ref non e un URL http(s) (%s)" % (nome, r.get("source_ref")))
+        if not (isinstance(r.get("source_ref"), str) and URL_RE.fullmatch(r["source_ref"])):
+            errs.append("relazione nuova %s: source_ref non e un URL http(s) senza spazi o a capo (%r)" % (nome, r.get("source_ref")))
         if not data_vera(r.get("created_at")):
             errs.append("relazione nuova %s: created_at non e una data vera AAAA-MM-GG non futura (%s)" % (nome, r.get("created_at")))
         if "as_of" in r and not data_vera(r.get("as_of")):
@@ -117,6 +166,11 @@ def main():
         if not (isinstance(h, list) and len(h) == 1 and isinstance(h[0], dict) and set(h[0]) == CAMPI_STORIA
                 and all(isinstance(h[0][k], str) and h[0][k].strip() for k in CAMPI_STORIA)):
             errs.append("relazione nuova %s: history deve essere una sola voce {date, author, description} non vuota" % nome)
+        else:
+            if "approved" not in h[0]["author"]:
+                errs.append("relazione nuova %s: l'autore della history non riporta l'approvazione (%r)" % (nome, h[0]["author"]))
+            if h[0]["date"] != r.get("created_at"):
+                errs.append("relazione nuova %s: la data della history (%s) non e created_at (%s)" % (nome, h[0]["date"], r.get("created_at")))
         # 4. coppia nuova
         if coppia(r) in coppie0:
             errs.append("relazione nuova %s: la coppia (source, target, %s) esisteva gia" % (nome, r.get("type")))
@@ -175,17 +229,43 @@ def main():
             errs.append("%s: attese %d voci di validation nuove (una per relazione nuova), trovate %d" % (i, len(rels), len(vnuove)))
         for k, r in enumerate(rels):
             nome = "%s -> %s" % (r.get("source"), r.get("target"))
+            rh = r.get("history") if isinstance(r.get("history"), list) and r.get("history") else [{}]
+            autore = rh[0].get("author") if isinstance(rh[0], dict) else None
             if k < len(hnuove):
                 h = hnuove[k]
                 if not (h.get("field") == "relationships" and "old" in h and h.get("old") is None
                         and h.get("new") == r and h.get("source_ref") == r.get("source_ref")):
                     errs.append("%s: la voce di history nuova n. %d non registra la relazione %s "
                                 "(field relationships, old null, new = relazione, stesso source_ref)" % (i, k + 1, nome))
+                if set(h) != CAMPI_HIST_TARGET:
+                    errs.append("%s: la voce di history nuova n. %d ha chiavi diverse da quelle di add_investment.py "
+                                "(in piu: %s, mancanti: %s)" % (i, k + 1, sorted(set(h) - CAMPI_HIST_TARGET), sorted(CAMPI_HIST_TARGET - set(h))))
+                if h.get("source") != "manual":
+                    errs.append("%s: la voce di history nuova n. %d ha source %r invece di \"manual\"" % (i, k + 1, h.get("source")))
+                if h.get("author") != autore:
+                    errs.append("%s: la voce di history nuova n. %d ha un autore diverso da quello della relazione %s" % (i, k + 1, nome))
+                if h.get("date") != r.get("created_at"):
+                    errs.append("%s: la voce di history nuova n. %d ha date %s, diversa da created_at %s" % (i, k + 1, h.get("date"), r.get("created_at")))
+                if not testo(h.get("description")):
+                    errs.append("%s: la voce di history nuova n. %d ha la descrizione vuota" % (i, k + 1))
             if k < len(vnuove):
                 v = vnuove[k]
-                if v.get("status") != "confirmed" or v.get("source_ref") != r.get("source_ref"):
-                    errs.append("%s: la voce di validation nuova n. %d non e `confirmed` con il source_ref di %s (status %s)"
+                if v.get("status") != "confirmed":
+                    errs.append("%s: la voce di validation nuova n. %d per %s non e `confirmed` (status %s)"
                                 % (i, k + 1, nome, v.get("status")))
+                if v.get("source_ref") != r.get("source_ref"):
+                    errs.append("%s: la voce di validation nuova n. %d non ha il source_ref di %s (%r)"
+                                % (i, k + 1, nome, v.get("source_ref")))
+                if set(v) != CAMPI_VAL_TARGET:
+                    errs.append("%s: la voce di validation nuova n. %d ha chiavi diverse da quelle di add_investment.py "
+                                "(in piu: %s, mancanti: %s)" % (i, k + 1, sorted(set(v) - CAMPI_VAL_TARGET), sorted(CAMPI_VAL_TARGET - set(v))))
+                if v.get("author") != autore:
+                    errs.append("%s: la voce di validation nuova n. %d ha un autore diverso da quello della relazione %s" % (i, k + 1, nome))
+                if v.get("datestamp") != r.get("created_at"):
+                    errs.append("%s: la voce di validation nuova n. %d ha datestamp %s, diverso da created_at %s"
+                                % (i, k + 1, v.get("datestamp"), r.get("created_at")))
+                if not testo(v.get("description")):
+                    errs.append("%s: la voce di validation nuova n. %d ha la descrizione vuota" % (i, k + 1))
     for t in per_target:
         if t in E0 and t not in changed:
             errs.append("%s e target di una relazione nuova ma la scheda non e cambiata (mancano history e validation)" % t)
@@ -195,6 +275,16 @@ def main():
     top1 = {k: v for k, v in new.items() if k not in ("entities", "relationships", "_updated")}
     if top0 != top1:
         errs.append("cambiano campi di primo livello oltre a _updated")
+    if new != old:
+        u0, u1 = old.get("_updated"), new.get("_updated")
+        if not data_vera(u1):
+            errs.append("_updated non e una data vera AAAA-MM-GG non futura (%r)" % u1)
+        else:
+            if data_vera(u0) and u1 < u0:
+                errs.append("_updated (%s) e precedente a quello della base (%s)" % (u1, u0))
+            tardi = sorted({r.get("created_at") for r in added if data_vera(r.get("created_at")) and r.get("created_at") > u1})
+            if tardi:
+                errs.append("_updated (%s) e precedente al created_at di relazioni nuove (%s)" % (u1, ", ".join(tardi)))
 
     print("Base: %s | entita %d -> %d | relazioni %d -> %d (nuove: %d) | entita cambiate: %d"
           % (base_nome, len(E0), len(E1), len(r0), len(r1), len(added), len(changed)))
