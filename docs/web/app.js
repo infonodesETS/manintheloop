@@ -1165,6 +1165,55 @@ function edfProjectListHtml(projRels) {
   return h + `</ul>`;
 }
 
+// History values can be objects or lists (e.g. a whole sources.edf block in `old`).
+// histBrief() turns any value into a short plain-text summary; the caller escapes it.
+const HIST_MAX_STR = 120, HIST_MAX_ITEMS = 5, HIST_MAX_KEYS = 8;
+const histIsObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+function histCut(s) { s = String(s); return s.length > HIST_MAX_STR ? s.slice(0, HIST_MAX_STR - 1) + '…' : s; }
+function histBrief(v, depth = 0) {
+  if (v === null || v === undefined) return '—';
+  if (Array.isArray(v)) {
+    if (!v.length) return '(empty list)';
+    if (depth > 0) return v.every(x => x === null || typeof x !== 'object') ? histCut(v.join(', ')) : `[${v.length} items]`;
+    const shown = v.slice(0, HIST_MAX_ITEMS).map(x => histBrief(x, 1));
+    const more = v.length > HIST_MAX_ITEMS ? ` (+${v.length - HIST_MAX_ITEMS} more)` : '';
+    const hasObj = v.some(x => x !== null && typeof x === 'object');
+    return (hasObj ? `${v.length} items: ` : '') + shown.join(hasObj ? '; ' : ', ') + more;
+  }
+  if (histIsObj(v)) {
+    // Relationship-like objects read best as "source → target (type)".
+    if (v.source && v.target) return histCut(`${v.source} → ${v.target}${v.type ? ` (${v.type})` : ''}`);
+    if (depth > 0) return `{${Object.keys(v).length} fields}`;
+    // Short plain values first; URLs, long texts and nested values last.
+    const minor = x => typeof x === 'object' || /^(https?:\/\/|www\.)/i.test(String(x)) || String(x).length > 60;
+    const keys = Object.keys(v).filter(k => v[k] !== null && v[k] !== '' && !(Array.isArray(v[k]) && !v[k].length))
+      .sort((a, b) => minor(v[a]) - minor(v[b]));
+    if (!keys.length) return '(empty)';
+    const shown = keys.slice(0, HIST_MAX_KEYS).map(k => `${k}: ${histBrief(v[k], 1)}`);
+    const more = keys.length > HIST_MAX_KEYS ? ` (+${keys.length - HIST_MAX_KEYS} more fields)` : '';
+    return shown.join('; ') + more;
+  }
+  return histCut(v);
+}
+function histDiffHtml(oldV, newV) {
+  const isComplex = v => v !== null && typeof v === 'object';
+  if (!isComplex(oldV) && !isComplex(newV)) {
+    // Plain values: unchanged rendering.
+    return `${oldV != null ? `<span class="hist-old">${esc(String(oldV))}</span> → ` : ''}${newV != null ? `<span class="hist-new">${esc(String(newV))}</span>` : ''}`;
+  }
+  if (histIsObj(oldV) && histIsObj(newV)) {
+    // Two objects: only the keys whose value changed, one line each.
+    const keys = [...new Set([...Object.keys(oldV), ...Object.keys(newV)])]
+      .filter(k => JSON.stringify(oldV[k]) !== JSON.stringify(newV[k]));
+    if (!keys.length) return 'no field changes';
+    const lines = keys.slice(0, HIST_MAX_KEYS * 2).map(k =>
+      `<div>${esc(k)}: <span class="hist-old">${esc(histBrief(oldV[k], 1))}</span> → <span class="hist-new">${esc(histBrief(newV[k], 1))}</span></div>`);
+    if (keys.length > HIST_MAX_KEYS * 2) lines.push(`<div>(+${keys.length - HIST_MAX_KEYS * 2} more changed fields)</div>`);
+    return lines.join('');
+  }
+  return `${oldV != null ? `<span class="hist-old">${esc(histBrief(oldV))}</span> → ` : ''}${newV != null ? `<span class="hist-new">${esc(histBrief(newV))}</span>` : ''}`;
+}
+
 function histCardBody(hist) {
   const entries = [...hist].reverse();
   let h = `<ol class="hist-list">`;
@@ -1177,7 +1226,7 @@ function histCardBody(hist) {
         ${e.author ? `<span class="hist-source" style="opacity:.6">${esc(e.author)}</span>` : ''}
       </div>
       <div class="hist-desc">${esc(e.description || '')}</div>
-      ${(e.old != null || e.new != null) ? `<div class="hist-diff">${e.old != null ? `<span class="hist-old">${esc(String(e.old))}</span> → ` : ''}${e.new != null ? `<span class="hist-new">${esc(String(e.new))}</span>` : ''}</div>` : ''}
+      ${(e.old != null || e.new != null) ? `<div class="hist-diff">${histDiffHtml(e.old, e.new)}</div>` : ''}
     </li>`;
   }
   return h + `</ol>`;
