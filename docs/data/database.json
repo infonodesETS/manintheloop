@@ -238409,7 +238409,7 @@
       ],
       "name": "Arafura Resources",
       "sector": "Mining",
-      "wikidata_id": "Q16829889",
+      "wikidata_id": null,
       "sources": {
         "ishares": null,
         "edf": null,
@@ -238613,6 +238613,15 @@
           "canonical": "IN-0035",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q16829889",
+          "new": null,
+          "description": "QID Q16829889 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0035 (Arafura Rare Earths), which keeps the QID. On Wikidata Q16829889 is 'Arafura Rare Earths'. Why the entity had it: the QID was corrected to Q16829889 on 2026-03-17; the manual patch of 2026-04-23 removed it because the card carries the old name and IN-0035 keeps the QID (validation qid_nulled_subsidiary); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Arafura Resources, the former name of Arafura Rare Earths, retired on 2026-11-15 as a duplicate of IN-0035. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1253: null_wikidata_id of 2026-04-23 ('Old company name (Arafura Resources). Q16829889=Arafura Rare Earths current name kept on IN-0035.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0035 has wikidata_id Q16829889. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -238683,6 +238692,16 @@
           "canonical": "IN-0035",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q16829889",
+          "wikidata_label": "Arafura Rare Earths",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-0035",
+          "description": "QID Q16829889 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0035 (Arafura Rare Earths), which keeps the QID. On Wikidata Q16829889 is 'Arafura Rare Earths'. Why the entity had it: the QID was corrected to Q16829889 on 2026-03-17; the manual patch of 2026-04-23 removed it because the card carries the old name and IN-0035 keeps the QID (validation qid_nulled_subsidiary); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Arafura Resources, the former name of Arafura Rare Earths, retired on 2026-11-15 as a duplicate of IN-0035. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1253: null_wikidata_id of 2026-04-23 ('Old company name (Arafura Resources). Q16829889=Arafura Rare Earths current name kept on IN-0035.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0035 has wikidata_id Q16829889. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
