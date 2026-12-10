@@ -336,7 +336,7 @@ class TestTwins2021(Base):
     def test_real_table(self):
         table = F.load_twin_table()
         rows = [r for v in table.values() for r in v]
-        self.assertEqual(len(rows), 31)
+        self.assertEqual(len(rows), 33)
         self.assertIn("45297810", {r["twin_ccm2Id"] for r in table["EDF-2021-AIR-R-NGRT"]})
         with open(os.path.join(ROOT, "rawdata", "edf_calls.json"), encoding="utf-8") as f:
             raw_calls = json.load(f)["calls"]
