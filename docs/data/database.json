@@ -400822,7 +400822,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "T4I Engineering Ike*T4I Engineering Private",
+      "name": "T4I Engineering Ike",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -400857,6 +400857,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 900446345, 2 projects, €777,307 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "T4I Engineering Ike*T4I Engineering Private",
+          "new_value": "T4I Engineering Ike",
+          "author": "patch_rename_entity.py",
+          "note": "Name formed by build_edf_entities.py from the EDF raw name 'T4I ENGINEERING IKE*T4I ENGINEERING PRIVATE COMPANY' (raw name repeats the company name in two languages joined by '*'); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -400864,6 +400873,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'T4I Engineering Ike*T4I Engineering Private' -> 'T4I Engineering Ike'. Name formed by build_edf_entities.py from the EDF raw name 'T4I ENGINEERING IKE*T4I ENGINEERING PRIVATE COMPANY' (raw name repeats the company name in two languages joined by '*'); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
