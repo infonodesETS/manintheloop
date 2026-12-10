@@ -339,9 +339,8 @@ def main():
     for n, r in enumerate(righe, start=2):   # n = numero di riga del file (intestazione = 1)
         pct, voti, az = num(r["percentuale"]), num(r["percentuale_voti"]), num(r["azioni"])
         ok_cap = pct is not None and pct >= 5
-        ok_voti = voti is not None and voti >= 5
         base = {"riga": n, "ticker": r["ticker"], "titolare": r["nome"], "tipo": r["tipo"], "classe": r["classe"]}
-        if not (ok_cap or ok_voti):
+        if not sopra_soglia(r):
             motivo = "sotto la soglia di S4 (capitale <5 o vuoto, voti <5 o assenti)"
             esito.append({**base, "esito": "scartata", "motivo": motivo})
             continue
