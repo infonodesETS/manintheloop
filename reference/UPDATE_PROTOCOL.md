@@ -197,13 +197,35 @@ The goal is: raw data fetched → new org entities created → project entities 
 
 ### Step 1 — Fetch raw data
 
+`fetch_edf_bulk.py` uses the network. Agents do not run it; a run needs Nelson's yes (rule of 2026-12-10). Write the fetch to a separate file, never straight over the archive:
+
 ```bash
-# Full re-fetch (discovers new calls + re-fetches all project/participant details)
-# Overwrites rawdata/edf_calls.json in place
-python3 scripts/fetch_edf_bulk.py
+# 1. Full fetch into a new file; rawdata/edf_calls.json is only read
+python3 scripts/fetch_edf_bulk.py --output /path/edf_calls_fetch_YYYY-MM-DD.json
+
+# 2. Read the _fetch_report block of the new file before anything else:
+#    phase1_errors and calls_with_errors (failed requests: the call kept its old
+#    projects) must both be empty, otherwise run again (--update --output <new file>);
+#    calls_without_ccm2id lists calls the portal answered but with no ccm2Id
+#    (e.g. future or unpublished topics): not failures, read them, do not rerun for them;
+#    calls_that_lost_projects, projects_per_year (2021: ~60 expected,
+#    2022: 37 signed grants; DG DEFIS figures)
+
+# 3. Merge into the archive (dry-run first; see merge_edf_calls.py)
+cp rawdata/edf_calls.json rawdata/edf_calls_YYYY-MM-DD.json
+python3 scripts/merge_edf_calls.py rawdata/edf_calls_YYYY-MM-DD.json /path/edf_calls_fetch_YYYY-MM-DD.json
 ```
 
-> **Why not `--update`?** The `--update` flag re-checks only calls whose `status` field contains "open" or "forthcoming". In practice the API returns empty or numeric status strings, so `--update` finds 0 calls to re-check. Always use the full fetch.
+What the fetcher does since 2026-12-10 (details in `reference/SCRIPTS.md`, *EDF raw data fetch*):
+
+- A network or HTTP error is not an empty list: the call keeps its projects, gets `_projects_error` and keeps its old `_projects_fetched_at`. HTTP 429/5xx and network errors are retried.
+- A known `ccm2Id`, `description` or `budget_overview` is never emptied; a missing `ccm2Id` is read from `data/topicDetails/<identifier>.json`.
+- EDF 2021 projects are listed by the portal under hidden twin topics `<identifier>-2`. The fixed table `scripts/data/edf_twin_topics_2021.json` (one source per row) gives their ids; projects are stored under the public topic, the twin ids in `ccm2Id_projects`. A new twin topic goes into the table with its source (portal project document naming it in `topicAbbreviation`), never by probing id ranges from the fetcher.
+- `--update` now re-checks every call without projects (any `status`), every call with `_projects_error` and every call whose `status` is a numeric code (the portal gives `''` or codes such as `31094502`, never words). A full fetch is still the reference for a refresh.
+- HTTP transfer errors such as `IncompleteRead` count as a failed request (retried), they no longer stop the run without saving.
+- `_fetch_report` is written only into a separate `--output` file; `rawdata/edf_calls.json` keeps its usual top-level keys.
+
+> Before 2026-12-10 the fetcher wrote an empty project list when a request failed, emptied `ccm2Id` values in phase 1 and missed all 2021 projects (diagnosis: `work/agenti-2026-12-10/pisolo/VERDETTO.md`, `dotto2/REVISIONE.md`). Fetches made before that date may lack projects without saying so.
 
 ### Step 2 — Create entities for new participant organisations
 

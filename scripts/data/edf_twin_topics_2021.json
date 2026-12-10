@@ -1,0 +1,670 @@
+{
+  "_about": "EDF 2021: the EU portal lists the funded projects of each 2021 topic under a hidden twin topic \"<identifier>-2\" (topicExists false) with its own ccm2Id. topicProjectsList.json with the public ccm2Id returns []. fetch_edf_bulk.py reads this table and asks topicProjectsList.json for the twin ccm2Id, then stores the projects under public_identifier. Every row was read on the portal (Exa copies, logs in work/agenti-2026-12-10/, not tracked): the project list of the twin and the project document whose topicAbbreviation is twin_identifier. The fetcher checks topicAbbreviation again at every run.",
+  "_found_by": "probe of ccm2Id 45297690-45297936 step 6 (Dotto 2, 2026-12-10); documents re-read by Brontolo 2",
+  "_empty_twin_ids_seen": [
+    "45297690",
+    "45297714",
+    "45297738",
+    "45297798",
+    "45297900",
+    "45297906",
+    "45297912",
+    "45297918",
+    "45297924",
+    "45297930",
+    "45297936"
+  ],
+  "_public_2021_topics_without_twin": [
+    "EDF-2021-AIRDEF-D-EATMI",
+    "EDF-2021-MATCOMP-R-PHE",
+    "EDF-2021-NAVAL-D-MMPC",
+    "EDF-2021-SENS-R-RADAR",
+    "EDF-2021-SPACE-D-EPW",
+    "EDF-2021-SPACE-D-SGNS"
+  ],
+  "rows": [
+    {
+      "twin_ccm2Id": "45297696",
+      "public_identifier": "EDF-2021-MATCOMP-R-RF",
+      "twin_identifier": "EDF-2021-MATCOMP-R-RF-2",
+      "twin_call_identifier": "EDF-2021-MATCOMP-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "AGAMI_EURIGAMI 101102983"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297696",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101102983?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0001-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0025-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297702",
+      "public_identifier": "EDF-2021-MCBRN-D-MCM",
+      "twin_identifier": "EDF-2021-MCBRN-D-MCM-2",
+      "twin_call_identifier": "EDF-2021-MCBRN-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "COUNTERACT 101103023"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297702",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103023?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0001-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0025-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297708",
+      "public_identifier": "EDF-2021-MCBRN-R-CBRNDIM",
+      "twin_identifier": "EDF-2021-MCBRN-R-CBRNDIM-2",
+      "twin_call_identifier": "EDF-2021-MCBRN-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "MoSaiC 101103010",
+        "TeChBioT 101103176"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297708",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103010?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0001-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0025-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297720",
+      "public_identifier": "EDF-2021-OPEN-R-SME",
+      "twin_identifier": "EDF-2021-OPEN-R-SME-2",
+      "twin_call_identifier": "EDF-2021-OPEN-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "FIBERMARS 101110375",
+        "AMLTD 101102480",
+        "LODESTAR 101102526",
+        "Q-SiNG 101102424",
+        "FACELIFT 101102557",
+        "SEAWINGS 101102763",
+        "Mini-BOT 101102948",
+        "HIDRA 101103423",
+        "HEGAPS 101102515",
+        "Nano-SHIELD 101110262"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297720",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101102526?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/dotto2/api-log/0011-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0012-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297726",
+      "public_identifier": "EDF-2021-OPEN-D-SME",
+      "twin_identifier": "EDF-2021-OPEN-D-SME-2",
+      "twin_call_identifier": "EDF-2021-OPEN-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "RFSHIELD 101102640",
+        "ALADAN 101102545",
+        "ALTISS 101102587",
+        "ABITS 101103036",
+        "P2P-FSO 101102758",
+        "HYBRID 101102411",
+        "NAUCRATES 101102517",
+        "SPRING 101103509",
+        "SHOLFEA 101103155"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297726",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101102545?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/cucciolo/api-log/0005-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0011-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297732",
+      "public_identifier": "EDF-2021-AIR-D-CAC",
+      "twin_identifier": "EDF-2021-AIR-D-CAC-2",
+      "twin_call_identifier": "EDF-2021-AIR-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "EICACS 101103669"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297732",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103669?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/dotto2/api-log/0021-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0026-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297744",
+      "public_identifier": "EDF-2021-C4ISR-D-COMS",
+      "twin_identifier": "EDF-2021-C4ISR-D-COMS-2",
+      "twin_call_identifier": "EDF-2021-C4ISR-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "5G COMPAD 101103519"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297744",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103519?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0001-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0021-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297750",
+      "public_identifier": "EDF-2021-C4ISR-D-HAPS",
+      "twin_identifier": "EDF-2021-C4ISR-D-HAPS-2",
+      "twin_call_identifier": "EDF-2021-C4ISR-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "EuroHAPS 101103150"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297750",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103150?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0001-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0021-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297756",
+      "public_identifier": "EDF-2021-CYBER-D-IECTE",
+      "twin_identifier": "EDF-2021-CYBER-D-IECTE-2",
+      "twin_call_identifier": "EDF-2021-CYBER-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "ACTING 101103208"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297756",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103208?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0001-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0021-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297762",
+      "public_identifier": "EDF-2021-CYBER-R-CDAI",
+      "twin_identifier": "EDF-2021-CYBER-R-CDAI-2",
+      "twin_call_identifier": "EDF-2021-CYBER-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "AInception 101103385",
+        "EU-GUARDIAN 101103044"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297762",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103385?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0001-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0021-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297768",
+      "public_identifier": "EDF-2021-DIGIT-D-MDOC",
+      "twin_identifier": "EDF-2021-DIGIT-D-MDOC-2",
+      "twin_call_identifier": "EDF-2021-DIGIT-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "EDOCC 101103651"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297768",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103651?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0002-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0021-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297774",
+      "public_identifier": "EDF-2021-OPEN-RDIS-OPEN",
+      "twin_identifier": "EDF-2021-OPEN-RDIS-Open-2",
+      "twin_call_identifier": "EDF-2021-OPEN-RDIS-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "SMiEQ 101103001",
+        "POWERFLEX 101102565",
+        "POWERPACK 101102564",
+        "IntSen2 101103622"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297774",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103001?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0002-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0021-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297780",
+      "public_identifier": "EDF-2021-PROTMOB-D-DMM",
+      "twin_identifier": "EDF-2021-PROTMOB-D-DMM-2",
+      "twin_call_identifier": "EDF-2021-PROTMOB-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "SDMMS 101103172"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297780",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103172?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0002-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0022-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297786",
+      "public_identifier": "EDF-2021-PROTMOB-D-SS",
+      "twin_identifier": "EDF-2021-PROTMOB-D-SS-2",
+      "twin_call_identifier": "EDF-2021-PROTMOB-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "ACHILE 101103558"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297786",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103558?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0002-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0022-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297792",
+      "public_identifier": "EDF-2021-SENS-R-IRD",
+      "twin_identifier": "EDF-2021-SENS-R-IRD-2",
+      "twin_call_identifier": "EDF-2021-SENS-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "HEROIC 101102939"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297792",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101102939?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0002-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0022-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297804",
+      "public_identifier": "EDF-2021-AIR-D-EPE",
+      "twin_identifier": "EDF-2021-AIR-D-EPE-2",
+      "twin_call_identifier": "EDF-2021-AIR-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "EPIIC 101103592"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297804",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103592?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0002-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0022-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297810",
+      "public_identifier": "EDF-2021-AIR-R-NGRT",
+      "twin_identifier": "EDF-2021-AIR-R-NGRT-2",
+      "twin_call_identifier": "EDF-2021-AIR-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "ENGRT 101103656"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297810",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103656?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/dotto2/api-log/0022-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0026-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297816",
+      "public_identifier": "EDF-2021-DIGIT-R-FL",
+      "twin_identifier": "EDF-2021-DIGIT-R-FL-2",
+      "twin_call_identifier": "EDF-2021-DIGIT-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "KOIOS 101103770",
+        "FaRADAI 101103386"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297816",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103770?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0003-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0022-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297822",
+      "public_identifier": "EDF-2021-DIS-RDIS-AMD",
+      "twin_identifier": "EDF-2021-DIS-RDIS-AMD-2",
+      "twin_call_identifier": "EDF-2021-DIS-RDIS-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "ROLIAC 101102825"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297822",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101102825?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0003-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0022-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297828",
+      "public_identifier": "EDF-2021-DIS-RDIS-NLOS",
+      "twin_identifier": "EDF-2021-DIS-RDIS-NLOS-2",
+      "twin_call_identifier": "EDF-2021-DIS-RDIS-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "ENLIGHTEN 101103242"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297828",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103242?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/dotto2/api-log/0011-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0012-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297834",
+      "public_identifier": "EDF-2021-DIS-RDIS-OTHR",
+      "twin_identifier": "EDF-2021-DIS-RDIS-OTHR-2",
+      "twin_call_identifier": "EDF-2021-DIS-RDIS-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "iFURTHER 101103607"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297834",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103607?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0003-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0024-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297840",
+      "public_identifier": "EDF-2021-DIS-RDIS-QSENS",
+      "twin_identifier": "EDF-2021-DIS-RDIS-QSENS-2",
+      "twin_call_identifier": "EDF-2021-DIS-RDIS-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "ADEQUADE 101103417"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297840",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103417?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0003-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0023-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297846",
+      "public_identifier": "EDF-2021-ENERENV-D-EEMC",
+      "twin_identifier": "EDF-2021-ENERENV-D-EEMC-2",
+      "twin_call_identifier": "EDF-2021-ENERENV-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "INDY 101103388"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297846",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103388?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0003-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0023-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297852",
+      "public_identifier": "EDF-2021-ENERENV-D-NGES",
+      "twin_identifier": "EDF-2021-ENERENV-D-NGES-2",
+      "twin_call_identifier": "EDF-2021-ENERENV-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "NOMAD 101103074"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297852",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103074?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0003-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0023-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297858",
+      "public_identifier": "EDF-2021-ENERENV-D-PES",
+      "twin_identifier": "EDF-2021-ENERENV-D-PES-2",
+      "twin_call_identifier": "EDF-2021-ENERENV-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "NEUMANN 101103504"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297858",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103504?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0004-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0023-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297864",
+      "public_identifier": "EDF-2021-NAVAL-R-DSSDA",
+      "twin_identifier": "EDF-2021-NAVAL-R-DSSDA-2",
+      "twin_call_identifier": "EDF-2021-NAVAL-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "EDINAF 101103273"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297864",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103273?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0004-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0023-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297870",
+      "public_identifier": "EDF-2021-NAVAL-R-SSHM",
+      "twin_identifier": "EDF-2021-NAVAL-R-SSHM-2",
+      "twin_call_identifier": "EDF-2021-NAVAL-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "dTHOR 101103257"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297870",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103257?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0004-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0023-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297876",
+      "public_identifier": "EDF-2021-GROUND-D-3CA",
+      "twin_identifier": "EDF-2021-GROUND-D-3CA-2",
+      "twin_call_identifier": "EDF-2021-GROUND-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "MARSEUS 101103595"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297876",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103595?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0004-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0023-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297882",
+      "public_identifier": "EDF-2021-GROUND-D-FMGV",
+      "twin_identifier": "EDF-2021-GROUND-D-FMGV-2",
+      "twin_call_identifier": "EDF-2021-GROUND-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "FAMOUS2 101103043"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297882",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103043?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0004-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0024-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297888",
+      "public_identifier": "EDF-2021-GROUND-D-UGVT",
+      "twin_identifier": "EDF-2021-GROUND-D-UGVT-2",
+      "twin_call_identifier": "EDF-2021-GROUND-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "COMMANDS 101102635"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297888",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101102635?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/cucciolo/api-log/0004-contents.response.raw",
+        "work/agenti-2026-12-10/cucciolo/api-log/0005-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297894",
+      "public_identifier": "EDF-2021-GROUND-R-IW",
+      "twin_identifier": "EDF-2021-GROUND-R-IW-2",
+      "twin_call_identifier": "EDF-2021-GROUND-R-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "NEWHEAT 101102442"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297894",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101102442?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/brontolo2/api-log/0004-contents.response.raw",
+        "work/agenti-2026-12-10/dotto2/api-log/0024-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    }
+  ]
+}

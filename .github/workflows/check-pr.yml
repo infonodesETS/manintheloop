@@ -13,6 +13,8 @@
 # non ricrei le relazioni investment tolte (database finto, senza rete; 2026-12-09).
 # scripts/checks/test_patch_qid_removed.py, prova di patch_qid_removed.py --retired-duplicate
 # (QID tolto e rimesso per errore su una scheda ritirata; database finto, 2026-12-10).
+# scripts/checks/test_fetch_edf_bulk.py, prova di fetch_edf_bulk.py con portale finto
+# (errore diverso da lista vuota, ccm2Id, topic gemelli 2021, --update, --output; senza rete; 2026-12-10).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -75,3 +77,6 @@ jobs:
       - name: Prova di patch_qid_removed.py (schede ritirate)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_patch_qid_removed.py
+      - name: Prova di fetch_edf_bulk.py (senza rete)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_fetch_edf_bulk.py
