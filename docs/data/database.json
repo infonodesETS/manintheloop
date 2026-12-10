@@ -107535,7 +107535,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Altus Lsa Commercial And Manufacturing Private Security Service Societe Anomyme",
+      "name": "Altus Lsa Commercial And Manufacturing Private Security Service Company",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -107694,6 +107694,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 952269371, 2 projects, €358,589 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Altus Lsa Commercial And Manufacturing Private Security Service Societe Anomyme",
+          "new_value": "Altus Lsa Commercial And Manufacturing Private Security Service Company",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build dropped the word 'COMPANY'; EDF raw name (edf_calls.json organization_name, PIC 952269371): 'ALTUS LSA COMMERCIAL AND MANUFACTURING PRIVATE SECURITY SERVICE COMPANY SOCIETE ANOMYME SA'; the misspelt legal form 'SOCIETE ANOMYME' is dropped as the build drops 'SOCIETE ANONYME' for other Greek cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -107714,6 +107723,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Altus Lsa Commercial And Manufacturing Private Security Service Societe Anomyme' -> 'Altus Lsa Commercial And Manufacturing Private Security Service Company'. The EDF build dropped the word 'COMPANY'; EDF raw name (edf_calls.json organization_name, PIC 952269371): 'ALTUS LSA COMMERCIAL AND MANUFACTURING PRIVATE SECURITY SERVICE COMPANY SOCIETE ANOMYME SA'; the misspelt legal form 'SOCIETE ANOMYME' is dropped as the build drops 'SOCIETE ANONYME' for other Greek cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -126573,7 +126588,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Cy R I C Cyprus Research And Innovation Center",
+      "name": "CyRIC Cyprus Research And Innovation Center",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -126735,6 +126750,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 952429809, 9 projects, €6,465,149 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Cy R I C Cyprus Research And Innovation Center",
+          "new_value": "CyRIC Cyprus Research And Innovation Center",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build split a dotted acronym or legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 952429809): 'CY.R.I.C CYPRUS RESEARCH AND INNOVATION CENTER LTD'; the company writes its acronym 'CyRIC' (ebn.eu member page). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -126755,6 +126779,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Cy R I C Cyprus Research And Innovation Center' -> 'CyRIC Cyprus Research And Innovation Center'. The EDF build split a dotted acronym or legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 952429809): 'CY.R.I.C CYPRUS RESEARCH AND INNOVATION CENTER LTD'; the company writes its acronym 'CyRIC' (ebn.eu member page). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -126765,7 +126795,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Cy4Gate",
+      "name": "CY4GATE",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -126945,6 +126975,15 @@
           "call_id": "EDF-2023-DA-CYBER-CSA",
           "projects_fetched_at": "2026-12-10T06:13:06.264306+00:00",
           "description": "edf_participation IN-0591 -> EDF-0026 eu_contribution set to the raw value (1 row, PIC 905070917) (rawdata/edf_calls.json, call EDF-2023-DA-CYBER-CSA, projects fetched 2026-12-10T06:13:06.264306+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Cy4Gate",
+          "new_value": "CY4GATE",
+          "author": "patch_rename_entity.py",
+          "note": "Title case put a capital letter after the digit; EDF raw name (edf_calls.json organization_name, PIC 905070917): 'CY4GATE SPA'; the company writes 'CY4GATE S.p.A.' (cy4gate.com contact page). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -126976,6 +127015,12 @@
           "status": "edf_participation_updated",
           "description": "1 edf_participation value(s) (EDF-0026) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Cy4Gate' -> 'CY4GATE'. Title case put a capital letter after the digit; EDF raw name (edf_calls.json organization_name, PIC 905070917): 'CY4GATE SPA'; the company writes 'CY4GATE S.p.A.' (cy4gate.com contact page). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
@@ -144619,7 +144664,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Feac Engineering Private",
+      "name": "Feac Engineering",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -144698,6 +144743,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 920673561, 2 projects, €600,000 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Feac Engineering Private",
+          "new_value": "Feac Engineering",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build dropped the word 'COMPANY'; EDF raw name (edf_calls.json organization_name, PIC 920673561): 'FEAC ENGINEERING PRIVATE COMPANY'; 'PRIVATE COMPANY' is the legal form (IKE) and the build cut it in half. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -144712,6 +144766,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Feac Engineering Private' -> 'Feac Engineering'. The EDF build dropped the word 'COMPANY'; EDF raw name (edf_calls.json organization_name, PIC 920673561): 'FEAC ENGINEERING PRIVATE COMPANY'; 'PRIVATE COMPANY' is the legal form (IKE) and the build cut it in half. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -164592,7 +164652,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Interoperability Systems Hellas Single Member",
+      "name": "Interoperability Systems International Hellas",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -164750,6 +164810,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 917829133, 2 projects, €1,363,594 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Interoperability Systems Hellas Single Member",
+          "new_value": "Interoperability Systems International Hellas",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build dropped the word 'INTERNATIONAL'; EDF raw name (edf_calls.json organization_name, PIC 917829133): 'INTEROPERABILITY SYSTEMS INTERNATIONAL HELLAS SINGLE MEMBER SOCIETE ANONYME'; the dangling legal-form words 'Single Member' (of 'Single Member Societe Anonyme') are dropped. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -164770,6 +164839,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Interoperability Systems Hellas Single Member' -> 'Interoperability Systems International Hellas'. The EDF build dropped the word 'INTERNATIONAL'; EDF raw name (edf_calls.json organization_name, PIC 917829133): 'INTEROPERABILITY SYSTEMS INTERNATIONAL HELLAS SINGLE MEMBER SOCIETE ANONYME'; the dangling legal-form words 'Single Member' (of 'Single Member Societe Anonyme') are dropped. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -385038,7 +385113,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Elital Elettronica Italiana Societa' A Responsabilita' Limitata",
+      "name": "Elital Elettronica Italiana",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -385073,6 +385148,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 948420120, 2 projects, €569,465 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Elital Elettronica Italiana Societa' A Responsabilita' Limitata",
+          "new_value": "Elital Elettronica Italiana",
+          "author": "patch_rename_entity.py",
+          "note": "The raw name writes an apostrophe for the accent; EDF raw name (edf_calls.json organization_name, PIC 948420120): 'ELITAL - ELETTRONICA ITALIANA-SOCIETA' A RESPONSABILITA' LIMITATA'; Italian legal forms are dropped as for 104 of 122 Italian companies. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -385080,6 +385164,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Elital Elettronica Italiana Societa' A Responsabilita' Limitata' -> 'Elital Elettronica Italiana'. The raw name writes an apostrophe for the accent; EDF raw name (edf_calls.json organization_name, PIC 948420120): 'ELITAL - ELETTRONICA ITALIANA-SOCIETA' A RESPONSABILITA' LIMITATA'; Italian legal forms are dropped as for 104 of 122 Italian companies. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
@@ -394061,7 +394151,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Marctel S I T S R L",
+      "name": "Marctel SIT",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -394096,6 +394186,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 961632490, 1 projects, €1,011,212 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Marctel S I T S R L",
+          "new_value": "Marctel SIT",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build turned the dotted legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 961632490): 'MarcTel S.I.T. S.R.L.'; Romanian SRL is dropped as for the 17 cards whose raw name reads 'SRL'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -394103,6 +394202,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Marctel S I T S R L' -> 'Marctel SIT'. The EDF build turned the dotted legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 961632490): 'MarcTel S.I.T. S.R.L.'; Romanian SRL is dropped as for the 17 cards whose raw name reads 'SRL'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
@@ -395469,7 +395574,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Monozukuri Societa' Per Azioni",
+      "name": "Monozukuri",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -395504,6 +395609,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 934783278, 1 projects, €1,021,125 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Monozukuri Societa' Per Azioni",
+          "new_value": "Monozukuri",
+          "author": "patch_rename_entity.py",
+          "note": "The raw name writes an apostrophe for the accent; EDF raw name (edf_calls.json organization_name, PIC 934783278): 'MONOZUKURI - SOCIETA' PER AZIONI'; Italian legal forms are dropped as for 104 of 122 Italian companies. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -395511,6 +395625,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Monozukuri Societa' Per Azioni' -> 'Monozukuri'. The raw name writes an apostrophe for the accent; EDF raw name (edf_calls.json organization_name, PIC 934783278): 'MONOZUKURI - SOCIETA' PER AZIONI'; Italian legal forms are dropped as for 104 of 122 Italian companies. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
@@ -399261,7 +399381,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Prinsus I K E Technovlastos",
+      "name": "Prinsus Ike Technovlastos",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -399296,6 +399416,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 884099420, 1 projects, €268,320 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Prinsus I K E Technovlastos",
+          "new_value": "Prinsus Ike Technovlastos",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build split a dotted acronym or legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 884099420): 'PRINSUS I.K.E. TECHNOVLASTOS'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -399303,6 +399432,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Prinsus I K E Technovlastos' -> 'Prinsus Ike Technovlastos'. The EDF build split a dotted acronym or legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 884099420): 'PRINSUS I.K.E. TECHNOVLASTOS'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
