@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-09",
+  "_updated": "2026-12-10",
   "entities": [
     {
       "id": "IN-0001",
@@ -64083,7 +64083,7 @@
       ],
       "name": "PLS",
       "sector": null,
-      "wikidata_id": "Q56064089",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -64259,6 +64259,15 @@
           "canonical": "IN-1320",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q56064089",
+          "new": null,
+          "description": "QID Q56064089 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1320 (PLS Group Limited), which keeps the QID. On Wikidata Q56064089 is 'Pilbara Minerals'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because the card duplicates IN-1320 (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: PLS, the ASX ticker name of Pilbara Minerals (now PLS Group Limited), retired on 2026-11-15 as a duplicate of IN-1320. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0287: null_wikidata_id of 2026-04-23 ('Duplicate of IN-1320 Pilbara Minerals (PLS is ASX ticker abbreviation). IN-1320 canonical. QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1320 has wikidata_id Q56064089. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -64323,6 +64332,16 @@
           "canonical": "IN-1320",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q56064089",
+          "wikidata_label": "Pilbara Minerals",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1320",
+          "description": "QID Q56064089 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1320 (PLS Group Limited), which keeps the QID. On Wikidata Q56064089 is 'Pilbara Minerals'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because the card duplicates IN-1320 (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: PLS, the ASX ticker name of Pilbara Minerals (now PLS Group Limited), retired on 2026-11-15 as a duplicate of IN-1320. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0287: null_wikidata_id of 2026-04-23 ('Duplicate of IN-1320 Pilbara Minerals (PLS is ASX ticker abbreviation). IN-1320 canonical. QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1320 has wikidata_id Q56064089. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -82296,7 +82315,7 @@
       ],
       "name": "Telecom Italia S.p.a",
       "sector": null,
-      "wikidata_id": "Q144617",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -82415,6 +82434,15 @@
           "canonical": "IN-0365",
           "author": "merge_entities.py",
           "datestamp": "2026-11-12"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q144617",
+          "new": null,
+          "description": "QID Q144617 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0365 (Telecom Italia), which keeps the QID. On Wikidata Q144617 is 'TIM Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-12 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-0365 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Telecom Italia S.p.a, retired on 2026-11-12 as a duplicate of IN-0365 Telecom Italia (B3 pilot case 7). No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0366: null_wikidata_id of 2026-04-23 ('Telecom Italia S.p.a (legal name). IN-0365 Telecom Italia is canonical (iShares + CB + 4 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0365 has wikidata_id Q144617. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -82467,6 +82495,16 @@
           "canonical": "IN-0365",
           "author": "merge_entities.py",
           "datestamp": "2026-11-12"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q144617",
+          "wikidata_label": "TIM Group",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-0365",
+          "description": "QID Q144617 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0365 (Telecom Italia), which keeps the QID. On Wikidata Q144617 is 'TIM Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-12 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-0365 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Telecom Italia S.p.a, retired on 2026-11-12 as a duplicate of IN-0365 Telecom Italia (B3 pilot case 7). No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0366: null_wikidata_id of 2026-04-23 ('Telecom Italia S.p.a (legal name). IN-0365 Telecom Italia is canonical (iShares + CB + 4 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0365 has wikidata_id Q144617. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -89419,7 +89457,7 @@
       ],
       "name": "VALE DO RIO DOCE",
       "sector": null,
-      "wikidata_id": "Q583268",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -89538,6 +89576,15 @@
           "canonical": "IN-1344",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q583268",
+          "new": null,
+          "description": "QID Q583268 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1344 (Vale), which keeps the QID. On Wikidata Q583268 is 'Vale'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1344 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: VALE DO RIO DOCE, the former name of Vale, retired on 2026-11-15 as a duplicate of IN-1344 Vale. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0401: null_wikidata_id of 2026-04-23 ('Old company name (VALE DO RIO DOCE). IN-1344 Vale is canonical (current name, CB data, 6 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1344 has wikidata_id Q583268. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -89590,6 +89637,16 @@
           "canonical": "IN-1344",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q583268",
+          "wikidata_label": "Vale",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1344",
+          "description": "QID Q583268 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1344 (Vale), which keeps the QID. On Wikidata Q583268 is 'Vale'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1344 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: VALE DO RIO DOCE, the former name of Vale, retired on 2026-11-15 as a duplicate of IN-1344 Vale. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0401: null_wikidata_id of 2026-04-23 ('Old company name (VALE DO RIO DOCE). IN-1344 Vale is canonical (current name, CB data, 6 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1344 has wikidata_id Q583268. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -193921,7 +193978,7 @@
       ],
       "name": "Saab Aktiebolag",
       "sector": null,
-      "wikidata_id": "Q219501",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -194070,6 +194127,15 @@
           "canonical": "IN-1329",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q219501",
+          "new": null,
+          "description": "QID Q219501 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1329 (Saab), which keeps the QID. On Wikidata Q219501 is 'Saab Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1329 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Saab Aktiebolag, the legal name of Saab, retired on 2026-11-15 as a duplicate of IN-1329 Saab. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1014: null_wikidata_id of 2026-04-23 ('Saab Aktiebolag (legal name). IN-1329 Saab is canonical (common name, CB data, 5 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1329 has wikidata_id Q219501. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -194122,6 +194188,16 @@
           "canonical": "IN-1329",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q219501",
+          "wikidata_label": "Saab Group",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1329",
+          "description": "QID Q219501 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1329 (Saab), which keeps the QID. On Wikidata Q219501 is 'Saab Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1329 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Saab Aktiebolag, the legal name of Saab, retired on 2026-11-15 as a duplicate of IN-1329 Saab. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1014: null_wikidata_id of 2026-04-23 ('Saab Aktiebolag (legal name). IN-1329 Saab is canonical (common name, CB data, 5 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1329 has wikidata_id Q219501. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -238333,7 +238409,7 @@
       ],
       "name": "Arafura Resources",
       "sector": "Mining",
-      "wikidata_id": "Q16829889",
+      "wikidata_id": null,
       "sources": {
         "ishares": null,
         "edf": null,
@@ -238537,6 +238613,15 @@
           "canonical": "IN-0035",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q16829889",
+          "new": null,
+          "description": "QID Q16829889 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0035 (Arafura Rare Earths), which keeps the QID. On Wikidata Q16829889 is 'Arafura Rare Earths'. Why the entity had it: the QID was corrected to Q16829889 on 2026-03-17; the manual patch of 2026-04-23 removed it because the card carries the old name and IN-0035 keeps the QID (validation qid_nulled_subsidiary); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Arafura Resources, the former name of Arafura Rare Earths, retired on 2026-11-15 as a duplicate of IN-0035. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1253: null_wikidata_id of 2026-04-23 ('Old company name (Arafura Resources). Q16829889=Arafura Rare Earths current name kept on IN-0035.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0035 has wikidata_id Q16829889. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -238607,6 +238692,16 @@
           "canonical": "IN-0035",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q16829889",
+          "wikidata_label": "Arafura Rare Earths",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-0035",
+          "description": "QID Q16829889 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0035 (Arafura Rare Earths), which keeps the QID. On Wikidata Q16829889 is 'Arafura Rare Earths'. Why the entity had it: the QID was corrected to Q16829889 on 2026-03-17; the manual patch of 2026-04-23 removed it because the card carries the old name and IN-0035 keeps the QID (validation qid_nulled_subsidiary); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Arafura Resources, the former name of Arafura Rare Earths, retired on 2026-11-15 as a duplicate of IN-0035. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1253: null_wikidata_id of 2026-04-23 ('Old company name (Arafura Resources). Q16829889=Arafura Rare Earths current name kept on IN-0035.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0035 has wikidata_id Q16829889. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
