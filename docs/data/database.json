@@ -385703,7 +385703,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "General Electric Deutschland",
+      "name": "General Electric Deutschland Holding",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -385738,6 +385738,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 990434021, 3 projects, €855,917 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "General Electric Deutschland",
+          "new_value": "General Electric Deutschland Holding",
+          "author": "patch_rename_entity.py",
+          "note": "Name formed by build_edf_entities.py from the EDF raw name 'GENERAL ELECTRIC DEUTSCHLAND HOLDING GMBH' (word HOLDING lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -385745,6 +385754,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'General Electric Deutschland' -> 'General Electric Deutschland Holding'. Name formed by build_edf_entities.py from the EDF raw name 'GENERAL ELECTRIC DEUTSCHLAND HOLDING GMBH' (word HOLDING lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
