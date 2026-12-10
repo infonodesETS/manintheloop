@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-09",
+  "_updated": "2026-12-10",
   "entities": [
     {
       "id": "IN-0001",
@@ -64083,7 +64083,7 @@
       ],
       "name": "PLS",
       "sector": null,
-      "wikidata_id": "Q56064089",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -64259,6 +64259,15 @@
           "canonical": "IN-1320",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q56064089",
+          "new": null,
+          "description": "QID Q56064089 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1320 (PLS Group Limited), which keeps the QID. On Wikidata Q56064089 is 'Pilbara Minerals'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because the card duplicates IN-1320 (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: PLS, the ASX ticker name of Pilbara Minerals (now PLS Group Limited), retired on 2026-11-15 as a duplicate of IN-1320. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0287: null_wikidata_id of 2026-04-23 ('Duplicate of IN-1320 Pilbara Minerals (PLS is ASX ticker abbreviation). IN-1320 canonical. QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1320 has wikidata_id Q56064089. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -64323,6 +64332,16 @@
           "canonical": "IN-1320",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q56064089",
+          "wikidata_label": "Pilbara Minerals",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1320",
+          "description": "QID Q56064089 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1320 (PLS Group Limited), which keeps the QID. On Wikidata Q56064089 is 'Pilbara Minerals'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because the card duplicates IN-1320 (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: PLS, the ASX ticker name of Pilbara Minerals (now PLS Group Limited), retired on 2026-11-15 as a duplicate of IN-1320. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0287: null_wikidata_id of 2026-04-23 ('Duplicate of IN-1320 Pilbara Minerals (PLS is ASX ticker abbreviation). IN-1320 canonical. QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1320 has wikidata_id Q56064089. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
