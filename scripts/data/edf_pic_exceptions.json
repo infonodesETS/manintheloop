@@ -1,0 +1,10 @@
+{
+  "_about": "PIC exceptions for scripts/build_edf_entities.py, decided by a person (rule of Nelson, 2026-12-10). One row per PIC: {\"pic\", \"action\", \"db_id\" (assign only), \"reason\", \"source\"}. action \"new_entity\": the PIC gets a new IN-NNNN entity, no name matching. action \"assign\": the PIC goes to db_id, an existing active IN-/IV-NNNN entity, no name matching. A PIC already in docs/data/edf_orgs.json keeps its db_id: a row that contradicts it stops the build (a remap is a merge decision, not an exception). reason and source are required, in English.",
+  "_example_row": {
+    "pic": "999999999",
+    "action": "new_entity",
+    "reason": "Different company from IN-NNNN: another PIC in the same project, other SME status.",
+    "source": "EU Funding & Tenders portal, participant list of project NNNNNNNNN, read YYYY-MM-DD"
+  },
+  "rows": []
+}
