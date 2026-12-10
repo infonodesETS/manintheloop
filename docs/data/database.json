@@ -382462,7 +382462,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "E Q Engineering Solutions And Innovation Sl",
+      "name": "E&Q Engineering Solutions And Innovation Sl",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -382497,6 +382497,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 972975670, 2 projects, €1,208,348 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "E Q Engineering Solutions And Innovation Sl",
+          "new_value": "E&Q Engineering Solutions And Innovation Sl",
+          "author": "patch_rename_entity.py",
+          "note": "Name formed by build_edf_entities.py from the EDF raw name 'E&Q ENGINEERING SOLUTIONS AND INNOVATION SL' (ampersand lost ('E Q')); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -382504,6 +382513,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'E Q Engineering Solutions And Innovation Sl' -> 'E&Q Engineering Solutions And Innovation Sl'. Name formed by build_edf_entities.py from the EDF raw name 'E&Q ENGINEERING SOLUTIONS AND INNOVATION SL' (ampersand lost ('E Q')); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
