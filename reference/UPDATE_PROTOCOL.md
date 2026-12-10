@@ -262,7 +262,7 @@ python3 scripts/import_edf_projects.py --dry-run
 python3 scripts/import_edf_projects.py
 ```
 
-Since 2026-12-10, rows of one project whose PICs lead to the same card (the same PIC twice, or two PICs of one card) make one relationship with the summed `eu_contribution`, rounded to cents; rows of one card with different roles, or several rows of one card one of which has no numeric amount, make no relationship and print a `WARN` (read them: the relationship is then missing). New participants of projects already in the database get their relationship. Existing relationships and project cards are **not** updated by the import: that is the next step.
+Since 2026-12-10, rows of one project whose PICs lead to the same card (the same PIC twice, or two PICs of one card) make one relationship with the summed `eu_contribution`, rounded to cents; rows of one card with different roles, a row with an empty role (`""` or `null`; a row without the `role` key still counts as `participant`), or several rows of one card one of which has no numeric amount, make no relationship and print a `WARN` (read them: the relationship is then missing). New participants of projects already in the database get their relationship. Existing relationships and project cards are **not** updated by the import: that is the next step.
 
 #### Step 3b — Update existing relationships and project fields
 

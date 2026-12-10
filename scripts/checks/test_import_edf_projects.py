@@ -11,6 +11,8 @@ reads or writes the real docs/data/ or rawdata/. Checked:
   - rows of one card with different roles: no relationship, a warning (no silent choice of the first row);
   - several rows of one card where one has no numeric eu_contribution (None or "abc"): no relationship, a
     warning (review of Mammolo, note 2);
+  - a row with an empty role ("" or None): no relationship, a warning (verdict of Gongolo); a row without the
+    `role` key still gets "participant";
   - a single row keeps the old behaviour (float of the raw value, None when missing);
   - a new participant of an existing project gets its relationship; an existing relationship is not changed
     (that is patch_edf_participation.py); PICs missing from edf_orgs.json or without db_id are skipped with a
@@ -36,7 +38,8 @@ def card(eid):
 FAKE_DB = {
     "_schema": "3.0", "_updated": "2026-01-01",
     "entities": [card("IN-0001"), card("IN-0002"), card("IN-0003"), card("IN-0005"), card("IN-0007"),
-                 card("IN-0008"), card("IN-0009"), card("IN-0010"),
+                 card("IN-0008"), card("IN-0009"), card("IN-0010"), card("IN-0011"), card("IN-0012"),
+                 card("IN-0013"),
                  {"id": "EDF-0001", "type": "edf_project", "name": "Old project", "roles": [], "sector": None,
                   "wikidata_id": None, "sources": {"edf_project": {"project_id": "1001", "acronym": "OLD"}},
                   "history": [{"date": "2026-04-23", "action": "created", "source": "edf_calls.json",
@@ -47,7 +50,8 @@ FAKE_DB = {
 }
 FAKE_ORGS = {"orgs": {p: {"pic": p, "db_id": d} for p, d in (
     ("111", "IN-0001"), ("222", "IN-0002"), ("223", "IN-0002"), ("333", "IN-0003"), ("555", "IN-0005"),
-    ("777", "IN-0007"), ("888", "IN-0008"), ("901", "IN-0009"), ("902", "IN-0010"), ("999", None))}}
+    ("777", "IN-0007"), ("888", "IN-0008"), ("901", "IN-0009"), ("902", "IN-0010"), ("911", "IN-0011"),
+    ("912", "IN-0012"), ("913", "IN-0013"), ("999", None))}}
 
 
 def row(pic, role, eu):
@@ -76,6 +80,9 @@ FAKE_RAW = {"calls": {
         row("888", "participant", None),                                            # single row, no amount
         row("901", "participant", "5"), row("901", "participant", None),            # sum with a None row
         row("902", "participant", "5"), row("902", "participant", "abc"),           # sum with a non-number
+        row("911", "", "11"),                                                       # empty role: skipped
+        row("912", None, "12"),                                                     # role None: skipped
+        {"organization_name": "Org 913", "pic": "913", "eu_contribution": "13"},    # no role key: participant
     ])]},
 }}
 
@@ -133,7 +140,7 @@ class TestImportEdfProjects(unittest.TestCase):
         db = leggi(self.db)
         new_id = next(e["id"] for e in db["entities"] if e.get("type") == "edf_project" and e["id"] != "EDF-0001")
         rels = self.rels(db, new_id)
-        self.assertEqual(sorted(rels), ["IN-0001", "IN-0002", "IN-0007", "IN-0008"])
+        self.assertEqual(sorted(rels), ["IN-0001", "IN-0002", "IN-0007", "IN-0008", "IN-0013"])
         self.assertEqual((rels["IN-0001"]["role"], rels["IN-0001"]["eu_contribution"]), ("thirdParty", 855612.64))
         self.assertEqual(rels["IN-0002"]["eu_contribution"], 0.3)       # not 0.30000000000000004
         self.assertEqual(rels["IN-0007"]["eu_contribution"], 9.5)
@@ -159,6 +166,18 @@ class TestImportEdfProjects(unittest.TestCase):
         self.assertIn("IN-0010 in EDF-0002 (NEW): 2 rows to sum, some without a numeric eu_contribution "
                       "(PIC 902 '5', PIC 902 'abc') — skipping", out)
         self.assertIn("Skipped (rows, missing amount): 2", out)
+
+    def test_empty_role_skipped_with_warning(self):
+        # verdict of Gongolo (VERDETTO-C): "" or None is not a role; until 2026-12-10 the relationship got role ""
+        # or None. A missing `role` key still gives "participant", as before.
+        out = self.run_import()
+        db = leggi(self.db)
+        self.assertFalse(any(r["source"] in ("IN-0011", "IN-0012") for r in db["relationships"]))
+        self.assertIn("IN-0011 in EDF-0002 (NEW): a row has an empty role [''] — skipping", out)
+        self.assertIn("IN-0012 in EDF-0002 (NEW): a row has an empty role [None] — skipping", out)
+        self.assertIn("Skipped (rows, empty role):     2", out)
+        r13 = next(r for r in db["relationships"] if r["source"] == "IN-0013")
+        self.assertEqual((r13["role"], r13["eu_contribution"]), ("participant", 13.0))
 
     def test_existing_project(self):
         out = self.run_import()

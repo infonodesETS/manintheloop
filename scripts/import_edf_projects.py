@@ -14,8 +14,9 @@ Output (written to docs/data/database.json):
 Re-run safe: skips existing EDF-NNNN entities and duplicate relationships.
 Rows of one project whose PICs lead to the same card (the same PIC twice, or two
 PICs of one card in edf_orgs.json) make one relationship with the summed
-eu_contribution; rows with different roles, or several rows one of which has no
-numeric eu_contribution, are skipped with a warning (2026-12-10).
+eu_contribution; rows with different roles, a row with an empty role ("" or None;
+a missing `role` key still means "participant"), or several rows one of which has
+no numeric eu_contribution, are skipped with a warning (2026-12-10).
 Existing relationships and project fields are not updated here: see
 scripts/patch_edf_participation.py.
 
@@ -169,6 +170,7 @@ def main():
     summed_rels = 0
     role_conflicts = 0
     amount_gaps = 0
+    empty_roles = 0
 
     for call_key, call in calls.items():
         projects = call.get("projects") or []
@@ -216,6 +218,13 @@ def main():
                     skipped_rels += 1
                     continue
 
+                # An empty role ("" or None, key present) is not a role: no relationship, a warning.
+                # A missing `role` key still means "participant", as before.
+                if any("role" in r and not str(r["role"] or "").strip() for r in rows):
+                    empty_roles += 1
+                    print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
+                          f"a row has an empty role {[r.get('role') for r in rows]} — skipping")
+                    continue
                 roles = {r.get("role", "participant") for r in rows}
                 if len(roles) > 1:
                     role_conflicts += 1
@@ -262,6 +271,7 @@ def main():
     print(f"  Rels from several rows (sum):  {summed_rels}")
     print(f"  Skipped (rows, different role): {role_conflicts}")
     print(f"  Skipped (rows, missing amount): {amount_gaps}")
+    print(f"  Skipped (rows, empty role):     {empty_roles}")
 
     if DRY_RUN:
         print("\n[DRY RUN] No changes written.")
