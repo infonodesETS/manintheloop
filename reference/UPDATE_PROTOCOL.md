@@ -217,6 +217,8 @@ cp rawdata/edf_calls.json rawdata/edf_calls_YYYY-MM-DD.json
 python3 scripts/merge_edf_calls.py rawdata/edf_calls_YYYY-MM-DD.json /path/edf_calls_fetch_YYYY-MM-DD.json
 ```
 
+**When the fetch contains the whole archive (decision of Nelson, 2026-12-10).** `merge_edf_calls.py` keeps the archived version of a project the fetch also returns, so amounts changed on the portal never enter. On 2026-12-10 the full fetch contained every archived call and project (checked before: same calls, every archived `project_id` in the same call), so it was adopted as `rawdata/edf_calls.json` instead (without `_fetch_report`), with the archive kept unchanged as `rawdata/edf_calls_2026-12-10.json`. For projects the portal still returns, the fetch wins; existing relationships and project fields are then updated with `scripts/patch_edf_participation.py` (Step 3b). A later `--update --output` run on the same day is merged with `merge_edf_calls.py rawdata/edf_calls.json <file>` **without a second `cp`**, which would overwrite the dated copy. Build, import and `patch_edf_participation.py` go into one data PR: published alone, the build would show page totals that do not match the relationships. `check_b3_branch.py` does not apply to an import (it rejects new cards and relationships by design): that PR was checked with `work/agenti-2026-12-10-b/coordinatore/confronto_import.py` (not tracked) against `origin/main`.
+
 What the fetcher does since 2026-12-10 (details in `reference/SCRIPTS.md`, *EDF raw data fetch*):
 
 - A network or HTTP error is not an empty list: the call keeps its projects, gets `_projects_error` and keeps its old `_projects_fetched_at`. HTTP 429/5xx and network errors are retried.
