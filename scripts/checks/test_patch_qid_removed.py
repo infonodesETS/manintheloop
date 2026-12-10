@@ -13,6 +13,12 @@ ritirata senza canonico; canonico ritirato; QID
 messo solo prima della rimozione; --label diverso dall'etichetta del blocco; scheda attiva con l'opzione; l'opzione con --clear-wikidata-block o --orphan-wikidata-block;
 --apply senza --history-letta. Il dry-run non scrive. Su una scheda attiva lo script fa quello che faceva prima.
 
+Etichetta Wikidata null (2026-12-10; prima lo script andava in errore con TypeError): scheda attiva col blocco a
+label null, percorso normale (dry-run e apply, nessun confronto di --label, come prima); ritirata col blocco a label
+null, --label confrontato con l'etichetta del blocco del canonico (uguale: scrive; diversa: rifiuto; canonico senza
+etichetta: rifiuto); blocco orfano a label null (rifiuto che dice che manca l'etichetta). Su una scheda con
+l'etichetta piena la riga sources.wikidata del dry-run resta quella di prima.
+
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_patch_qid_removed.py
 (exit 0 se tutto passa, 1 altrimenti)
 """
@@ -35,6 +41,23 @@ def _set(d, q):
 def _null(d, q):
     return {"date": d, "action": "null_wikidata_id", "old": q, "new": None, "note": "QID nulled here (test).",
             "script": "manual patch"}
+
+
+def _orphan(eid, q):
+    """Scheda attiva con wikidata_id gia null e blocco orfano a label null, arricchito per q."""
+    return {"id": eid, "name": "Card %s" % eid, "type": "company", "roles": ["manufacturer"], "wikidata_id": None,
+            "sources": {"wikidata": {"label": None, "retrieved_at": "2026-01-02"}, "infonodes": None},
+            "history": [_set("2026-01-01", q),
+                        {"date": "2026-01-02", "source": "wikidata", "author": "enrich_wikidata.py",
+                         "field": "sources.wikidata", "old": None, "new": "enriched from %s" % q},
+                        _null("2026-02-01", q)],
+            "validation": []}
+
+
+def _nolabel(card):
+    """Lo stesso blocco sources.wikidata, con label null (come IN-0728 e altre 55 schede attive, 2026-12-10)."""
+    card["sources"]["wikidata"]["label"] = None
+    return card
 
 
 def _card(eid, qid, history, validation=None, block=True):
@@ -72,6 +95,14 @@ FAKE_DB = {
         # QID messo solo prima della rimozione, nessuna rimessa dopo (E2: condizione di data e "nessuna rimessa")
         _card("IN-0012", "Q8", [_set("2026-01-01", "Q8"), _null("2026-02-01", "Q8"), _ret("IN-0013")]),
         _card("IN-0013", "Q8", [_set("2026-01-01", "Q8")]),
+        # etichetta null (2026-12-10): attiva; ritirata con canonico che ha l'etichetta; ritirata e canonico senza;
+        # blocco orfano senza etichetta
+        _nolabel(_card("IN-0014", "Q9", [_set("2026-01-01", "Q9")])),
+        _nolabel(_card("IN-0015", "Q10", REMOVED_AND_SET("Q10") + [_ret("IN-0016")])),
+        _card("IN-0016", "Q10", [_set("2026-01-01", "Q10")]),
+        _nolabel(_card("IN-0017", "Q11", REMOVED_AND_SET("Q11") + [_ret("IN-0018")])),
+        _nolabel(_card("IN-0018", "Q11", [_set("2026-01-01", "Q11")])),
+        _orphan("IN-0019", "Q12"),
     ],
     "relationships": [],
 }
@@ -231,6 +262,82 @@ class TestRetiredDuplicate(unittest.TestCase):
         self.assertNotIn("retired_duplicate", v)
         self.assertNotIn("qid_kept_on", v)
         self.assertTrue(v["description"].endswith("A correct QID may not exist: to be searched with the QID pipeline."))
+
+    def test_attiva_etichetta_piena_riga_di_prima(self):
+        code, out = self.run_patch("IN-0009", "Q6", "--label", "L", "--is", "X", "--why", "Y")
+        self.assertEqual(code, 0, out)
+        self.assertIn("  sources.wikidata: lasciato com'e (label Label Q6)\n", out)
+
+
+class TestEtichettaNull(unittest.TestCase):
+    """sources.wikidata.label null (2026-12-10): lo script di prima andava in errore (TypeError) prima di scrivere."""
+    setUp = TestRetiredDuplicate.setUp
+    tearDown = TestRetiredDuplicate.tearDown
+    run_patch = TestRetiredDuplicate.run_patch
+    rifiuto = TestRetiredDuplicate.rifiuto
+
+    def altre_invariate(self, eid):
+        dopo = leggi(self.db)
+        for x in FAKE_DB["entities"]:
+            if x["id"] != eid:
+                self.assertEqual(ent(dopo, x["id"]), x, x["id"])
+        p = subprocess.run([sys.executable, "-B", "-I", VALIDATE, self.db], capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+    def test_attiva_dry_run(self):
+        prima = (md5(self.db), md5(self.cands))
+        code, out = self.run_patch("IN-0014", "Q9", "--label", "Whatever", "--is", "X", "--why", "Y")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("Traceback", out)
+        self.assertIn("lasciato com'e (senza etichetta: label null)", out)
+        self.assertIn("DRY-RUN: nessuna modifica scritta.", out)
+        self.assertEqual(prima, (md5(self.db), md5(self.cands)))
+
+    def test_attiva_apply(self):
+        code, out = self.run_patch("IN-0014", "Q9", "--label", "Whatever", "--is", "X", "--why", "Y",
+                                   "--history-letta", "--apply")
+        self.assertEqual(code, 0, out)
+        e0, e1 = ent(FAKE_DB, "IN-0014"), ent(leggi(self.db), "IN-0014")
+        self.assertIsNone(e1["wikidata_id"])
+        self.assertEqual(e1["sources"], e0["sources"], "senza --clear-wikidata-block il blocco resta")
+        h, v = e1["history"][-1], e1["validation"][-1]
+        self.assertEqual((h["field"], h["old"], h["new"]), ("wikidata_id", "Q9", None))
+        self.assertIn("on Wikidata it is 'Whatever'", h["description"])
+        self.assertEqual((v["status"], v["wikidata_label"]), ("qid_removed", "Whatever"))
+        self.altre_invariate("IN-0014")
+
+    def test_attiva_clear_wikidata_block(self):
+        code, out = self.run_patch("IN-0014", "Q9", "--label", "Whatever", "--is", "X", "--why", "Y",
+                                   "--clear-wikidata-block", "--history-letta", "--apply")
+        self.assertEqual(code, 0, out)
+        e1 = ent(leggi(self.db), "IN-0014")
+        self.assertIsNone(e1["sources"]["wikidata"])
+        self.assertEqual(e1["history"][-1]["old_sources_wikidata"], ent(FAKE_DB, "IN-0014")["sources"]["wikidata"])
+
+    def test_ritirata_etichetta_del_canonico(self):
+        code, out = self.run_patch("IN-0015", "Q10", "--retired-duplicate", "--label", "Label Q10", "--is", "X",
+                                   "--why", "Y", "--history-letta", "--apply")
+        self.assertEqual(code, 0, out)
+        self.assertIn("--label uguale a quella del blocco del canonico IN-0016", out)
+        self.assertIn("lasciato com'e (senza etichetta: label null)", out)
+        e0, e1 = ent(FAKE_DB, "IN-0015"), ent(leggi(self.db), "IN-0015")
+        self.assertIsNone(e1["wikidata_id"])
+        self.assertEqual(e1["sources"], e0["sources"])
+        v = e1["validation"][-1]
+        self.assertEqual((v["wikidata_label"], v["retired_duplicate"], v["qid_kept_on"]), ("Label Q10", True, "IN-0016"))
+        self.altre_invariate("IN-0015")
+
+    def test_ritirata_label_diversa_dal_canonico(self):
+        self.rifiuto("diverso dall'etichetta del blocco sources.wikidata del canonico IN-0016 'Label Q10'",
+                     "IN-0015", "Q10", "--retired-duplicate", "--label", "Other", "--is", "X", "--why", "Y")
+
+    def test_ritirata_e_canonico_senza_etichetta(self):
+        self.rifiuto("ne il blocco sources.wikidata di IN-0017 ne quello del canonico IN-0018 hanno un'etichetta",
+                     "IN-0017", "Q11", "--retired-duplicate", "--label", "Label Q11", "--is", "X", "--why", "Y")
+
+    def test_blocco_orfano_senza_etichetta(self):
+        self.rifiuto("il blocco sources.wikidata di IN-0019 non ha etichetta (label null)", "IN-0019", "Q12",
+                     "--orphan-wikidata-block", "--label", "Label Q12", "--is", "X", "--why", "Y")
 
 
 if __name__ == "__main__":

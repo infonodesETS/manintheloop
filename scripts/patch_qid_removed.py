@@ -43,6 +43,12 @@ true` e `qid_kept_on` = canonico, candidato "rejected"); il blocco sources.wikid
 solo nel QID): non si combina con --clear-wikidata-block ne con --orphan-wikidata-block. Un --label
 diverso dall'etichetta del blocco sources.wikidata e rifiutato (come con --orphan-wikidata-block).
 
+Etichetta mancante (2026-12-10): un blocco sources.wikidata con label null (56 schede attive con QID sulla base di
+quel giorno, es. IN-0728) mandava in errore il percorso normale e --retired-duplicate prima di scrivere. Ora: il
+percorso normale non confronta --label (come prima) e stampa "senza etichetta"; --retired-duplicate, se il blocco della
+ritirata non ha etichetta (o manca), confronta --label con l'etichetta del blocco del canonico (stesso QID) e rifiuta
+se e diversa o se manca anche li; --orphan-wikidata-block rifiuta come prima, con un messaggio che dice perche.
+
 Dry-run di default. Per scrivere servono --apply e --history-letta.
 Non tocca altre entita, relazioni, edf_orgs.json.
 
@@ -64,6 +70,12 @@ AUTHOR = "patch_qid_removed.py"
 TODAY = date.today().isoformat()
 NOTE_DEFAULT = "A correct QID may not exist: to be searched with the QID pipeline."
 NOTE_RETIRED = "No other QID is needed: the retired card points to its canonical card."
+
+
+def block_label(block):
+    """Etichetta del blocco sources.wikidata; None se il blocco manca o l'etichetta e null o assente (56 schede attive
+    con QID hanno label null sulla base del 2026-12-10, es. IN-0728): trattate tutte come "etichetta mancante"."""
+    return block.get("label") if isinstance(block, dict) else None
 
 
 def is_retired(e):
@@ -163,8 +175,20 @@ def main():
         cid, cname, (rdate, rwho), (sdate, swho) = check_retired_duplicate(a, e, ents)
         # rifiuto, non avviso (revisione di Gongolo, N1; come --orphan-wikidata-block, Brontolo E6): la voce e
         # append-only e direbbe che su Wikidata il QID e un'etichetta diversa da quella del blocco che resta sulla scheda
-        blabel = old_block.get("label") if isinstance(old_block, dict) else None
-        if blabel is not None and blabel != a.label:
+        blabel = block_label(old_block)
+        if blabel is None:
+            # etichetta mancante (blocco assente o label null): il confronto resta una barriera, fatto con il blocco del
+            # canonico, che ha lo stesso QID; senza etichetta neanche li, rifiuto (2026-12-10, crash con label null)
+            clabel = block_label((ents[cid].get("sources") or {}).get("wikidata"))
+            if clabel is None:
+                sys.exit("ERRORE: ne il blocco sources.wikidata di %s ne quello del canonico %s hanno un'etichetta: "
+                         "--label %r non si puo confrontare; caso da guardare a mano." % (a.entity, cid, a.label))
+            if clabel != a.label:
+                sys.exit("ERRORE: --label %r diverso dall'etichetta del blocco sources.wikidata del canonico %s %r (il "
+                         "blocco di %s non ha etichetta): usare quell'etichetta." % (a.label, cid, clabel, a.entity))
+            print("  etichetta: il blocco sources.wikidata di %s non ne ha; --label uguale a quella del blocco del "
+                  "canonico %s" % (a.entity, cid))
+        elif blabel != a.label:
             sys.exit("ERRORE: --label %r diverso dall'etichetta del blocco sources.wikidata %r: usare l'etichetta del "
                      "blocco." % (a.label, blabel))
         print("  history (%d voci):" % len(e.get("history", [])))
@@ -206,8 +230,11 @@ def main():
               "rimesso il %s (%s)" % (cid, cname, rdate, rwho, sdate, swho))
     print("  wikidata_id: %s -> null" % a.qid)
     print("  altre entita con lo stesso QID (restano): %s" % (others or "nessuna"))
+    olabel = block_label(old_block)
     print("  sources.wikidata: %s" % ("spostato nella history e messo a null" if (a.clear_wikidata_block and old_block)
-                                      else "lasciato com'e (%s)" % (("label " + old_block.get("label", "?")) if old_block else "assente")))
+                                      else "lasciato com'e (%s)" % (("label %s" % olabel if olabel is not None
+                                                                     else "senza etichetta: label null")
+                                                                    if old_block else "assente")))
     cands = json.load(open(a.candidates, encoding="utf-8"))
     prev = next((c for c in cands["candidates"] if c["entity_id"] == a.entity), None)
     why_rej = "QID %s tolto con qid_removed il %s (%s): non riproporre ne applicare." % (a.qid, TODAY, a.what)
@@ -272,7 +299,11 @@ def orphan_block(a, db, e):
     if not enrich or not re.search(r"\b%s\b" % re.escape(a.qid), str(last_q)):
         sys.exit("ERRORE: l'ultimo arricchimento di sources.wikidata di %s non e per %s (%r): il blocco potrebbe "
                  "venire da un altro QID; caso da guardare a mano." % (a.entity, a.qid, last_q))
-    blabel = block.get("label")
+    blabel = block_label(block)
+    if blabel is None:
+        # prima il rifiuto diceva "diverso dall'etichetta del blocco None: usare l'etichetta del blocco" (2026-12-10)
+        sys.exit("ERRORE: il blocco sources.wikidata di %s non ha etichetta (label null): --label %r non si puo "
+                 "confrontare; caso da guardare a mano." % (a.entity, a.label))
     if blabel != a.label:
         # rifiuto, non avviso (revisione di Brontolo, E6): la voce direbbe che il blocco descrive X e che su Wikidata
         # il QID e Y, una frase che si contraddice e resta (append-only)
