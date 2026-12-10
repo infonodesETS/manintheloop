@@ -9,7 +9,8 @@ e controlla:
      «safran electronics defense» trova «Safran Electronics & Defense», «universite de bordeaux»
      trova «Université de Bordeaux», «cy4gate» trova «Cy4Gate»; e il contrario (scrivere col
      trattino o con l'accento trova il nome senza); spazi ripetuti, apostrofi, ø, ł, ß;
-     testo vuoto, null e solo punteggiatura danno '';
+     testo vuoto, null e solo punteggiatura danno ''; nomi greci e cirillici restano lettere
+     (fallirebbero con un separatore solo ASCII, come [^a-z0-9]);
   2. sui nomi veri di docs/data/database.json e docs/data/edf_orgs.json (sola lettura): per ogni
      nome e per alcuni suoi pezzi (lunghezza 3, 5, 8, a più posizioni) che contengono una
      lettera o una cifra, se il confronto di prima (solo minuscolo) trovava il nome, lo trova
@@ -104,6 +105,9 @@ class NormSearchCases(unittest.TestCase):
             ("Straße", "strasse"),
             ("Ecole Normale Superieure Paris-Saclay", "ecole normale superieure paris saclay"),
             ("IN-1005", "in 1005"),
+            # scritture non latine: lettere da tenere (un separatore solo ASCII le cancellerebbe)
+            ("Ελληνική Αεροπορική Βιομηχανία", "ελληνικη αεροπορικη βιομηχανια"),
+            ("АО «Укроборонпром»", "ао укроборонпром"),
             ("", ""),
             (None, ""),
             ("&", ""),
@@ -128,10 +132,13 @@ class NormSearchCases(unittest.TestCase):
             ("leonardo", "Leonardo S.p.A."),
             ("thales", "Thales"),
             ("paris saclay", "Ecole Normale Superieure Paris-Saclay"),
+            ("αεροπορική βιομηχανία", "Ελληνική Αεροπορική-Βιομηχανία"),
+            ("укроборонпром", "АО «Укроборонпром»"),
         ]
         miss = [
             ("rollsroyce", "Rolls-Royce"),      # parole unite: non cercato (non è punteggiatura)
             ("leonardo", "Thales"),
+            ("укроборонпром", "Ελληνική Αεροπορική Βιομηχανία"),   # scritture diverse non si confondono
         ]
         out = run_node({"pairs": [list(p) for p in hit + miss]})["pairs"]
         for (q, n), got in zip(hit, out[:len(hit)]):
