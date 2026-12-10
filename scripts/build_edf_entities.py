@@ -20,8 +20,9 @@ For each unique organisation (by PIC):
     one block is written for all of them: identity fields (pic, eu_url,
     activity_type, type_code, sme, country, country_code, city, web_link) come
     from the primary PIC (the one already in the entity's block, else the first
-    PIC met in edf_calls.json); total_eu_contribution and coordinator_count are
-    summed, project_count and call_count count distinct projects and calls.
+    PIC met in edf_calls.json); total_eu_contribution is summed;
+    project_count, call_count and coordinator_count count distinct projects,
+    calls and coordinated projects.
     Every PIC keeps its own record in edf_orgs.json.
   - No match: creates new IN-NNNN entity with sources.edf.
 
@@ -150,7 +151,8 @@ def extract_edf_orgs(edf_calls_path: str) -> dict[str, dict]:
         web_link, eu_url,
         total_eu_contribution (float),
         project_count (int), call_count (int), coordinator_count (int),
-        _call_set (set of call identifiers), _project_set (set of project ids):
+        _call_set (set of call identifiers), _project_set (set of project ids),
+        _coord_project_set (set of project ids coordinated by this PIC):
         internal, used to combine several PICs of one entity; never written out.
     """
     with open(edf_calls_path, encoding="utf-8") as f:
@@ -197,6 +199,7 @@ def extract_edf_orgs(edf_calls_path: str) -> dict[str, dict]:
                         "coordinator_count": 0,
                         "_call_set": set(),
                         "_project_set": set(),
+                        "_coord_project_set": set(),
                     }
 
                 org = orgs[pic]
@@ -205,6 +208,7 @@ def extract_edf_orgs(edf_calls_path: str) -> dict[str, dict]:
                 org["_call_set"].add(call_id)
                 if is_coordinator:
                     org["coordinator_count"] += 1
+                    org["_coord_project_set"].add(proj_id)
 
     # Finalize counts and remove internal sets
     for org in orgs.values():
@@ -219,7 +223,7 @@ def combine_orgs(orgs: list[dict]) -> dict:
     """Combine the records of several PICs that lead to one entity.
 
     The first record is the primary PIC: its identity fields are kept.
-    Contributions and coordinator counts are summed; projects and calls are
+    Contributions are summed; projects, calls and coordinated projects are
     counted once even when two PICs share them.
     """
     if len(orgs) == 1:
@@ -227,11 +231,13 @@ def combine_orgs(orgs: list[dict]) -> dict:
     combined = dict(orgs[0])
     projects: set = set()
     calls: set = set()
+    coordinated: set = set()
     for o in orgs:
         projects |= o["_project_set"]
         calls |= o["_call_set"]
+        coordinated |= o["_coord_project_set"]
     combined["total_eu_contribution"] = round(sum(o["total_eu_contribution"] for o in orgs), 2)
-    combined["coordinator_count"] = sum(o["coordinator_count"] for o in orgs)
+    combined["coordinator_count"] = len(coordinated)
     combined["project_count"] = len(projects)
     combined["call_count"] = len(calls)
     return combined
@@ -338,6 +344,11 @@ def load_crosswalk() -> dict[str, dict]:
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
+
+def exc_text(row: dict) -> str:
+    """Reason and source of a PIC exceptions row, as written in history."""
+    return f"{str(row['reason']).strip()} (source: {str(row['source']).strip()})"
+
 
 def is_retired(entity: dict) -> bool:
     return any(h.get("action") == "entity_retired" for h in entity.get("history") or [])
@@ -478,9 +489,15 @@ def main(dry_run: bool = False, exceptions_path: str = EXCEPTIONS_PATH):
             match_id = prev["db_id"]
             kept += 1
         elif exc and exc["action"] == "assign":
+            if prev.get("db_id"):
+                print(f"  WARN: PIC {pic} maps to missing entity {prev['db_id']} — assigned to {exc['db_id']} "
+                      f"by the PIC exceptions file")
             match_id = exc["db_id"]
-            assign_reasons[pic] = exc["reason"]
+            assign_reasons[pic] = exc_text(exc)
         elif exc and exc["action"] == "new_entity":
+            if prev.get("db_id"):
+                print(f"  WARN: PIC {pic} maps to missing entity {prev['db_id']} — new entity "
+                      f"by the PIC exceptions file")
             match_id = None  # no name matching: a new entity is created for this PIC
         else:
             if prev.get("db_id"):
@@ -569,7 +586,7 @@ def main(dry_run: bool = False, exceptions_path: str = EXCEPTIONS_PATH):
                         f"{org['project_count']} projects, "
                         f"€{org['total_eu_contribution']:,.0f} EU contribution"
                         + (f"; new entity without name matching, by the PIC exceptions file: "
-                           f"{exceptions[pic]['reason']}" if pic in exceptions else "")
+                           f"{exc_text(exceptions[pic])}" if pic in exceptions else "")
                     ),
                 }
             ],

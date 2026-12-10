@@ -16,11 +16,13 @@ Casi:
 - due PIC che portano alla stessa scheda (uno dal crosswalk, uno nuovo abbinato per nome esatto, come MB Pharma
   IN-0861 nella prova del 2026-12-10): un solo blocco, PIC primario quello già sulla scheda, importi e coordinatori
   sommati, progetti e call contati una volta, una sola voce history; tutti e due i PIC in edf_orgs.json con la scheda;
+- coordinator_count con più PIC: progetti coordinati contati una volta (non sommati);
 - PIC senza abbinamento: scheda nuova come prima; nome delle schede nuove con «Universidad» tenuto
   («Universidad De Oviedo», non «De Oviedo»);
 - seconda corsa sui file prodotti dalla prima: database e edf_orgs.json identici (nessuna voce history ripetuta);
 - file delle eccezioni per PIC: «new_entity» (scheda nuova anche se il nome coincide), «assign» (PIC su una scheda
-  esistente e attiva); match_method manual/confirmed in edf_orgs.json; seconda corsa identica; righe sbagliate
+  esistente e attiva), con motivo e fonte della riga nella voce history; avviso se il PIC puntava a una scheda
+  inesistente; match_method manual/confirmed in edf_orgs.json; seconda corsa identica; righe sbagliate
   (scheda ritirata, inesistente, ID non IN-/IV-, motivo o fonte mancante, PIC ripetuto, azione sconosciuta,
   contrasto con il crosswalk, file indicato e assente) fermano lo script con exit 1 senza scrivere nulla;
 - --dry-run non scrive; il database prodotto passa scripts/validate.py.
@@ -51,7 +53,7 @@ RAW = {"calls": {
         {"project_id": "P1", "participants": [part("111", "ALPHA SPA", 100.0, "coordinator", "Roma", "Italy", "IT"),
                                               part("222", "BETA GMBH", 50.0, city="Berlin", country="Germany", cc="DE"),
                                               part("333", "GAMMA S.R.O.", 10.0, "coordinator")]},
-        {"project_id": "P2", "participants": [part("333", "GAMMA S.R.O.", 20.0),
+        {"project_id": "P2", "participants": [part("333", "GAMMA S.R.O.", 20.0, "coordinator"),
                                               part("336", "GAMMA GROUP s.r.o.", 5.5, "coordinator")]},
     ]},
     "CALL-B": {"projects": [
@@ -208,7 +210,8 @@ class TestBuild(Base):
         out = self.run_build().stdout
         db, orgs = leggi(self.db), leggi(self.orgs)["orgs"]
         e = ent(db, "IN-0003")
-        # PIC 333: 10 + 20, P1 P2, CALL-A, 1 coordinator; PIC 336: 5.5 + 7.25, P2 P3, CALL-A CALL-B, 1 coordinator
+        # PIC 333: 10 + 20, P1 P2, CALL-A, coordinates P1 P2; PIC 336: 5.5 + 7.25, P2 P3, CALL-A CALL-B,
+        # coordinates P2. Coordinated projects counted once: P1 P2 = 2 (a sum would give 3).
         self.assertEqual(e["sources"]["edf"], block("333", 42.75, 3, 2, 2, extracted_at=self.today))
         new_hist = e["history"][1:]
         self.assertEqual(len(new_hist), 1, new_hist)
@@ -219,6 +222,7 @@ class TestBuild(Base):
         # each PIC keeps its own figures in edf_orgs.json
         self.assertEqual(orgs["333"]["total_eu_contribution"], 30.0)
         self.assertEqual(orgs["336"]["total_eu_contribution"], 12.75)
+        self.assertEqual((orgs["333"]["coordinator_count"], orgs["336"]["coordinator_count"]), (2, 1))
         self.assertNotIn("_project_set", orgs["336"])
         self.assertIn("IN-0003 Gamma S R O: 333, 336", out)
         self.assertFalse([x for x in db["entities"] if x["name"].startswith("Gamma") and x["id"] != "IN-0003"])
@@ -262,12 +266,13 @@ class TestExceptions(Base):
         self.assertEqual(ent(db, "IN-0005"), ent(FAKE_DB, "IN-0005"))
         new = ent(db, "IN-0010")
         self.assertEqual(new["sources"]["edf"]["pic"], "555")
-        self.assertIn("PIC exceptions file: Test reason.", new["history"][0]["description"])
+        self.assertIn("PIC exceptions file: Test reason. (source: Test source.)", new["history"][0]["description"])
         # 666 assigned to IN-0006, no new entity
         self.assertEqual(orgs["666"]["db_id"], "IN-0006")
         z = ent(db, "IN-0006")
         self.assertEqual(z["sources"]["edf"]["pic"], "666")
-        self.assertIn("assigned to this entity by the PIC exceptions file", z["history"][-1]["description"])
+        self.assertIn("assigned to this entity by the PIC exceptions file: Test reason. (source: Test source.)",
+                      z["history"][-1]["description"])
         self.assertEqual(len(db["entities"]), 9)
         for p in ("555", "666"):
             self.assertEqual((orgs[p]["match_method"], orgs[p]["match_confidence"]), ("manual", "confirmed"))
@@ -307,6 +312,15 @@ class TestExceptions(Base):
                     self.assertEqual(p.returncode, 1, name + ": " + p.stdout + p.stderr)
                     self.assertIn("ERROR", p.stdout + p.stderr)
                 self.assertEqual(before, self.md5s())
+
+    def test_assign_over_missing_entity_warns(self):
+        orgs = json.loads(json.dumps(FAKE_ORGS))
+        orgs["orgs"]["666"] = crosswalk_rec("666", "SIA 'ZETA'", "IN-0999")
+        scrivi(self.orgs, orgs)
+        self.write_exc([row("666", "assign", "IN-0006")])
+        out = self.run_build().stdout
+        self.assertIn("WARN: PIC 666 maps to missing entity IN-0999", out)
+        self.assertEqual(leggi(self.orgs)["orgs"]["666"]["db_id"], "IN-0006")
 
     def test_crosswalk_same_target_is_fine(self):
         self.write_exc([row("333", "assign", "IN-0003")])
