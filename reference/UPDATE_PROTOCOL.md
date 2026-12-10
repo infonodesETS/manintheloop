@@ -176,7 +176,7 @@ One relationship per case:
    | `compatible_sources` | Legacy (April 2026): two different headquarters values declared both valid, without a cited source. Not used for new entries; such notes are not evidence (see `IN-0403`, 2026-11-30) |
    | `duplicate_wikidata_id` | Two or more entities share the same `wikidata_id` — set by `audit_quality.py` Audit D; resolved by merge, `share_class_variant`, or `qid_removed` |
    | `share_class_variant` | Entity is an intentional separate listing of the same company (different share class, exchange, or depositary receipt); `duplicate_wikidata_id` expected and correct |
-   | `qid_removed` | A previously assigned `wikidata_id` was removed because it belonged to a different entity (parent, sibling subsidiary, or mismatched CB profile); entry must state the old QID, its Wikidata label, and the reason for removal; when the removal follows an agent check it also states `Decisive evidence` and `Weak point` (`--evidence`, `--weak-point`; see `reference/METODO-AGENTICO.md`) |
+   | `qid_removed` | A previously assigned `wikidata_id` was removed because it belonged to a different entity (parent, sibling subsidiary, or mismatched CB profile); entry must state the old QID, its Wikidata label, and the reason for removal; when the removal follows an agent check it also states `Decisive evidence` and `Weak point` (`--evidence`, `--weak-point`; see `reference/METODO-AGENTICO.md`). On a retired card (`--retired-duplicate`, 2026-12-10) the entry has `retired_duplicate: true` and `qid_kept_on` (the canonical card): there the QID is right for the company but had been removed from the duplicate card and set again by mistake (see *Removing a wrong QID instead of merging*) |
    | `qid_restored` | A `wikidata_id` that had been removed and set again was checked and **stays**: the entry carries `wikidata_id` (the kept QID) and states the evidence (registry identifier on Wikidata and in a reopened primary source) and the weak point; read by `validate.py` check 12 and by `search_missing_qids.py` (`add_validation.py --status qid_restored --wikidata-id`) |
    | `infonodes_field_removed` | A field of `sources.infonodes` (`tax_id`, `website`, …) was set to `null` because it described another entity or does not exist; the old value is in the `history[]` entry (`patch_clear_infonodes.py`) |
    | `infonodes_field_set` | A `sources.infonodes` field that was empty was written with a value taken from a primary source named in `source_ref` (`patch_set_infonodes.py`: `tax_id`, and since 2026-12-06 `website`, whose value and `source_ref` must be http(s) URLs; the `history[]` entry also carries `source_ref`). A `website` written this way gets `infonodes_field_set`, not `website_enriched` |
@@ -468,7 +468,7 @@ On the **winner**:
 - `validation[]`: the loser's entries whose status the winner does not have yet, except `retired`, each with `from_entity`; then one `merged_from` entry;
 - relationships: those of the loser are redirected to the winner, each with a new entry in its own `history`.
 
-On the **loser**, which stays in the database as a retired card: name, `wikidata_id`, `sources` and old entries are unchanged. The script appends a history entry `action: entity_retired` and a validation entry `status: retired`, both with `canonical` = winner and the reason. After the merge no relationship points to the loser.
+On the **loser**, which stays in the database as a retired card: name, `wikidata_id`, `sources` and old entries are unchanged (one later exception: a QID that had been removed from the card before the merge and set again by mistake, see *QID set again on a retired card* below). The script appends a history entry `action: entity_retired` and a validation entry `status: retired`, both with `canonical` = winner and the reason. After the merge no relationship points to the loser.
 
 In `docs/data/edf_orgs.json` every PIC whose `db_id` is the loser is set to the winner. No manual step is needed. If the file does not exist at the given path, this step is skipped without a message.
 
@@ -499,6 +499,20 @@ For `qid_removed` actions (subsidiaries with wrong parent QID), the `wikidata_id
 - What the entity actually is (national subsidiary, product division, etc.)
 - Whether a correct QID may exist (run QID pipeline to find it)
 - **Parent / group (rule of 2026-11-15):** when the entity is a subsidiary, the text names the legal parent as found in the source (name and registry number). The ID of a database card is written as the parent only if that card is the legal parent; if the card that keeps the QID is something else (a sibling, a division, another country), the text says only "the QID stays on IN-NNNN". The structured form (`parte_di` relationship, S6, model fixed on 2026-11-16) is added case by case with `scripts/add_parte_di.py` (see *Group links* above); until a link is written there, the group link exists only in this text. A subsidiary is **not** a duplicate: do not merge it into its parent.
+
+#### QID set again on a retired card (2026-12-10)
+
+`patch_qid_removed.py` refuses retired cards. The only exception is `--retired-duplicate`, for a retired card whose QID had been removed (history `null_wikidata_id` or `wikidata_id` to `null`, or a `qid_removed` / `qid_nulled_duplicate` entry), was set again after the removal without a later `qid_restored` entry, and is the QID of its active canonical card. Cases: `IN-0287`, `IN-0366`, `IN-0401`, `IN-1014`, `IN-1253`, where the QID removed on 2026-04-23 was put back on 2026-06-18 by `search_missing_qids.py --apply` (an older `accepted` candidate), before the cards were retired. A QID that the merge left on the retired card, with no earlier removal, stays: the script stops.
+
+```bash
+python3 -I scripts/patch_qid_removed.py RETIRED QID --retired-duplicate --label "Wikidata label" \
+    --is "what the card is" --why "why it had the QID, in English" [--evidence "..."] [--weak-point "..."]
+# read the dry-run (history and validation of the card are printed), then add --history-letta --apply
+python3 scripts/validate.py
+python3 -I scripts/check_b3_branch.py
+```
+
+The script sets `wikidata_id` to `null`, appends a `history[]` entry (field `wikidata_id`, old QID, new `null`, with the dates of the removal and of the second setting and the canonical card that keeps the QID) and a `qid_removed` entry with `retired_duplicate: true` and `qid_kept_on`, and marks the candidate `rejected` in `work/qid_candidates.json`. Name, `sources` (the `sources.wikidata` block too) and the other fields of the retired card do not change: it is not combined with `--clear-wikidata-block` or `--orphan-wikidata-block`. Most pages drop retired cards when they load the data (`docs/web/app.js`, `index.html`, `networks.html`, `key-figures.html`); `docs/reports/countries/index.html` does not, so its "entities with Wikidata QID" tile goes down for the countries of the five cards (on the data of 2026-12-10: Australia 71.1% to 66.7%, Brazil 80.0% to 73.3%, Italy 25.7% to 24.8%, Sweden 34.9% to 33.3%). The canonical cards keep their QID. A `--label` different from the label of the card's `sources.wikidata` block is refused, as with `--orphan-wikidata-block`. `check_b3_branch.py` accepts the card as a `qid_removed` case. Commit format as *Entity deduplication (QID removal)*, one commit per card.
 
 ### Legacy (before 2026-11-12)
 
