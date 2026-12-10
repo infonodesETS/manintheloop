@@ -385952,7 +385952,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Geomatics Research Development",
+      "name": "Geomatics Research & Development",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -385987,6 +385987,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 952724689, 1 projects, €257,541 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Geomatics Research Development",
+          "new_value": "Geomatics Research & Development",
+          "author": "patch_rename_entity.py",
+          "note": "Name formed by build_edf_entities.py from the EDF raw name 'GEOMATICS RESEARCH & DEVELOPMENT SRL' (ampersand lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -385994,6 +386003,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Geomatics Research Development' -> 'Geomatics Research & Development'. Name formed by build_edf_entities.py from the EDF raw name 'GEOMATICS RESEARCH & DEVELOPMENT SRL' (ampersand lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
