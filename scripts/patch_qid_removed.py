@@ -31,6 +31,24 @@ work/qid_candidates.json (il QID e gia bloccato dalla voce di rimozione nella hi
 "Nulla da fare" (dopo il controllo del QID). Rifiuta una scheda che ha ancora un wikidata_id e un --label diverso
 dall'etichetta del blocco. Non si combina con --clear-wikidata-block.
 
+Le schede ritirate (history `entity_retired`) sono rifiutate, salvo con --retired-duplicate (2026-12-10): solo
+per una ritirata il cui QID era stato tolto (history `null_wikidata_id` o field wikidata_id old=QID new=null, o
+validation `qid_removed` / `qid_nulled_duplicate`) e poi rimesso (history field wikidata_id da null a QID, dopo la
+rimozione), senza una validation `qid_restored` successiva, e che e lo stesso QID del canonico attivo (campo
+`canonical` della voce entity_retired). Casi: IN-0287, IN-0366, IN-0401, IN-1014, IN-1253, a cui
+search_missing_qids.py --apply ha rimesso il QID il 2026-06-18. Il QID di una ritirata messo dall'unione resta
+(UPDATE_PROTOCOL, Merging): senza una rimozione registrata prima lo script si ferma. Scrive come il caso normale
+(wikidata_id -> null, voce di history field wikidata_id, validation `qid_removed` con in piu `retired_duplicate:
+true` e `qid_kept_on` = canonico, candidato "rejected"); il blocco sources.wikidata resta com'e (la lapide cambia
+solo nel QID): non si combina con --clear-wikidata-block ne con --orphan-wikidata-block. Un --label
+diverso dall'etichetta del blocco sources.wikidata e rifiutato (come con --orphan-wikidata-block).
+
+Etichetta mancante (2026-12-10): un blocco sources.wikidata con label null (56 schede attive con QID sulla base di
+quel giorno, es. IN-0728) mandava in errore il percorso normale e --retired-duplicate prima di scrivere. Ora: il
+percorso normale non confronta --label (come prima) e stampa "senza etichetta" (label null o chiave assente); --retired-duplicate, se il blocco della
+ritirata non ha etichetta (o manca), confronta --label con l'etichetta del blocco del canonico (stesso QID) e rifiuta
+se e diversa o se manca anche li; --orphan-wikidata-block rifiuta come prima, con un messaggio che dice perche.
+
 Dry-run di default. Per scrivere servono --apply e --history-letta.
 Non tocca altre entita, relazioni, edf_orgs.json.
 
@@ -40,6 +58,8 @@ Uso (dalla radice del repo):
         [--evidence "frase primaria riaperta"] [--weak-point "limite della prova"] [--clear-wikidata-block]
     python3 scripts/patch_qid_removed.py ID QID_TOLTO_PRIMA --orphan-wikidata-block --label "..." --is "..." \\
         --why "..." [--evidence "..."] [--weak-point "..."]
+    python3 scripts/patch_qid_removed.py ID_RITIRATA QID --retired-duplicate --label "..." --is "..." \\
+        --why "..." [--evidence "..."] [--weak-point "..."]
     aggiungere --history-letta --apply per scrivere
 Dopo: python3 scripts/validate.py
 """
@@ -48,6 +68,64 @@ from datetime import date
 
 AUTHOR = "patch_qid_removed.py"
 TODAY = date.today().isoformat()
+NOTE_DEFAULT = "A correct QID may not exist: to be searched with the QID pipeline."
+NOTE_RETIRED = "No other QID is needed: the retired card points to its canonical card."
+
+
+def block_label(block):
+    """Etichetta del blocco sources.wikidata; None se il blocco manca o l'etichetta e null o assente (56 schede attive
+    con QID hanno label null sulla base del 2026-12-10, es. IN-0728): trattate tutte come "etichetta mancante"."""
+    return block.get("label") if isinstance(block, dict) else None
+
+
+def why_no_label(block):
+    """Perche manca l'etichetta di un blocco dict: valore null o chiave assente (revisione di Gongolo 2, N1)."""
+    return "label null" if "label" in block else "chiave label assente"
+
+
+def is_retired(e):
+    return any(h.get("action") == "entity_retired" for h in e.get("history", []))
+
+
+def check_retired_duplicate(a, e, ents):
+    """--retired-duplicate: controlla che il QID della ritirata sia stato tolto, poi rimesso, e sia quello del canonico.
+    Stessa idea di qid_rimessi() in validate.py e di qid_is_blocked() in search_missing_qids.py (gli script girano
+    con -I e non importano i fratelli). Restituisce (canonico, nome, (data, chi) rimozione, (data, chi) rimessa)."""
+    q = a.qid
+    cid = [h.get("canonical") for h in e.get("history", []) if h.get("action") == "entity_retired"][-1]
+    c = ents.get(cid)
+    if c is None:
+        sys.exit("ERRORE: %s non ha un canonico esistente (canonical %r): caso da guardare a mano." % (a.entity, cid))
+    if is_retired(c):
+        sys.exit("ERRORE: il canonico %s di %s e a sua volta ritirato: caso da guardare a mano." % (cid, a.entity))
+    if c.get("wikidata_id") != q:
+        sys.exit("ERRORE: il canonico %s ha wikidata_id %r, non %s: --retired-duplicate vale solo se il QID resta sul "
+                 "canonico; caso da guardare a mano." % (cid, c.get("wikidata_id"), q))
+    removed = []
+    for h in e.get("history", []):
+        if h.get("from_entity"):
+            continue
+        if (h.get("action") == "null_wikidata_id" and h.get("old") == q) or \
+                (h.get("field") == "wikidata_id" and h.get("old") == q and h.get("new") is None):
+            removed.append((h.get("date") or "", h.get("author") or h.get("script") or "?"))
+    for v in e.get("validation", []):
+        if v.get("status") in ("qid_removed", "qid_nulled_duplicate") and v.get("wikidata_id_removed") == q \
+                and not v.get("from_entity"):
+            removed.append((v.get("datestamp") or "", v.get("author") or "?"))
+    if not removed:
+        sys.exit("ERRORE: la history di %s non registra una rimozione di %s: non e un QID rimesso per errore. Il QID "
+                 "che l'unione lascia sulla ritirata resta (UPDATE_PROTOCOL, Merging)." % (a.entity, q))
+    rem = max(removed)
+    sets = [(h.get("date") or "", h.get("author") or h.get("script") or "?") for h in e.get("history", [])
+            if not h.get("from_entity") and h.get("field") == "wikidata_id" and h.get("old") is None
+            and h.get("new") == q and (h.get("date") or "") >= rem[0]]
+    if not sets:
+        sys.exit("ERRORE: nessuna voce di history rimette %s su %s dopo la rimozione del %s: caso da guardare a mano."
+                 % (q, a.entity, rem[0]))
+    if any(v.get("status") == "qid_restored" and v.get("wikidata_id") == q and (v.get("datestamp") or "") >= rem[0]
+           for v in e.get("validation", [])):
+        sys.exit("ERRORE: una voce qid_restored dopo la rimozione conferma %s su %s: non si toglie." % (q, a.entity))
+    return cid, c["name"], rem, max(sets)
 
 
 def main():
@@ -57,8 +135,9 @@ def main():
     ap.add_argument("--label", required=True, help="etichetta Wikidata del QID tolto")
     ap.add_argument("--is", dest="what", required=True, help="cosa e davvero l'entita (es. controllata, filiale)")
     ap.add_argument("--why", required=True, help="perche l'entita aveva quel QID")
-    ap.add_argument("--new-qid-note", default="A correct QID may not exist: to be searched with the QID pipeline.",
-                    help="se puo esistere un QID corretto")
+    ap.add_argument("--new-qid-note", default=None,
+                    help="se puo esistere un QID corretto (default: %r; con --retired-duplicate: %r)"
+                    % (NOTE_DEFAULT, NOTE_RETIRED))
     ap.add_argument("--evidence", default=None,
                     help="prova decisiva (inglese): la fonte primaria riaperta e la frase che regge l'affermazione")
     ap.add_argument("--weak-point", dest="weak_point", default=None,
@@ -66,6 +145,8 @@ def main():
     ap.add_argument("--clear-wikidata-block", action="store_true")
     ap.add_argument("--orphan-wikidata-block", action="store_true",
                     help="wikidata_id gia null: sposta nella history il blocco sources.wikidata rimasto (QID = quello tolto prima)")
+    ap.add_argument("--retired-duplicate", action="store_true",
+                    help="scheda ritirata con il QID del canonico, tolto prima e rimesso per errore (vedi docstring)")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--history-letta", action="store_true")
     ap.add_argument("--db", default="docs/data/database.json")
@@ -79,8 +160,15 @@ def main():
     if a.entity not in ents:
         sys.exit("ERRORE: %s non esiste." % a.entity)
     e = ents[a.entity]
-    if any(h.get("action") == "entity_retired" for h in e.get("history", [])):
-        sys.exit("ERRORE: %s e una scheda ritirata." % a.entity)
+    retired = is_retired(e)
+    if retired and not a.retired_duplicate:
+        sys.exit("ERRORE: %s e una scheda ritirata (solo per un QID tolto e poi rimesso per errore, uguale a quello "
+                 "del canonico: --retired-duplicate)." % a.entity)
+    if a.retired_duplicate and not retired:
+        sys.exit("ERRORE: --retired-duplicate vale solo per una scheda ritirata; %s e attiva." % a.entity)
+    if a.retired_duplicate and (a.orphan_wikidata_block or a.clear_wikidata_block):
+        sys.exit("ERRORE: --retired-duplicate non si usa con --orphan-wikidata-block ne con --clear-wikidata-block "
+                 "(la lapide cambia solo nel QID, il blocco sources.wikidata resta).")
     if a.orphan_wikidata_block:
         return orphan_block(a, db, e)
     if e.get("wikidata_id") != a.qid:
@@ -88,8 +176,42 @@ def main():
     others = [(x["id"], x["name"]) for x in db["entities"] if x.get("wikidata_id") == a.qid and x["id"] != a.entity]
 
     old_block = (e.get("sources") or {}).get("wikidata")
-    desc = ("QID %s removed: on Wikidata it is '%s'. Why the entity had it: %s. The entity is: %s. %s"
-            % (a.qid, a.label, a.why, a.what, a.new_qid_note))
+    if a.retired_duplicate:
+        cid, cname, (rdate, rwho), (sdate, swho) = check_retired_duplicate(a, e, ents)
+        # rifiuto, non avviso (revisione di Gongolo, N1; come --orphan-wikidata-block, Brontolo E6): la voce e
+        # append-only e direbbe che su Wikidata il QID e un'etichetta diversa da quella del blocco che resta sulla scheda
+        blabel = block_label(old_block)
+        if blabel is None:
+            # etichetta mancante (blocco assente o label null): il confronto resta una barriera, fatto con il blocco del
+            # canonico, che ha lo stesso QID; senza etichetta neanche li, rifiuto (2026-12-10, crash con label null)
+            clabel = block_label((ents[cid].get("sources") or {}).get("wikidata"))
+            if clabel is None:
+                sys.exit("ERRORE: ne il blocco sources.wikidata di %s ne quello del canonico %s hanno un'etichetta: "
+                         "--label %r non si puo confrontare; caso da guardare a mano." % (a.entity, cid, a.label))
+            if clabel != a.label:
+                sys.exit("ERRORE: --label %r diverso dall'etichetta del blocco sources.wikidata del canonico %s %r (il "
+                         "blocco di %s non ha etichetta): usare quell'etichetta." % (a.label, cid, clabel, a.entity))
+            print("  etichetta: il blocco sources.wikidata di %s non ne ha; --label uguale a quella del blocco del "
+                  "canonico %s" % (a.entity, cid))
+        elif blabel != a.label:
+            sys.exit("ERRORE: --label %r diverso dall'etichetta del blocco sources.wikidata %r: usare l'etichetta del "
+                     "blocco." % (a.label, blabel))
+        print("  history (%d voci):" % len(e.get("history", [])))
+        for h in e.get("history", []):
+            print("    H %s | %s | %s | old %s | new %s | %s" % (
+                h.get("date"), h.get("author") or h.get("script"), h.get("field") or h.get("action"),
+                str(h.get("old"))[:40], str(h.get("new"))[:40], str(h.get("description") or h.get("note") or "")[:100]))
+        print("  validation (%d voci):" % len(e.get("validation", [])))
+        for v in e.get("validation", []):
+            print("    V %s | %s | %s" % (v.get("datestamp"), v.get("status"), str(v.get("description") or v.get("note") or "")[:110]))
+        desc = ("QID %s removed again from this retired card: it had been removed on %s (%s) and was set again on %s "
+                "by %s. The card was later retired as a duplicate of %s (%s), which keeps the QID. On Wikidata %s is "
+                "'%s'. Why the entity had it: %s. The entity is: %s. %s"
+                % (a.qid, rdate, rwho, sdate, swho, cid, cname, a.qid, a.label, a.why.strip().rstrip("."),
+                   a.what.strip().rstrip("."), NOTE_RETIRED if a.new_qid_note is None else a.new_qid_note))
+    else:
+        desc = ("QID %s removed: on Wikidata it is '%s'. Why the entity had it: %s. The entity is: %s. %s"
+                % (a.qid, a.label, a.why, a.what, NOTE_DEFAULT if a.new_qid_note is None else a.new_qid_note))
     # Metodo agentico (2026-11-16): prova decisiva e punto debole stanno nella scheda, in inglese.
     for tag, val in (("Decisive evidence", a.evidence), ("Weak point", a.weak_point)):
         if val:
@@ -103,12 +225,21 @@ def main():
         h["old_sources_wikidata"] = old_block
     v = {"status": "qid_removed", "wikidata_id_removed": a.qid, "wikidata_label": a.label,
          "description": desc, "author": AUTHOR, "datestamp": TODAY}
+    if a.retired_duplicate:
+        v = {"status": "qid_removed", "wikidata_id_removed": a.qid, "wikidata_label": a.label,
+             "retired_duplicate": True, "qid_kept_on": cid, "description": desc, "author": AUTHOR, "datestamp": TODAY}
 
     print("%s %s: %s (%s)" % ("APPLICA" if a.apply else "DRY-RUN", "qid_removed", a.entity, e["name"]))
+    if a.retired_duplicate:
+        print("  scheda ritirata (--retired-duplicate): canonico %s (%s) con lo stesso QID; tolto il %s (%s), "
+              "rimesso il %s (%s)" % (cid, cname, rdate, rwho, sdate, swho))
     print("  wikidata_id: %s -> null" % a.qid)
     print("  altre entita con lo stesso QID (restano): %s" % (others or "nessuna"))
+    olabel = block_label(old_block)
     print("  sources.wikidata: %s" % ("spostato nella history e messo a null" if (a.clear_wikidata_block and old_block)
-                                      else "lasciato com'e (%s)" % (("label " + old_block.get("label", "?")) if old_block else "assente")))
+                                      else "lasciato com'e (%s)" % (("label %s" % olabel if olabel is not None
+                                                                     else "senza etichetta: %s" % why_no_label(old_block))
+                                                                    if old_block else "assente")))
     cands = json.load(open(a.candidates, encoding="utf-8"))
     prev = next((c for c in cands["candidates"] if c["entity_id"] == a.entity), None)
     why_rej = "QID %s tolto con qid_removed il %s (%s): non riproporre ne applicare." % (a.qid, TODAY, a.what)
@@ -173,7 +304,11 @@ def orphan_block(a, db, e):
     if not enrich or not re.search(r"\b%s\b" % re.escape(a.qid), str(last_q)):
         sys.exit("ERRORE: l'ultimo arricchimento di sources.wikidata di %s non e per %s (%r): il blocco potrebbe "
                  "venire da un altro QID; caso da guardare a mano." % (a.entity, a.qid, last_q))
-    blabel = block.get("label")
+    blabel = block_label(block)
+    if blabel is None:
+        # prima il rifiuto diceva "diverso dall'etichetta del blocco None: usare l'etichetta del blocco" (2026-12-10)
+        sys.exit("ERRORE: il blocco sources.wikidata di %s non ha etichetta (%s): --label %r non si puo "
+                 "confrontare; caso da guardare a mano." % (a.entity, why_no_label(block), a.label))
     if blabel != a.label:
         # rifiuto, non avviso (revisione di Brontolo, E6): la voce direbbe che il blocco descrive X e che su Wikidata
         # il QID e Y, una frase che si contraddice e resta (append-only)
@@ -181,7 +316,7 @@ def orphan_block(a, db, e):
     desc = ("Orphan sources.wikidata block removed: the wikidata_id %s had already been removed from this card on %s (%s), "
             "but the block written for that QID (last enrichment %s) stayed on the card. The block describes '%s', "
             "not this entity; on Wikidata %s is '%s'. Why the entity had it: %s. The entity is: %s. %s"
-            % (a.qid, when, who, enrich[-1].get("date"), blabel, a.qid, a.label, a.why.strip().rstrip("."), a.what.strip().rstrip("."), a.new_qid_note))
+            % (a.qid, when, who, enrich[-1].get("date"), blabel, a.qid, a.label, a.why.strip().rstrip("."), a.what.strip().rstrip("."), NOTE_DEFAULT if a.new_qid_note is None else a.new_qid_note))
     for tag, val in (("Decisive evidence", a.evidence), ("Weak point", a.weak_point)):
         if val:
             desc += " %s: %s%s" % (tag, val.rstrip("."), ".")

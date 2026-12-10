@@ -8,6 +8,22 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-10 · #216 · code: patch_qid_removed.py non va più in errore con l'etichetta Wikidata null
+- 2026-12-10 · #215 · code: tabella dei topic gemelli EDF 2021, aggiunti EPW e SGNS
+- 2026-12-10 · #214 · B3: tolto il QID rimesso per errore da 5 schede ritirate
+- 2026-12-10 · #213 · code: fetch_edf_bulk.py non perde più progetti e trova quelli del 2021
+- 2026-12-10 · #212 · code: patch_qid_removed.py --retired-duplicate per i QID rimessi su schede ritirate
+- 2026-12-09 · #211 · docs(refactoringDB): STATUS.md dopo il merge della #206
+- 2026-12-09 · #206 · import_investors_crunchbase.py non ricrea le relazioni investment tolte
+- 2026-12-09 · #210 · docs(refactoringDB): chiusura della continuazione della seconda sessione del 2026-12-09
+- 2026-12-09 · #208 · docs(refactoringDB): chiusura della seconda sessione del 2026-12-09
+- 2026-12-09 · #207 · B3: tolte le copie delle partecipazioni EDF di Nammo AS (IN-1312)
+- 2026-12-09 · #205 · B3: tolta la copia della partecipazione EDF di TEKEVER (IN-1241) a NEREUS
+- 2026-12-09 · #204 · docs(refactoringDB): chiusura della sessione del 2026-12-08/09
+- 2026-12-09 · #203 · code: enrich_wikidata.py e fetch_wikidata_websites.py, --db verificato, ritirate saltate, messaggi su --force
+- 2026-12-09 · #202 · code: check_investment_branch.py, controllo in sola lettura dei branch che aggiungono relazioni investment
+- 2026-12-09 · #201 · B3: tax_id di Alpine Eagle (IN-1227) e Comand AI (IN-1232), regola di autonomia
+- 2026-12-06 · #198 · docs(refactoringDB): chiusura della seconda sessione del 2026-12-06
 - 2026-12-06 · #197 · B3: sito aziendale da wikipedia_url a website per Comand AI (IN-1232) e UDS (IN-1242)
 - 2026-12-06 · #196 · Strumento: patch_set_infonodes.py accetta anche website
 - 2026-12-06 · #195 · B3: tax_id di Destinus (IN-1234) con la partita IVA della capogruppo

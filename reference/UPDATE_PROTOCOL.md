@@ -117,6 +117,8 @@ Model and rules: `reference/SCHEMA.md` and `reference/S6-GESTORI.md`. One link p
 
 **Rule (Nelson, 2026-12-05):** an `investment` relationship that was removed because it was "not found" in any source is restored when a primary source, reopened, names both parties. Dropping out of the Crunchbase Top 5 is not a reason to remove an `investment` relationship: the Top 5 is a ranking and changes between exports (case `IV-0625` Entropy Industrial Capital → `IN-1233` Delian, removed on 2026-03-28 after the export of 2026-03-06 had replaced it in the Top 5). The rule is about relationships removed in the past; adding an investor that was never linked to the company is a different case and goes to Nelson first.
 
+A removed relationship comes back only this way. `import_investors_crunchbase.py` does not create again a pair whose `investment` relationship was removed and recorded in `history[]` (since 2026-12-09; the entries it reads are listed in `reference/SCRIPTS.md`, *Investor pipeline*), and lists the skipped pairs in its report. A pair put back with `add_investment.py` is no longer counted as removed.
+
 One relationship per case:
 
 1. **Source.** A primary source has been reopened (a statement by the investor, by the company, or by a co-investor in the same round; not Crunchbase or an aggregator) and the sentence that names both parties has been copied. The investor card is checked to be that investor (name, website, country), and the history of the target card is read for the removal being reversed.
@@ -127,7 +129,7 @@ One relationship per case:
    - `_updated` set to the day of the run.
 
    It refuses (exit 1, nothing written): a card that does not exist or is retired; an investor that is not an `IV-` or `IN-` card with role `investor`; a target that is not an `IN-` card; the same card twice; an `investment` relationship that already exists for the pair (whatever its `source_ref`: the script does not change existing relationships); a `--source-ref` that is not an `http(s)://` URL; an `--author` without the approval; `--apply` without `--history-letta`.
-4. **Checks:** `python3 scripts/validate.py` must pass. `check_b3_branch.py` and `check_parte_di_branch.py` do not accept an added `investment` relationship (the first reports the target card as unexpected and the relationship as "relazione nuova non prevista"): do not use them for this commit. Read the diff instead: one card with one `history[]` and one `validation[]` entry at the end, one relationship more at the end of `relationships`, `_updated`. One commit per relationship, naming both IDs.
+4. **Checks:** `python3 scripts/validate.py` must pass, then `python3 -I scripts/check_investment_branch.py` (after `git fetch`; by default it compares with `git merge-base origin/main HEAD`, the point the branch starts from; exit 1 lists the errors). It makes the structural checks (only `investment` relationships added at the end of `relationships`, on each target card only `history[]` and `validation[]` entries added at the end, `_updated`) and the checks on the content of the new entries (the keys `add_investment.py` writes, the same author with the approval in all three entries, the same date, non-empty descriptions, the `source_ref`), and repeats without failing the warning about a pair never removed before. Read the diff anyway for the text of `--why`, which the script only checks is not empty. `check_b3_branch.py` and `check_parte_di_branch.py` do not accept an added `investment` relationship (the first reports the target card as unexpected and the relationship as "relazione nuova non prevista"): do not use them for this commit. One commit per relationship, naming both IDs.
 5. **Site:** the relationship shows as an investment on both cards (investors of the target, portfolio of the investor) and in the networks page; the site does not show `source_ref` or `as_of` of `investment` relationships. To undo: `python3 -I scripts/patch_remove_relationships.py TARGET --source-ref URL --only INVESTOR --why "..."` (dry-run, then `--history-letta --apply`).
 
 ---
@@ -174,7 +176,7 @@ One relationship per case:
    | `compatible_sources` | Legacy (April 2026): two different headquarters values declared both valid, without a cited source. Not used for new entries; such notes are not evidence (see `IN-0403`, 2026-11-30) |
    | `duplicate_wikidata_id` | Two or more entities share the same `wikidata_id` — set by `audit_quality.py` Audit D; resolved by merge, `share_class_variant`, or `qid_removed` |
    | `share_class_variant` | Entity is an intentional separate listing of the same company (different share class, exchange, or depositary receipt); `duplicate_wikidata_id` expected and correct |
-   | `qid_removed` | A previously assigned `wikidata_id` was removed because it belonged to a different entity (parent, sibling subsidiary, or mismatched CB profile); entry must state the old QID, its Wikidata label, and the reason for removal; when the removal follows an agent check it also states `Decisive evidence` and `Weak point` (`--evidence`, `--weak-point`; see `reference/METODO-AGENTICO.md`) |
+   | `qid_removed` | A previously assigned `wikidata_id` was removed because it belonged to a different entity (parent, sibling subsidiary, or mismatched CB profile); entry must state the old QID, its Wikidata label, and the reason for removal; when the removal follows an agent check it also states `Decisive evidence` and `Weak point` (`--evidence`, `--weak-point`; see `reference/METODO-AGENTICO.md`). On a retired card (`--retired-duplicate`, 2026-12-10) the entry has `retired_duplicate: true` and `qid_kept_on` (the canonical card): there the QID is right for the company but had been removed from the duplicate card and set again by mistake (see *Removing a wrong QID instead of merging*) |
    | `qid_restored` | A `wikidata_id` that had been removed and set again was checked and **stays**: the entry carries `wikidata_id` (the kept QID) and states the evidence (registry identifier on Wikidata and in a reopened primary source) and the weak point; read by `validate.py` check 12 and by `search_missing_qids.py` (`add_validation.py --status qid_restored --wikidata-id`) |
    | `infonodes_field_removed` | A field of `sources.infonodes` (`tax_id`, `website`, …) was set to `null` because it described another entity or does not exist; the old value is in the `history[]` entry (`patch_clear_infonodes.py`) |
    | `infonodes_field_set` | A `sources.infonodes` field that was empty was written with a value taken from a primary source named in `source_ref` (`patch_set_infonodes.py`: `tax_id`, and since 2026-12-06 `website`, whose value and `source_ref` must be http(s) URLs; the `history[]` entry also carries `source_ref`). A `website` written this way gets `infonodes_field_set`, not `website_enriched` |
@@ -195,13 +197,35 @@ The goal is: raw data fetched → new org entities created → project entities 
 
 ### Step 1 — Fetch raw data
 
+`fetch_edf_bulk.py` uses the network. Agents do not run it; a run needs Nelson's yes (rule of 2026-12-10). Write the fetch to a separate file, never straight over the archive:
+
 ```bash
-# Full re-fetch (discovers new calls + re-fetches all project/participant details)
-# Overwrites rawdata/edf_calls.json in place
-python3 scripts/fetch_edf_bulk.py
+# 1. Full fetch into a new file; rawdata/edf_calls.json is only read
+python3 scripts/fetch_edf_bulk.py --output /path/edf_calls_fetch_YYYY-MM-DD.json
+
+# 2. Read the _fetch_report block of the new file before anything else:
+#    phase1_errors and calls_with_errors (failed requests: the call kept its old
+#    projects) must both be empty, otherwise run again (--update --output <new file>);
+#    calls_without_ccm2id lists calls the portal answered but with no ccm2Id
+#    (e.g. future or unpublished topics): not failures, read them, do not rerun for them;
+#    calls_that_lost_projects, projects_per_year (2021: ~60 expected,
+#    2022: 37 signed grants; DG DEFIS figures)
+
+# 3. Merge into the archive (dry-run first; see merge_edf_calls.py)
+cp rawdata/edf_calls.json rawdata/edf_calls_YYYY-MM-DD.json
+python3 scripts/merge_edf_calls.py rawdata/edf_calls_YYYY-MM-DD.json /path/edf_calls_fetch_YYYY-MM-DD.json
 ```
 
-> **Why not `--update`?** The `--update` flag re-checks only calls whose `status` field contains "open" or "forthcoming". In practice the API returns empty or numeric status strings, so `--update` finds 0 calls to re-check. Always use the full fetch.
+What the fetcher does since 2026-12-10 (details in `reference/SCRIPTS.md`, *EDF raw data fetch*):
+
+- A network or HTTP error is not an empty list: the call keeps its projects, gets `_projects_error` and keeps its old `_projects_fetched_at`. HTTP 429/5xx and network errors are retried.
+- A known `ccm2Id`, `description` or `budget_overview` is never emptied; a missing `ccm2Id` is read from `data/topicDetails/<identifier>.json`.
+- EDF 2021 projects are listed by the portal under hidden twin topics `<identifier>-2`. The fixed table `scripts/data/edf_twin_topics_2021.json` (one source per row) gives their ids; projects are stored under the public topic, the twin ids in `ccm2Id_projects`. A new twin topic goes into the table with its source (portal project document naming it in `topicAbbreviation`), never by probing id ranges from the fetcher.
+- `--update` now re-checks every call without projects (any `status`), every call with `_projects_error` and every call whose `status` is a numeric code (the portal gives `''` or codes such as `31094502`, never words). A full fetch is still the reference for a refresh.
+- HTTP transfer errors such as `IncompleteRead` count as a failed request (retried), they no longer stop the run without saving.
+- `_fetch_report` is written only into a separate `--output` file; `rawdata/edf_calls.json` keeps its usual top-level keys.
+
+> Before 2026-12-10 the fetcher wrote an empty project list when a request failed, emptied `ccm2Id` values in phase 1 and missed all 2021 projects (diagnosis: `work/agenti-2026-12-10/pisolo/VERDETTO.md`, `dotto2/REVISIONE.md`). Fetches made before that date may lack projects without saying so.
 
 ### Step 2 — Create entities for new participant organisations
 
@@ -284,7 +308,7 @@ The following scripts support `--dry-run` and should always be previewed that wa
 |---|---|---|
 | `enrich_wikidata.py` | `--dry-run` | Fetches from Wikidata, prints what would be written |
 | `import_edf_websites.py` | `--dry-run` | Prints website assignments without writing |
-| `fetch_wikidata_websites.py` | `--dry-run` | Prints P856 lookups without writing |
+| `fetch_wikidata_websites.py` | `--dry-run` (`--db PATH` for a copy) | Prints P856 lookups without writing (SPARQL queries are still sent); skips retired cards (`entity_retired`) since 2026-12-09 |
 | `audit_quality.py` | `--dry-run` | Prints audit report without writing |
 | `merge_entities.py` | default (no `--apply`) | Previews the merge (history and validation of both cards, absorbed blocks, redirected relationships, PICs); `--apply` also requires `--why` and `--history-letta`. `dedup_entities.py --merge` is legacy: do not use it (see *Merging a duplicate entity*) |
 | `import_crunchbase_csv.py` | `--dry-run` | Prints field-level diff without writing |
@@ -466,7 +490,7 @@ On the **winner**:
 - `validation[]`: the loser's entries whose status the winner does not have yet, except `retired`, each with `from_entity`; then one `merged_from` entry;
 - relationships: those of the loser are redirected to the winner, each with a new entry in its own `history`.
 
-On the **loser**, which stays in the database as a retired card: name, `wikidata_id`, `sources` and old entries are unchanged. The script appends a history entry `action: entity_retired` and a validation entry `status: retired`, both with `canonical` = winner and the reason. After the merge no relationship points to the loser.
+On the **loser**, which stays in the database as a retired card: name, `wikidata_id`, `sources` and old entries are unchanged (one later exception: a QID that had been removed from the card before the merge and set again by mistake, see *QID set again on a retired card* below). The script appends a history entry `action: entity_retired` and a validation entry `status: retired`, both with `canonical` = winner and the reason. After the merge no relationship points to the loser.
 
 In `docs/data/edf_orgs.json` every PIC whose `db_id` is the loser is set to the winner. No manual step is needed. If the file does not exist at the given path, this step is skipped without a message.
 
@@ -497,6 +521,22 @@ For `qid_removed` actions (subsidiaries with wrong parent QID), the `wikidata_id
 - What the entity actually is (national subsidiary, product division, etc.)
 - Whether a correct QID may exist (run QID pipeline to find it)
 - **Parent / group (rule of 2026-11-15):** when the entity is a subsidiary, the text names the legal parent as found in the source (name and registry number). The ID of a database card is written as the parent only if that card is the legal parent; if the card that keeps the QID is something else (a sibling, a division, another country), the text says only "the QID stays on IN-NNNN". The structured form (`parte_di` relationship, S6, model fixed on 2026-11-16) is added case by case with `scripts/add_parte_di.py` (see *Group links* above); until a link is written there, the group link exists only in this text. A subsidiary is **not** a duplicate: do not merge it into its parent.
+
+A `sources.wikidata` block with no label (`label: null` on 56 active cards with a QID on 2026-12-10, e.g. `IN-0728`) made `patch_qid_removed.py` stop with a `TypeError` before writing, until 2026-12-10. The normal path now works as for any other card: it never compares `--label` with the block, so take the label from Wikidata. `--retired-duplicate` compares it with the canonical card's block; `--orphan-wikidata-block` refuses a block without a label.
+
+#### QID set again on a retired card (2026-12-10)
+
+`patch_qid_removed.py` refuses retired cards. The only exception is `--retired-duplicate`, for a retired card whose QID had been removed (history `null_wikidata_id` or `wikidata_id` to `null`, or a `qid_removed` / `qid_nulled_duplicate` entry), was set again after the removal without a later `qid_restored` entry, and is the QID of its active canonical card. Cases: `IN-0287`, `IN-0366`, `IN-0401`, `IN-1014`, `IN-1253`, where the QID removed on 2026-04-23 was put back on 2026-06-18 by `search_missing_qids.py --apply` (an older `accepted` candidate), before the cards were retired. A QID that the merge left on the retired card, with no earlier removal, stays: the script stops.
+
+```bash
+python3 -I scripts/patch_qid_removed.py RETIRED QID --retired-duplicate --label "Wikidata label" \
+    --is "what the card is" --why "why it had the QID, in English" [--evidence "..."] [--weak-point "..."]
+# read the dry-run (history and validation of the card are printed), then add --history-letta --apply
+python3 scripts/validate.py
+python3 -I scripts/check_b3_branch.py
+```
+
+The script sets `wikidata_id` to `null`, appends a `history[]` entry (field `wikidata_id`, old QID, new `null`, with the dates of the removal and of the second setting and the canonical card that keeps the QID) and a `qid_removed` entry with `retired_duplicate: true` and `qid_kept_on`, and marks the candidate `rejected` in `work/qid_candidates.json`. Name, `sources` (the `sources.wikidata` block too) and the other fields of the retired card do not change: it is not combined with `--clear-wikidata-block` or `--orphan-wikidata-block`. Most pages drop retired cards when they load the data (`docs/web/app.js`, `index.html`, `networks.html`, `key-figures.html`); `docs/reports/countries/index.html` does not, so its "entities with Wikidata QID" tile goes down for the countries of the five cards (on the data of 2026-12-10: Australia 71.1% to 66.7%, Brazil 80.0% to 73.3%, Italy 25.7% to 24.8%, Sweden 34.9% to 33.3%). The canonical cards keep their QID. A `--label` different from the label of the card's `sources.wikidata` block is refused, as with `--orphan-wikidata-block`. When that block has no label (`label: null`, or no block), the `--label` is checked against the label of the canonical card's block (same QID); if that has no label either, the script stops (2026-12-10). `check_b3_branch.py` accepts the card as a `qid_removed` case. Commit format as *Entity deduplication (QID removal)*, one commit per card.
 
 ### Legacy (before 2026-11-12)
 

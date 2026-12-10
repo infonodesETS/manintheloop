@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-06",
+  "_updated": "2026-12-10",
   "entities": [
     {
       "id": "IN-0001",
@@ -64083,7 +64083,7 @@
       ],
       "name": "PLS",
       "sector": null,
-      "wikidata_id": "Q56064089",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -64259,6 +64259,15 @@
           "canonical": "IN-1320",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q56064089",
+          "new": null,
+          "description": "QID Q56064089 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1320 (PLS Group Limited), which keeps the QID. On Wikidata Q56064089 is 'Pilbara Minerals'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because the card duplicates IN-1320 (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: PLS, the ASX ticker name of Pilbara Minerals (now PLS Group Limited), retired on 2026-11-15 as a duplicate of IN-1320. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0287: null_wikidata_id of 2026-04-23 ('Duplicate of IN-1320 Pilbara Minerals (PLS is ASX ticker abbreviation). IN-1320 canonical. QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1320 has wikidata_id Q56064089. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -64323,6 +64332,16 @@
           "canonical": "IN-1320",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q56064089",
+          "wikidata_label": "Pilbara Minerals",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1320",
+          "description": "QID Q56064089 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1320 (PLS Group Limited), which keeps the QID. On Wikidata Q56064089 is 'Pilbara Minerals'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because the card duplicates IN-1320 (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: PLS, the ASX ticker name of Pilbara Minerals (now PLS Group Limited), retired on 2026-11-15 as a duplicate of IN-1320. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0287: null_wikidata_id of 2026-04-23 ('Duplicate of IN-1320 Pilbara Minerals (PLS is ASX ticker abbreviation). IN-1320 canonical. QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1320 has wikidata_id Q56064089. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -82296,7 +82315,7 @@
       ],
       "name": "Telecom Italia S.p.a",
       "sector": null,
-      "wikidata_id": "Q144617",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -82415,6 +82434,15 @@
           "canonical": "IN-0365",
           "author": "merge_entities.py",
           "datestamp": "2026-11-12"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q144617",
+          "new": null,
+          "description": "QID Q144617 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0365 (Telecom Italia), which keeps the QID. On Wikidata Q144617 is 'TIM Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-12 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-0365 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Telecom Italia S.p.a, retired on 2026-11-12 as a duplicate of IN-0365 Telecom Italia (B3 pilot case 7). No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0366: null_wikidata_id of 2026-04-23 ('Telecom Italia S.p.a (legal name). IN-0365 Telecom Italia is canonical (iShares + CB + 4 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0365 has wikidata_id Q144617. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -82467,6 +82495,16 @@
           "canonical": "IN-0365",
           "author": "merge_entities.py",
           "datestamp": "2026-11-12"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q144617",
+          "wikidata_label": "TIM Group",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-0365",
+          "description": "QID Q144617 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0365 (Telecom Italia), which keeps the QID. On Wikidata Q144617 is 'TIM Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-12 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-0365 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Telecom Italia S.p.a, retired on 2026-11-12 as a duplicate of IN-0365 Telecom Italia (B3 pilot case 7). No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0366: null_wikidata_id of 2026-04-23 ('Telecom Italia S.p.a (legal name). IN-0365 Telecom Italia is canonical (iShares + CB + 4 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0365 has wikidata_id Q144617. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -89419,7 +89457,7 @@
       ],
       "name": "VALE DO RIO DOCE",
       "sector": null,
-      "wikidata_id": "Q583268",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -89538,6 +89576,15 @@
           "canonical": "IN-1344",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q583268",
+          "new": null,
+          "description": "QID Q583268 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1344 (Vale), which keeps the QID. On Wikidata Q583268 is 'Vale'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1344 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: VALE DO RIO DOCE, the former name of Vale, retired on 2026-11-15 as a duplicate of IN-1344 Vale. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0401: null_wikidata_id of 2026-04-23 ('Old company name (VALE DO RIO DOCE). IN-1344 Vale is canonical (current name, CB data, 6 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1344 has wikidata_id Q583268. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -89590,6 +89637,16 @@
           "canonical": "IN-1344",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q583268",
+          "wikidata_label": "Vale",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1344",
+          "description": "QID Q583268 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1344 (Vale), which keeps the QID. On Wikidata Q583268 is 'Vale'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1344 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: VALE DO RIO DOCE, the former name of Vale, retired on 2026-11-15 as a duplicate of IN-1344 Vale. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0401: null_wikidata_id of 2026-04-23 ('Old company name (VALE DO RIO DOCE). IN-1344 Vale is canonical (current name, CB data, 6 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1344 has wikidata_id Q583268. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -193921,7 +193978,7 @@
       ],
       "name": "Saab Aktiebolag",
       "sector": null,
-      "wikidata_id": "Q219501",
+      "wikidata_id": null,
       "sources": {
         "edf": {
           "extracted_at": "2026-10-19",
@@ -194070,6 +194127,15 @@
           "canonical": "IN-1329",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q219501",
+          "new": null,
+          "description": "QID Q219501 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1329 (Saab), which keeps the QID. On Wikidata Q219501 is 'Saab Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1329 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Saab Aktiebolag, the legal name of Saab, retired on 2026-11-15 as a duplicate of IN-1329 Saab. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1014: null_wikidata_id of 2026-04-23 ('Saab Aktiebolag (legal name). IN-1329 Saab is canonical (common name, CB data, 5 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1329 has wikidata_id Q219501. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -194122,6 +194188,16 @@
           "canonical": "IN-1329",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q219501",
+          "wikidata_label": "Saab Group",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1329",
+          "description": "QID Q219501 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1329 (Saab), which keeps the QID. On Wikidata Q219501 is 'Saab Group'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1329 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Saab Aktiebolag, the legal name of Saab, retired on 2026-11-15 as a duplicate of IN-1329 Saab. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1014: null_wikidata_id of 2026-04-23 ('Saab Aktiebolag (legal name). IN-1329 Saab is canonical (common name, CB data, 5 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1329 has wikidata_id Q219501. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -232028,7 +232104,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Startup",
           "country": "Germany",
-          "tax_id": null,
+          "tax_id": "DE363258289",
           "main_focus": "Designs and develops the Sentinel system, an air-to-air platform that combines sensors, interceptors, and AI-based software to detect, classify, and neutralize hostile drones of various sizes, including small UAVs and loitering munitions.",
           "wikipedia_url": null
         },
@@ -232079,6 +232155,16 @@
           "old": "https://alpineeagle.com",
           "new": null,
           "description": "sources.infonodes.wikipedia_url held 'https://alpineeagle.com', the official website of Alpine Eagle itself (page title 'Airborne Counter-UAS Solutions | Alpine Eagle'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://alpineeagle.com/'). No Wikipedia article on the company was found (search 2026-12-06)."
+        },
+        {
+          "date": "2026-12-09",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "DE363258289",
+          "source_ref": "https://alpineeagle.com/imprint",
+          "description": "VAT identification number (USt-IdNr.) of Alpine Eagle GmbH, Prinzregentenstr. 54, 80538 München, registered at the Amtsgericht München under HRB 286074, the company this card describes (Munich counter-drone company founded in 2023, website alpineeagle.com). Decisive evidence: the legal notice on the company website (https://alpineeagle.com/imprint, read on 2026-12-09) states 'Alpine Eagle GmbH Prinzregentenstr. 54 80538 München', 'Handelsregister: HRB 286074 Registergericht: München' and 'Umsatzsteuer- Identifikationsnummer DE363258289'; VIES (EU VAT information exchange system), checked on 2026-12-09, returns 'isValid' : true for DE363258289. The VAT number is written, not the HRB number, because the other German cards of the database carry the USt-IdNr. (5 of 5). Weak point: Germany does not publish name and address through VIES, so the link between number and company rests on the company's own legal notice; the commercial register itself was read only through aggregators (handelsregister-online.de, openregister.de, northdata.de: Alpine Eagle GmbH, München, HRB 286074, founded 2023). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04. Source: https://alpineeagle.com/imprint"
         }
       ],
       "validation": [
@@ -232114,6 +232200,16 @@
           "description": "sources.infonodes.wikipedia_url held 'https://alpineeagle.com', the official website of Alpine Eagle itself (page title 'Airborne Counter-UAS Solutions | Alpine Eagle'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://alpineeagle.com/'). No Wikipedia article on the company was found (search 2026-12-06).",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-06"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "VAT identification number (USt-IdNr.) of Alpine Eagle GmbH, Prinzregentenstr. 54, 80538 München, registered at the Amtsgericht München under HRB 286074, the company this card describes (Munich counter-drone company founded in 2023, website alpineeagle.com). Decisive evidence: the legal notice on the company website (https://alpineeagle.com/imprint, read on 2026-12-09) states 'Alpine Eagle GmbH Prinzregentenstr. 54 80538 München', 'Handelsregister: HRB 286074 Registergericht: München' and 'Umsatzsteuer- Identifikationsnummer DE363258289'; VIES (EU VAT information exchange system), checked on 2026-12-09, returns 'isValid' : true for DE363258289. The VAT number is written, not the HRB number, because the other German cards of the database carry the USt-IdNr. (5 of 5). Weak point: Germany does not publish name and address through VIES, so the link between number and company rests on the company's own legal notice; the commercial register itself was read only through aggregators (handelsregister-online.de, openregister.de, northdata.de: Alpine Eagle GmbH, München, HRB 286074, founded 2023). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://alpineeagle.com/imprint",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-09"
         }
       ],
       "tags": []
@@ -232919,7 +233015,7 @@
           "extracted_at": "2026-03-07",
           "sector": "Startup",
           "country": "France",
-          "tax_id": null,
+          "tax_id": "FR82951510627",
           "main_focus": "Artificial intelligence software for command-and-control systems in defense and security operations.",
           "wikipedia_url": null,
           "website": "https://www.comand.ai"
@@ -232972,6 +233068,16 @@
           "old": "https://www.comand.ai/en",
           "new": null,
           "description": "sources.infonodes.wikipedia_url held 'https://www.comand.ai/en', the official website of Comand AI stored in the wrong field, not a Wikipedia article; the site showed it as a 'Wikipedia' link. It came with the startup import (sources.infonodes, extracted_at 2026-03-07). The old value stays in this history entry. The website is now in sources.infonodes.website ('https://www.comand.ai', previous entry; source https://www.comand.ai/news: 'Comand AI raises €32 million Series A to scale AI-native command-and-control platform across NATO'). No Wikipedia article on the company was found (Exa search, 2026-12-06). Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-09",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.tax_id",
+          "old": null,
+          "new": "FR82951510627",
+          "source_ref": "https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011",
+          "description": "VAT number of ENDURING DEFENSE SAS (SIREN 951510627, created 2023-04-06, NAF 62.01Z, 23 rue du Renard, 75004 Paris), the company that owns the Comand AI brand and is run by its CEO, described by this card (name Comand AI, website comand.ai, country France). Decisive evidence: the UK Intellectual Property Office register (https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011, read on 2026-12-09) records the trade mark 'COMAND AI', filed on 11 January 2024, with 'Owner(s) name ENDURING DEFENSE : 5 rue du Général Bertrand, Paris, 75007, France Country of Incorporation : France'; the Sirene register (https://recherche-entreprises.api.gouv.fr/search?q=951510627, read on 2026-12-09) gives SIREN 951510627 'ENDURING DEFENSE' with 'tva':['FR82951510627'] and president 'MOUGEOLLE LOÏC', 'Président de SAS', and its establishment 95151062700015 at '5 RUE DU GENERAL BERTRAND 75007 PARIS' as former head office, open from 2023-04-06 to 2024-11-25, so the trade mark was filed from that head office; Comand AI's own press release of 17 June 2026 (comand.ai/news, 'June 17, 2026, Paris - Comand AI today announced a €32 million Series A') names 'Loïc Mougeolle, co-founder and CEO of Comand AI'. VIES returns FR82951510627 valid with name 'SAS ENDURING DEFENSE', 23 rue du Renard, 75004 Paris. The VAT number is written, not the SIREN, because the other French cards of the database carry the French VAT number (7 of 7). Weak point: no page of Comand AI itself names ENDURING DEFENSE (the website has no legal notice); the link rests on the trade mark owner, the shared address in 2024 and the same president. Crunchbase gives Montreal as headquarters, but the company website states 'Offices in Paris, France and London, United Kingdom' and no Canadian company named Comand AI was found (search 2026-12-09). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04. Source: https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011"
         }
       ],
       "validation": [
@@ -233017,6 +233123,16 @@
           "description": "sources.infonodes.wikipedia_url held 'https://www.comand.ai/en', the official website of Comand AI stored in the wrong field, not a Wikipedia article; the site showed it as a 'Wikipedia' link. It came with the startup import (sources.infonodes, extracted_at 2026-03-07). The old value stays in this history entry. The website is now in sources.infonodes.website ('https://www.comand.ai', previous entry; source https://www.comand.ai/news: 'Comand AI raises €32 million Series A to scale AI-native command-and-control platform across NATO'). No Wikipedia article on the company was found (Exa search, 2026-12-06). Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-06"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "tax_id"
+          ],
+          "description": "VAT number of ENDURING DEFENSE SAS (SIREN 951510627, created 2023-04-06, NAF 62.01Z, 23 rue du Renard, 75004 Paris), the company that owns the Comand AI brand and is run by its CEO, described by this card (name Comand AI, website comand.ai, country France). Decisive evidence: the UK Intellectual Property Office register (https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011, read on 2026-12-09) records the trade mark 'COMAND AI', filed on 11 January 2024, with 'Owner(s) name ENDURING DEFENSE : 5 rue du Général Bertrand, Paris, 75007, France Country of Incorporation : France'; the Sirene register (https://recherche-entreprises.api.gouv.fr/search?q=951510627, read on 2026-12-09) gives SIREN 951510627 'ENDURING DEFENSE' with 'tva':['FR82951510627'] and president 'MOUGEOLLE LOÏC', 'Président de SAS', and its establishment 95151062700015 at '5 RUE DU GENERAL BERTRAND 75007 PARIS' as former head office, open from 2023-04-06 to 2024-11-25, so the trade mark was filed from that head office; Comand AI's own press release of 17 June 2026 (comand.ai/news, 'June 17, 2026, Paris - Comand AI today announced a €32 million Series A') names 'Loïc Mougeolle, co-founder and CEO of Comand AI'. VIES returns FR82951510627 valid with name 'SAS ENDURING DEFENSE', 23 rue du Renard, 75004 Paris. The VAT number is written, not the SIREN, because the other French cards of the database carry the French VAT number (7 of 7). Weak point: no page of Comand AI itself names ENDURING DEFENSE (the website has no legal notice); the link rests on the trade mark owner, the shared address in 2024 and the same president. Crunchbase gives Montreal as headquarters, but the company website states 'Offices in Paris, France and London, United Kingdom' and no Canadian company named Comand AI was found (search 2026-12-09). Proposed by Claude (agent Mammolo), reviewed by an independent agent (Gongolo), checked by a final agent (Eolo), applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://trademarks.ipo.gov.uk/ipo-tmcase/page/Results/1/UK00004001011",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-09"
         }
       ],
       "tags": []
@@ -234856,6 +234972,24 @@
           "old": null,
           "new": "sources.wikidata populated (Q24293069)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q24293069)"
+        },
+        {
+          "date": "2026-12-09",
+          "source": "manual",
+          "author": "patch_remove_edf_duplicates.py",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IN-1241",
+              "target": "EDF-0011",
+              "type": "edf_participation",
+              "role": "participant",
+              "eu_contribution": 1150990.16,
+              "created_at": "2026-06-03"
+            }
+          ],
+          "new": null,
+          "description": "1 edf_participation relationships removed: each is an identical copy (same project, role and EU contribution) of a relationship on another active card. The only Tekever participant in NEREUS (EDF-0011, grant 101224749) is TEKEVER UAS, S.A., PIC 899397387, Portugal, participant with an EU contribution of 1150990.16: it is the only Tekever row in the project's participant list in rawdata/edf_calls.json, and the European Commission factsheet lists \"TEKEVER UAS, S.A. Portugal\" among the members of the consortium (https://defence-industry-space.ec.europa.eu/document/download/856d35b9-f71d-4985-83c6-bb9f798eedfb_en?filename=FACTSHEET_EDF_2024_DA_NAVAL_FNP_101224749_NEREUS.pdf). In edf_orgs.json that PIC points to IN-1118 (Tekever Uas), which has had the same relationship since 2026-04-23. IN-1241 is the card of the Tekever group (Q24293069) and has no PIC; IN-1118 is a separate legal entity (NIF 515306452, history entry of 2026-11-16), not a duplicate. The card to clean was chosen from the PIC, not by the script: the script only checks that an identical relationship exists on another active card, and run on IN-1118 with --keep EDF-0090 it would remove the real relationship. How the copy was made: on 2026-04-16 (commit cffbe27) the PIC was pointed to IN-1241 after a merge of 2026-04-15; that merge was lost on 2026-04-23 with merge 209f788, which brought IN-1118 back while the PIC stayed on IN-1241; on 2026-06-03 import_edf_projects.py (commit b286776) followed that PIC and added this relationship to IN-1241, because it checks duplicates by (source, target, type) only; about an hour later (commit 5ff354e) build_edf_entities.py set the PIC back to IN-1118. After the removal EDF-0011 has 36 participation relationships, the number of participants in the raw data. Weak point: the PIC-to-IN-1118 link in edf_orgs.json has not been confirmed by hand (it is labelled auto_name, suggested, a label build_edf_entities.py also writes for cards it creates from a PIC); it rests on sources.edf of IN-1118, created from this PIC on 2026-04-01, on the legal name of the PIC and on the NIF entry of 2026-11-16, not on a registry that lists the PIC. Proposed by Claude (agent Dotto), reviewed by an independent agent (Brontolo), checked by a final agent (Pisolo), applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -234912,6 +235046,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q24293069). label='Tekever'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "description": "1 duplicate edf_participation relationships removed (full copies in history). Kept: none. The only Tekever participant in NEREUS (EDF-0011, grant 101224749) is TEKEVER UAS, S.A., PIC 899397387, Portugal, participant with an EU contribution of 1150990.16: it is the only Tekever row in the project's participant list in rawdata/edf_calls.json, and the European Commission factsheet lists \"TEKEVER UAS, S.A. Portugal\" among the members of the consortium (https://defence-industry-space.ec.europa.eu/document/download/856d35b9-f71d-4985-83c6-bb9f798eedfb_en?filename=FACTSHEET_EDF_2024_DA_NAVAL_FNP_101224749_NEREUS.pdf). In edf_orgs.json that PIC points to IN-1118 (Tekever Uas), which has had the same relationship since 2026-04-23. IN-1241 is the card of the Tekever group (Q24293069) and has no PIC; IN-1118 is a separate legal entity (NIF 515306452, history entry of 2026-11-16), not a duplicate. The card to clean was chosen from the PIC, not by the script: the script only checks that an identical relationship exists on another active card, and run on IN-1118 with --keep EDF-0090 it would remove the real relationship. How the copy was made: on 2026-04-16 (commit cffbe27) the PIC was pointed to IN-1241 after a merge of 2026-04-15; that merge was lost on 2026-04-23 with merge 209f788, which brought IN-1118 back while the PIC stayed on IN-1241; on 2026-06-03 import_edf_projects.py (commit b286776) followed that PIC and added this relationship to IN-1241, because it checks duplicates by (source, target, type) only; about an hour later (commit 5ff354e) build_edf_entities.py set the PIC back to IN-1118. After the removal EDF-0011 has 36 participation relationships, the number of participants in the raw data. Weak point: the PIC-to-IN-1118 link in edf_orgs.json has not been confirmed by hand (it is labelled auto_name, suggested, a label build_edf_entities.py also writes for cards it creates from a PIC); it rests on sources.edf of IN-1118, created from this PIC on 2026-04-01, on the legal name of the PIC and on the NIF entry of 2026-11-16, not on a registry that lists the PIC. Proposed by Claude (agent Dotto), reviewed by an independent agent (Brontolo), checked by a final agent (Pisolo), applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_edf_duplicates.py",
+          "datestamp": "2026-12-09"
         }
       ],
       "tags": []
@@ -238269,7 +238409,7 @@
       ],
       "name": "Arafura Resources",
       "sector": "Mining",
-      "wikidata_id": "Q16829889",
+      "wikidata_id": null,
       "sources": {
         "ishares": null,
         "edf": null,
@@ -238473,6 +238613,15 @@
           "canonical": "IN-0035",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q16829889",
+          "new": null,
+          "description": "QID Q16829889 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0035 (Arafura Rare Earths), which keeps the QID. On Wikidata Q16829889 is 'Arafura Rare Earths'. Why the entity had it: the QID was corrected to Q16829889 on 2026-03-17; the manual patch of 2026-04-23 removed it because the card carries the old name and IN-0035 keeps the QID (validation qid_nulled_subsidiary); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Arafura Resources, the former name of Arafura Rare Earths, retired on 2026-11-15 as a duplicate of IN-0035. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1253: null_wikidata_id of 2026-04-23 ('Old company name (Arafura Resources). Q16829889=Arafura Rare Earths current name kept on IN-0035.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0035 has wikidata_id Q16829889. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -238543,6 +238692,16 @@
           "canonical": "IN-0035",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q16829889",
+          "wikidata_label": "Arafura Rare Earths",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-0035",
+          "description": "QID Q16829889 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-0035 (Arafura Rare Earths), which keeps the QID. On Wikidata Q16829889 is 'Arafura Rare Earths'. Why the entity had it: the QID was corrected to Q16829889 on 2026-03-17; the manual patch of 2026-04-23 removed it because the card carries the old name and IN-0035 keeps the QID (validation qid_nulled_subsidiary); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: Arafura Resources, the former name of Arafura Rare Earths, retired on 2026-11-15 as a duplicate of IN-0035. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-1253: null_wikidata_id of 2026-04-23 ('Old company name (Arafura Resources). Q16829889=Arafura Rare Earths current name kept on IN-0035.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-0035 has wikidata_id Q16829889. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -255657,6 +255816,40 @@
           "old": null,
           "new": "NO979984731",
           "description": "Nammo AS, organisation number 979 984 731, registered 1998-07-24 and VAT-registered in the Norwegian Business Register (Bronnoysund). The previous value NO979512328 was cleared on 2026-11-16 because it does not exist in the register (see the history entry of that date). Source: https://data.brreg.no/enhetsregisteret/api/enheter/979984731"
+        },
+        {
+          "date": "2026-12-09",
+          "source": "manual",
+          "author": "patch_remove_edf_duplicates.py",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IN-1312",
+              "target": "EDF-0028",
+              "type": "edf_participation",
+              "role": "participant",
+              "eu_contribution": 1040173.06,
+              "created_at": "2026-06-03"
+            },
+            {
+              "source": "IN-1312",
+              "target": "EDF-0056",
+              "type": "edf_participation",
+              "role": "participant",
+              "eu_contribution": 489572.5,
+              "created_at": "2026-06-03"
+            },
+            {
+              "source": "IN-1312",
+              "target": "EDF-0063",
+              "type": "edf_participation",
+              "role": "coordinator",
+              "eu_contribution": 10000000.0,
+              "created_at": "2026-06-03"
+            }
+          ],
+          "new": null,
+          "description": "3 edf_participation relationships removed: each is an identical copy (same project, role and EU contribution) of a relationship on another active card. In the three projects FIRES 2 (EDF-0028, grant 101168095), EPICURE (EDF-0056, grant 101121426) and Propellant Prod (EDF-0063, grant 101170821) the only Nammo row is NAMMO RAUFOSS AS, PIC 986597186, Raufoss, Norway: participant with an EU contribution of 1040173.06 in FIRES 2, participant with 489572.5 in EPICURE, coordinator with 10000000 in Propellant Prod (participant lists in rawdata/edf_calls.json). The Commission implementing decision C(2024) 3928 of 7.6.2024 on ASAP lists Propellant Prod (EDF-ASAP-2023-LS-MIS-IPC) with coordinator \"Nammo Raufoss AS\", Norway, and a grant of EUR 10,000,000.00 (https://defence-industry-space.ec.europa.eu/document/download/9d7b317f-5220-4e37-8f87-982f43b668b1_en?filename=07+06+2024+ASAP+Award+Decisions.pdf). In edf_orgs.json that PIC points to IN-0897 (Nammo Raufoss AS, org. no. 980 038 300), which has had the same three relationships, with the same roles and amounts, since 2026-04-23. IN-1312 is the card of the parent company Nammo AS (org. no. 979 984 731, Q1964355) and no PIC points to it; the other Nammo PICs in the raw data (Nammo Sweden 879921145, Nammo Lapua 880513427) point to IN-0898 and IN-0896, not to IN-1312. With the copies, the relationships of each project add up to more than the project's EU contribution, by exactly the Nammo amount (EDF-0028: 27940788.78 against 26900615.72; EDF-0056: 25486936.32 against 24997363.82; EDF-0063: 20000000 against 10000000); without them each sum equals the project's EU contribution. The card to clean was chosen from the PIC, not by the script: the script only checks that an identical relationship exists on another active card, and run on IN-0897 it would remove the real relationships. How the copies were made: on 2026-04-16 (commit cffbe27) the PIC was pointed to IN-1312 after a merge of 2026-04-15; that merge was lost on 2026-04-23 with merge 209f788, which brought IN-0897 back while the PIC stayed on IN-1312; on 2026-06-03 import_edf_projects.py (commit b286776) followed that PIC and added these three relationships to IN-1312, because it checks duplicates by (source, target, type) only; about an hour later, in commit 5ff354e, which regenerated edf_orgs.json with build_edf_entities.py, the PIC went back to IN-0897. After the removal the participation relationships of EDF-0028 (21), EDF-0056 (23) and EDF-0063 (1) match the participant lists of the raw data one by one (card, role, amount), and IN-1312 has no relationships left. Weak point: the PIC-to-IN-0897 link in edf_orgs.json has not been confirmed by hand (it is labelled auto_name, suggested; IN-0897 was created from this PIC on 2026-04-01); it rests on the legal name of the PIC, not on a registry that lists the PIC, and the EPICURE project website lists \"NAMMO AS\" rather than Nammo Raufoss AS among its partners, with a description of the whole group (more than 3,100 employees, 27 production sites), while the EU participant list of the grant has only NAMMO RAUFOSS AS. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), checked by a final agent (Pisolo 2), applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -255732,6 +255925,12 @@
           "source_ref": "https://data.brreg.no/enhetsregisteret/api/enheter/979984731",
           "author": "patch_set_infonodes.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "relationships_removed",
+          "description": "3 duplicate edf_participation relationships removed (full copies in history). Kept: none. In the three projects FIRES 2 (EDF-0028, grant 101168095), EPICURE (EDF-0056, grant 101121426) and Propellant Prod (EDF-0063, grant 101170821) the only Nammo row is NAMMO RAUFOSS AS, PIC 986597186, Raufoss, Norway: participant with an EU contribution of 1040173.06 in FIRES 2, participant with 489572.5 in EPICURE, coordinator with 10000000 in Propellant Prod (participant lists in rawdata/edf_calls.json). The Commission implementing decision C(2024) 3928 of 7.6.2024 on ASAP lists Propellant Prod (EDF-ASAP-2023-LS-MIS-IPC) with coordinator \"Nammo Raufoss AS\", Norway, and a grant of EUR 10,000,000.00 (https://defence-industry-space.ec.europa.eu/document/download/9d7b317f-5220-4e37-8f87-982f43b668b1_en?filename=07+06+2024+ASAP+Award+Decisions.pdf). In edf_orgs.json that PIC points to IN-0897 (Nammo Raufoss AS, org. no. 980 038 300), which has had the same three relationships, with the same roles and amounts, since 2026-04-23. IN-1312 is the card of the parent company Nammo AS (org. no. 979 984 731, Q1964355) and no PIC points to it; the other Nammo PICs in the raw data (Nammo Sweden 879921145, Nammo Lapua 880513427) point to IN-0898 and IN-0896, not to IN-1312. With the copies, the relationships of each project add up to more than the project's EU contribution, by exactly the Nammo amount (EDF-0028: 27940788.78 against 26900615.72; EDF-0056: 25486936.32 against 24997363.82; EDF-0063: 20000000 against 10000000); without them each sum equals the project's EU contribution. The card to clean was chosen from the PIC, not by the script: the script only checks that an identical relationship exists on another active card, and run on IN-0897 it would remove the real relationships. How the copies were made: on 2026-04-16 (commit cffbe27) the PIC was pointed to IN-1312 after a merge of 2026-04-15; that merge was lost on 2026-04-23 with merge 209f788, which brought IN-0897 back while the PIC stayed on IN-1312; on 2026-06-03 import_edf_projects.py (commit b286776) followed that PIC and added these three relationships to IN-1312, because it checks duplicates by (source, target, type) only; about an hour later, in commit 5ff354e, which regenerated edf_orgs.json with build_edf_entities.py, the PIC went back to IN-0897. After the removal the participation relationships of EDF-0028 (21), EDF-0056 (23) and EDF-0063 (1) match the participant lists of the raw data one by one (card, role, amount), and IN-1312 has no relationships left. Weak point: the PIC-to-IN-0897 link in edf_orgs.json has not been confirmed by hand (it is labelled auto_name, suggested; IN-0897 was created from this PIC on 2026-04-01); it rests on the legal name of the PIC, not on a registry that lists the PIC, and the EPICURE project website lists \"NAMMO AS\" rather than Nammo Raufoss AS among its partners, with a description of the whole group (more than 3,100 employees, 27 production sites), while the EU participant list of the grant has only NAMMO RAUFOSS AS. Proposed by Claude (agent Dotto 2), reviewed by an independent agent (Brontolo 2), checked by a final agent (Pisolo 2), applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_edf_duplicates.py",
+          "datestamp": "2026-12-09"
         }
       ],
       "tags": []
@@ -378929,14 +379128,6 @@
       "created_at": "2026-06-03"
     },
     {
-      "source": "IN-1241",
-      "target": "EDF-0011",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 1150990.16,
-      "created_at": "2026-06-03"
-    },
-    {
       "source": "IN-1329",
       "target": "EDF-0018",
       "type": "edf_participation",
@@ -378974,14 +379165,6 @@
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 1597268.41,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1312",
-      "target": "EDF-0028",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 1040173.06,
       "created_at": "2026-06-03"
     },
     {
@@ -379062,14 +379245,6 @@
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 868000.0,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1312",
-      "target": "EDF-0056",
-      "type": "edf_participation",
-      "role": "participant",
-      "eu_contribution": 489572.5,
       "created_at": "2026-06-03"
     },
     {
@@ -379270,14 +379445,6 @@
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 462270.8,
-      "created_at": "2026-06-03"
-    },
-    {
-      "source": "IN-1312",
-      "target": "EDF-0063",
-      "type": "edf_participation",
-      "role": "coordinator",
-      "eu_contribution": 10000000.0,
       "created_at": "2026-06-03"
     },
     {
