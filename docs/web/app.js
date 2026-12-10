@@ -1167,27 +1167,37 @@ function edfProjectListHtml(projRels) {
 
 // History values can be objects or lists (e.g. a whole sources.edf block in `old`).
 // histBrief() turns any value into a short plain-text summary; the caller escapes it.
-const HIST_MAX_STR = 120, HIST_MAX_ITEMS = 5, HIST_MAX_KEYS = 8;
+// In summaries "→" is kept for old → new; relationships read "source to target".
+const HIST_MAX_STR = 120, HIST_MAX_ITEMS = 5, HIST_MAX_KEYS = 8, HIST_MAX_LISTDIFF = 20;
+// Keys shown first when a single object is summarised (amounts, counts, profile link).
+const HIST_PREF_KEYS = ['total_eu_contribution', 'project_count', 'call_count', 'coordinator_count', 'profile_url'];
 const histIsObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const histPlural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 function histCut(s) { s = String(s); return s.length > HIST_MAX_STR ? s.slice(0, HIST_MAX_STR - 1) + '…' : s; }
+function histKeyRank(k, x) {
+  const p = HIST_PREF_KEYS.indexOf(k);
+  if (p >= 0) return p;
+  if (typeof x === 'number' || typeof x === 'boolean') return 100;
+  if (typeof x === 'object' || /^(https?:\/\/|www\.)/i.test(String(x)) || String(x).length > 60) return 300;
+  return 200;
+}
 function histBrief(v, depth = 0) {
   if (v === null || v === undefined) return '—';
   if (Array.isArray(v)) {
     if (!v.length) return '(empty list)';
-    if (depth > 0) return v.every(x => x === null || typeof x !== 'object') ? histCut(v.join(', ')) : `[${v.length} items]`;
+    if (depth > 0) return v.every(x => x === null || typeof x !== 'object') ? histCut(v.join(', ')) : `[${histPlural(v.length, 'item')}]`;
     const shown = v.slice(0, HIST_MAX_ITEMS).map(x => histBrief(x, 1));
     const more = v.length > HIST_MAX_ITEMS ? ` (+${v.length - HIST_MAX_ITEMS} more)` : '';
     const hasObj = v.some(x => x !== null && typeof x === 'object');
-    return (hasObj ? `${v.length} items: ` : '') + shown.join(hasObj ? '; ' : ', ') + more;
+    return (hasObj ? `${histPlural(v.length, 'item')}: ` : '') + shown.join(hasObj ? '; ' : ', ') + more;
   }
   if (histIsObj(v)) {
-    // Relationship-like objects read best as "source → target (type)".
-    if (v.source && v.target) return histCut(`${v.source} → ${v.target}${v.type ? ` (${v.type})` : ''}`);
-    if (depth > 0) return `{${Object.keys(v).length} fields}`;
-    // Short plain values first; URLs, long texts and nested values last.
-    const minor = x => typeof x === 'object' || /^(https?:\/\/|www\.)/i.test(String(x)) || String(x).length > 60;
+    // Relationship-like objects read best as "source to target (type)".
+    if (v.source && v.target) return histCut(`${v.source} to ${v.target}${v.type ? ` (${v.type})` : ''}`);
+    if (depth > 0) return `{${histPlural(Object.keys(v).length, 'field')}}`;
+    // Preferred keys first, then numbers and booleans, then short texts; URLs, long texts and nested values last.
     const keys = Object.keys(v).filter(k => v[k] !== null && v[k] !== '' && !(Array.isArray(v[k]) && !v[k].length))
-      .sort((a, b) => minor(v[a]) - minor(v[b]));
+      .sort((a, b) => histKeyRank(a, v[a]) - histKeyRank(b, v[b]));
     if (!keys.length) return '(empty)';
     const shown = keys.slice(0, HIST_MAX_KEYS).map(k => `${k}: ${histBrief(v[k], 1)}`);
     const more = keys.length > HIST_MAX_KEYS ? ` (+${keys.length - HIST_MAX_KEYS} more fields)` : '';
@@ -1195,11 +1205,25 @@ function histBrief(v, depth = 0) {
   }
   return histCut(v);
 }
+function histListPart(items, cls, label) {
+  if (!items.length) return '';
+  const shown = items.slice(0, HIST_MAX_LISTDIFF).map(x => histBrief(x, 1)).join(items.some(x => x !== null && typeof x === 'object') ? '; ' : ', ');
+  const more = items.length > HIST_MAX_LISTDIFF ? ` (+${items.length - HIST_MAX_LISTDIFF} more)` : '';
+  return `<div>${label}: <span class="${cls}">${esc(shown + more)}</span></div>`;
+}
 function histDiffHtml(oldV, newV) {
   const isComplex = v => v !== null && typeof v === 'object';
   if (!isComplex(oldV) && !isComplex(newV)) {
     // Plain values: unchanged rendering.
     return `${oldV != null ? `<span class="hist-old">${esc(String(oldV))}</span> → ` : ''}${newV != null ? `<span class="hist-new">${esc(String(newV))}</span>` : ''}`;
+  }
+  if (Array.isArray(oldV) && Array.isArray(newV)) {
+    // Two lists: items removed and items added.
+    const key = x => JSON.stringify(x);
+    const oldK = new Set(oldV.map(key)), newK = new Set(newV.map(key));
+    const removed = oldV.filter(x => !newK.has(key(x))), added = newV.filter(x => !oldK.has(key(x)));
+    if (!removed.length && !added.length) return 'same items, new order';
+    return histListPart(removed, 'hist-old', 'removed') + histListPart(added, 'hist-new', 'added');
   }
   if (histIsObj(oldV) && histIsObj(newV)) {
     // Two objects: only the keys whose value changed, one line each.
