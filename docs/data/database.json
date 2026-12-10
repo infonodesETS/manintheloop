@@ -225196,7 +225196,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Sysgo S",
+      "name": "Sysgo",
       "sector": null,
       "wikidata_id": "Q7395275",
       "sources": {
@@ -225392,6 +225392,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999675308, 1 projects, €150,000 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Sysgo S",
+          "new_value": "Sysgo",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build turned the dotted legal form into a stray 'S'; EDF raw name (edf_calls.json organization_name, PIC 999675308): 'SYSGO S.A.S'; French legal form dropped as for the other French cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -225448,6 +225457,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q7395275). label='SYSGO'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Sysgo S' -> 'Sysgo'. The EDF build turned the dotted legal form into a stray 'S'; EDF raw name (edf_calls.json organization_name, PIC 999675308): 'SYSGO S.A.S'; French legal form dropped as for the other French cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -226042,7 +226057,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Tech",
+      "name": "BV Tech",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -226175,6 +226190,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 941331651, 1 projects, €472,198 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Tech",
+          "new_value": "BV Tech",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build took 'BV' for a legal form and dropped it; EDF raw name (edf_calls.json organization_name, PIC 941331651): 'BV TECH SPA'; the company writes 'BV TECH S.p.A.' (https://www.bvtech.com/conosci-bv-tech/); Italian legal form dropped as for the other Italian cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -226201,6 +226225,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Tech' -> 'BV Tech'. The EDF build took 'BV' for a legal form and dropped it; EDF raw name (edf_calls.json organization_name, PIC 941331651): 'BV TECH SPA'; the company writes 'BV TECH S.p.A.' (https://www.bvtech.com/conosci-bv-tech/); Italian legal form dropped as for the other Italian cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -242570,7 +242600,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ustav Fotoniky A Elektroniky Av Cr V V I",
+      "name": "Ustav Fotoniky A Elektroniky Av Cr",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -242649,6 +242679,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 998538856, 1 projects, €486,250 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ustav Fotoniky A Elektroniky Av Cr V V I",
+          "new_value": "Ustav Fotoniky A Elektroniky Av Cr",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF build split the dotted legal form 'v.v.i.' into single letters; EDF raw name (edf_calls.json organization_name, PIC 998538856): 'USTAV FOTONIKY A ELEKTRONIKY AV CR V.V.I.'; legal form dropped. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -242663,6 +242702,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Ustav Fotoniky A Elektroniky Av Cr V V I' -> 'Ustav Fotoniky A Elektroniky Av Cr'. The EDF build split the dotted legal form 'v.v.i.' into single letters; EDF raw name (edf_calls.json organization_name, PIC 998538856): 'USTAV FOTONIKY A ELEKTRONIKY AV CR V.V.I.'; legal form dropped. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -360411,7 +360456,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Hochschule Rhein Waal Hsrw Rhine Waal Of Applied Sciences",
+      "name": "Hochschule Rhein-Waal",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -360471,6 +360516,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 956546101, 2 projects, €772,910 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Hochschule Rhein Waal Hsrw Rhine Waal Of Applied Sciences",
+          "new_value": "Hochschule Rhein-Waal",
+          "author": "patch_rename_entity.py",
+          "note": "The EDF raw name (edf_calls.json organization_name, PIC 956546101) joins the German name, the acronym and the English name: 'HOCHSCHULE RHEIN-WAAL-HSRW RHINE-WAAL UNIVERSITY OF APPLIED SCIENCES'; the university calls itself 'Hochschule Rhein-Waal' (https://www.hochschule-rhein-waal.de/). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -360479,6 +360533,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Hochschule Rhein Waal Hsrw Rhine Waal Of Applied Sciences' -> 'Hochschule Rhein-Waal'. The EDF raw name (edf_calls.json organization_name, PIC 956546101) joins the German name, the acronym and the English name: 'HOCHSCHULE RHEIN-WAAL-HSRW RHINE-WAAL UNIVERSITY OF APPLIED SCIENCES'; the university calls itself 'Hochschule Rhein-Waal' (https://www.hochschule-rhein-waal.de/). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -367666,7 +367726,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Unibap Space Solutions (Publ)",
+      "name": "Unibap Space Solutions",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -367701,6 +367761,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 918673906, 2 projects, €2,151,645 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Unibap Space Solutions (Publ)",
+          "new_value": "Unibap Space Solutions",
+          "author": "patch_rename_entity.py",
+          "note": "'(Publ)' is what the EDF build left of the Swedish legal form 'AB (publ)'; legal form dropped. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -367709,6 +367778,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Unibap Space Solutions (Publ)' -> 'Unibap Space Solutions'. '(Publ)' is what the EDF build left of the Swedish legal form 'AB (publ)'; legal form dropped. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
@@ -405867,7 +405942,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Universita' Degli Studi Di Bergamo",
+      "name": "Universita Degli Studi Di Bergamo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -405902,6 +405977,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999595380, 1 projects, €350,692 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Universita' Degli Studi Di Bergamo",
+          "new_value": "Universita Degli Studi Di Bergamo",
+          "author": "patch_rename_entity.py",
+          "note": "The raw name writes an apostrophe for the accent; EDF raw name (edf_calls.json organization_name, PIC 999595380): 'UNIVERSITA' DEGLI STUDI DI BERGAMO'; written without the accent like the other 'Universita Degli Studi' cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
         }
       ],
       "validation": [
@@ -405909,6 +405993,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Universita' Degli Studi Di Bergamo' -> 'Universita Degli Studi Di Bergamo'. The raw name writes an apostrophe for the accent; EDF raw name (edf_calls.json organization_name, PIC 999595380): 'UNIVERSITA' DEGLI STUDI DI BERGAMO'; written without the accent like the other 'Universita Degli Studi' cards. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
