@@ -89457,7 +89457,7 @@
       ],
       "name": "VALE DO RIO DOCE",
       "sector": null,
-      "wikidata_id": "Q583268",
+      "wikidata_id": null,
       "sources": {
         "ishares": [
           {
@@ -89576,6 +89576,15 @@
           "canonical": "IN-1344",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "date": "2026-12-10",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q583268",
+          "new": null,
+          "description": "QID Q583268 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1344 (Vale), which keeps the QID. On Wikidata Q583268 is 'Vale'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1344 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: VALE DO RIO DOCE, the former name of Vale, retired on 2026-11-15 as a duplicate of IN-1344 Vale. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0401: null_wikidata_id of 2026-04-23 ('Old company name (VALE DO RIO DOCE). IN-1344 Vale is canonical (current name, CB data, 6 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1344 has wikidata_id Q583268. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate."
         }
       ],
       "validation": [
@@ -89628,6 +89637,16 @@
           "canonical": "IN-1344",
           "author": "merge_entities.py",
           "datestamp": "2026-11-15"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q583268",
+          "wikidata_label": "Vale",
+          "retired_duplicate": true,
+          "qid_kept_on": "IN-1344",
+          "description": "QID Q583268 removed again from this retired card: it had been removed on 2026-04-23 (manual patch 2026-04-23) and was set again on 2026-06-18 by search_missing_qids.py. The card was later retired as a duplicate of IN-1344 (Vale), which keeps the QID. On Wikidata Q583268 is 'Vale'. Why the entity had it: search_missing_qids.py set it on 2026-04-13 from a reviewed candidate; the manual patch of 2026-04-23 removed it because IN-1344 is the canonical card (validation qid_nulled_duplicate); on 2026-06-18 search_missing_qids.py --apply set it again from the older accepted candidate in work/qid_candidates.json. Proposed by Claude (Mammolo), reviewed by an independent agent (Gongolo), approved by Nelson on 2026-12-10. The entity is: VALE DO RIO DOCE, the former name of Vale, retired on 2026-11-15 as a duplicate of IN-1344 Vale. No other QID is needed: the retired card points to its canonical card. Decisive evidence: history of IN-0401: null_wikidata_id of 2026-04-23 ('Old company name (VALE DO RIO DOCE). IN-1344 Vale is canonical (current name, CB data, 6 relationships). QID nulled here.'), then the wikidata_id entry of 2026-06-18 by search_missing_qids.py; IN-1344 has wikidata_id Q583268. Weak point: the Wikidata label is the one of the sources.wikidata block retrieved on 2026-04-13, the same as on the canonical card (retrieved on 2026-06-03); Wikidata was not reopened. The QID is right for the company: it is removed only because this card is a retired duplicate.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-10"
         }
       ],
       "tags": []
