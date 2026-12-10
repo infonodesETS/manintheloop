@@ -17,6 +17,10 @@
 # (errore diverso da lista vuota, ccm2Id, topic gemelli 2021, --update, --output; senza rete; 2026-12-10).
 # scripts/checks/test_build_edf_entities.py, prova di build_edf_entities.py in una radice finta
 # (extracted_at, old in history, più PIC sulla stessa scheda, nomi, file delle eccezioni per PIC; 2026-12-10).
+# scripts/checks/test_patch_edf_participation.py, prova dello strumento che aggiorna importi, ruoli e campi
+# di progetto EDF esistenti dai grezzi (database finto; 2026-12-10).
+# scripts/checks/test_import_edf_projects.py, prova dell'import EDF in una radice finta: righe dello stesso
+# PIC o della stessa scheda sommate, ruoli diversi saltati con avviso (2026-12-10).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -85,3 +89,9 @@ jobs:
       - name: Prova di build_edf_entities.py
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_build_edf_entities.py
+      - name: Prova di patch_edf_participation.py
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_patch_edf_participation.py
+      - name: Prova di import_edf_projects.py (righe della stessa scheda)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_edf_projects.py

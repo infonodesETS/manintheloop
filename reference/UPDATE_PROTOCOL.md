@@ -181,6 +181,7 @@ One relationship per case:
    | `infonodes_field_removed` | A field of `sources.infonodes` (`tax_id`, `website`, …) was set to `null` because it described another entity or does not exist; the old value is in the `history[]` entry (`patch_clear_infonodes.py`) |
    | `infonodes_field_set` | A `sources.infonodes` field that was empty was written with a value taken from a primary source named in `source_ref` (`patch_set_infonodes.py`: `tax_id`, and since 2026-12-06 `website`, whose value and `source_ref` must be http(s) URLs; the `history[]` entry also carries `source_ref`). A `website` written this way gets `infonodes_field_set`, not `website_enriched` |
    | `relationships_removed` | Duplicate `edf_participation` relationships were removed from a card because each is an identical copy (same project, role and EU contribution) of a relationship on another active card; the full relationships are in the `history[]` entry (`patch_remove_edf_duplicates.py`); or `investment` relationships created from a wrong Crunchbase profile were removed from the target card without being moved to another card, with the `source_ref` and the sources in the entry (`patch_remove_relationships.py`, 2026-12-03); or `investment` relationships from a right Crunchbase profile whose investor held a stake only in a subsidiary of the target company, which has no card of its own (rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent; cases BT `IN-0059` and Saab `IN-1329`, earlier POSCO) |
+   | `edf_participation_updated` | Existing EDF data set to the value of the raw EDF file (`patch_edf_participation.py`, 2026-12-10): on a participant card, the `eu_contribution` or `role` of its `edf_participation` relationships; on a project card (`EDF-NNNN`), fields of `sources.edf_project`. One entry per changed card per run; each changed value has its own `history[]` entry with `old`, `new`, the raw file, its md5 and the call's `_projects_fetched_at` |
    | `cb_wrong_entity` | The `sources.crunchbase` block described another entity (a subsidiary, the parent group, a namesake) and was removed: the block is kept whole in the `history[]` entry (field `old`), the URL in `cb_url_removed` (`patch_clear_crunchbase.py`). In use before this table listed it (25 entries on 2026-12-03) |
    | `bad_crunchbase_match` | `sources.crunchbase` block contains data from a wrong Crunchbase match; block should be removed and re-matched in a future Crunchbase cycle |
 
@@ -193,7 +194,7 @@ One relationship per case:
 ## EDF data refresh pipeline
 
 Run this pipeline whenever new EDF call/project data is available from the EU Participant Portal.
-The goal is: raw data fetched → new org entities created → project entities created → relationships wired → objectives patched → validated → committed.
+The goal is: raw data fetched → new org entities created → project entities created → relationships wired → existing relationships and project fields updated → objectives patched → validated → committed.
 
 ### Step 1 — Fetch raw data
 
@@ -262,6 +263,23 @@ python3 scripts/import_edf_projects.py --dry-run
 # Apply (re-run safe: skips existing EDF-NNNN entities and duplicate rels)
 python3 scripts/import_edf_projects.py
 ```
+
+Since 2026-12-10, rows of one project whose PICs lead to the same card (the same PIC twice, or two PICs of one card) make one relationship with the summed `eu_contribution`, rounded to cents; rows of one card with different roles, a row with an empty role (`""` or `null`; a row without the `role` key still counts as `participant`), or several rows of one card one of which has no numeric amount, make no relationship and print a `WARN` (read them: the relationship is then missing). New participants of projects already in the database get their relationship. Existing relationships and project cards are **not** updated by the import: that is the next step.
+
+#### Step 3b — Update existing relationships and project fields
+
+The import only creates. Amounts, roles and project fields (`status`, dates, budget, contribution, objective) that changed on the portal are brought in with `patch_edf_participation.py`, on the same raw file, in the same data PR as Step 2 and Step 3: published alone, the import leaves entity pages whose top figure (from `edf_orgs.json`) differs from the sum of their project shares (91 pages with the 2026-12-10 extraction, 1 after this step).
+
+```bash
+python3 scripts/patch_edf_participation.py --report /path/report.csv [--archive rawdata/edf_calls_YYYY-MM-DD.json]
+# read the report: every change, and every REFUSED line
+python3 scripts/patch_edf_participation.py --why "reason, in English" --apply
+python3 scripts/validate.py
+```
+
+- It never creates or removes a relationship. A relationship with no row in the raw project is refused and stays as it is (case `IN-0775` → `EDF-0006`, decision of Nelson pending); so are rows of one card with different roles, a raw row with an empty role, several rows to sum one of which has no numeric amount, retired cards, projects absent from the raw file and empty raw values. Refusals are listed and the rest is applied; each one goes to Nelson.
+- Values are compared and written as the import writes them (dates `YYYY-MM-DD`, project amounts as raw strings, relationship amounts as numbers, sums rounded to cents): a difference of format or whitespace only is not a change.
+- Each changed value gets a `history[]` entry on the card that holds it (`old`, `new`, raw file, md5, call, `_projects_fetched_at`, `--why`), and each changed card one `edf_participation_updated` validation entry. A second run prints "Nothing to do.".
 
 ### Step 4 — Patch objectives for any new project entities
 

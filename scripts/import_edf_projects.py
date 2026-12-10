@@ -12,6 +12,13 @@ Output (written to docs/data/database.json):
   - edf_participation relationships  (source=db_id, target=EDF-NNNN)
 
 Re-run safe: skips existing EDF-NNNN entities and duplicate relationships.
+Rows of one project whose PICs lead to the same card (the same PIC twice, or two
+PICs of one card in edf_orgs.json) make one relationship with the summed
+eu_contribution; rows with different roles, a row with an empty role ("" or None;
+a missing `role` key still means "participant"), or several rows one of which has
+no numeric eu_contribution, are skipped with a warning (2026-12-10).
+Existing relationships and project fields are not updated here: see
+scripts/patch_edf_participation.py.
 
 Usage:
   python3 scripts/import_edf_projects.py [--dry-run]
@@ -160,6 +167,10 @@ def main():
     skipped_entities = 0
     skipped_rels = 0
     missing_pic = 0
+    summed_rels = 0
+    role_conflicts = 0
+    amount_gaps = 0
+    empty_roles = 0
 
     for call_key, call in calls.items():
         projects = call.get("projects") or []
@@ -180,7 +191,10 @@ def main():
                 existing_project_ids[project_id] = edf_id
                 existing_entity_ids.add(edf_id)
 
-            # Create relationships for each participant
+            # Rows of this project grouped by card: the same PIC twice, or two PICs whose
+            # edf_orgs.json db_id is the same card, give ONE relationship with the summed
+            # eu_contribution (until 2026-12-10 the first row won and the others were lost).
+            grouped: dict[str, list] = {}
             for participant in project.get("participants") or []:
                 pic = str(participant.get("pic", ""))
                 if pic not in orgs:
@@ -195,18 +209,54 @@ def main():
                     print(f"  WARN: PIC {pic} ({participant.get('organization_name')}) "
                           f"has no db_id — skipping")
                     continue
+                grouped.setdefault(db_id, []).append(participant)
 
-                role = participant.get("role", "participant")
-                eu_contrib = participant.get("eu_contribution")
-                try:
-                    eu_contrib = float(eu_contrib) if eu_contrib is not None else None
-                except (TypeError, ValueError):
-                    eu_contrib = None
-
+            for db_id, rows in grouped.items():
                 rel_key = (db_id, edf_id, "edf_participation")
                 if rel_key in existing_rels:
+                    # Existing relationships are never changed here: patch_edf_participation.py
                     skipped_rels += 1
                     continue
+
+                # An empty role ("" or None, key present) is not a role: no relationship, a warning.
+                # A missing `role` key still means "participant", as before.
+                if any("role" in r and not str(r["role"] or "").strip() for r in rows):
+                    empty_roles += 1
+                    print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
+                          f"a row has an empty role {[r.get('role') for r in rows]} — skipping")
+                    continue
+                roles = {r.get("role", "participant") for r in rows}
+                if len(roles) > 1:
+                    role_conflicts += 1
+                    print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
+                          f"{len(rows)} rows with different roles {sorted(roles)} — skipping")
+                    continue
+                role = roles.pop()
+
+                amounts = []
+                for r in rows:
+                    eu_contrib = r.get("eu_contribution")
+                    try:
+                        eu_contrib = float(eu_contrib) if eu_contrib is not None else None
+                    except (TypeError, ValueError):
+                        eu_contrib = None
+                    if eu_contrib is not None:
+                        amounts.append(eu_contrib)
+                if len(rows) > 1 and len(amounts) < len(rows):
+                    # A row without a numeric amount is not dropped silently from a sum.
+                    amount_gaps += 1
+                    bad = ", ".join(f"PIC {r.get('pic')} {r.get('eu_contribution')!r}" for r in rows)
+                    print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
+                          f"{len(rows)} rows to sum, some without a numeric eu_contribution ({bad}) — skipping")
+                    continue
+                if len(rows) == 1:
+                    eu_contrib = amounts[0] if amounts else None
+                else:
+                    eu_contrib = round(sum(amounts), 2) if amounts else None
+                    summed_rels += 1
+                    pics = ", ".join(sorted({str(r.get("pic")) for r in rows}))
+                    print(f"  INFO: {db_id} in {edf_id} ({project.get('acronym')}): "
+                          f"{len(rows)} rows summed (PIC {pics}) -> {eu_contrib}")
 
                 rel = make_rel(db_id, edf_id, role, eu_contrib)
                 new_rels.append(rel)
@@ -218,6 +268,10 @@ def main():
     print(f"  New edf_participation rels:    {len(new_rels)}")
     print(f"  Skipped rels (duplicate):      {skipped_rels}")
     print(f"  Missing PIC / no db_id:        {missing_pic}")
+    print(f"  Rels from several rows (sum):  {summed_rels}")
+    print(f"  Skipped (rows, different role): {role_conflicts}")
+    print(f"  Skipped (rows, missing amount): {amount_gaps}")
+    print(f"  Skipped (rows, empty role):     {empty_roles}")
 
     if DRY_RUN:
         print("\n[DRY RUN] No changes written.")
