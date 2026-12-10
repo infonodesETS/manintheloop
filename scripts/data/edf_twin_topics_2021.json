@@ -1,7 +1,11 @@
 {
   "_about": "EDF 2021: the EU portal lists the funded projects of each 2021 topic under a hidden twin topic \"<identifier>-2\" (topicExists false) with its own ccm2Id. topicProjectsList.json with the public ccm2Id returns []. fetch_edf_bulk.py reads this table and asks topicProjectsList.json for the twin ccm2Id, then stores the projects under public_identifier. Every row was read on the portal (Exa copies, logs in work/agenti-2026-12-10/, not tracked): the project list of the twin and the project document whose topicAbbreviation is twin_identifier. The fetcher checks topicAbbreviation again at every run.",
-  "_found_by": "probe of ccm2Id 45297690-45297936 step 6 (Dotto 2, 2026-12-10); documents re-read by Brontolo 2",
+  "_found_by": "probe of ccm2Id 45297690-45297936 step 6 (Dotto 2, 2026-12-10); documents re-read by Brontolo 2; ids 45297654-45297684 probed and EPW, SGNS rows added (Eolo 2, reviewed by Cucciolo 2, 2026-12-10)",
   "_empty_twin_ids_seen": [
+    "45297654",
+    "45297660",
+    "45297666",
+    "45297672",
     "45297690",
     "45297714",
     "45297738",
@@ -18,9 +22,7 @@
     "EDF-2021-AIRDEF-D-EATMI",
     "EDF-2021-MATCOMP-R-PHE",
     "EDF-2021-NAVAL-D-MMPC",
-    "EDF-2021-SENS-R-RADAR",
-    "EDF-2021-SPACE-D-EPW",
-    "EDF-2021-SPACE-D-SGNS"
+    "EDF-2021-SENS-R-RADAR"
   ],
   "rows": [
     {
@@ -665,6 +667,48 @@
         "crawled"
       ],
       "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297678",
+      "public_identifier": "EDF-2021-SPACE-D-EPW",
+      "twin_identifier": "EDF-2021-SPACE-D-EPW-2",
+      "twin_call_identifier": "EDF-2021-SPACE-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "EDF-2021-EPW 101103510"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297678",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103510?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/eolo2/api-log/0014-contents.response.raw",
+        "work/agenti-2026-12-10/eolo2/api-log/0015-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled"
+      ],
+      "checked": "2026-12-10"
+    },
+    {
+      "twin_ccm2Id": "45297684",
+      "public_identifier": "EDF-2021-SPACE-D-SGNS",
+      "twin_identifier": "EDF-2021-SPACE-D-SGNS-2",
+      "twin_call_identifier": "EDF-2021-SPACE-D-2",
+      "topic_exists": "false",
+      "projects_seen": [
+        "NAVGUARD 101103596"
+      ],
+      "source_projects_list": "https://ec.europa.eu/info/funding-tenders/opportunities/api/topicProjectsList.json?topicId=45297684",
+      "source_document": "https://api.tech.ec.europa.eu/search-api/prod/rest/document/44181033101103596?apiKey=SEDIA_NONH2020_PROD",
+      "source_logs": [
+        "work/agenti-2026-12-10/eolo2/api-log/0014-contents.response.raw",
+        "work/agenti-2026-12-10/eolo2/api-log/0011-contents.response.raw"
+      ],
+      "crawl": [
+        "crawled",
+        "cached"
+      ],
+      "checked": "2026-12-10"
     }
-  ]
+  ],
+  "_indirect_management_2021": "EATMI (EU HYDEF) and MMPC (EPC) are managed by OCCAR, PHE (ARTURO) and RADAR (ECOBALLIFE) by EDA: their projects are not on the portal (DG DEFIS news of 2022-12-14, OCCAR and EDA pages; work/agenti-2026-12-10/eolo2/PROPOSTA.md)"
 }
