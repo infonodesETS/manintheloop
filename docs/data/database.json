@@ -378480,7 +378480,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Alfatec D O O",
+      "name": "Alfatec Group D O O",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -378515,6 +378515,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 890706381, 2 projects, €1,369,290 EU contribution"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Alfatec D O O",
+          "new_value": "Alfatec Group D O O",
+          "author": "patch_rename_entity.py",
+          "note": "Name formed by build_edf_entities.py from the EDF raw name 'ALFATEC GROUP D.O.O.' (word GROUP lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -378522,6 +378531,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Alfatec D O O' -> 'Alfatec Group D O O'. Name formed by build_edf_entities.py from the EDF raw name 'ALFATEC GROUP D.O.O.' (word GROUP lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
