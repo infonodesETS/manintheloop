@@ -8,6 +8,12 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-10 · #221 · Dati EDF: estrazione del 2026-12-10, +172 progetti, +519 schede, +2.049 relazioni, 117 importi aggiornati
+- 2026-12-10 · #220 · Sito: la cronologia delle schede mostra oggetti e liste invece di «[object Object]»
+- 2026-12-10 · #219 · B3/EDF: build_edf_entities.py senza voci history di sola data, old con il blocco di prima, più PIC per scheda, file di eccezioni per PIC
+- 2026-12-10 · #218 · B3/EDF: patch_edf_participation.py (importi e campi di progetto esistenti) e import che somma le righe della stessa scheda
+- 2026-12-10 · #217 · docs(refactoringDB): update STATUS.md (chiusura della sessione del 2026-12-10)
+- 2026-12-10 · #209 · Statistiche di visita con Umami e nota nella pagina About (branch dell'account infonodes, fusa da nelsonmau)
 - 2026-12-10 · #216 · code: patch_qid_removed.py non va più in errore con l'etichetta Wikidata null
 - 2026-12-10 · #215 · code: tabella dei topic gemelli EDF 2021, aggiunti EPW e SGNS
 - 2026-12-10 · #214 · B3: tolto il QID rimesso per errore da 5 schede ritirate
