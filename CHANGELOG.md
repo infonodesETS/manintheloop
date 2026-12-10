@@ -8,6 +8,12 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-10 · #216 · code: patch_qid_removed.py non va più in errore con l'etichetta Wikidata null
+- 2026-12-10 · #215 · code: tabella dei topic gemelli EDF 2021, aggiunti EPW e SGNS
+- 2026-12-10 · #214 · B3: tolto il QID rimesso per errore da 5 schede ritirate
+- 2026-12-10 · #213 · code: fetch_edf_bulk.py non perde più progetti e trova quelli del 2021
+- 2026-12-10 · #212 · code: patch_qid_removed.py --retired-duplicate per i QID rimessi su schede ritirate
+- 2026-12-09 · #211 · docs(refactoringDB): STATUS.md dopo il merge della #206
 - 2026-12-09 · #206 · import_investors_crunchbase.py non ricrea le relazioni investment tolte
 - 2026-12-09 · #210 · docs(refactoringDB): chiusura della continuazione della seconda sessione del 2026-12-09
 - 2026-12-09 · #208 · docs(refactoringDB): chiusura della seconda sessione del 2026-12-09
