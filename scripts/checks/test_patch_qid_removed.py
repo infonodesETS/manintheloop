@@ -9,7 +9,8 @@ tiene il blocco sources.wikidata, riceve una voce di history e una qid_removed c
 e il candidato diventa "rejected"; le altre schede non cambiano e il database passa scripts/validate.py.
 Casi rifiutati (exit 1, file invariati): ritirata senza l'opzione; ritirata con il QID lasciato dall'unione (nessuna
 rimozione registrata); QID diverso da quello del canonico; QID confermato con qid_restored dopo la rimozione;
-ritirata senza canonico; scheda attiva con l'opzione; l'opzione con --clear-wikidata-block o --orphan-wikidata-block;
+ritirata senza canonico; canonico ritirato; QID
+messo solo prima della rimozione; --label diverso dall'etichetta del blocco; scheda attiva con l'opzione; l'opzione con --clear-wikidata-block o --orphan-wikidata-block;
 --apply senza --history-letta. Il dry-run non scrive. Su una scheda attiva lo script fa quello che faceva prima.
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_patch_qid_removed.py
@@ -65,6 +66,12 @@ FAKE_DB = {
         _card("IN-0008", "Q5", REMOVED_AND_SET("Q5") + [_ret(None)]),
         # attiva con un QID sbagliato (percorso di prima)
         _card("IN-0009", "Q6", [_set("2026-01-01", "Q6")]),
+        # canonico a sua volta ritirato (revisione di Gongolo, E2)
+        _card("IN-0010", "Q7", REMOVED_AND_SET("Q7") + [_ret("IN-0011")]),
+        _card("IN-0011", "Q7", [_set("2026-01-01", "Q7"), _ret("IN-0002")]),
+        # QID messo solo prima della rimozione, nessuna rimessa dopo (E2: condizione di data e "nessuna rimessa")
+        _card("IN-0012", "Q8", [_set("2026-01-01", "Q8"), _null("2026-02-01", "Q8"), _ret("IN-0013")]),
+        _card("IN-0013", "Q8", [_set("2026-01-01", "Q8")]),
     ],
     "relationships": [],
 }
@@ -182,6 +189,18 @@ class TestRetiredDuplicate(unittest.TestCase):
 
     def test_senza_canonico(self):
         self.rifiuto("non ha un canonico esistente", "IN-0008", "Q5", "--retired-duplicate", *TESTI)
+
+    def test_canonico_ritirato(self):
+        self.rifiuto("il canonico IN-0011 di IN-0010 e a sua volta ritirato", "IN-0010", "Q7", "--retired-duplicate",
+                     *TESTI)
+
+    def test_nessuna_rimessa_dopo_la_rimozione(self):
+        self.rifiuto("nessuna voce di history rimette Q8 su IN-0012 dopo la rimozione del 2026-02-01", "IN-0012", "Q8",
+                     "--retired-duplicate", *TESTI)
+
+    def test_label_diversa_dal_blocco(self):
+        self.rifiuto("diverso dall'etichetta del blocco", "IN-0001", "Q1", "--retired-duplicate", "--label", "Other",
+                     "--is", "X", "--why", "Y")
 
     def test_scheda_attiva(self):
         self.rifiuto("vale solo per una scheda ritirata", "IN-0002", "Q1", "--retired-duplicate", *TESTI)

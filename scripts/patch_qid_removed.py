@@ -40,7 +40,8 @@ search_missing_qids.py --apply ha rimesso il QID il 2026-06-18. Il QID di una ri
 (UPDATE_PROTOCOL, Merging): senza una rimozione registrata prima lo script si ferma. Scrive come il caso normale
 (wikidata_id -> null, voce di history field wikidata_id, validation `qid_removed` con in piu `retired_duplicate:
 true` e `qid_kept_on` = canonico, candidato "rejected"); il blocco sources.wikidata resta com'e (la lapide cambia
-solo nel QID): non si combina con --clear-wikidata-block ne con --orphan-wikidata-block.
+solo nel QID): non si combina con --clear-wikidata-block ne con --orphan-wikidata-block. Un --label
+diverso dall'etichetta del blocco sources.wikidata e rifiutato (come con --orphan-wikidata-block).
 
 Dry-run di default. Per scrivere servono --apply e --history-letta.
 Non tocca altre entita, relazioni, edf_orgs.json.
@@ -160,6 +161,12 @@ def main():
     old_block = (e.get("sources") or {}).get("wikidata")
     if a.retired_duplicate:
         cid, cname, (rdate, rwho), (sdate, swho) = check_retired_duplicate(a, e, ents)
+        # rifiuto, non avviso (revisione di Gongolo, N1; come --orphan-wikidata-block, Brontolo E6): la voce e
+        # append-only e direbbe che su Wikidata il QID e un'etichetta diversa da quella del blocco che resta sulla scheda
+        blabel = old_block.get("label") if isinstance(old_block, dict) else None
+        if blabel is not None and blabel != a.label:
+            sys.exit("ERRORE: --label %r diverso dall'etichetta del blocco sources.wikidata %r: usare l'etichetta del "
+                     "blocco." % (a.label, blabel))
         print("  history (%d voci):" % len(e.get("history", [])))
         for h in e.get("history", []):
             print("    H %s | %s | %s | old %s | new %s | %s" % (
@@ -168,17 +175,14 @@ def main():
         print("  validation (%d voci):" % len(e.get("validation", [])))
         for v in e.get("validation", []):
             print("    V %s | %s | %s" % (v.get("datestamp"), v.get("status"), str(v.get("description") or v.get("note") or "")[:110]))
-        blabel = old_block.get("label") if isinstance(old_block, dict) else None
-        if blabel is not None and blabel != a.label:
-            print("  AVVISO: --label %r diverso dall'etichetta del blocco sources.wikidata %r" % (a.label, blabel))
         desc = ("QID %s removed again from this retired card: it had been removed on %s (%s) and was set again on %s "
                 "by %s. The card was later retired as a duplicate of %s (%s), which keeps the QID. On Wikidata %s is "
                 "'%s'. Why the entity had it: %s. The entity is: %s. %s"
                 % (a.qid, rdate, rwho, sdate, swho, cid, cname, a.qid, a.label, a.why.strip().rstrip("."),
-                   a.what.strip().rstrip("."), a.new_qid_note or NOTE_RETIRED))
+                   a.what.strip().rstrip("."), NOTE_RETIRED if a.new_qid_note is None else a.new_qid_note))
     else:
         desc = ("QID %s removed: on Wikidata it is '%s'. Why the entity had it: %s. The entity is: %s. %s"
-                % (a.qid, a.label, a.why, a.what, a.new_qid_note or NOTE_DEFAULT))
+                % (a.qid, a.label, a.why, a.what, NOTE_DEFAULT if a.new_qid_note is None else a.new_qid_note))
     # Metodo agentico (2026-11-16): prova decisiva e punto debole stanno nella scheda, in inglese.
     for tag, val in (("Decisive evidence", a.evidence), ("Weak point", a.weak_point)):
         if val:
@@ -276,7 +280,7 @@ def orphan_block(a, db, e):
     desc = ("Orphan sources.wikidata block removed: the wikidata_id %s had already been removed from this card on %s (%s), "
             "but the block written for that QID (last enrichment %s) stayed on the card. The block describes '%s', "
             "not this entity; on Wikidata %s is '%s'. Why the entity had it: %s. The entity is: %s. %s"
-            % (a.qid, when, who, enrich[-1].get("date"), blabel, a.qid, a.label, a.why.strip().rstrip("."), a.what.strip().rstrip("."), a.new_qid_note or NOTE_DEFAULT))
+            % (a.qid, when, who, enrich[-1].get("date"), blabel, a.qid, a.label, a.why.strip().rstrip("."), a.what.strip().rstrip("."), NOTE_DEFAULT if a.new_qid_note is None else a.new_qid_note))
     for tag, val in (("Decisive evidence", a.evidence), ("Weak point", a.weak_point)):
         if val:
             desc += " %s: %s%s" % (tag, val.rstrip("."), ".")
