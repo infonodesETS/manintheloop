@@ -412,6 +412,7 @@
 
 <script src="web/cytoscape.min.js"></script>
 <script src="web/countries.js"></script>
+<script src="web/search-normalize.js"></script>
 <script>
 'use strict';
 
@@ -1226,6 +1227,7 @@ function buildSearchIndex() {
     id: e.id,
     name: e.name,
     nameLower: (e.name || '').toLowerCase(),
+    nameNorm: normSearch(e.name),   // web/search-normalize.js
     type: e.type || 'company',
     country: getCountry(e),
   }));
@@ -1272,12 +1274,15 @@ function positionAc() {
 function renderAc(query) {
   const ac = document.getElementById('net-search-ac');
   const q  = query.toLowerCase().trim();
+  // Confronto normalizzato (minuscolo, senza accenti, punteggiatura e «&» come spazio);
+  // se il testo è solo punteggiatura si confronta come prima, solo in minuscolo.
+  const qn = normSearch(query);
   acActiveIdx = -1;
 
   if (!q) { closeAc(); return; }
 
   const results = searchIndex
-    .filter(e => e.nameLower.includes(q))
+    .filter(e => qn ? e.nameNorm.includes(qn) : e.nameLower.includes(q))
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, 30);
 
