@@ -391730,7 +391730,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Mb Pharma S R O",
+      "name": "MB Pharma Group S R O",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -391765,6 +391765,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 868402395, 1 projects, €0 EU contribution; new entity without name matching, by the PIC exceptions file: MB PHARMA GROUP s.r.o. (Czech company ID 08114731, registered 2019-05-01) is a different legal entity from MB PHARMA s.r.o. (company ID 25687191, founded 1998), the company of PIC 897113231 on IN-0861. The exact name match only came from stripping the word GROUP. Both PICs are listed side by side in project RESILIENCE (101121411). Decision of Nelson, 2026-12-10. (source: rawdata/edf_calls.json, call EDF-2022-FPA-MCBRN-MCM, project 101121411: two participant rows, PIC 897113231 'MB PHARMA S.R.O.' and PIC 868402395 'MB PHARMA GROUP s.r.o.'; Czech commercial register via https://rejstr.cz/08114731/mb-pharma-group ('MB PHARMA GROUP s.r.o. IČO 08114731') and https://www.podnikatel.cz/rejstrik/mb-pharma-s-r-o-25687191/ ('MB PHARMA s.r.o., společnost s ručením omezeným ... C 61199'), read 2026-12-10)"
+        },
+        {
+          "date": "2026-12-10",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Mb Pharma S R O",
+          "new_value": "MB Pharma Group S R O",
+          "author": "patch_rename_entity.py",
+          "note": "Name formed by build_edf_entities.py from the EDF raw name 'MB PHARMA GROUP s.r.o.' (same name as IN-0861 (another company) and word GROUP lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -391772,6 +391781,12 @@
           "status": "needs_review",
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
+          "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Mb Pharma S R O' -> 'MB Pharma Group S R O'. Name formed by build_edf_entities.py from the EDF raw name 'MB PHARMA GROUP s.r.o.' (same name as IN-0861 (another company) and word GROUP lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
         }
       ],
