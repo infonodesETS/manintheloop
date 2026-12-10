@@ -15,7 +15,8 @@ All screenshots taken during Playwright sessions must be saved to `tmp/playwrigh
 
 | Command | What it does | Safe to re-run? |
 |---|---|---|
-| `python3 scripts/validate.py` | 10-check validation — never modifies DB | Yes |
+| `python3 scripts/validate.py` | 13-check validation (list at the top of the script) — never modifies DB | Yes |
+| `python3 scripts/checks/test_validate_struttura.py` | Test of check 13 of `validate.py` (structure of the JSON, F5.7): the repo database must pass, modified copies in a temporary folder must fail with the expected message; the repo database is not touched. Exit 1 if a case does not give the expected result. Runs in the Action `Controlli PR` | Yes |
 | `python3 scripts/check_docs.py` | Confronta le PR fuse in `main` con quelle citate in piano, log e `STATUS.md`; segnala l'arretrato (exit 1); la chiusura di sessione più recente non citata è «prevista» | Yes |
 | `python3 -I scripts/misura_stato.py [--senza-rete]` | Lancia tutti i controlli di stato e li confronta con il blocco `valori-attesi` di `STATUS.md`; md5 del sito vivo (exit 1 se qualcosa non coincide) | Yes |
 | `python3 -I scripts/github_aperti.py` | PR e issue aperte dall'API pubblica di GitHub (sola lettura; lo chiama l'hook di avvio) | Yes |

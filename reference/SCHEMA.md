@@ -52,7 +52,7 @@
 
 ### Required fields
 
-`id`, `name`, `type`, `roles`, `history`
+All ten keys of an entity: `id`, `type`, `roles`, `name`, `sector`, `wikidata_id`, `sources`, `history`, `validation`, `tags`. `sector` and `wikidata_id` can be `null`, the others cannot. A missing key, an unknown key or a wrong type is an error of `validate.py` (check 13).
 
 ### ID prefixes
 
@@ -244,6 +244,8 @@ Added in B1 (decisions S1, S4, S7 in `reference/S1…S7`). **Reference to the so
   "website": null
 }
 ```
+
+`headquarters` (string) is only in `IN-1249` (AMD): the headquarters set by hand on 2026-04-23 by `patch_hq_conflicts.py` after a conflict with Crunchbase, which then gave Cologne; checked against the 10-K on 2026-12-02 and kept.
 
 ### `sources.edf`
 

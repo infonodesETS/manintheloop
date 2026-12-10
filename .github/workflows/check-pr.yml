@@ -1,6 +1,7 @@
 # Controlli automatici sulle pull request verso main (piano, fase F5).
 #
-# Controlli: scripts/validate.py sul database del sito (F5.7) e
+# Controlli: scripts/validate.py sul database del sito, con la prova del suo
+# controllo di struttura scripts/checks/test_validate_struttura.py (F5.7), e
 # scripts/checks/check_site_refs.py, i file locali richiamati dalle pagine (F5.1),
 # scripts/checks/check_site_clean.py, solo file del sito in docs/ (F5.2);
 # scripts/sync_site_data.py --check, docs/data/edf_calls.json identico a

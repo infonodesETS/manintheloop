@@ -119,7 +119,7 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
                                       "overall_budget", "project_id", "start_date", "status", "type_of_action", "url")},
     "infonodes": dict({k: (S, Z) for k in ("country", "extracted_at", "main_focus", "sector", "tax_id", "website",
                                            "wikipedia_url")},
-                      headquarters=(S,)),   # only IN-1249 (AMD) on 2026-12-06: to be decided
+                      headquarters=(S,)),   # only IN-1249 (AMD), set by hand: see reference/SCHEMA.md
     "ishares": {k: (S, N, Z) for k in ("extracted_at", "etf_name", "etf_ticker", "gics_code", "gics_sector",
                                        "stock_ticker", "stock_sector", "weight_pct", "location", "exchange",
                                        "currency", "source_file")},   # keys of each element of the list
