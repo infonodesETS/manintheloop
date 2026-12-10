@@ -335,6 +335,15 @@ class TestEtichettaNull(unittest.TestCase):
         self.rifiuto("ne il blocco sources.wikidata di IN-0017 ne quello del canonico IN-0018 hanno un'etichetta",
                      "IN-0017", "Q11", "--retired-duplicate", "--label", "Label Q11", "--is", "X", "--why", "Y")
 
+    def test_chiave_label_assente(self):
+        # revisione di Gongolo 2, N1: la chiave assente non si chiama "label null"
+        db = leggi(self.db)
+        del ent(db, "IN-0014")["sources"]["wikidata"]["label"]
+        scrivi(self.db, db)
+        code, out = self.run_patch("IN-0014", "Q9", "--label", "Whatever", "--is", "X", "--why", "Y")
+        self.assertEqual(code, 0, out)
+        self.assertIn("lasciato com'e (senza etichetta: chiave label assente)", out)
+
     def test_blocco_orfano_senza_etichetta(self):
         self.rifiuto("il blocco sources.wikidata di IN-0019 non ha etichetta (label null)", "IN-0019", "Q12",
                      "--orphan-wikidata-block", "--label", "Label Q12", "--is", "X", "--why", "Y")

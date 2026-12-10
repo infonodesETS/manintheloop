@@ -45,7 +45,7 @@ diverso dall'etichetta del blocco sources.wikidata e rifiutato (come con --orpha
 
 Etichetta mancante (2026-12-10): un blocco sources.wikidata con label null (56 schede attive con QID sulla base di
 quel giorno, es. IN-0728) mandava in errore il percorso normale e --retired-duplicate prima di scrivere. Ora: il
-percorso normale non confronta --label (come prima) e stampa "senza etichetta"; --retired-duplicate, se il blocco della
+percorso normale non confronta --label (come prima) e stampa "senza etichetta" (label null o chiave assente); --retired-duplicate, se il blocco della
 ritirata non ha etichetta (o manca), confronta --label con l'etichetta del blocco del canonico (stesso QID) e rifiuta
 se e diversa o se manca anche li; --orphan-wikidata-block rifiuta come prima, con un messaggio che dice perche.
 
@@ -76,6 +76,11 @@ def block_label(block):
     """Etichetta del blocco sources.wikidata; None se il blocco manca o l'etichetta e null o assente (56 schede attive
     con QID hanno label null sulla base del 2026-12-10, es. IN-0728): trattate tutte come "etichetta mancante"."""
     return block.get("label") if isinstance(block, dict) else None
+
+
+def why_no_label(block):
+    """Perche manca l'etichetta di un blocco dict: valore null o chiave assente (revisione di Gongolo 2, N1)."""
+    return "label null" if "label" in block else "chiave label assente"
 
 
 def is_retired(e):
@@ -233,7 +238,7 @@ def main():
     olabel = block_label(old_block)
     print("  sources.wikidata: %s" % ("spostato nella history e messo a null" if (a.clear_wikidata_block and old_block)
                                       else "lasciato com'e (%s)" % (("label %s" % olabel if olabel is not None
-                                                                     else "senza etichetta: label null")
+                                                                     else "senza etichetta: %s" % why_no_label(old_block))
                                                                     if old_block else "assente")))
     cands = json.load(open(a.candidates, encoding="utf-8"))
     prev = next((c for c in cands["candidates"] if c["entity_id"] == a.entity), None)
@@ -302,8 +307,8 @@ def orphan_block(a, db, e):
     blabel = block_label(block)
     if blabel is None:
         # prima il rifiuto diceva "diverso dall'etichetta del blocco None: usare l'etichetta del blocco" (2026-12-10)
-        sys.exit("ERRORE: il blocco sources.wikidata di %s non ha etichetta (label null): --label %r non si puo "
-                 "confrontare; caso da guardare a mano." % (a.entity, a.label))
+        sys.exit("ERRORE: il blocco sources.wikidata di %s non ha etichetta (%s): --label %r non si puo "
+                 "confrontare; caso da guardare a mano." % (a.entity, why_no_label(block), a.label))
     if blabel != a.label:
         # rifiuto, non avviso (revisione di Brontolo, E6): la voce direbbe che il blocco descrive X e che su Wikidata
         # il QID e Y, una frase che si contraddice e resta (append-only)

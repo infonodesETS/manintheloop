@@ -520,8 +520,9 @@ For `qid_removed` actions (subsidiaries with wrong parent QID), the `wikidata_id
 - Why the entity got it (CB name-match propagation, QID pipeline false positive, etc.)
 - What the entity actually is (national subsidiary, product division, etc.)
 - Whether a correct QID may exist (run QID pipeline to find it)
-- A `sources.wikidata` block with `label: null` (56 active cards with a QID on 2026-12-10, e.g. `IN-0728`) made `patch_qid_removed.py` stop with a `TypeError` before writing, until 2026-12-10. Now the normal path works as for any other card (it never compares `--label` with the block: take the label from Wikidata), `--retired-duplicate` compares it with the canonical card's block, and `--orphan-wikidata-block` refuses a block without a label.
 - **Parent / group (rule of 2026-11-15):** when the entity is a subsidiary, the text names the legal parent as found in the source (name and registry number). The ID of a database card is written as the parent only if that card is the legal parent; if the card that keeps the QID is something else (a sibling, a division, another country), the text says only "the QID stays on IN-NNNN". The structured form (`parte_di` relationship, S6, model fixed on 2026-11-16) is added case by case with `scripts/add_parte_di.py` (see *Group links* above); until a link is written there, the group link exists only in this text. A subsidiary is **not** a duplicate: do not merge it into its parent.
+
+A `sources.wikidata` block with no label (`label: null` on 56 active cards with a QID on 2026-12-10, e.g. `IN-0728`) made `patch_qid_removed.py` stop with a `TypeError` before writing, until 2026-12-10. The normal path now works as for any other card: it never compares `--label` with the block, so take the label from Wikidata. `--retired-duplicate` compares it with the canonical card's block; `--orphan-wikidata-block` refuses a block without a label.
 
 #### QID set again on a retired card (2026-12-10)
 
