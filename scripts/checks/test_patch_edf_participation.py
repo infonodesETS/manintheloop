@@ -13,7 +13,8 @@ never reads or writes docs/data/ or rawdata/. Checked:
     without objective and a placeholder objective are left alone;
   - refused and listed, the rest applied: a relationship without raw row (case IN-0775, the other relationships
     of the same project are updated), rows of one card with different roles, a retired source card, a project
-    absent from the raw file, an empty raw value over a filled one;
+    absent from the raw file, an empty raw value over a filled one, a raw row with an empty role, several rows
+    to sum where one has no numeric amount (None or "abc"; review of Mammolo, notes 1 and 2);
   - no relationship created or removed; history entries with old, new, raw file, md5, call and
     _projects_fetched_at; one validation entry edf_participation_updated per changed card; _updated;
   - --ids by project and by card:project pair; errors for unknown ids; --apply without --why; a raw file whose
@@ -87,6 +88,8 @@ FAKE_DB = {
         project_card("EDF-0003", "1003"),
         # EDF-0004: no objective on the card; raw end_date empty
         project_card("EDF-0004", "1004", objective=None),
+        # review of Mammolo (notes 1 and 2): empty raw role, rows without amount inside a sum
+        card("IN-0009", "Iota"), card("IN-0010", "Kappa"), card("IN-0011", "Lambda"),
     ],
     "relationships": [
         rel("IN-0001", "EDF-0001", "coordinator", 100.0),       # format only: raw "100.00"
@@ -99,6 +102,9 @@ FAKE_DB = {
         rel("IN-0006", "EDF-0002", "participant", 5.0),         # retired source card
         rel("IN-0001", "EDF-0003", "participant", 7.0),         # project not in raw
         rel("IN-0007", "EDF-0004", "participant", 9.0),         # -> 9.5
+        rel("IN-0009", "EDF-0004", "coordinator", 3.0),         # raw role "": refused, role kept
+        rel("IN-0010", "EDF-0004", "participant", 4.0),         # rows "4" + None: refused
+        rel("IN-0011", "EDF-0004", "participant", 5.0),         # rows "5" + "abc": refused
         {"source": "IN-0008", "target": "IN-0001", "type": "investment", "source_ref": "x",
          "created_at": "2026-04-22"},
     ],
@@ -112,6 +118,9 @@ FAKE_ORGS = {"orgs": {
     "555": {"pic": "555", "db_id": "IN-0005", "total_eu_contribution": 0},
     "666": {"pic": "666", "db_id": "IN-0006", "total_eu_contribution": 0},
     "777": {"pic": "777", "db_id": "IN-0007", "total_eu_contribution": 0},
+    "901": {"pic": "901", "db_id": "IN-0009", "total_eu_contribution": 0},
+    "902": {"pic": "902", "db_id": "IN-0010", "total_eu_contribution": 0},
+    "903": {"pic": "903", "db_id": "IN-0011", "total_eu_contribution": 0},
     "999": {"pic": "999", "db_id": None, "total_eu_contribution": 0},
 }}
 FAKE_RAW = {"_generated_at": "2026-12-10", "_total_calls": 3, "calls": {
@@ -127,7 +136,10 @@ FAKE_RAW = {"_generated_at": "2026-12-10", "_total_calls": 3, "calls": {
                     eu_contribution="400.00",
                     objective="New objective text, long enough to be a valid one, with more than sixty chars.")]},
     "CALL-C": {"identifier": "CALL-C", "_projects_fetched_at": "2026-12-10T06:02:00+00:00", "projects": [
-        raw_project("1004", [row("777", "participant", "9.5")], end_date="", objective=OBJ)]},
+        raw_project("1004", [row("777", "participant", "9.5"), row("901", "", "3.5"),
+                             row("902", "participant", "4"), row("902", "participant", None),
+                             row("903", "participant", "5"), row("903", "participant", "abc")],
+                    end_date="", objective=OBJ)]},
 }}
 ARCHIVE = {"calls": {"CALL-A": {"projects": [
     raw_project("1001", [row("111", "coordinator", "100"), row("222", "participant", "200"),
@@ -309,6 +321,22 @@ class TestPatchEdfParticipation(unittest.TestCase):
         self.assertEqual(by[("IN-0003", "EDF-0001", "role")]["relation_to_archive"], "archive=DB")
         self.assertEqual(by[("IN-0001", "EDF-0002", "eu_contribution")]["relation_to_archive"], "no row in archive")
         self.assertEqual(by[("IN-0004", "EDF-0001", "relationship")]["outcome"], "refused: no raw row")
+
+    def test_empty_role_and_rows_without_amount(self):
+        # review of Mammolo, notes 1 and 2: refused with a message, values kept, the rest applied
+        out, db = self.apply()
+        self.assertEqual((find_rel(db, "IN-0009", "EDF-0004")["role"],
+                          find_rel(db, "IN-0009", "EDF-0004")["eu_contribution"]), ("coordinator", 3.0))
+        self.assertIn("REFUSED IN-0009 -> EDF-0004: a raw row has an empty role; kept 'coordinator'", out)
+        self.assertEqual(find_rel(db, "IN-0010", "EDF-0004")["eu_contribution"], 4.0)
+        self.assertIn("REFUSED IN-0010 -> EDF-0004: 2 raw rows to sum, but some have no numeric eu_contribution "
+                      "(PIC 902 None); kept 4.0", out)
+        self.assertEqual(find_rel(db, "IN-0011", "EDF-0004")["eu_contribution"], 5.0)
+        self.assertIn("REFUSED IN-0011 -> EDF-0004: 2 raw rows to sum, but some have no numeric eu_contribution "
+                      "(PIC 903 'abc'); kept 5.0", out)
+        self.assertEqual(find_rel(db, "IN-0007", "EDF-0004")["eu_contribution"], 9.5)  # same project, applied
+        for eid in ("IN-0009", "IN-0010", "IN-0011"):
+            self.assertEqual(ent(db, eid), next(x for x in FAKE_DB["entities"] if x["id"] == eid), eid)
 
     def test_validate_passes(self):
         self.apply()

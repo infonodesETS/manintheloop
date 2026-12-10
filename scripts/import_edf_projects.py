@@ -14,7 +14,8 @@ Output (written to docs/data/database.json):
 Re-run safe: skips existing EDF-NNNN entities and duplicate relationships.
 Rows of one project whose PICs lead to the same card (the same PIC twice, or two
 PICs of one card in edf_orgs.json) make one relationship with the summed
-eu_contribution; rows with different roles are skipped with a warning (2026-12-10).
+eu_contribution; rows with different roles, or several rows one of which has no
+numeric eu_contribution, are skipped with a warning (2026-12-10).
 Existing relationships and project fields are not updated here: see
 scripts/patch_edf_participation.py.
 
@@ -167,6 +168,7 @@ def main():
     missing_pic = 0
     summed_rels = 0
     role_conflicts = 0
+    amount_gaps = 0
 
     for call_key, call in calls.items():
         projects = call.get("projects") or []
@@ -231,6 +233,13 @@ def main():
                         eu_contrib = None
                     if eu_contrib is not None:
                         amounts.append(eu_contrib)
+                if len(rows) > 1 and len(amounts) < len(rows):
+                    # A row without a numeric amount is not dropped silently from a sum.
+                    amount_gaps += 1
+                    bad = ", ".join(f"PIC {r.get('pic')} {r.get('eu_contribution')!r}" for r in rows)
+                    print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
+                          f"{len(rows)} rows to sum, some without a numeric eu_contribution ({bad}) — skipping")
+                    continue
                 if len(rows) == 1:
                     eu_contrib = amounts[0] if amounts else None
                 else:
@@ -252,6 +261,7 @@ def main():
     print(f"  Missing PIC / no db_id:        {missing_pic}")
     print(f"  Rels from several rows (sum):  {summed_rels}")
     print(f"  Skipped (rows, different role): {role_conflicts}")
+    print(f"  Skipped (rows, missing amount): {amount_gaps}")
 
     if DRY_RUN:
         print("\n[DRY RUN] No changes written.")

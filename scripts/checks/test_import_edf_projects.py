@@ -9,6 +9,8 @@ reads or writes the real docs/data/ or rawdata/. Checked:
     rounded to cents: the same PIC twice (cases 5G COMPAD / Nokia IN-0911 and COUNTERACT / Inserm IN-0772 of the
     2026-12-10 extraction; until then the first row won) and two PICs of one card (case MB Pharma);
   - rows of one card with different roles: no relationship, a warning (no silent choice of the first row);
+  - several rows of one card where one has no numeric eu_contribution (None or "abc"): no relationship, a
+    warning (review of Mammolo, note 2);
   - a single row keeps the old behaviour (float of the raw value, None when missing);
   - a new participant of an existing project gets its relationship; an existing relationship is not changed
     (that is patch_edf_participation.py); PICs missing from edf_orgs.json or without db_id are skipped with a
@@ -34,7 +36,7 @@ def card(eid):
 FAKE_DB = {
     "_schema": "3.0", "_updated": "2026-01-01",
     "entities": [card("IN-0001"), card("IN-0002"), card("IN-0003"), card("IN-0005"), card("IN-0007"),
-                 card("IN-0008"),
+                 card("IN-0008"), card("IN-0009"), card("IN-0010"),
                  {"id": "EDF-0001", "type": "edf_project", "name": "Old project", "roles": [], "sector": None,
                   "wikidata_id": None, "sources": {"edf_project": {"project_id": "1001", "acronym": "OLD"}},
                   "history": [{"date": "2026-04-23", "action": "created", "source": "edf_calls.json",
@@ -45,7 +47,7 @@ FAKE_DB = {
 }
 FAKE_ORGS = {"orgs": {p: {"pic": p, "db_id": d} for p, d in (
     ("111", "IN-0001"), ("222", "IN-0002"), ("223", "IN-0002"), ("333", "IN-0003"), ("555", "IN-0005"),
-    ("777", "IN-0007"), ("888", "IN-0008"), ("999", None))}}
+    ("777", "IN-0007"), ("888", "IN-0008"), ("901", "IN-0009"), ("902", "IN-0010"), ("999", None))}}
 
 
 def row(pic, role, eu):
@@ -72,6 +74,8 @@ FAKE_RAW = {"calls": {
         row("555", "participant", "1"), row("555", "coordinator", "2"),             # different roles
         row("777", "participant", "9.5"),                                           # single row
         row("888", "participant", None),                                            # single row, no amount
+        row("901", "participant", "5"), row("901", "participant", None),            # sum with a None row
+        row("902", "participant", "5"), row("902", "participant", "abc"),           # sum with a non-number
     ])]},
 }}
 
@@ -144,6 +148,17 @@ class TestImportEdfProjects(unittest.TestCase):
         self.assertFalse(any(r["source"] == "IN-0005" for r in db["relationships"]))
         self.assertIn("IN-0005 in EDF-0002 (NEW): 2 rows with different roles ['coordinator', 'participant']", out)
         self.assertIn("Skipped (rows, different role): 1", out)
+
+    def test_rows_without_amount_in_a_sum_skipped_with_warning(self):
+        # review of Mammolo, note 2: such a row is not dropped silently from the sum
+        out = self.run_import()
+        db = leggi(self.db)
+        self.assertFalse(any(r["source"] in ("IN-0009", "IN-0010") for r in db["relationships"]))
+        self.assertIn("IN-0009 in EDF-0002 (NEW): 2 rows to sum, some without a numeric eu_contribution "
+                      "(PIC 901 '5', PIC 901 None) — skipping", out)
+        self.assertIn("IN-0010 in EDF-0002 (NEW): 2 rows to sum, some without a numeric eu_contribution "
+                      "(PIC 902 '5', PIC 902 'abc') — skipping", out)
+        self.assertIn("Skipped (rows, missing amount): 2", out)
 
     def test_existing_project(self):
         out = self.run_import()

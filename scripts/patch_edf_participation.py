@@ -14,7 +14,8 @@ work/agenti-2026-12-10/dotto3/PROPOSTA.md, section 4). This tool updates, never 
 
 Refused (listed in the report, nothing written for them; the rest is applied):
   - a relationship with no row in the raw project (e.g. IN-0775 -> EDF-0006 after the 2026-12-10 fetch);
-  - a relationship whose rows have different roles;
+  - a relationship whose rows have different roles, or a row with an empty role;
+  - a relationship with several rows where one has no numeric eu_contribution (not dropped from the sum);
   - a relationship whose source card, or a project card, is retired (`entity_retired`);
   - a project card whose project_id is not in the raw file (its relationships too);
   - a raw project field that is empty while the card has a value (data is not erased).
@@ -271,7 +272,22 @@ def main(argv=None):
                 report_rows.append([proj_card, pid, acronym, r["source"], name, "relationship", "", "", "", "",
                                     "refused: no raw row"])
                 continue
-            roles = sorted({x.get("role") or "" for x in rows})
+            if any(is_empty(x.get("role")) for x in rows):
+                # an empty raw role never overwrites the relationship's role (review of Mammolo, note 1)
+                refusals.append((rel_label(r), "a raw row has an empty role; kept %r" % r.get("role")))
+                report_rows.append([proj_card, pid, acronym, r["source"], name, "role", r.get("role"), "", "",
+                                    "", "refused: empty raw role"])
+                continue
+            if len(rows) > 1 and any(to_number(x.get("eu_contribution")) is None for x in rows):
+                # a row without a numeric amount is not dropped silently from a sum (Mammolo, note 2)
+                bad = ", ".join("PIC %s %r" % (x.get("pic"), x.get("eu_contribution")) for x in rows
+                                if to_number(x.get("eu_contribution")) is None)
+                refusals.append((rel_label(r), "%d raw rows to sum, but some have no numeric eu_contribution "
+                                               "(%s); kept %r" % (len(rows), bad, r.get("eu_contribution"))))
+                report_rows.append([proj_card, pid, acronym, r["source"], name, "eu_contribution",
+                                    r.get("eu_contribution"), "", "", "", "refused: row without amount in a sum"])
+                continue
+            roles = sorted({x.get("role") for x in rows})
             if len(roles) > 1:
                 refusals.append((rel_label(r), "raw rows have different roles: %s" % ", ".join(roles)))
                 report_rows.append([proj_card, pid, acronym, r["source"], name, "role", r.get("role"),

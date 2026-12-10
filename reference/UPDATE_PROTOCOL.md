@@ -262,7 +262,7 @@ python3 scripts/import_edf_projects.py --dry-run
 python3 scripts/import_edf_projects.py
 ```
 
-Since 2026-12-10, rows of one project whose PICs lead to the same card (the same PIC twice, or two PICs of one card) make one relationship with the summed `eu_contribution`, rounded to cents; rows of one card with different roles make no relationship and print a `WARN` (read them: the relationship is then missing). New participants of projects already in the database get their relationship. Existing relationships and project cards are **not** updated by the import: that is the next step.
+Since 2026-12-10, rows of one project whose PICs lead to the same card (the same PIC twice, or two PICs of one card) make one relationship with the summed `eu_contribution`, rounded to cents; rows of one card with different roles, or several rows of one card one of which has no numeric amount, make no relationship and print a `WARN` (read them: the relationship is then missing). New participants of projects already in the database get their relationship. Existing relationships and project cards are **not** updated by the import: that is the next step.
 
 #### Step 3b — Update existing relationships and project fields
 
@@ -275,7 +275,7 @@ python3 scripts/patch_edf_participation.py --why "reason, in English" --apply
 python3 scripts/validate.py
 ```
 
-- It never creates or removes a relationship. A relationship with no row in the raw project is refused and stays as it is (case `IN-0775` → `EDF-0006`, decision of Nelson pending); so are rows of one card with different roles, retired cards, projects absent from the raw file and empty raw values. Refusals are listed and the rest is applied; each one goes to Nelson.
+- It never creates or removes a relationship. A relationship with no row in the raw project is refused and stays as it is (case `IN-0775` → `EDF-0006`, decision of Nelson pending); so are rows of one card with different roles, a raw row with an empty role, several rows to sum one of which has no numeric amount, retired cards, projects absent from the raw file and empty raw values. Refusals are listed and the rest is applied; each one goes to Nelson.
 - Values are compared and written as the import writes them (dates `YYYY-MM-DD`, project amounts as raw strings, relationship amounts as numbers, sums rounded to cents): a difference of format or whitespace only is not a change.
 - Each changed value gets a `history[]` entry on the card that holds it (`old`, `new`, raw file, md5, call, `_projects_fetched_at`, `--why`), and each changed card one `edf_participation_updated` validation entry. A second run prints "Nothing to do.".
 
