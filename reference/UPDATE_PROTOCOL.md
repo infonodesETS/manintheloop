@@ -249,6 +249,8 @@ python3 scripts/build_edf_entities.py
 - It also tries to match new orgs against existing entities by normalised name. Verify the dry-run: a wrong name match would assign the wrong `db_id` in `edf_orgs.json`, causing a future project relationship to point at the wrong entity.
 - New `IN-NNNN` IDs are assigned sequentially after the current max — correct per schema rules, no action needed.
 - `edf_orgs.json` is rewritten by this script. After running, spot-check a few existing PICs to confirm their `db_id` values are unchanged.
+- (2026-12-10) A card whose `sources.edf` block differs only by `extracted_at` is left untouched: a history entry means the EDF data of that card changed. The entry keeps the previous block whole in `old`. Several PICs on one card give one block (identity fields of the primary PIC, amounts summed, projects and calls counted once); the dry-run lists these cards. Details in `reference/SCRIPTS.md`.
+- **PIC exceptions** (2026-12-10, rule of Nelson). When the identity review of the dry-run decides that a name match is wrong, or that a new PIC belongs to an existing card, add one row per PIC to `scripts/data/edf_pic_exceptions.json` (versioned) with `reason` and `source`: `"action": "new_entity"` (new card, no name matching) or `"action": "assign", "db_id": "IN-NNNN"` (or `IV-NNNN`; existing, not retired). Then run the dry-run again and read the "PIC exceptions applied" lines. A PIC already in `edf_orgs.json` keeps its `db_id`: a row that contradicts it stops the script, nothing is written. The row goes in the same PR as the build it changes.
 
 ### Step 3 — Import project entities and relationships
 

@@ -13,16 +13,38 @@ For each unique organisation (by PIC):
       OTH → institution
   - Tries to match against existing database.json entities by normalized name.
   - Match: adds sources.edf block + history entry (no new entity created).
+    The block is compared without its extracted_at date: when nothing else
+    changed, the entity is left untouched (no history entry, extracted_at
+    kept), so extracted_at is the date the block content last changed.
+    When several PICs lead to the same entity (crosswalk or exact name match),
+    one block is written for all of them: identity fields (pic, eu_url,
+    activity_type, type_code, sme, country, country_code, city, web_link) come
+    from the primary PIC (the one already in the entity's block, else the first
+    PIC met in edf_calls.json); total_eu_contribution and coordinator_count are
+    summed, project_count and call_count count distinct projects and calls.
+    Every PIC keeps its own record in edf_orgs.json.
   - No match: creates new IN-NNNN entity with sources.edf.
+
+PIC exceptions (scripts/data/edf_pic_exceptions.json, versioned, read when
+present; --exceptions FILE for another file): one row per PIC with a reason and
+a source, decided by a person. "new_entity": the PIC gets a new entity, no name
+matching. "assign": the PIC goes to the given IN-/IV-NNNN entity, which must
+exist and be active. A PIC already in edf_orgs.json keeps its db_id; a row that
+contradicts it stops the script before anything is written.
+
+The history entry of an updated sources.edf block keeps the previous block whole
+in "old" (UPDATE_PROTOCOL principle 5).
 
 Also writes docs/data/edf_orgs.json — a flat PIC-keyed index for reference.
 
 Usage:
-    python3 scripts/build_edf_entities.py [--dry-run]
+    python3 scripts/build_edf_entities.py [--dry-run] [--exceptions FILE]
 
 Run from the refactoringDB/ root directory.
 """
 
+import argparse
+import copy
 import json
 import os
 import re
@@ -33,6 +55,8 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EDF_CALLS_PATH = os.path.join(BASE, "rawdata", "edf_calls.json")
 DATABASE_PATH = os.path.join(BASE, "docs", "data", "database.json")
 EDF_ORGS_PATH = os.path.join(BASE, "docs", "data", "edf_orgs.json")
+# Versioned PIC exceptions (one row per PIC, with reason and source): read when present.
+EXCEPTIONS_PATH = os.path.join(BASE, "scripts", "data", "edf_pic_exceptions.json")
 
 TODAY = date.today().isoformat()
 
@@ -64,15 +88,22 @@ _LEGAL_SUFFIXES = [
     r"\bGMBH\b", r"\bKG\b",
     r"\bSARL\b", r"\bSAS\b", r"\bSNC\b",
     r"\bBV\b", r"\bSRL\b",
+]
+# Stripped for matching only: kept in the display name of a new entity
+# ("Universidad De Oviedo", not "De Oviedo"; fix of 2026-12-10).
+_UNIVERSITY_WORDS = [
     r"\bUNIVERSITY\b", r"\bUNIVERSITÀ\b", r"\bUNIVERSIDAD\b",
     r"\bUNIVERSITÄT\b", r"\bUNIVERSITEIT\b", r"\bUNIVERSITE\b",
 ]
 
 
-def normalize_name(raw: str) -> str:
-    """Strip legal suffixes and normalize to uppercase for comparison."""
+def normalize_name(raw: str, strip_university: bool = True) -> str:
+    """Strip legal suffixes and normalize to uppercase for comparison.
+
+    strip_university=False keeps the words for "university" (display names only).
+    """
     s = raw.upper().strip()
-    for pattern in _LEGAL_SUFFIXES:
+    for pattern in _LEGAL_SUFFIXES + (_UNIVERSITY_WORDS if strip_university else []):
         s = re.sub(pattern, " ", s)
     s = re.sub(r"[,.\-/&]+", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
@@ -95,9 +126,13 @@ def clean_csv_name(raw: str) -> str:
 
 
 def display_name(raw: str) -> str:
-    """Title-case the name with CSV artifacts and legal suffixes stripped."""
+    """Title-case the name with CSV artifacts and legal suffixes stripped.
+
+    The words for "university" are kept: stripping them left names such as
+    "De Oviedo" or "Technische Eindhoven" (matching still ignores them).
+    """
     cleaned = clean_csv_name(raw)
-    key = normalize_name(cleaned)
+    key = normalize_name(cleaned, strip_university=False)
     # Preserve quoted nicknames (e.g. "Elie Carafoli") with title case
     result = key.title()
     return result
@@ -115,7 +150,8 @@ def extract_edf_orgs(edf_calls_path: str) -> dict[str, dict]:
         web_link, eu_url,
         total_eu_contribution (float),
         project_count (int), call_count (int), coordinator_count (int),
-        calls (set of call identifiers), projects (set of project ids)
+        _call_set (set of call identifiers), _project_set (set of project ids):
+        internal, used to combine several PICs of one entity; never written out.
     """
     with open(edf_calls_path, encoding="utf-8") as f:
         data = json.load(f)
@@ -174,11 +210,39 @@ def extract_edf_orgs(edf_calls_path: str) -> dict[str, dict]:
     for org in orgs.values():
         org["project_count"] = len(org["_project_set"])
         org["call_count"] = len(org["_call_set"])
-        del org["_project_set"]
-        del org["_call_set"]
         org["total_eu_contribution"] = round(org["total_eu_contribution"], 2)
 
     return orgs
+
+
+def combine_orgs(orgs: list[dict]) -> dict:
+    """Combine the records of several PICs that lead to one entity.
+
+    The first record is the primary PIC: its identity fields are kept.
+    Contributions and coordinator counts are summed; projects and calls are
+    counted once even when two PICs share them.
+    """
+    if len(orgs) == 1:
+        return orgs[0]
+    combined = dict(orgs[0])
+    projects: set = set()
+    calls: set = set()
+    for o in orgs:
+        projects |= o["_project_set"]
+        calls |= o["_call_set"]
+    combined["total_eu_contribution"] = round(sum(o["total_eu_contribution"] for o in orgs), 2)
+    combined["coordinator_count"] = sum(o["coordinator_count"] for o in orgs)
+    combined["project_count"] = len(projects)
+    combined["call_count"] = len(calls)
+    return combined
+
+
+def same_edf_block(old, new: dict) -> bool:
+    """True if two sources.edf blocks hold the same data, extracted_at aside."""
+    if not isinstance(old, dict):
+        return False
+    strip = lambda b: {k: v for k, v in b.items() if k != "extracted_at"}
+    return strip(old) == strip(new)
 
 
 def build_sources_edf_block(org: dict) -> dict:
@@ -275,7 +339,80 @@ def load_crosswalk() -> dict[str, dict]:
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
-def main(dry_run: bool = False):
+def is_retired(entity: dict) -> bool:
+    return any(h.get("action") == "entity_retired" for h in entity.get("history") or [])
+
+
+def created_for_pic(entity: dict, pic: str) -> bool:
+    """True if this script created the entity for this PIC (its initial history entry)."""
+    return any(h.get("author") == "build_edf_entities.py" and h.get("field") == "*"
+               and str(h.get("description", "")).startswith(f"Initial import from EDF calls data: PIC {pic},")
+               for h in entity.get("history") or [])
+
+
+def load_exceptions(path, entities_by_id: dict, crosswalk: dict, edf_orgs: dict) -> dict[str, dict]:
+    """Read the PIC exceptions file (versioned; see reference/SCRIPTS.md) and check every row.
+
+    Row: {"pic", "action": "new_entity" | "assign", "db_id" (assign only: IN-/IV-NNNN), "reason", "source"}.
+      new_entity: the PIC gets a new entity, no name matching;
+      assign:     the PIC goes to db_id, an existing active entity, no name matching.
+    A PIC already in edf_orgs.json keeps its db_id (mappings are permanent): a row that contradicts it is an
+    error, not a remap. Any error stops the script before anything is written. Returns PIC → row.
+    """
+    if not path or not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    rows = data.get("rows") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        sys.exit(f"ERROR: {path}: expected an object with a 'rows' list")
+    errors, out = [], {}
+    for i, r in enumerate(rows):
+        where = f"{os.path.basename(path)} row {i + 1}"
+        if not isinstance(r, dict):
+            errors.append(f"{where}: not an object")
+            continue
+        pic = str(r.get("pic") or "").strip()
+        action = r.get("action")
+        if not pic:
+            errors.append(f"{where}: missing pic")
+            continue
+        if pic in out:
+            errors.append(f"{where}: PIC {pic} listed twice")
+        for key in ("reason", "source"):
+            if not str(r.get(key) or "").strip():
+                errors.append(f"{where}: PIC {pic}: missing {key}")
+        prev_id = crosswalk.get(pic, {}).get("db_id")
+        prev_ok = prev_id in entities_by_id
+        if action == "assign":
+            target = r.get("db_id")
+            if not isinstance(target, str) or not re.fullmatch(r"(IN|IV)-\d{4,}", target):
+                errors.append(f"{where}: PIC {pic}: assign needs db_id IN-NNNN or IV-NNNN, got {target!r}")
+            elif target not in entities_by_id:
+                errors.append(f"{where}: PIC {pic}: entity {target} does not exist")
+            elif is_retired(entities_by_id[target]):
+                errors.append(f"{where}: PIC {pic}: entity {target} is retired")
+            elif prev_ok and prev_id != target:
+                errors.append(f"{where}: PIC {pic} is already mapped to {prev_id} in edf_orgs.json, not {target}")
+        elif action == "new_entity":
+            if "db_id" in r:
+                errors.append(f"{where}: PIC {pic}: new_entity takes no db_id")
+            elif prev_ok and not created_for_pic(entities_by_id[prev_id], pic):
+                errors.append(f"{where}: PIC {pic} is already mapped to {prev_id} in edf_orgs.json "
+                              f"(not an entity created for this PIC)")
+        else:
+            errors.append(f"{where}: PIC {pic}: action must be 'new_entity' or 'assign', got {action!r}")
+        out[pic] = r
+    if errors:
+        sys.exit("ERROR in the PIC exceptions file, nothing written:\n  " + "\n  ".join(errors))
+    unused = [p for p in out if p not in edf_orgs]
+    print(f"  PIC exceptions: {len(out)} rows read from {path}")
+    if unused:
+        print(f"  NOTE: PIC exceptions not in edf_calls.json (no effect): {', '.join(unused)}")
+    return out
+
+
+def main(dry_run: bool = False, exceptions_path: str = EXCEPTIONS_PATH):
     # ── Load inputs ───────────────────────────────────────────────────────────
     print("Extracting EDF organisations...")
     edf_orgs = extract_edf_orgs(EDF_CALLS_PATH)
@@ -326,12 +463,25 @@ def main(dry_run: bool = False):
     fuzzy_candidates: list[tuple[str, str, str]] = []  # (org name, entity id, entity name)
     kept = 0
 
+    # PICs matched to existing entities, grouped by entity (in edf_calls.json order):
+    # one sources.edf block per entity, written after all PICs are matched.
+    matched_pics: dict[str, list[str]] = {}
+
+    exceptions = load_exceptions(exceptions_path, entities_by_id, crosswalk, edf_orgs)
+    assign_reasons: dict[str, str] = {}  # PIC → reason, for PICs assigned by the exceptions file
+
     for pic, org in edf_orgs.items():
         org_name = org["organization_name"]
         prev = crosswalk.get(pic, {})
+        exc = exceptions.get(pic)
         if prev.get("db_id") in entities_by_id:
             match_id = prev["db_id"]
             kept += 1
+        elif exc and exc["action"] == "assign":
+            match_id = exc["db_id"]
+            assign_reasons[pic] = exc["reason"]
+        elif exc and exc["action"] == "new_entity":
+            match_id = None  # no name matching: a new entity is created for this PIC
         else:
             if prev.get("db_id"):
                 print(f"  WARN: PIC {pic} maps to missing entity {prev['db_id']} — re-matching")
@@ -343,30 +493,46 @@ def main(dry_run: bool = False):
                     fuzzy_candidates.append((org_name, fuzzy, entities_by_id[fuzzy].get("name", "")))
 
         if match_id:
-            # Add sources.edf to existing entity
-            entity = entities_by_id[match_id]
-            if "sources" not in entity or entity["sources"] is None:
-                entity["sources"] = {}
-            block = build_sources_edf_block(org)
-            if entity["sources"].get("edf") != block:
-                entity["sources"]["edf"] = block
-                entity["history"].append({
-                    "date": TODAY,
-                    "source": "edf",
-                    "author": "build_edf_entities.py",
-                    "field": "sources.edf",
-                    "old": None,
-                    "new": None,
-                    "description": (
-                        f"EDF participant data added: PIC {pic}, "
-                        f"{org['project_count']} projects, "
-                        f"€{org['total_eu_contribution']:,.0f} EU contribution"
-                    ),
-                })
+            matched_pics.setdefault(match_id, []).append(pic)
             pic_to_db_id[pic] = match_id
             matched += 1
         else:
             new_entities_staging.append(org)
+
+    # Add sources.edf to existing entities
+    multi_pic: list[tuple[str, list[str]]] = []  # (entity id, PICs with the primary first)
+    for match_id, pics in matched_pics.items():
+        entity = entities_by_id[match_id]
+        if "sources" not in entity or entity["sources"] is None:
+            entity["sources"] = {}
+        old_block = entity["sources"].get("edf")
+        old_pic = old_block.get("pic") if isinstance(old_block, dict) else None
+        if old_pic in pics:  # the PIC already on the entity stays the primary one
+            pics = [old_pic] + [p for p in pics if p != old_pic]
+        if len(pics) > 1:
+            multi_pic.append((match_id, pics))
+        org = combine_orgs([edf_orgs[p] for p in pics])
+        block = build_sources_edf_block(org)
+        if not same_edf_block(old_block, block):
+            entity["sources"]["edf"] = block
+            pic_text = f"PIC {pics[0]}" if len(pics) == 1 else "PICs " + ", ".join(pics)
+            assigned = [p for p in pics if p in assign_reasons]
+            entity["history"].append({
+                "date": TODAY,
+                "source": "edf",
+                "author": "build_edf_entities.py",
+                "field": "sources.edf",
+                # the previous block is kept whole (UPDATE_PROTOCOL principle 5); the new one is sources.edf
+                "old": copy.deepcopy(old_block) if old_block else None,
+                "new": None,
+                "description": (
+                    f"EDF participant data {'updated' if old_block else 'added'}: {pic_text}, "
+                    f"{org['project_count']} projects, "
+                    f"€{org['total_eu_contribution']:,.0f} EU contribution (from {os.path.basename(EDF_CALLS_PATH)})"
+                    + "".join(f"; PIC {p} assigned to this entity by the PIC exceptions file: "
+                              f"{assign_reasons[p]}" for p in assigned)
+                ),
+            })
 
     # Sort new entities alphabetically and assign IN-NNNN IDs
     new_entities_staging.sort(key=lambda o: normalize_name(o["organization_name"]))
@@ -402,6 +568,8 @@ def main(dry_run: bool = False):
                         f"Initial import from EDF calls data: PIC {pic}, "
                         f"{org['project_count']} projects, "
                         f"€{org['total_eu_contribution']:,.0f} EU contribution"
+                        + (f"; new entity without name matching, by the PIC exceptions file: "
+                           f"{exceptions[pic]['reason']}" if pic in exceptions else "")
                     ),
                 }
             ],
@@ -449,6 +617,9 @@ def main(dry_run: bool = False):
             "match_method": "auto_name" if db_id else None,
             "match_confidence": "suggested" if db_id else None,
         }
+        if db_id and pic in exceptions:  # decided by a person in the PIC exceptions file
+            edf_orgs_output[pic]["match_method"] = "manual"
+            edf_orgs_output[pic]["match_confidence"] = "confirmed"
         prev = crosswalk.get(pic, {})
         if db_id and prev.get("db_id") == db_id:
             edf_orgs_output[pic]["match_method"] = prev.get("match_method")
@@ -461,6 +632,18 @@ def main(dry_run: bool = False):
     print(f"  Matched to existing entities: {matched}")
     print(f"  New entities created:         {created}")
     print(f"  Total entities after merge:   {len(entities)}")
+
+    applied = [p for p in exceptions if p in edf_orgs]
+    if applied:
+        print(f"\n  PIC exceptions applied — {len(applied)}:")
+        for p in applied:
+            what = "assign" if exceptions[p]["action"] == "assign" else "new entity"
+            print(f"    PIC {p} {edf_orgs[p]['organization_name']}: {what} -> {pic_to_db_id.get(p)}")
+
+    if multi_pic:
+        print(f"\n  Entities with more than one PIC (one combined sources.edf block, primary PIC first) — {len(multi_pic)}:")
+        for eid, pics in multi_pic:
+            print(f"    {eid} {entities_by_id[eid].get('name', '')}: {', '.join(pics)}")
 
     if fuzzy_candidates:
         print(f"\n  Fuzzy candidates NOT applied (created as new entities) — {len(fuzzy_candidates)}:")
@@ -495,5 +678,12 @@ def main(dry_run: bool = False):
 
 
 if __name__ == "__main__":
-    dry_run = "--dry-run" in sys.argv
-    main(dry_run=dry_run)
+    ap = argparse.ArgumentParser(description="Build EDF participant entities into docs/data/database.json "
+                                             "and docs/data/edf_orgs.json (fixed paths).")
+    ap.add_argument("--dry-run", action="store_true", help="report only, write nothing")
+    ap.add_argument("--exceptions", default=EXCEPTIONS_PATH, metavar="FILE",
+                    help="PIC exceptions file (default: scripts/data/edf_pic_exceptions.json, if present)")
+    args = ap.parse_args()
+    if args.exceptions != EXCEPTIONS_PATH and not os.path.exists(args.exceptions):
+        sys.exit(f"ERROR: exceptions file not found: {args.exceptions}")
+    main(dry_run=args.dry_run, exceptions_path=args.exceptions)
