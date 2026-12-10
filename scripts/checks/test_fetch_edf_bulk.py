@@ -23,12 +23,21 @@ Cosa controlla
       con errore;
   (6) --output scrive un file a parte, non tocca il file letto, rifiuta un file
       che esiste già; il risultato è letto da merge_edf_calls.py come prima.
+Note della revisione di Pisolo 2 (2026-12-10), una prova ciascuna:
+  N1 nel rapporto i «ccm2Id not found» stanno in calls_without_ccm2id, non fra
+     gli errori delle richieste (calls_with_errors);
+  N2 http.client.IncompleteRead è un errore della richiesta (nuovo tentativo,
+     poi FetchError), non ferma la corsa;
+  N3 description e budget_overview pieni non si svuotano (fase 1 e ricerca);
+  N4 --update ricontrolla una call con status numerico (es. 31094502);
+  N7 senza --output rawdata/edf_calls.json non riceve _fetch_report.
 
 Uso: python3 -B -I scripts/checks/test_fetch_edf_bulk.py   (exit 0 se tutto passa, 1 altrimenti)
 """
 
 import contextlib
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -177,6 +186,16 @@ class TestRetries(Base):
         self.assertEqual(F.http_get("https://example.invalid/b"), {"ok": 1})
         self.assertEqual(waits, [7])
 
+    def test_incomplete_read_is_retried(self):   # N2
+        calls = self._fake_urlopen([http.client.IncompleteRead(b"[1"), [3]])
+        self.assertEqual(F.http_get("https://example.invalid/e"), [3])
+        self.assertEqual(len(calls), 2)
+
+    def test_incomplete_read_becomes_fetch_error(self):   # N2
+        self._fake_urlopen([http.client.IncompleteRead(b"x")] * 3)
+        with self.assertRaises(F.FetchError):
+            F.http_get("https://example.invalid/f")
+
     def test_404_no_retry(self):
         calls = self._fake_urlopen([HTTPError("u", 404, "x", None, None)])
         with self.assertRaises(F.FetchError) as cm:
@@ -243,6 +262,25 @@ class TestCcm2Id(Base):
         self.assertEqual(calls["EDF-2022-X"]["projects"], [OLD_PROJECT])
         self.assertEqual(calls["EDF-2022-Y"]["ccm2Id"], "222")   # a fresh non-empty value wins
 
+    def test_phase1_keeps_description_and_budget(self):   # N3
+        fresh = {"EDF-2026-X": {"identifier": "EDF-2026-X", "ccm2Id": "1", "description": "",
+                                "budget_overview": None, "projects": None}}
+        old = {"EDF-2026-X": {"identifier": "EDF-2026-X", "ccm2Id": "1", "description": "<p>old</p>",
+                              "budget_overview": {"b": 1}, "projects": []}}
+        rec = F.merge_phase1(fresh, old)["EDF-2026-X"]
+        self.assertEqual(rec["description"], "<p>old</p>")
+        self.assertEqual(rec["budget_overview"], {"b": 1})
+
+    def test_search_meta_does_not_empty_description(self):   # N3
+        self.portal({TOPIC + "edf-2022-x.json": _err("x", 404),
+                     ("POST", "X"): {"results": [{"metadata": {"identifier": ["EDF-2022-X"], "ccm2Id": ["5"]}}]},
+                     PROJ_LIST + "5": []})
+        rec = F.fetch_call_detail({"identifier": "EDF-2022-X", "ccm2Id": "", "description": "keep",
+                                   "budget_overview": {"b": 1}, "projects": []}, {})
+        self.assertEqual(rec["ccm2Id"], "5")
+        self.assertEqual(rec["description"], "keep")
+        self.assertEqual(rec["budget_overview"], {"b": 1})
+
     def test_topic_details_fills_ccm2id(self):
         fake = self.portal({
             TOPIC + "edf-2022-ls-ra-dis-nt.json": {"TopicDetails": {"ccm2Id": 45113691, "identifier": "EDF-2022-LS-RA-DIS-NT"}},
@@ -302,7 +340,10 @@ class TestTwins2021(Base):
         self.assertIn("45297810", {r["twin_ccm2Id"] for r in table["EDF-2021-AIR-R-NGRT"]})
         with open(os.path.join(ROOT, "rawdata", "edf_calls.json"), encoding="utf-8") as f:
             raw_calls = json.load(f)["calls"]
-        self.assertEqual([k for k in table if k not in raw_calls], [])
+        # If this fails in a PR that does not touch the fetcher, a 2021 public topic has
+        # left rawdata/edf_calls.json: update scripts/data/edf_twin_topics_2021.json.
+        self.assertEqual([k for k in table if k not in raw_calls], [],
+                         "twin table names topics missing from rawdata/edf_calls.json")
 
     def test_bad_table_exits(self):
         with tempfile.TemporaryDirectory() as d:
@@ -314,6 +355,18 @@ class TestTwins2021(Base):
                 F.load_twin_table(p)
 
 
+class TestReport(Base):
+    """N1."""
+
+    def test_no_ccm2id_is_not_a_request_error(self):
+        calls = {"A": {"identifier": "A", "projects": [], "_projects_error": "ccm2Id not found"},
+                 "B": {"identifier": "B", "projects": [], "_projects_error": "project list failed for topicId 1"},
+                 "C": {"identifier": "C", "projects": []}}
+        r = F.build_report("full", calls, {}, [], {}, [])
+        self.assertEqual(list(r["calls_with_errors"]), ["B"])
+        self.assertEqual(r["calls_without_ccm2id"], ["A"])
+
+
 class TestUpdate(Base):
     """(5)."""
 
@@ -323,6 +376,10 @@ class TestUpdate(Base):
         self.assertTrue(F.needs_detail({"status": "", "projects": [OLD_PROJECT], "_projects_error": "x"}))
         self.assertTrue(F.needs_detail({"status": "", "projects": None}))
         self.assertFalse(F.needs_detail({"status": "closed", "projects": [OLD_PROJECT]}))
+
+    def test_numeric_status_rechecked(self):   # N4
+        self.assertTrue(F.needs_detail({"status": "31094502", "projects": [OLD_PROJECT]}))
+        self.assertFalse(F.needs_detail({"status": "", "projects": [OLD_PROJECT]}))
 
 
 class TestOutputAndMerge(Base):
@@ -396,6 +453,7 @@ class TestOutputAndMerge(Base):
         with open(self.raw, encoding="utf-8") as f:
             data = json.load(f)
         self.assertEqual(len(data["calls"]["EDF-2021-AIR-R-NGRT"]["projects"]), 1)
+        self.assertEqual(set(data), {"_generated_at", "_total_calls", "calls"})   # N7: no _fetch_report
 
 
 if __name__ == "__main__":

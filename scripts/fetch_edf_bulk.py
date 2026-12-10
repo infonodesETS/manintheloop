@@ -46,7 +46,9 @@ Rules (2026-12-10, after the EDF diagnosis of 2026-12-09/10)
     are retried; if a request still fails, the call keeps the projects it had,
     gets "_projects_error" (the reason) and keeps its old "_projects_fetched_at".
     --update re-checks it next time.
-  - The output has a "_fetch_report" block: errors, calls that lost projects,
+  - With --output the file has a "_fetch_report" block (rawdata/edf_calls.json
+    never gets it; the summary is printed): failed requests, calls without a
+    ccm2Id (not failures), calls that lost projects,
     projects per year.
 
 API endpoints used
@@ -59,6 +61,7 @@ API endpoints used
 """
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -89,6 +92,7 @@ DELAY_CALL    = 1.0   # between calls during detail fetch
 DELAY_PROJECT = 0.8   # between projects during detail fetch
 
 # ── Retries ───────────────────────────────────────────────────────────────────
+NO_CCM2ID    = "ccm2Id not found"         # the portal answered; no ccm2Id for this topic
 RETRY_STATUS = (429, 500, 502, 503, 504)   # HTTP codes worth a new attempt
 MAX_WAIT     = 60                          # cap for Retry-After (seconds)
 
@@ -130,7 +134,7 @@ def _request_json(req: Request, method: str, url: str, timeout: int, retries: in
                 continue
             print(f"    [warn] {method} {url[:80]}… → HTTP {e.code}", file=sys.stderr)
             raise FetchError(url, f"HTTP {e.code}", e.code) from e
-        except OSError as e:   # URLError, timeouts, connection resets
+        except (OSError, http.client.HTTPException) as e:   # URLError, timeouts, resets, IncompleteRead
             if attempt < retries:
                 wait = _retry_wait(None, attempt)
                 print(f"    [retry {attempt}/{retries}] {method} {e} — waiting {wait}s…", file=sys.stderr)
@@ -502,8 +506,9 @@ def fetch_call_detail(record: dict, twins: dict | None = None) -> dict:
                 meta = fetch_topic_meta(identifier)
                 if meta and meta.get("ccm2Id"):
                     record["ccm2Id"]          = meta["ccm2Id"]
-                    record["description"]     = meta["description"]
-                    record["budget_overview"] = meta["budget_overview"]
+                    for key in ("description", "budget_overview"):
+                        if meta.get(key):
+                            record[key] = meta[key]
             ccm2_id = record.get("ccm2Id")
     except FetchError as e:
         return _mark_error(record, f"ccm2Id lookup failed: {e.reason}")
@@ -515,7 +520,7 @@ def fetch_call_detail(record: dict, twins: dict | None = None) -> dict:
         print(f"    [warn] could not resolve ccm2Id for {identifier}")
         if record.get("projects") is None:
             record["projects"] = []
-        record["_projects_error"] = "ccm2Id not found"
+        record["_projects_error"] = NO_CCM2ID
         return record
 
     # Fetch funded project lists (public topic + EDF 2021 twin topics)
@@ -615,6 +620,9 @@ def needs_detail(record: dict) -> bool:
     # Open/forthcoming: re-check metadata (status may have changed)
     if "open" in status or "forthcoming" in status:
         return True
+    # A numeric status code (e.g. 31094502) cannot be read safely here: re-check it
+    if status.isdigit():
+        return True
     return False
 
 
@@ -629,8 +637,9 @@ def merge_phase1(fresh: dict, existing: dict) -> dict:
             old = existing[identifier]
             record["projects"]             = old.get("projects")
             record["_projects_fetched_at"] = old.get("_projects_fetched_at")
-            if not record.get("ccm2Id") and old.get("ccm2Id"):
-                record["ccm2Id"] = old["ccm2Id"]
+            for key in ("ccm2Id", "description", "budget_overview"):
+                if not record.get(key) and old.get(key):
+                    record[key] = old[key]   # never replace a known value with an empty one
             for key in ("ccm2Id_projects", "_projects_error"):
                 if key in old:
                     record[key] = old[key]
@@ -646,7 +655,9 @@ def merge_phase1(fresh: dict, existing: dict) -> dict:
 def build_report(mode: str, calls: dict, before: dict, phase1_errors: list,
                  twins: dict, processed: list) -> dict:
     """Summary stored in the output (_fetch_report) and printed at the end."""
-    errors = {k: c["_projects_error"] for k, c in calls.items() if c.get("_projects_error")}
+    errors = {k: c["_projects_error"] for k, c in calls.items()
+              if c.get("_projects_error") and c["_projects_error"] != NO_CCM2ID}
+    no_ccm2 = sorted(k for k, c in calls.items() if c.get("_projects_error") == NO_CCM2ID)
     lost = {}
     for k, old_ids in before.items():
         new_ids = {p.get("project_id") for p in (calls.get(k, {}).get("projects") or [])}
@@ -661,7 +672,8 @@ def build_report(mode: str, calls: dict, before: dict, phase1_errors: list,
         "mode":                   mode,
         "calls_processed":        len(processed),
         "phase1_errors":          phase1_errors,
-        "calls_with_errors":      errors,
+        "calls_with_errors":      errors,     # failed requests only: must be empty
+        "calls_without_ccm2id":   no_ccm2,    # portal answered, no ccm2Id found (not a failure)
         "calls_that_lost_projects": lost,
         "twin_topics_without_public_call": sorted(k for k in twins if k not in calls),
         "projects_per_year":      dict(sorted(per_year.items())),
@@ -748,9 +760,13 @@ def main(argv=None):
 
     # ── Save ──────────────────────────────────────────────────────────────────
     report = build_report(mode, calls, before, phase1_errors, twins, to_fetch)
-    save(calls, out_path, report)
+    # The report goes into a separate extract only: rawdata/edf_calls.json keeps its
+    # old top-level keys, so a stale report can never be carried on by merges.
+    keep_report = os.path.abspath(out_path) != os.path.abspath(OUTPUT_PATH)
+    save(calls, out_path, report if keep_report else None)
     print(f"\n  Phase 1 errors      : {len(report['phase1_errors'])}")
     print(f"  Calls with errors   : {len(report['calls_with_errors'])}")
+    print(f"  Calls without ccm2Id: {len(report['calls_without_ccm2id'])}")
     print(f"  Calls that lost projects: {len(report['calls_that_lost_projects'])}")
     print(f"  Projects per year   : {report['projects_per_year']}")
     print("\nDone.")
