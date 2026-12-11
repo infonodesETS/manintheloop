@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-11 · #239 · docs(refactoringDB): update STATUS.md (chiusura della terza sessione, secondo giro)
 - 2026-12-11 · #238 · data: set wikidata_id on 16 EDF institution cards decided by Nelson (2026-12-11)
 - 2026-12-11 · #237 · data: enrich wikidata on 57 EDF institution cards (QID second round, 2026-12-11)
 - 2026-12-11 · #236 · data: set wikidata_id on 59 EDF institution cards (QID second round, 2026-12-11)
