@@ -8,6 +8,9 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-11 · #229 · B3: nomi EDF lotto 3, le 9 righe decise da Nelson
+- 2026-12-11 · #228 · B3: nomi EDF lotto 3, 85 schede (forme legali per esteso e refusi)
+- 2026-12-11 · #227 · docs(refactoringDB): update STATUS.md (merge di #224-#226 e pulizia dei branch)
 - 2026-12-11 · #226 · docs(refactoringDB): update STATUS.md (chiusura della terza sessione del 2026-12-10)
 - 2026-12-11 · #225 · Sito: la ricerca per nome ignora punteggiatura e accenti
 - 2026-12-11 · #224 · B3: nomi EDF, lotto 2: trattini e punti, nomi greci, nomi uguali (125 schede)
