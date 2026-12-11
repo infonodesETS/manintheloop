@@ -8,6 +8,8 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-11 · #235 · data: enrich wikidata on IN-1940 KNDS CBRN; Wikidata fix for IN-2166 left to Nelson (CAPTCHA)
+- 2026-12-11 · #234 · docs(refactoringDB): update STATUS.md (QID EDF, pilota: #231, #232, #233)
 - 2026-12-11 · #233 · data: enrich wikidata on 32 EDF participant cards of the QID pilot (2026-12-11)
 - 2026-12-11 · #232 · data: set wikidata_id on 13 EDF participant cards decided by Nelson (QID pilot, 2026-12-11)
 - 2026-12-11 · #231 · data: set wikidata_id on 21 EDF participant cards (QID pilot, 2026-12-11)
