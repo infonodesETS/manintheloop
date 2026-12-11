@@ -396019,7 +396019,22 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": null,
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-11",
+          "label": null,
+          "description": null,
+          "aliases": [],
+          "instance_of": [
+            "organization"
+          ],
+          "country": "France",
+          "inception": "2001-09-10",
+          "headquarters": "Versailles",
+          "official_website": null,
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -396039,6 +396054,15 @@
           "old": null,
           "new": "Q131671222",
           "description": "wikidata_id set via search: label='Knds Cbrn', description='منظمة في فرساي، فرنسا'. Search name used: 'Knds Cbrn'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q131671222)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q131671222)"
         }
       ],
       "validation": [
@@ -396058,6 +396082,12 @@
           "status": "confirmed",
           "description": "QID Q131671222 set by search_missing_qids.py; decision of Nelson on 2026-12-11: a bare duplicate item on Wikidata (Q140994782, no identifier) does not block the item that carries the evidence. Q131671222 is the item of KNDS CBRN, a French CBRN defence company of the KNDS group. Decisive evidence: the item carries SIREN 439570417 (P1616); the French company register (recherche-entreprises.api.gouv.fr, reopened 2026-12-11) gives \"KNDS CBRN\" at \"13 ROUTE DE LA MINIERE 78000 VERSAILLES\", the legal name and city of PIC 973827912. Weak point: Wikidata has a second, bare item for the same company (Q140994782, with parent KNDS France Q571665 and no identifier); Q131671222 was created from Sirene data.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q131671222). label=None",
+          "author": "enrich_wikidata.py",
           "datestamp": "2026-12-11"
         }
       ],
