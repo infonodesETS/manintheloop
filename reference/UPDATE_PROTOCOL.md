@@ -260,10 +260,11 @@ python3 scripts/build_edf_entities.py
 ```bash
 # Dry-run: shows new EDF-NNNN entities + new edf_participation rels
 # Also reports any PICs still missing from edf_orgs.json (should be 0 after Step 2)
-python3 scripts/import_edf_projects.py --dry-run
+# Without arguments it is a dry run (since 2026-12-11; --dry-run still accepted)
+python3 scripts/import_edf_projects.py
 
 # Apply (re-run safe: skips existing EDF-NNNN entities and duplicate rels)
-python3 scripts/import_edf_projects.py
+python3 scripts/import_edf_projects.py --apply
 ```
 
 Since 2026-12-10, rows of one project whose PICs lead to the same card (the same PIC twice, or two PICs of one card) make one relationship with the summed `eu_contribution`, rounded to cents; rows of one card with different roles, a row with an empty role (`""` or `null`; a row without the `role` key still counts as `participant`), or several rows of one card one of which has no numeric amount, make no relationship and print a `WARN` (read them: the relationship is then missing). New participants of projects already in the database get their relationship. Existing relationships and project cards are **not** updated by the import: that is the next step.
@@ -288,8 +289,9 @@ python3 scripts/validate.py
 ```bash
 # Adds sources.edf_project.objective to EDF-NNNN entities that lack it
 # Skips entities that already have objective set — safe to re-run
-python3 scripts/patch_edf_objectives.py --dry-run
+# Without arguments it is a dry run; only --apply writes (since 2026-12-11)
 python3 scripts/patch_edf_objectives.py
+python3 scripts/patch_edf_objectives.py --apply
 ```
 
 > **Note:** `import_edf_projects.py` already writes `objective` at creation time for newly created entities. This patch is only needed for entities created before that logic was added (EDF-0001–0084 created before 2026-06-03), or if the API later adds objectives to projects that previously had none.

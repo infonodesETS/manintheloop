@@ -21,6 +21,8 @@
 # di progetto EDF esistenti dai grezzi (database finto; 2026-12-10).
 # scripts/checks/test_import_edf_projects.py, prova dell'import EDF in una radice finta: righe dello stesso
 # PIC o della stessa scheda sommate, ruoli diversi saltati con avviso (2026-12-10).
+# scripts/checks/test_script_sicuri.py, prova che import_edf_projects.py, patch_edf_objectives.py e
+# patch_country_from_cb_hq.py non scrivano senza --apply (--help, argomenti sconosciuti; radice finta; 2026-12-11).
 # scripts/checks/test_site_search.py, ricerca per nome del sito che ignora punteggiatura e accenti
 # (docs/web/search-normalize.js provato con node, senza browser; 2026-12-10).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
@@ -97,6 +99,9 @@ jobs:
       - name: Prova di import_edf_projects.py (righe della stessa scheda)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_import_edf_projects.py
+      - name: Prova degli script che scrivono solo con --apply
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_script_sicuri.py
       - name: Prova della ricerca del sito (punteggiatura e accenti)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_site_search.py
