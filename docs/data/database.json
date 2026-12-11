@@ -383170,7 +383170,7 @@
       ],
       "name": "Alzchem Trostberg",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q131884808",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -383203,6 +383203,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 880219614, 1 projects, €34,417,860 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q131884808",
+          "description": "wikidata_id set via search: label='Alzchem Trostberg GmbH', description='منظمة في ألمانيا'. Search name used: 'Alzchem Trostberg'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -383211,6 +383220,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q131884808 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q131884808 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Q131884808 is the item of Alzchem Trostberg GmbH, the operating company of the listed Alzchem Group AG. Decisive evidence: the item carries EU Transparency Register ID 058565221863-63 (P2657), whose entry (reopened 2026-12-11) names \"Alzchem Trostberg GmbH\" with head office \"Dr.-Albert-Frank-Straße 32 83308 Trostberg GERMANY\", the legal name and city of PIC 880219614; the item's website http://www.alzchem.com/en is the EDF website. Weak point: the Transparency Register is not a company register; the group item AlzChem (Q450577) is another entity, and its German Wikipedia article says the group AG was called Alzchem Trostberg GmbH until 2011.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -386704,7 +386725,7 @@
       ],
       "name": "Universidad De Zaragoza",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q633561",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -386737,6 +386758,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999898214, 1 projects, €1,414,293 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q633561",
+          "description": "wikidata_id set via search: label='University of Zaragoza', description='university in Spain'. Search name used: 'Universidad De Zaragoza'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -386745,6 +386775,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q633561 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q633561 set by search_missing_qids.py; decision of Nelson on 2026-12-11: a bare duplicate item on Wikidata (Q131907830, no identifier) does not block the item that carries the evidence. Wikidata item of the University of Zaragoza. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999898214, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name UNIVERSIDAD DE ZARAGOZA). Weak point: the PIC statement on Wikidata has no reference; a second, bare item Q131907830 (\"Universidad de Zaragoza\", website only) duplicates it on Wikidata.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -386984,7 +387026,7 @@
       ],
       "name": "E 4 Computer Engineering",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q108305897",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -387017,6 +387059,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 968741911, 2 projects, €1,269,425 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q108305897",
+          "description": "wikidata_id set via search: label='E4 Computer Engineering S.p.A.', description=None. Search name used: 'E 4 Computer Engineering'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -387025,6 +387076,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q108305897 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q108305897 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Wikidata item of E4 Computer Engineering S.p.A. Decisive evidence: the label matches the legal name of PIC 968741911 and the website https://www.e4company.com/ is the EDF website. Weak point: no headquarters (Scandiano) and no registry identifier on the item.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -387105,7 +387168,7 @@
       ],
       "name": "E&Q Engineering Solutions And Innovation Sl",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q135095559",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -387147,6 +387210,15 @@
           "new_value": "E&Q Engineering Solutions And Innovation Sl",
           "author": "patch_rename_entity.py",
           "note": "Name formed by build_edf_entities.py from the EDF raw name 'E&Q ENGINEERING SOLUTIONS AND INNOVATION SL' (ampersand lost ('E Q')); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q135095559",
+          "description": "wikidata_id set via search: label='E&Q Engineering (Spain)', description='company in Madrid, Spain'. Search name used: 'E&Q Engineering Solutions And Innovation Sl'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -387161,6 +387233,18 @@
           "description": "Name corrected: 'E Q Engineering Solutions And Innovation Sl' -> 'E&Q Engineering Solutions And Innovation Sl'. Name formed by build_edf_entities.py from the EDF raw name 'E&Q ENGINEERING SOLUTIONS AND INNOVATION SL' (ampersand lost ('E Q')); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q135095559 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q135095559 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Wikidata item \"E&Q Engineering (Spain)\". Decisive evidence: alias \"E&Q Engineering Solutions & Innovation S.L.\" matches the legal name of PIC 972975670 and the website https://www.eqeng.com is the EDF website. Weak point: no headquarters statement; the description says Madrid while the PIC is in Alcalá de Henares; no registry identifier.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -389602,7 +389686,7 @@
       ],
       "name": "Fdc",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30254540",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -389635,6 +389719,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999465012, 1 projects, €2,469,445 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30254540",
+          "description": "wikidata_id set via search: label='France Développement Conseil (France)', description='company in Paris, France'. Search name used: 'Fdc'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -389643,6 +389736,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30254540 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30254540 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Q30254540 is the item of FDC (France Développement Conseil), the French space, navigation and security consultancy. Decisive evidence: the item's website (P856) is http://www.fdc.fr/en/index.php, the domain of the EDF website of PIC 999465012; www.fdc.fr gives the address \"10 Cours Louis Lumière 94300 Vincennes\", the address of the PIC in the EDF raw data and of SIREN 950572222 (\"FDC\") in the French register; deedz.fr, an aggregator of register data, gives for SIREN 950572222 \"Anciennement FRANCE DEVELOPPEMENT CONSEIL, FRANCE DEFENSE CONSEIL\". Weak point: the item has no register identifier and gives Paris as headquarters, not Vincennes; the link between the acronym and the full name rests on a secondary source.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -395357,7 +395462,7 @@
       ],
       "name": "Knds Cbrn",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q131671222",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -395390,6 +395495,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 973827912, 1 projects, €1,587,732 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q131671222",
+          "description": "wikidata_id set via search: label='Knds Cbrn', description='منظمة في فرساي، فرنسا'. Search name used: 'Knds Cbrn'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -395398,6 +395512,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q131671222 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q131671222 set by search_missing_qids.py; decision of Nelson on 2026-12-11: a bare duplicate item on Wikidata (Q140994782, no identifier) does not block the item that carries the evidence. Q131671222 is the item of KNDS CBRN, a French CBRN defence company of the KNDS group. Decisive evidence: the item carries SIREN 439570417 (P1616); the French company register (recherche-entreprises.api.gouv.fr, reopened 2026-12-11) gives \"KNDS CBRN\" at \"13 ROUTE DE LA MINIERE 78000 VERSAILLES\", the legal name and city of PIC 973827912. Weak point: Wikidata has a second, bare item for the same company (Q140994782, with parent KNDS France Q571665 and no identifier); Q131671222 was created from Sirene data.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -396835,7 +396961,7 @@
       ],
       "name": "Lortek S Coop",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30284957",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -396868,6 +396994,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 948667082, 2 projects, €1,288,281 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30284957",
+          "description": "wikidata_id set via search: label='IK4-Lortek', description='facility in Ordizia, Spain'. Search name used: 'Lortek S Coop'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -396876,6 +397011,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30284957 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30284957 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Wikidata item \"IK4-Lortek\", technology centre in Ordizia. Decisive evidence: the website http://www.lortek.es/ is the EDF website of PIC 948667082 and the location (P131) Ordizia is its city. Weak point: the label carries the former IK4 alliance prefix and is not the legal name LORTEK S COOP; no registry identifier.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -397236,7 +397383,7 @@
       ],
       "name": "Magellium",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30262413",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -397269,6 +397416,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999962428, 1 projects, €1,625,116 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30262413",
+          "description": "wikidata_id set via search: label='Magellium (France)', description='company in Ramonville-Saint-Agne, France'. Search name used: 'Magellium'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -397277,6 +397433,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30262413 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30262413 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Wikidata item \"Magellium (France)\", company in Ramonville-Saint-Agne. Decisive evidence: headquarters (P159) Ramonville-Saint-Agne is the city of PIC 999962428 (MAGELLIUM SAS). Weak point: the item's website is magellium.com while the EDF website is magellium.fr; no registry identifier on the item (SIREN 450550991 absent).",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -397856,7 +398024,7 @@
       ],
       "name": "Menta",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q131898684",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -397889,6 +398057,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 951335649, 1 projects, €2,482,838 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q131898684",
+          "description": "wikidata_id set via search: label='Menta', description=None. Search name used: 'Menta'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -397897,6 +398074,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q131898684 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q131898684 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Wikidata item \"Menta\", organisation in France with website https://www.menta-efpga.com. Decisive evidence: the item's website is the EDF website of PIC 951335649 (MENTA SAS). Weak point: no headquarters, no registry identifier (the company's SIREN 498271907 is not on the item) and only a short label.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -400058,7 +400247,7 @@
       ],
       "name": "Neue Materialien Furth",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q120983343",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -400091,6 +400280,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 912505385, 2 projects, €1,126,759 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q120983343",
+          "description": "wikidata_id set via search: label='Neue Materialien Fürth GmbH', description='facility in Fürth, Germany'. Search name used: 'Neue Materialien Furth'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -400099,6 +400297,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q120983343 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q120983343 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Wikidata item of Neue Materialien Fürth GmbH. Decisive evidence: the label equals the legal name of PIC 912505385 and the website https://www.nmfgmbh.de is the EDF website. Weak point: the location (Fürth) is only in the description, with no headquarters statement; instance of \"facility\"; no registry identifier.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -404050,7 +404260,7 @@
       ],
       "name": "Rohde & Schwarz",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q571907",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -404092,6 +404302,15 @@
           "new_value": "Rohde & Schwarz",
           "author": "patch_rename_entity.py",
           "note": "Name formed by build_edf_entities.py from the EDF raw name 'ROHDE & SCHWARZ GMBH & CO. KOMMANDITGESELLSCHAFT' (ampersand lost ('Rohde Schwarz Kommanditgesellschaft'); legal form dropped as for other cards); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q571907",
+          "description": "wikidata_id set via search: label='Rohde & Schwarz', description='German multinational electronics company'. Search name used: 'Rohde & Schwarz'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -404106,6 +404325,18 @@
           "description": "Name corrected: 'Rohde Schwarz Kommanditgesellschaft' -> 'Rohde & Schwarz'. Name formed by build_edf_entities.py from the EDF raw name 'ROHDE & SCHWARZ GMBH & CO. KOMMANDITGESELLSCHAFT' (ampersand lost ('Rohde Schwarz Kommanditgesellschaft'); legal form dropped as for other cards); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q571907 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q571907 set by search_missing_qids.py; decision of Nelson on 2026-12-11: the card is the group parent itself (Rohde & Schwarz GmbH & Co. KG), so the group item is the right one. Q571907 is Rohde & Schwarz, the Munich electronics company whose legal entity Rohde & Schwarz GmbH & Co. KG is the parent of the Rohde & Schwarz group. Decisive evidence: the item has the alias \"Rohde & Schwarz GmbH & Co. KG\" and legal form GmbH & Co. KG (P1454), headquarters Munich (P159), the city of PIC 999949430 (ROHDE & SCHWARZ GMBH & CO. KOMMANDITGESELLSCHAFT), and the EDF website https://www.rohde-schwarz.com (P856). Weak point: the item has no register identifier (no LEI) and its description ('German multinational electronics company') also covers the group; no primary source naming the register number was reopened.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -408391,7 +408622,7 @@
       ],
       "name": "Trabajos Catastrales Sau",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30292292",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -408433,6 +408664,15 @@
           "new_value": "Trabajos Catastrales Sau",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'TRABAJOS CATASTRALES SA SOCIEDAD UNIPERSONAL' (edf_orgs.json organization_name, PIC 996328905); SA followed by SOCIEDAD UNIPERSONAL is the SAU legal form; written compact Sau as on the 3 Spanish cards that carry it (IN-0449, IN-0560, IN-0983). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30292292",
+          "description": "wikidata_id set via search: label='Tracasa', description='company in Navarrete, Spain'. Search name used: 'Trabajos Catastrales Sau'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -408447,6 +408687,18 @@
           "description": "Name corrected: 'Trabajos Catastrales Sociedad Unipersonal' -> 'Trabajos Catastrales Sau'. EDF raw name 'TRABAJOS CATASTRALES SA SOCIEDAD UNIPERSONAL' (edf_orgs.json organization_name, PIC 996328905); SA followed by SOCIEDAD UNIPERSONAL is the SAU legal form; written compact Sau as on the 3 Spanish cards that carry it (IN-0449, IN-0560, IN-0983). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-11"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30292292 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30292292 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Wikidata item \"Tracasa\" (official name Trabajos Catastrales, S.A.), public company of Navarre. Decisive evidence: official name \"Trabajos Catastrales, S.A.\" matches the legal name of PIC 996328905; the website http://www.tracasa.es is the EDF website; one headquarters value (P159) is Sarriguren, the city of the PIC. Weak point: the label \"Tracasa\" is also a brand of the group, a second headquarters (Navarrete) is not explained, and no registry identifier is on the item.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -408459,7 +408711,7 @@
       ],
       "name": "Tracasa Instrumental Sl",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q97178602",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -408492,6 +408744,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 904215377, 2 projects, €1,249,495 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q97178602",
+          "description": "wikidata_id set via search: label='Tracasa Instrumental', description='empresa pública del Gobierno de Navarra'. Search name used: 'Tracasa Instrumental Sl'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -408500,6 +408761,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q97178602 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q97178602 set by search_missing_qids.py; decision of Nelson on 2026-12-11: medium certainty on identity accepted (website and legal name match, no register identifier on the item). Q97178602 is Tracasa Instrumental S.L., a public company of the Government of Navarre. Decisive evidence: label \"Tracasa Instrumental\" (PIC 904215377: TRACASA INSTRUMENTAL SL) and website https://www.itracasa.es (P856), the EDF website; its Spanish Wikipedia article says it is \"situada en la localidad navarra de Sarriguren (Valle de Egüés)\", the city of the PIC. Weak point: the item has no headquarters claim and no register identifier.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
