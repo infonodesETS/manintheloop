@@ -8,6 +8,9 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-11 · #246 · docs(refactoringDB): update STATUS.md (chiusura del 2026-12-11: decisioni aperte chiuse)
+- 2026-12-11 · #245 · site: la pagina dei paesi non conta più le schede ritirate
+- 2026-12-11 · #244 · code: import_edf_projects, patch_edf_objectives e patch_country_from_cb_hq scrivono solo con --apply
 - 2026-12-11 · #243 · data: Rockwell Collins Deutschland IN-1003, tolto il profilo Crunchbase della Rockwell Collins americana
 - 2026-12-11 · #242 · data: Chinalco (Gallium) IN-1267 unita in Chalco IN-0020, dopo la pulizia
 - 2026-12-11 · #240 · docs: riforma del processo (B3 chiusa, manutenzione dei dati, una chiusura al giorno)
