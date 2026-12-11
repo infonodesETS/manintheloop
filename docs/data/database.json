@@ -131725,7 +131725,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Defensphere Oü",
+      "name": "Defensphere Ou",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -131867,6 +131867,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 888652309, 2 projects, €1,137,462 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Defensphere Oü",
+          "new_value": "Defensphere Ou",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'Defensphere OÜ' (edf_orgs.json organization_name, PIC 888652309) kept the accented form; written as Ou like the 19 Estonian cards that end in Ou, none with an accent. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -131887,6 +131896,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Defensphere Oü' -> 'Defensphere Ou'. EDF raw name 'Defensphere OÜ' (edf_orgs.json organization_name, PIC 888652309) kept the accented form; written as Ou like the 19 Estonian cards that end in Ou, none with an accent. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -253676,7 +253691,7 @@
         "investor",
         "manufacturer"
       ],
-      "name": "Agnico-Eagle Mines Limited",
+      "name": "Agnico Eagle Mines",
       "sector": "Mining",
       "wikidata_id": "Q38676",
       "sources": {
@@ -253905,6 +253920,15 @@
           "old": null,
           "new": "889122453 (BN)",
           "description": "Business Number (BN, the 9-digit number assigned by the Canada Revenue Agency) of AGNICO EAGLE MINES LIMITED / MINES AGNICO EAGLE LIMITEE, Ontario corporation 1000751228, the company of this entity (QID Q38676, head office 145 King Street East, Toronto). Decisive evidence: Canada's Business Registries (Government of Canada, ISED, federated search of the provincial and federal registries, read 2026-12-05) gives business number 889122453 to the active Ontario corporation 1000751228 'AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITEE', dated 2024-01-01, and to the earlier Ontario corporations of the same name that it continues by amalgamation (1162372, 1495447, 1840787, 1886737, 5027847, 1000056065); the 2025 Annual Information Form filed with the SEC (Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/2809/000110465926032153/aem-20251231xex99d1.htm, read 2026-12-05 through a search engine copy, Exa) states 'On January 1, 2024, the Company amalgamated with Kirkland Lake Gold Ltd. (\"KLG\") and St. Andrew Goldfields Ltd.'; Ontario corporation number 1886737 is printed on the Articles of Amalgamation effective 1 January 2013 filed with the SEC (Exhibit 1.01, https://www.sec.gov/Archives/edgar/data/2809/000104746913003581/a2211934zex-1_01.htm, read through Exa); GLEIF LEI 254900BFJ2DOHPMEXN45 'Agnico Eagle Mines Limited', registration authority RA000079 (Ontario), registeredAs 1000751228, ISSUED. The same number is on the British Columbia extraprovincial registrations of the company from 2007 to 2026 (OrgBook BC, A0072487 to A0121911) and on a federal contribution agreement of Natural Resources Canada of March 2026 (G2-26-01994, Meliadine, recipient legal name 'AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITÉE', Recipient Business Number 889122453, https://search.open.canada.ca/grants/record/nrcan-rncan%2C115-2025-2026-Q4-18552%2Ccurrent). The number passes the Luhn check digit. Weak point: these are publications of registry and program data, not a Canada Revenue Agency source; the current British Columbia extraprovincial registration A0141983 (2026-05-13) shows no business number yet; the original 1972 corporation (Ontario 256823, inactive) has another number, 876710658. The value is the 9-digit BN without a program account, as for IN-1300. Proposed by Claude (agent Cucciolo 2), reviewed by an independent agent, applied under Nelson's autonomy rule of 2026-12-04. Source: Canada's Business Registries (ISED), https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=Agnico+Eagle+Mines&lang=en (read 2026-12-05): ON_1000751228 AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITEE, Active, BN 889122453; GLEIF 254900BFJ2DOHPMEXN45 registeredAs 1000751228"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Agnico-Eagle Mines Limited",
+          "new_value": "Agnico Eagle Mines",
+          "author": "patch_rename_entity.py",
+          "note": "Name Agnico-Eagle Mines Limited imported from the earlier database; the company writes 'Agnico Eagle Mines Limited' without the hyphen (reopened page https://www.agnicoeagle.com/English/who-we-are/overview/default.aspx); legal form dropped, as on 62 of the 63 active Canadian cards. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -253974,6 +253998,12 @@
           "source_ref": "Canada's Business Registries (ISED), https://ised-isde.canada.ca/cbr/srch/api/v1/search?q=Agnico+Eagle+Mines&lang=en (read 2026-12-05): ON_1000751228 AGNICO EAGLE MINES LIMITED/MINES AGNICO EAGLE LIMITEE, Active, BN 889122453; GLEIF 254900BFJ2DOHPMEXN45 registeredAs 1000751228",
           "author": "patch_set_infonodes.py",
           "datestamp": "2026-12-05"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Agnico-Eagle Mines Limited' -> 'Agnico Eagle Mines'. Name Agnico-Eagle Mines Limited imported from the earlier database; the company writes 'Agnico Eagle Mines Limited' without the hyphen (reopened page https://www.agnicoeagle.com/English/who-we-are/overview/default.aspx); legal form dropped, as on 62 of the 63 active Canadian cards. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -255820,7 +255850,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Amesys SAS",
+      "name": "Amesys",
       "sector": "Defence",
       "wikidata_id": null,
       "sources": {
@@ -256016,6 +256046,15 @@
           "old": "FR54 487754129",
           "new": null,
           "description": "sources.infonodes.tax_id 'FR54 487754129' removed: it is not a valid French VAT number (VIES, read 2026-12-04: FR54487754129 INVALID; the VAT key computed from SIREN 487754129 is 36, not 54). Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04) gives SIREN 487754129 to AMESYS, a SARL (legal category 5499) in Bretteville-sur-Odon, created 2006, activity 33.20C, with no open establishment; this card is named Amesys SAS and describes the former Bull subsidiary, and no source read links that SARL to it. No replacement is written. Weak point: the SIREN is registered under the name AMESYS, which is probably how the value was chosen; whether the SARL of Bretteville-sur-Odon belonged to the Amesys group is not known, and no source read links it to the company acquired by Bull in 2009; the value came with the migration of 2026-03-14 without a source. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Amesys SAS",
+          "new_value": "Amesys",
+          "author": "patch_rename_entity.py",
+          "note": "Name Amesys SAS imported from the earlier database; French legal form dropped, as on 259 of the 269 active French cards (the build drops SAS). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -256099,6 +256138,12 @@
           "description": "sources.infonodes.tax_id 'FR54 487754129' removed: it is not a valid French VAT number (VIES, read 2026-12-04: FR54487754129 INVALID; the VAT key computed from SIREN 487754129 is 36, not 54). Sirene (recherche-entreprises.api.gouv.fr, read 2026-12-04) gives SIREN 487754129 to AMESYS, a SARL (legal category 5499) in Bretteville-sur-Odon, created 2006, activity 33.20C, with no open establishment; this card is named Amesys SAS and describes the former Bull subsidiary, and no source read links that SARL to it. No replacement is written. Weak point: the SIREN is registered under the name AMESYS, which is probably how the value was chosen; whether the SARL of Bretteville-sur-Odon belonged to the Amesys group is not known, and no source read links it to the company acquired by Bull in 2009; the value came with the migration of 2026-03-14 without a source. Proposed by Claude (agent Brontolo 2), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Amesys SAS' -> 'Amesys'. Name Amesys SAS imported from the earlier database; French legal form dropped, as on 259 of the 269 active French cards (the build drops SAS). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -286355,7 +286400,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "AVICOPTER PLC",
+      "name": "AVICOPTER",
       "sector": "Defence",
       "wikidata_id": null,
       "sources": {
@@ -286506,6 +286551,15 @@
           "old": "91110000710935393L",
           "new": null,
           "description": "91110000710935393L is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not L; the organization code inside it (characters 9-17, 710935393) fails the GB 11714 check (expected 6, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the list row was 'AVIC' (military aircraft J-20, J-10), while this record is named AVICOPTER PLC and carries the Crunchbase profile avicopter-plc, so which legal entity it describes is undecided. AVICOPTER PLC (中航直升机股份有限公司) has USCC 912301997028500774 (annual report 2025 on cninfo, http://static.cninfo.com.cn/finalpage/2026-03-28/1225048520.PDF). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "AVICOPTER PLC",
+          "new_value": "AVICOPTER",
+          "author": "patch_rename_entity.py",
+          "note": "Name AVICOPTER PLC imported from the earlier database; legal form dropped, as on 87 of the 88 active Chinese cards. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -286559,6 +286613,12 @@
           "description": "91110000710935393L is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 6, not L; the organization code inside it (characters 9-17, 710935393) fails the GB 11714 check (expected 6, not 3). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). No value is written: the list row was 'AVIC' (military aircraft J-20, J-10), while this record is named AVICOPTER PLC and carries the Crunchbase profile avicopter-plc, so which legal entity it describes is undecided. AVICOPTER PLC (中航直升机股份有限公司) has USCC 912301997028500774 (annual report 2025 on cninfo, http://static.cninfo.com.cn/finalpage/2026-03-28/1225048520.PDF). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'AVICOPTER PLC' -> 'AVICOPTER'. Name AVICOPTER PLC imported from the earlier database; legal form dropped, as on 87 of the 88 active Chinese cards. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -356955,7 +357015,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Amotronics Ug (Haftungsbeschränkt)",
+      "name": "Amotronics",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -356990,6 +357050,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 920113386, 1 projects, €734,027 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Amotronics Ug (Haftungsbeschränkt)",
+          "new_value": "Amotronics",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'AMOtronics UG (haftungsbeschränkt)' (edf_orgs.json organization_name, PIC 920113386) keeps the German legal form UG (haftungsbeschränkt), a variant of the GmbH; legal form dropped as for the other German cards (196 of the 216 active German cards carry no legal form). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -356998,6 +357067,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Amotronics Ug (Haftungsbeschränkt)' -> 'Amotronics'. EDF raw name 'AMOtronics UG (haftungsbeschränkt)' (edf_orgs.json organization_name, PIC 920113386) keeps the German legal form UG (haftungsbeschränkt), a variant of the GmbH; legal form dropped as for the other German cards (196 of the 216 active German cards carry no legal form). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -388278,7 +388353,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Eurecom Gie",
+      "name": "Eurecom",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -388313,6 +388388,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999606147, 1 projects, €465,153 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Eurecom Gie",
+          "new_value": "Eurecom",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'EURECOM GIE' (edf_orgs.json organization_name, PIC 999606147) ends with GIE, the French economic interest grouping form ('EURECOM est un GIE (Groupement d'Intérêt Economique)', reopened page https://www.eurecom.fr/fr/eurecom/organisation); legal form dropped as for the other French cards (258 of the 269 active French cards carry no legal form). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -388321,6 +388405,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Eurecom Gie' -> 'Eurecom'. EDF raw name 'EURECOM GIE' (edf_orgs.json organization_name, PIC 999606147) ends with GIE, the French economic interest grouping form ('EURECOM est un GIE (Groupement d'Intérêt Economique)', reopened page https://www.eurecom.fr/fr/eurecom/organisation); legal form dropped as for the other French cards (258 of the 269 active French cards carry no legal form). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -393249,7 +393339,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Inesc Id Instituto De Engenhariade Sistemas E Computadores Investigacao E Desenvolvimento Em Lisboa",
+      "name": "Inesc Id Instituto De Engenharia De Sistemas E Computadores Investigacao E Desenvolvimento Em Lisboa",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -393284,6 +393374,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999613325, 2 projects, €796,479 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Inesc Id Instituto De Engenhariade Sistemas E Computadores Investigacao E Desenvolvimento Em Lisboa",
+          "new_value": "Inesc Id Instituto De Engenharia De Sistemas E Computadores Investigacao E Desenvolvimento Em Lisboa",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'INESC ID INSTITUTO DE ENGENHARIADE SISTEMAS E COMPUTADORES INVESTIGACAO E DESENVOLVIMENTO EM LISBOA' (edf_orgs.json organization_name, PIC 999613325) glues ENGENHARIA to DE; the institute privacy page (reopened https://www.inesc-id.pt/privacy-policy/) reads 'O Instituto de Engenharia de Sistemas e Computadores – Investigação e Desenvolvimento em Lisboa (INESC-ID)'. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -393292,6 +393391,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Inesc Id Instituto De Engenhariade Sistemas E Computadores Investigacao E Desenvolvimento Em Lisboa' -> 'Inesc Id Instituto De Engenharia De Sistemas E Computadores Investigacao E Desenvolvimento Em Lisboa'. EDF raw name 'INESC ID INSTITUTO DE ENGENHARIADE SISTEMAS E COMPUTADORES INVESTIGACAO E DESENVOLVIMENTO EM LISBOA' (edf_orgs.json organization_name, PIC 999613325) glues ENGENHARIA to DE; the institute privacy page (reopened https://www.inesc-id.pt/privacy-policy/) reads 'O Instituto de Engenharia de Sistemas e Computadores – Investigação e Desenvolvimento em Lisboa (INESC-ID)'. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -393665,7 +393770,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Inster Tecnologia Y Comunicacionessa",
+      "name": "Inster Tecnologia Y Comunicaciones",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -393700,6 +393805,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 888763083, 1 projects, €409,197 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Inster Tecnologia Y Comunicacionessa",
+          "new_value": "Inster Tecnologia Y Comunicaciones",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'INSTER TECNOLOGIA Y COMUNICACIONESSA' (edf_orgs.json organization_name, PIC 888763083) glues the legal form SA to COMUNICACIONES; the CDTI catalogue (reopened page, Spanish public agency) reads 'INSTER TECNOLOGÍA Y COMUNICACIONES, S.A.'; SA dropped as on the 25 Spanish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -393708,6 +393822,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Inster Tecnologia Y Comunicacionessa' -> 'Inster Tecnologia Y Comunicaciones'. EDF raw name 'INSTER TECNOLOGIA Y COMUNICACIONESSA' (edf_orgs.json organization_name, PIC 888763083) glues the legal form SA to COMUNICACIONES; the CDTI catalogue (reopened page, Spanish public agency) reads 'INSTER TECNOLOGÍA Y COMUNICACIONES, S.A.'; SA dropped as on the 25 Spanish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -403138,7 +403258,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Read Coop Sce Mit Beschrankter Haftung",
+      "name": "Read-Coop",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -403173,6 +403293,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 895799948, 1 projects, €507,122 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Read Coop Sce Mit Beschrankter Haftung",
+          "new_value": "Read-Coop",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'READ COOP SCE MIT BESCHRANKTER HAFTUNG' (edf_orgs.json organization_name, PIC 895799948); the Austrian commercial register publications (evi.gv.at, reopened page https://www.evi.gv.at/f/520187g) write 'READ-COOP SCE mit beschränkter Haftung', so the name keeps the register's hyphen; SCE (European cooperative society) and 'mit beschränkter Haftung' are legal forms, dropped as on the 50 of the 54 Austrian cards that carry no legal form. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -403181,6 +403310,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Read Coop Sce Mit Beschrankter Haftung' -> 'Read-Coop'. EDF raw name 'READ COOP SCE MIT BESCHRANKTER HAFTUNG' (edf_orgs.json organization_name, PIC 895799948); the Austrian commercial register publications (evi.gv.at, reopened page https://www.evi.gv.at/f/520187g) write 'READ-COOP SCE mit beschränkter Haftung', so the name keeps the register's hyphen; SCE (European cooperative society) and 'mit beschränkter Haftung' are legal forms, dropped as on the 50 of the 54 Austrian cards that carry no legal form. Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
