@@ -157,6 +157,80 @@ class MissingDefaultDb(unittest.TestCase):
         self.assertNotIn("--db:", err)
 
 
+class InstanceOfList(unittest.TestCase):
+    """P31 mancante: instance_of è [] e non null (PR #200, punto 8; 2026-12-11)."""
+
+    def _stmt(self, qid, rank="normal", snaktype="value"):
+        snak = {"snaktype": snaktype}
+        if snaktype == "value":
+            snak["datavalue"] = {"type": "wikibase-entityid", "value": {"id": qid}}
+        return {"rank": rank, "mainsnak": snak}
+
+    def test_no_p31(self):
+        wd = enrich_wikidata.parse_entity({"claims": {}}, {})
+        self.assertEqual(wd["instance_of"], [])
+        self.assertEqual(wd["aliases"], [])
+        self.assertIsNone(wd["country"])
+
+    def test_p31_without_value(self):
+        claims = {"P31": [self._stmt(None, snaktype="novalue"), self._stmt("Q5", rank="deprecated")]}
+        self.assertEqual(enrich_wikidata.get_best_claim_value(claims, "P31", {}), [])
+
+    def test_p31_with_values(self):
+        claims = {"P31": [self._stmt("Q783794"), self._stmt("Q891723")]}
+        self.assertEqual(enrich_wikidata.get_best_claim_value(claims, "P31", {"Q783794": "company"}),
+                         ["company", "Q891723"])
+
+
+class ForceKeepsOldBlock(Base):
+    """--force: the replaced sources.wikidata block is kept whole in history old;
+    a first write keeps old null (Costacurta's finding, 2026-12-11)."""
+
+    def _enrich(self, *args):
+        fake = {q: {"id": q, "labels": {"en": {"value": f"New {q}"}}, "claims": {}} for q in ("Q1", "Q2")}
+        m = enrich_wikidata
+        saved = (m.fetch_entities, m.resolve_item_labels, m.time.sleep, sys.argv)
+        m.fetch_entities = lambda qids, *a, **k: {q: fake[q] for q in qids if q in fake}
+        m.resolve_item_labels = lambda qids: {}
+        m.time.sleep = lambda s: None
+        sys.argv = ["enrich_wikidata.py", *args, "--db", self.db]
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                m.main()
+        finally:
+            m.fetch_entities, m.resolve_item_labels, m.time.sleep, sys.argv = saved
+        return out.getvalue()
+
+    def test_replaced_block_in_history(self):
+        old_block = copy.deepcopy(FAKE_DB["entities"][0]["sources"]["wikidata"])
+        self._enrich("--ids", "IN-0001", "--force")
+        card = {e["id"]: e for e in self.load()["entities"]}["IN-0001"]
+        self.assertEqual(card["sources"]["wikidata"]["label"], "New Q1")
+        self.assertEqual(card["sources"]["wikidata"]["instance_of"], [])
+        self.assertEqual(len(card["history"]), 1)
+        h = card["history"][0]
+        self.assertEqual(h["field"], "sources.wikidata")
+        self.assertEqual(h["old"], old_block)
+        self.assertEqual(h["new"], "sources.wikidata populated (Q1)")
+        self.assertIn("kept whole in old", h["description"])
+        self.assertEqual([v["status"] for v in card["validation"]], ["wikidata_enriched"])
+
+    def test_first_write_old_null(self):
+        self._enrich("--ids", "IN-0002")
+        card = {e["id"]: e for e in self.load()["entities"]}["IN-0002"]
+        h = card["history"][-1]
+        self.assertIsNone(h["old"])
+        self.assertEqual(h["new"], "sources.wikidata populated (Q2)")
+        self.assertNotIn("kept whole", h["description"])
+
+    def test_dry_run_says_block_kept_and_writes_nothing(self):
+        before = self.raw()
+        out = self._enrich("--ids", "IN-0001", "--force", "--dry-run")
+        self.assertEqual(self.raw(), before)
+        self.assertIn("would be replaced and kept whole in history old", out)
+
+
 class FetchWikidataWebsites(Base):
     def test_select_targets_skips_retired(self):
         targets, retired = fetch_wikidata_websites.select_targets(copy.deepcopy(FAKE_DB["entities"]))

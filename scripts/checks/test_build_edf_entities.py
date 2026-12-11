@@ -18,7 +18,7 @@ Casi:
   sommati, progetti e call contati una volta, una sola voce history; tutti e due i PIC in edf_orgs.json con la scheda;
 - coordinator_count con più PIC: progetti coordinati contati una volta (non sommati);
 - PIC senza abbinamento: scheda nuova come prima; nome delle schede nuove con «Universidad» tenuto
-  («Universidad De Oviedo», non «De Oviedo»);
+  («Universidad De Oviedo», non «De Oviedo»), con gli spazi del nome grezzo normalizzati (U+200B, doppio spazio, U+00A0; 2026-12-11);
 - seconda corsa sui file prodotti dalla prima: database e edf_orgs.json identici (nessuna voce history ripetuta);
 - file delle eccezioni per PIC: «new_entity» (scheda nuova anche se il nome coincide), «assign» (PIC su una scheda
   esistente e attiva), con motivo e fonte della riga nella voce history; avviso se il PIC puntava a una scheda
@@ -61,7 +61,7 @@ RAW = {"calls": {
                                               part("444", "DELTA OY", 30.0, city="Espoo", country="Finland", cc="FI"),
                                               part("555", "EPSILON SPA", 15.0, city="Roma", country="Italy", cc="IT"),
                                               part("666", "SIA 'ZETA'", 25.0, city="Riga", country="Latvia", cc="LV"),
-                                              part("777", "UNIVERSIDAD DE OVIEDO", 40.0, city="Oviedo",
+                                              part("777", "UNIVERSIDAD\u200b DE  OVIEDO\u00a0", 40.0, city="Oviedo",
                                                    country="Spain", cc="ES", typ="HES")]},
     ]},
 }}
@@ -232,7 +232,7 @@ class TestBuild(Base):
         db, orgs = leggi(self.db), leggi(self.orgs)["orgs"]
         # new IDs after IN-0007, in order of normalized name: DE OVIEDO, DELTA, SIA 'ZETA'
         self.assertEqual([orgs[p]["db_id"] for p in ("777", "444", "666")], ["IN-0008", "IN-0009", "IN-0010"])
-        self.assertEqual(ent(db, "IN-0008")["name"], "Universidad De Oviedo")
+        self.assertEqual(ent(db, "IN-0008")["name"], "Universidad De Oviedo")  # raw name with U+200B, a double space and U+00A0 (2026-12-11)
         e = ent(db, "IN-0009")
         self.assertEqual(e["name"], "Delta")
         self.assertEqual(e["sources"]["edf"]["extracted_at"], self.today)

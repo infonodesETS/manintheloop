@@ -17,6 +17,9 @@ reads or writes the real docs/data/ or rawdata/. Checked:
   - a new participant of an existing project gets its relationship; an existing relationship is not changed
     (that is patch_edf_participation.py); PICs missing from edf_orgs.json or without db_id are skipped with a
     warning;
+  - the name of a new project is the raw title with its spaces normalised (line breaks, tabs, U+00A0, U+202F,
+    double spaces -> one space; U+200B, U+FEFF removed; ends stripped; letters and case untouched); an existing
+    project keeps its name (2026-12-11);
   - --dry-run and no argument write nothing, --apply writes (2026-12-11); a second run adds nothing; the result passes scripts/validate.py.
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_import_edf_projects.py
@@ -31,7 +34,7 @@ VALIDATE = os.path.join(ROOT, "scripts", "validate.py")
 
 def card(eid):
     return {"id": eid, "name": "Card " + eid, "type": "company", "roles": ["manufacturer"], "wikidata_id": None,
-            "sources": {}, "history": [{"date": "2026-04-01", "source": "edf", "author": "test", "field": "*",
+            "sector": None, "tags": [], "sources": {}, "history": [{"date": "2026-04-01", "source": "edf", "author": "test", "field": "*",
                                         "old": None, "new": None, "description": "test"}], "validation": []}
 
 
@@ -84,7 +87,13 @@ FAKE_RAW = {"calls": {
         row("912", None, "12"),                                                     # role None: skipped
         {"organization_name": "Org 913", "pic": "913", "eu_contribution": "13"},    # no role key: participant
     ])]},
+    # title with the characters of the 7 raw titles fixed by PR #248 (line break, U+00A0, U+202F, U+200B,
+    # double spaces) plus tab, CR and U+FEFF: the new card gets the spaces normalised, letters and case untouched
+    "CALL-SPACES": {"title": "Spaces call", "projects": [dict(project("3001", "SPC", []), title=(
+        " \ufeffNaval systEm of systems and \nintegRatEd\u00a0sUrvivability\u202fof  hiG\u200bhly\t"
+        "deployable\r\nplatformS\u200b\u00a0"))]},
 }}
+CLEAN_TITLE = "Naval systEm of systems and integRatEd sUrvivability of hiGhly deployable platformS"
 
 
 def leggi(p):
@@ -191,7 +200,17 @@ class TestImportEdfProjects(unittest.TestCase):
         self.assertEqual(len(rels), 2)
         self.assertIn("PIC 999 (Org 999) has no db_id", out)
         self.assertIn("PIC 000 (Org 000) not in edf_orgs", out)
-        self.assertEqual(sum(1 for e in db["entities"] if e.get("type") == "edf_project"), 2)
+        self.assertEqual(sum(1 for e in db["entities"] if e.get("type") == "edf_project"), 3)
+
+    def test_title_spaces_normalised(self):
+        # 2026-12-11: a new project gets the raw title with its spaces normalised (7 raw titles had line breaks,
+        # double spaces, U+00A0, U+202F or U+200B; fixed on the cards by PR #248). An existing card keeps its name.
+        self.run_import("--apply")
+        db = leggi(self.db)
+        by_pid = {e["sources"]["edf_project"]["project_id"]: e for e in db["entities"] if e.get("type") == "edf_project"}
+        self.assertEqual(by_pid["3001"]["name"], CLEAN_TITLE)
+        self.assertEqual(by_pid["2001"]["name"], "Project NEW")
+        self.assertEqual(by_pid["1001"]["name"], "Old project")     # raw title "Project OLD": not rewritten
 
     def test_second_run_adds_nothing(self):
         self.run_import("--apply")

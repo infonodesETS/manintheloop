@@ -38,7 +38,7 @@ def card(eid, name, retired=False):
     if retired:
         hist.append({"date": "2026-05-01", "action": "entity_retired", "canonical": None, "note": "test"})
     return {"id": eid, "name": name, "type": "company", "roles": ["manufacturer"], "wikidata_id": None,
-            "sources": {}, "history": hist, "validation": []}
+            "sector": None, "tags": [], "sources": {}, "history": hist, "validation": []}
 
 
 def project_card(eid, pid, **fields):
@@ -47,6 +47,8 @@ def project_card(eid, pid, **fields):
            "overall_budget": "1000000", "eu_contribution": "900000", "url": "u", "type_of_action": "x",
            "objective": OBJ}
     src.update(fields)
+    if src["objective"] is None:
+        del src["objective"]  # a card without objective has no key, as the import writes it (not null)
     return {"id": eid, "type": "edf_project", "name": "Project " + pid, "roles": [], "sector": None,
             "wikidata_id": None, "sources": {"edf_project": src},
             "history": [{"date": "2026-04-23", "action": "created", "source": "edf_calls.json",
@@ -242,7 +244,7 @@ class TestPatchEdfParticipation(unittest.TestCase):
                          ("Ended", "2026-03-31", "600.5", "400"))  # 400 vs "400.00": format only
         self.assertTrue(s2["objective"].startswith("New objective text"))
         s4 = ent(db, "EDF-0004")["sources"]["edf_project"]
-        self.assertIsNone(s4["objective"])                   # patch_edf_objectives.py adds it, not this tool
+        self.assertNotIn("objective", s4)                    # patch_edf_objectives.py adds it, not this tool
         self.assertEqual(s4["end_date"], "2026-12-31")       # empty raw value: kept
         self.assertIn("REFUSED EDF-0004 end_date: raw value is empty", out)
         fields = [h["field"] for h in ent(db, "EDF-0002")["history"][1:]]

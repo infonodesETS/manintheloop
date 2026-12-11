@@ -98,12 +98,31 @@ _UNIVERSITY_WORDS = [
 ]
 
 
+# Zero-width characters are removed, not turned into a space (U+200B zero width space, U+FEFF BOM).
+_ZERO_WIDTH = re.compile("[\u200b\ufeff]")
+
+
+def clean_spaces(text):
+    """Normalise the spaces of a raw text, letters and case untouched (2026-12-11).
+
+    Same function as in import_edf_projects.py. Line breaks, tabs and special spaces (U+00A0, U+202F,
+    any Unicode space) become one space; zero-width characters (U+200B, U+FEFF) are removed; runs of
+    spaces become one; ends are stripped. Seven raw organisation names have double spaces (e.g. PIC
+    998627417 "LEONARDO - SOCIETA PER  AZIONI"): normalize_name already collapsed Unicode spaces, the
+    zero-width characters were the gap. Non-strings are returned as is.
+    """
+    if not isinstance(text, str):
+        return text
+    return re.sub(r"\s+", " ", _ZERO_WIDTH.sub("", text)).strip()
+
+
 def normalize_name(raw: str, strip_university: bool = True) -> str:
     """Strip legal suffixes and normalize to uppercase for comparison.
 
     strip_university=False keeps the words for "university" (display names only).
+    Spaces are normalised first with clean_spaces (2026-12-11).
     """
-    s = raw.upper().strip()
+    s = clean_spaces(raw).upper()
     for pattern in _LEGAL_SUFFIXES + (_UNIVERSITY_WORDS if strip_university else []):
         s = re.sub(pattern, " ", s)
     s = re.sub(r"[,.\-/&]+", " ", s)

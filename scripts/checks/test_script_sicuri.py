@@ -17,6 +17,8 @@ temporary folder and runs them there: it never reads or writes the real docs/dat
 patch_normalize_infonodes_country.py also: --apply needs --history-letta, --why and --author; only the four
 spellings of the fixed table change, on active cards only; retired cards and null blocks stay as they are; one
 history entry per changed card, no validation entry; a second run prints "Nothing to do." and writes nothing.
+For patch_country_from_cb_hq.py --apply also: a null sources.infonodes stays null on a card that gets no country,
+and the country is written as United States, Netherlands, Czechia, Russia (PR #200), not as Crunchbase spells it.
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_script_sicuri.py
 (exit 0 if everything passes, 1 otherwise)
@@ -216,6 +218,37 @@ class TestScriptSicuri(unittest.TestCase):
         p = self.run_script(NORM, *NORM_APPLY)
         self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
         self.assertEqual(before, self.snapshot())
+    def test_patch_country_from_cb_hq_null_blocks_and_forms(self):
+        # until 2026-12-11 --apply turned every null sources.infonodes of the IN-* cards into {} and wrote the
+        # country as Crunchbase spells it; the forms are those of PR #200 (United States, Russia, Netherlands,
+        # Czechia)
+        def card(i, hq, infonodes=None, **extra):
+            return {"id": i, "name": "Card " + i, "type": "company", "roles": ["manufacturer"], "wikidata_id": None,
+                    "sources": {"infonodes": infonodes, "crunchbase": {"headquarters": hq} if hq else None},
+                    "history": [], "validation": [], **extra}
+        db = {"_schema": "3.0", "_updated": "2026-01-01", "relationships": [], "entities": [
+            card("IN-0001", None),                                            # nothing to write: stays null
+            card("IN-0002", "Austin, Texas, USA"),
+            card("IN-0003", "Delft, Zuid-Holland, The Netherlands"),
+            card("IN-0004", "Brno, Jihomoravsky Kraj, Czech Republic"),
+            card("IN-0005", "Moscow, Moscow City, Russian Federation"),
+            card("IN-0006", "Austin, Texas, United States", {"country": "Canada"}),   # has a country: untouched
+            card("IN-0007", "Austin, Texas, USA", wikidata_id="Q1"),           # skipped (has a QID): stays null
+            card("IN-0008", "Paris, Ile-de-France, France", {"tax_id": "X"}),  # existing block gets the country
+        ]}
+        scrivi(self.db, db)
+        p = self.run_script("patch_country_from_cb_hq.py", "--apply")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        out = {e["id"]: e for e in self.written()["entities"]}
+        self.assertIsNone(out["IN-0001"]["sources"]["infonodes"])
+        self.assertIsNone(out["IN-0007"]["sources"]["infonodes"])
+        for i in ("IN-0001", "IN-0006", "IN-0007"):
+            self.assertEqual(out[i], next(e for e in db["entities"] if e["id"] == i), i)
+        self.assertEqual({i: out[i]["sources"]["infonodes"] for i in ("IN-0002", "IN-0003", "IN-0004", "IN-0005")},
+                         {"IN-0002": {"country": "United States"}, "IN-0003": {"country": "Netherlands"},
+                          "IN-0004": {"country": "Czechia"}, "IN-0005": {"country": "Russia"}})
+        self.assertEqual(out["IN-0008"]["sources"]["infonodes"], {"tax_id": "X", "country": "France"})
+        self.assertEqual(out["IN-0002"]["history"][-1]["value"], "United States")
 
 
 if __name__ == "__main__":
