@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-10",
+  "_updated": "2026-12-11",
   "entities": [
     {
       "id": "IN-0001",
@@ -117761,7 +117761,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Blue Insight Technologies Unipessoal Lda",
+      "name": "Blue Insight Technologies Lda",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -117865,6 +117865,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 875760718, 1 projects, €761,249 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Blue Insight Technologies Unipessoal Lda",
+          "new_value": "Blue Insight Technologies Lda",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'BLUE INSIGHT TECHNOLOGIES UNIPESSOAL LDA' (edf_orgs.json organization_name, PIC 875760718); UNIPESSOAL (single member) is part of the legal form Unipessoal Lda; dropped and Lda kept as on the 13 Portuguese cards with Lda (IN-0941, raw name 'OPTIMAL STRUCTURAL SOLUTIONS, UNIPESSOAL LDA', is already named 'Optimal Structural Solutions Lda'), and as Single Member and Monoprosopi were dropped from Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -117879,6 +117888,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Blue Insight Technologies Unipessoal Lda' -> 'Blue Insight Technologies Lda'. EDF raw name 'BLUE INSIGHT TECHNOLOGIES UNIPESSOAL LDA' (edf_orgs.json organization_name, PIC 875760718); UNIPESSOAL (single member) is part of the legal form Unipessoal Lda; dropped and Lda kept as on the 13 Portuguese cards with Lda (IN-0941, raw name 'OPTIMAL STRUCTURAL SOLUTIONS, UNIPESSOAL LDA', is already named 'Optimal Structural Solutions Lda'), and as Single Member and Monoprosopi were dropped from Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -125496,7 +125511,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Creotech Instruments Spolka Akcyjna",
+      "name": "Creotech Instruments",
       "sector": null,
       "wikidata_id": "Q130013673",
       "sources": {
@@ -125694,6 +125709,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 913776473, 1 projects, €1,054,264 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Creotech Instruments Spolka Akcyjna",
+          "new_value": "Creotech Instruments",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'CREOTECH INSTRUMENTS SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 913776473); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -125750,6 +125774,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q130013673). label='Creotech Instruments'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Creotech Instruments Spolka Akcyjna' -> 'Creotech Instruments'. EDF raw name 'CREOTECH INSTRUMENTS SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 913776473); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -126054,7 +126084,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Crytur Spol Sro",
+      "name": "Crytur Sro",
       "sector": null,
       "wikidata_id": "Q30258584",
       "sources": {
@@ -126275,6 +126305,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 952502559, 1 projects, €238,750 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Crytur Spol Sro",
+          "new_value": "Crytur Sro",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'CRYTUR SPOL SRO' (edf_orgs.json organization_name, PIC 952502559); SPOL SRO is the s.r.o. legal form in its long abbreviation (spol. s r.o.); written Sro as on the 12 other Czech cards with Sro. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -126331,6 +126370,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q30258584). label='Crytur (Czech Republic)'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Crytur Spol Sro' -> 'Crytur Sro'. EDF raw name 'CRYTUR SPOL SRO' (edf_orgs.json organization_name, PIC 952502559); SPOL SRO is the s.r.o. legal form in its long abbreviation (spol. s r.o.); written Sro as on the 12 other Czech cards with Sro. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -127946,7 +127991,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Cyex Korlatolt Felelossegu Tarsasag",
+      "name": "Cyex Kft",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -128008,6 +128053,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 881080974, 2 projects, €3,110,986 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Cyex Korlatolt Felelossegu Tarsasag",
+          "new_value": "Cyex Kft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'CYEX KORLATOLT FELELOSSEGU TARSASAG' (edf_orgs.json organization_name, PIC 881080974); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -128016,6 +128070,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-04-01"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Cyex Korlatolt Felelossegu Tarsasag' -> 'Cyex Kft'. EDF raw name 'CYEX KORLATOLT FELELOSSEGU TARSASAG' (edf_orgs.json organization_name, PIC 881080974); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -132198,7 +132258,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Deutsches Zentrum Fur Luft- Und Raumfahrt Ev",
+      "name": "Deutsches Zentrum Fur Luft- Und Raumfahrt",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -132329,6 +132389,15 @@
           "new_value": "Deutsches Zentrum Fur Luft- Und Raumfahrt Ev",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'DEUTSCHES ZENTRUM FUR LUFT - UND RAUMFAHRT EV' (edf_orgs.json organization_name, PIC 999981731); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Deutsches Zentrum Fur Luft- Und Raumfahrt Ev",
+          "new_value": "Deutsches Zentrum Fur Luft- Und Raumfahrt",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'DEUTSCHES ZENTRUM FUR LUFT - UND RAUMFAHRT EV' (edf_orgs.json organization_name, PIC 999981731); EV (e.V., registered association) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -132355,6 +132424,12 @@
           "description": "Name corrected: 'Deutsches Zentrum Fur Luft Und Raumfahrt Ev' -> 'Deutsches Zentrum Fur Luft- Und Raumfahrt Ev'. The EDF build dropped the hyphen of the EDF raw name 'DEUTSCHES ZENTRUM FUR LUFT - UND RAUMFAHRT EV' (edf_orgs.json organization_name, PIC 999981731); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Deutsches Zentrum Fur Luft- Und Raumfahrt Ev' -> 'Deutsches Zentrum Fur Luft- Und Raumfahrt'. EDF raw name 'DEUTSCHES ZENTRUM FUR LUFT - UND RAUMFAHRT EV' (edf_orgs.json organization_name, PIC 999981731); EV (e.V., registered association) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -133632,7 +133707,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Dnv Hellas Single Member",
+      "name": "Dnv Hellas",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -133794,6 +133869,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 950631817, 1 projects, €311,210 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Dnv Hellas Single Member",
+          "new_value": "Dnv Hellas",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'DNV HELLAS SINGLE MEMBER SA' (edf_orgs.json organization_name, PIC 950631817); SINGLE MEMBER is left over from the legal form Single Member SA, whose SA the build dropped; dropped as Single Member was dropped from IN-0787 and Monoprosopi from the Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -133820,6 +133904,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Dnv Hellas Single Member' -> 'Dnv Hellas'. EDF raw name 'DNV HELLAS SINGLE MEMBER SA' (edf_orgs.json organization_name, PIC 950631817); SINGLE MEMBER is left over from the legal form Single Member SA, whose SA the build dropped; dropped as Single Member was dropped from IN-0787 and Monoprosopi from the Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -138186,7 +138276,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Enamor International Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Enamor International Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -138317,6 +138407,15 @@
           "new_value": "Enamor International Spolka Z Ograniczona Odpowiedzialnoscia",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the word 'INTERNATIONAL'; EDF raw name (edf_calls.json organization_name, PIC 892372162): 'ENAMOR INTERNATIONAL SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Enamor International Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Enamor International Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'ENAMOR INTERNATIONAL SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 892372162); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -138343,6 +138442,12 @@
           "description": "Name corrected: 'Enamor Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Enamor International Spolka Z Ograniczona Odpowiedzialnoscia'. The EDF build dropped the word 'INTERNATIONAL'; EDF raw name (edf_calls.json organization_name, PIC 892372162): 'ENAMOR INTERNATIONAL SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Enamor International Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Enamor International Sp Zoo'. EDF raw name 'ENAMOR INTERNATIONAL SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 892372162); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -138821,7 +138926,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ensemble3 Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Ensemble3 Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -138900,6 +139005,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 893554980, 1 projects, €3,460,492 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ensemble3 Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Ensemble3 Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'ENSEMBLE3 SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 893554980); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -138914,6 +139028,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Ensemble3 Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Ensemble3 Sp Zoo'. EDF raw name 'ENSEMBLE3 SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 893554980); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -143836,7 +143956,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Exatel Spolka Akcyjna",
+      "name": "Exatel",
       "sector": null,
       "wikidata_id": "Q9257077",
       "sources": {
@@ -144054,6 +144174,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 940848688, 2 projects, €1,317,912 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Exatel Spolka Akcyjna",
+          "new_value": "Exatel",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'EXATEL SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 940848688); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -144104,6 +144233,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q9257077). label='Exatel'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Exatel Spolka Akcyjna' -> 'Exatel'. EDF raw name 'EXATEL SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 940848688); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -145052,7 +145187,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ferdinand-Braun-Institut Ggmbh Leibniz-Institut Fur Hochstfrequenztechnik",
+      "name": "Ferdinand-Braun-Institut Leibniz-Institut Fur Hochstfrequenztechnik",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -145140,6 +145275,15 @@
           "new_value": "Ferdinand-Braun-Institut Ggmbh Leibniz-Institut Fur Hochstfrequenztechnik",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'FERDINAND-BRAUN-INSTITUT GGMBH LEIBNIZ- INSTITUT FUR HOCHSTFREQUENZTECHNIK' (edf_orgs.json organization_name, PIC 891893855); hyphen restored, build capitalisation kept; the raw 'LEIBNIZ- INSTITUT' has a stray space and is written 'Leibniz-Institut'. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ferdinand-Braun-Institut Ggmbh Leibniz-Institut Fur Hochstfrequenztechnik",
+          "new_value": "Ferdinand-Braun-Institut Leibniz-Institut Fur Hochstfrequenztechnik",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'FERDINAND-BRAUN-INSTITUT GGMBH LEIBNIZ- INSTITUT FUR HOCHSTFREQUENZTECHNIK' (edf_orgs.json organization_name, PIC 891893855); gGmbH is the non-profit GmbH legal form, here in the middle of the name; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -145160,6 +145304,12 @@
           "description": "Name corrected: 'Ferdinand Braun Institut Ggmbh Leibniz Institut Fur Hochstfrequenztechnik' -> 'Ferdinand-Braun-Institut Ggmbh Leibniz-Institut Fur Hochstfrequenztechnik'. The EDF build dropped the hyphen of the EDF raw name 'FERDINAND-BRAUN-INSTITUT GGMBH LEIBNIZ- INSTITUT FUR HOCHSTFREQUENZTECHNIK' (edf_orgs.json organization_name, PIC 891893855); hyphen restored, build capitalisation kept; the raw 'LEIBNIZ- INSTITUT' has a stray space and is written 'Leibniz-Institut'. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Ferdinand-Braun-Institut Ggmbh Leibniz-Institut Fur Hochstfrequenztechnik' -> 'Ferdinand-Braun-Institut Leibniz-Institut Fur Hochstfrequenztechnik'. EDF raw name 'FERDINAND-BRAUN-INSTITUT GGMBH LEIBNIZ- INSTITUT FUR HOCHSTFREQUENZTECHNIK' (edf_orgs.json organization_name, PIC 891893855); gGmbH is the non-profit GmbH legal form, here in the middle of the name; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -147001,7 +147151,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Forschungsverbund Berlin Ev",
+      "name": "Forschungsverbund Berlin",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -147080,6 +147230,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999927120, 1 projects, €1,014,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Forschungsverbund Berlin Ev",
+          "new_value": "Forschungsverbund Berlin",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'FORSCHUNGSVERBUND BERLIN EV' (edf_orgs.json organization_name, PIC 999927120); EV (e.V., registered association) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -147094,6 +147253,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Forschungsverbund Berlin Ev' -> 'Forschungsverbund Berlin'. EDF raw name 'FORSCHUNGSVERBUND BERLIN EV' (edf_orgs.json organization_name, PIC 999927120); EV (e.V., registered association) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -147709,7 +147874,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung Ev",
+      "name": "Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -147831,6 +147996,15 @@
           "call_id": "EDF-2023-RA-SENS-EMSP",
           "projects_fetched_at": "2026-12-10T06:14:10.076595+00:00",
           "description": "edf_participation IN-0695 -> EDF-0039 eu_contribution set to the raw value (1 row, PIC 999984059) (rawdata/edf_calls.json, call EDF-2023-RA-SENS-EMSP, projects fetched 2026-12-10T06:14:10.076595+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung Ev",
+          "new_value": "Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'FRAUNHOFER GESELLSCHAFT ZUR FORDERUNG DER ANGEWANDTEN FORSCHUNG EV' (edf_orgs.json organization_name, PIC 999984059); EV (e.V., registered association) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -147851,6 +148025,12 @@
           "description": "1 edf_participation value(s) (EDF-0039) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung Ev' -> 'Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung'. EDF raw name 'FRAUNHOFER GESELLSCHAFT ZUR FORDERUNG DER ANGEWANDTEN FORSCHUNG EV' (edf_orgs.json organization_name, PIC 999984059); EV (e.V., registered association) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -149732,7 +149912,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Giss Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Giss Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -149836,6 +150016,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 890977011, 2 projects, €970,187 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Giss Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Giss Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'GISS SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 890977011); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -149850,6 +150039,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Giss Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Giss Sp Zoo'. EDF raw name 'GISS SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 890977011); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -155148,7 +155343,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Hm Elektronikai Logisztikai Es Vagyonkezelo Zartkoruen Mukodo Reszvenytarsasag",
+      "name": "Hm Elektronikai Logisztikai Es Vagyonkezelo Zrt",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -155273,6 +155468,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 898205257, 1 projects, €2,527,550 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Hm Elektronikai Logisztikai Es Vagyonkezelo Zartkoruen Mukodo Reszvenytarsasag",
+          "new_value": "Hm Elektronikai Logisztikai Es Vagyonkezelo Zrt",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'HM ELEKTRONIKAI, LOGISZTIKAI ES VAGYONKEZELO ZARTKORUEN MUKODO RESZVENYTARSASAG' (edf_orgs.json organization_name, PIC 898205257); ZARTKORUEN MUKODO RESZVENYTARSASAG is the Zrt legal form written in full; written compact Zrt as on IN-1210, the Hungarian card that carries it (Hungary: 7 cards with Kft or Zrt, 4 without a form). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -155293,6 +155497,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Hm Elektronikai Logisztikai Es Vagyonkezelo Zartkoruen Mukodo Reszvenytarsasag' -> 'Hm Elektronikai Logisztikai Es Vagyonkezelo Zrt'. EDF raw name 'HM ELEKTRONIKAI, LOGISZTIKAI ES VAGYONKEZELO ZARTKORUEN MUKODO RESZVENYTARSASAG' (edf_orgs.json organization_name, PIC 898205257); ZARTKORUEN MUKODO RESZVENYTARSASAG is the Zrt legal form written in full; written compact Zrt as on IN-1210, the Hungarian card that carries it (Hungary: 7 cards with Kft or Zrt, 4 without a form). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -159602,7 +159812,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Industria De Turbo Propulsores Sociedad Unipersonal",
+      "name": "Industria De Turbo Propulsores Sau",
       "sector": null,
       "wikidata_id": "Q1661922",
       "sources": {
@@ -159767,6 +159977,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 999791708, 5 projects, €2,830,615 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Industria De Turbo Propulsores Sociedad Unipersonal",
+          "new_value": "Industria De Turbo Propulsores Sau",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'INDUSTRIA DE TURBO PROPULSORES SA,SOCIEDAD UNIPERSONAL' (edf_orgs.json organization_name, PIC 999791708); SA followed by SOCIEDAD UNIPERSONAL is the SAU legal form; written compact Sau as on the 3 Spanish cards that carry it (IN-0449, IN-0560, IN-0983). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -159811,6 +160030,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1661922). label='ITP Aero'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Industria De Turbo Propulsores Sociedad Unipersonal' -> 'Industria De Turbo Propulsores Sau'. EDF raw name 'INDUSTRIA DE TURBO PROPULSORES SA,SOCIEDAD UNIPERSONAL' (edf_orgs.json organization_name, PIC 999791708); SA followed by SOCIEDAD UNIPERSONAL is the SAU legal form; written compact Sau as on the 3 Spanish cards that carry it (IN-0449, IN-0560, IN-0983). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -159821,7 +160046,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Industrieanlagen Betriebsgesellschaft Mbh",
+      "name": "Industrieanlagen Betriebsgesellschaft",
       "sector": null,
       "wikidata_id": "Q131886526",
       "sources": {
@@ -159985,6 +160210,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 999967084, 4 projects, €1,568,976 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Industrieanlagen Betriebsgesellschaft Mbh",
+          "new_value": "Industrieanlagen Betriebsgesellschaft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'INDUSTRIEANLAGEN BETRIEBSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999967084); MBH (Gesellschaft mbH) is the GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -160029,6 +160263,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q131886526). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Industrieanlagen Betriebsgesellschaft Mbh' -> 'Industrieanlagen Betriebsgesellschaft'. EDF raw name 'INDUSTRIEANLAGEN BETRIEBSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999967084); MBH (Gesellschaft mbH) is the GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -168443,7 +168683,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Joanneum Research Forschungsgesellschaft Mbh",
+      "name": "Joanneum Research Forschungsgesellschaft",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -168547,6 +168787,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 999981537, 4 projects, €3,067,653 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Joanneum Research Forschungsgesellschaft Mbh",
+          "new_value": "Joanneum Research Forschungsgesellschaft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'JOANNEUM RESEARCH FORSCHUNGSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999981537); MBH (Gesellschaft mbH) is the GmbH legal form; Austrian legal form dropped, as on the 39 Austrian cards whose raw name carries GMBH. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -168561,6 +168810,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Joanneum Research Forschungsgesellschaft Mbh' -> 'Joanneum Research Forschungsgesellschaft'. EDF raw name 'JOANNEUM RESEARCH FORSCHUNGSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999981537); MBH (Gesellschaft mbH) is the GmbH legal form; Austrian legal form dropped, as on the 39 Austrian cards whose raw name carries GMBH. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -174909,7 +175164,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Leonardo Societa Per Azioni",
+      "name": "Leonardo",
       "sector": null,
       "wikidata_id": "Q910379",
       "sources": {
@@ -175175,6 +175430,15 @@
           "call_id": "EDF-2022-RA-ENERENV-CUW",
           "projects_fetched_at": "2026-12-10T06:16:58.324846+00:00",
           "description": "edf_participation IN-0841 -> EDF-0055 eu_contribution set to the raw value (1 row, PIC 998627417) (rawdata/edf_calls.json, call EDF-2022-RA-ENERENV-CUW, projects fetched 2026-12-10T06:16:58.324846+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Leonardo Societa Per Azioni",
+          "new_value": "Leonardo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'LEONARDO - SOCIETA PER  AZIONI' (edf_orgs.json organization_name, PIC 998627417); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -175225,6 +175489,12 @@
           "description": "4 edf_participation value(s) (EDF-0006, EDF-0026, EDF-0035, EDF-0055) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Leonardo Societa Per Azioni' -> 'Leonardo'. EDF raw name 'LEONARDO - SOCIETA PER  AZIONI' (edf_orgs.json organization_name, PIC 998627417); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -176052,7 +176322,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Logstail Single Member Privatecompany",
+      "name": "Logstail",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -176131,6 +176401,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 890401316, 1 projects, €459,500 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Logstail Single Member Privatecompany",
+          "new_value": "Logstail",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'LOGSTAIL SINGLE MEMBER PRIVATECOMPANY' (edf_orgs.json organization_name, PIC 890401316); SINGLE MEMBER PRIVATECOMPANY is the legal form IKE written in English (single member private company); dropped as Private Company was dropped from IN-0679 'Feac Engineering' and Single Member from IN-0787 on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -176145,6 +176424,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Logstail Single Member Privatecompany' -> 'Logstail'. EDF raw name 'LOGSTAIL SINGLE MEMBER PRIVATECOMPANY' (edf_orgs.json organization_name, PIC 890401316); SINGLE MEMBER PRIVATECOMPANY is the legal form IKE written in English (single member private company); dropped as Private Company was dropped from IN-0679 'Feac Engineering' and Single Member from IN-0787 on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -180130,7 +180415,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Meccanica Per L'Elettronica E Servomeccanismi Mes Societa Per Azioni",
+      "name": "Meccanica Per L'Elettronica E Servomeccanismi Mes",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -180209,6 +180494,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 929556336, 1 projects, €744,575 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Meccanica Per L'Elettronica E Servomeccanismi Mes Societa Per Azioni",
+          "new_value": "Meccanica Per L'Elettronica E Servomeccanismi Mes",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'MECCANICA PER L'ELETTRONICA E SERVOMECCANISMI-MES - SOCIETA PER AZIONI' (edf_orgs.json organization_name, PIC 929556336); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -180223,6 +180517,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Meccanica Per L'Elettronica E Servomeccanismi Mes Societa Per Azioni' -> 'Meccanica Per L'Elettronica E Servomeccanismi Mes'. EDF raw name 'MECCANICA PER L'ELETTRONICA E SERVOMECCANISMI-MES - SOCIETA PER AZIONI' (edf_orgs.json organization_name, PIC 929556336); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -184552,7 +184852,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "N7 Holding Nemzeti Vedelmi Ipari Innovacios Zartkoruen Mukodo Reszvenytarsasag",
+      "name": "N7 Holding Nemzeti Vedelmi Ipari Innovacios Zrt",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -184648,6 +184948,15 @@
           "new_value": "N7 Holding Nemzeti Vedelmi Ipari Innovacios Zartkoruen Mukodo Reszvenytarsasag",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the word 'HOLDING'; EDF raw name (edf_calls.json organization_name, PIC 880045984): 'N7 HOLDING NEMZETI VEDELMI IPARI INNOVACIOS ZARTKORUEN MUKODO RESZVENYTARSASAG'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "N7 Holding Nemzeti Vedelmi Ipari Innovacios Zartkoruen Mukodo Reszvenytarsasag",
+          "new_value": "N7 Holding Nemzeti Vedelmi Ipari Innovacios Zrt",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'N7 HOLDING NEMZETI VEDELMI IPARI INNOVACIOS ZARTKORUEN MUKODO RESZVENYTARSASAG' (edf_orgs.json organization_name, PIC 880045984); ZARTKORUEN MUKODO RESZVENYTARSASAG is the Zrt legal form written in full; written compact Zrt as on IN-1210, the Hungarian card that carries it (Hungary: 7 cards with Kft or Zrt, 4 without a form). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -184662,6 +184971,12 @@
           "description": "Name corrected: 'N7 Nemzeti Vedelmi Ipari Innovacios Zartkoruen Mukodo Reszvenytarsasag' -> 'N7 Holding Nemzeti Vedelmi Ipari Innovacios Zartkoruen Mukodo Reszvenytarsasag'. The EDF build dropped the word 'HOLDING'; EDF raw name (edf_calls.json organization_name, PIC 880045984): 'N7 HOLDING NEMZETI VEDELMI IPARI INNOVACIOS ZARTKORUEN MUKODO RESZVENYTARSASAG'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'N7 Holding Nemzeti Vedelmi Ipari Innovacios Zartkoruen Mukodo Reszvenytarsasag' -> 'N7 Holding Nemzeti Vedelmi Ipari Innovacios Zrt'. EDF raw name 'N7 HOLDING NEMZETI VEDELMI IPARI INNOVACIOS ZARTKORUEN MUKODO RESZVENYTARSASAG' (edf_orgs.json organization_name, PIC 880045984); ZARTKORUEN MUKODO RESZVENYTARSASAG is the Zrt legal form written in full; written compact Zrt as on IN-1210, the Hungarian card that carries it (Hungary: 7 cards with Kft or Zrt, 4 without a form). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -184672,7 +184987,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Namlab Ggmbh",
+      "name": "Namlab",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -184776,6 +185091,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 996489440, 1 projects, €1,238,575 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Namlab Ggmbh",
+          "new_value": "Namlab",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'NAMLAB GGMBH' (edf_orgs.json organization_name, PIC 996489440); gGmbH is the non-profit GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -184790,6 +185114,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Namlab Ggmbh' -> 'Namlab'. EDF raw name 'NAMLAB GGMBH' (edf_orgs.json organization_name, PIC 996489440); gGmbH is the non-profit GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -185363,7 +185693,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Nammo Sweden Aktiebolag",
+      "name": "Nammo Sweden",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -185442,6 +185772,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 879921145, 1 projects, €12,030,718 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Nammo Sweden Aktiebolag",
+          "new_value": "Nammo Sweden",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'NAMMO SWEDEN AKTIEBOLAG' (edf_orgs.json organization_name, PIC 879921145); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -185456,6 +185795,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Nammo Sweden Aktiebolag' -> 'Nammo Sweden'. EDF raw name 'NAMMO SWEDEN AKTIEBOLAG' (edf_orgs.json organization_name, PIC 879921145); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -193569,7 +193914,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Osauhing Rantelon",
+      "name": "Rantelon Ou",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -193706,6 +194051,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 896791773, 2 projects, €717,834 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Osauhing Rantelon",
+          "new_value": "Rantelon Ou",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'OSAUHING RANTELON' (edf_orgs.json organization_name, PIC 896791773); OSAUHING (OÜ) is the Estonian legal form written in full before the name; written compact Ou after the name as on the 20 other Estonian cards with Ou (one writes Oü); the company is listed as 'Rantelon OÜ' (Estonian Electronics Industries Association, reopened page https://estonianelectronics.eu/en/faq-items/rantelon/). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -193726,6 +194080,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Osauhing Rantelon' -> 'Rantelon Ou'. EDF raw name 'OSAUHING RANTELON' (edf_orgs.json organization_name, PIC 896791773); OSAUHING (OÜ) is the Estonian legal form written in full before the name; written compact Ou after the name as on the 20 other Estonian cards with Ou (one writes Oü); the company is listed as 'Rantelon OÜ' (Estonian Electronics Industries Association, reopened page https://estonianelectronics.eu/en/faq-items/rantelon/). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -193736,7 +194096,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej Spolka Akcyjna",
+      "name": "Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -193824,6 +194184,15 @@
           "new_value": "Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej Spolka Akcyjna",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'OSRODEK BADAWCZO-ROZWOJOWY CENTRUM TECHNIKI MORSKIEJ SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 966124366); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej Spolka Akcyjna",
+          "new_value": "Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'OSRODEK BADAWCZO-ROZWOJOWY CENTRUM TECHNIKI MORSKIEJ SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 966124366); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -193844,6 +194213,12 @@
           "description": "Name corrected: 'Osrodek Badawczo Rozwojowy Centrum Techniki Morskiej Spolka Akcyjna' -> 'Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej Spolka Akcyjna'. The EDF build dropped the hyphen of the EDF raw name 'OSRODEK BADAWCZO-ROZWOJOWY CENTRUM TECHNIKI MORSKIEJ SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 966124366); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej Spolka Akcyjna' -> 'Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej'. EDF raw name 'OSRODEK BADAWCZO-ROZWOJOWY CENTRUM TECHNIKI MORSKIEJ SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 966124366); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -198610,7 +198985,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Polyamp Aktiebolag",
+      "name": "Polyamp",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -198689,6 +199064,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 869742838, 1 projects, €195,838 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Polyamp Aktiebolag",
+          "new_value": "Polyamp",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'POLYAMP AKTIEBOLAG' (edf_orgs.json organization_name, PIC 869742838); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -198703,6 +199087,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Polyamp Aktiebolag' -> 'Polyamp'. EDF raw name 'POLYAMP AKTIEBOLAG' (edf_orgs.json organization_name, PIC 869742838); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -201063,7 +201453,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Rheinmetall Hungary Munitions Zartkoruen Mukodo Reszvenytarsasag",
+      "name": "Rheinmetall Hungary Munitions Zrt",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -201142,6 +201532,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 880227180, 1 projects, €7,707,439 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Rheinmetall Hungary Munitions Zartkoruen Mukodo Reszvenytarsasag",
+          "new_value": "Rheinmetall Hungary Munitions Zrt",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'RHEINMETALL HUNGARY MUNITIONS ZARTKORUEN MUKODO RESZVENYTARSASAG' (edf_orgs.json organization_name, PIC 880227180); ZARTKORUEN MUKODO RESZVENYTARSASAG is the Zrt legal form written in full; written compact Zrt as on IN-1210, the Hungarian card that carries it (Hungary: 7 cards with Kft or Zrt, 4 without a form). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -201156,6 +201555,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Rheinmetall Hungary Munitions Zartkoruen Mukodo Reszvenytarsasag' -> 'Rheinmetall Hungary Munitions Zrt'. EDF raw name 'RHEINMETALL HUNGARY MUNITIONS ZARTKORUEN MUKODO RESZVENYTARSASAG' (edf_orgs.json organization_name, PIC 880227180); ZARTKORUEN MUKODO RESZVENYTARSASAG is the Zrt legal form written in full; written compact Zrt as on IN-1210, the Hungarian card that carries it (Hungary: 7 cards with Kft or Zrt, 4 without a form). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -206689,7 +207094,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Saab Dynamics Aktiebolag",
+      "name": "Saab Dynamics",
       "sector": null,
       "wikidata_id": "Q1569414",
       "sources": {
@@ -206856,6 +207261,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 974382461, 9 projects, €11,778,731 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Saab Dynamics Aktiebolag",
+          "new_value": "Saab Dynamics",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SAAB DYNAMICS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 974382461); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -206900,6 +207314,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1569414). label='Saab Dynamics'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Saab Dynamics Aktiebolag' -> 'Saab Dynamics'. EDF raw name 'SAAB DYNAMICS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 974382461); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -207013,7 +207433,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Saab Kockums Aktiebolag",
+      "name": "Saab Kockums",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -207153,6 +207573,15 @@
           "call_id": "EDF-2022-RA-UWW-UTS",
           "projects_fetched_at": "2026-12-10T06:17:12.048186+00:00",
           "description": "edf_participation IN-1017 -> EDF-0061 eu_contribution set to the raw value (1 row, PIC 998683871) (rawdata/edf_calls.json, call EDF-2022-RA-UWW-UTS, projects fetched 2026-12-10T06:17:12.048186+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Saab Kockums Aktiebolag",
+          "new_value": "Saab Kockums",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SAAB KOCKUMS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 998683871); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -207173,6 +207602,12 @@
           "description": "2 edf_participation value(s) (EDF-0035, EDF-0061) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Saab Kockums Aktiebolag' -> 'Saab Kockums'. EDF raw name 'SAAB KOCKUMS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 998683871); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -209019,7 +209454,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Safran Electronics & Defense Spain Sociedad Limitada",
+      "name": "Safran Electronics & Defense Spain Sl",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -209169,6 +209604,15 @@
           "new_value": "Safran Electronics & Defense Spain Sociedad Limitada",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the '&'; EDF raw name (edf_calls.json organization_name, PIC 988023959): 'SAFRAN ELECTRONICS & DEFENSE SPAIN SOCIEDAD LIMITADA'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Safran Electronics & Defense Spain Sociedad Limitada",
+          "new_value": "Safran Electronics & Defense Spain Sl",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SAFRAN ELECTRONICS & DEFENSE SPAIN SOCIEDAD LIMITADA' (edf_orgs.json organization_name, PIC 988023959); SOCIEDAD LIMITADA is the SL legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -209202,6 +209646,12 @@
           "description": "Name corrected: 'Safran Electronics Defense Spain Sociedad Limitada' -> 'Safran Electronics & Defense Spain Sociedad Limitada'. The EDF build dropped the '&'; EDF raw name (edf_calls.json organization_name, PIC 988023959): 'SAFRAN ELECTRONICS & DEFENSE SPAIN SOCIEDAD LIMITADA'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Safran Electronics & Defense Spain Sociedad Limitada' -> 'Safran Electronics & Defense Spain Sl'. EDF raw name 'SAFRAN ELECTRONICS & DEFENSE SPAIN SOCIEDAD LIMITADA' (edf_orgs.json organization_name, PIC 988023959); SOCIEDAD LIMITADA is the SL legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -213747,7 +214197,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Sener Aeroespacial Sociedad Anonima",
+      "name": "Sener Aeroespacial",
       "sector": null,
       "wikidata_id": "Q131882887",
       "sources": {
@@ -213929,6 +214379,15 @@
           "call_id": "EDF-2022-RA-UWW-UTS",
           "projects_fetched_at": "2026-12-10T06:17:12.048186+00:00",
           "description": "edf_participation IN-1047 -> EDF-0061 eu_contribution set to the raw value (1 row, PIC 899285837) (rawdata/edf_calls.json, call EDF-2022-RA-UWW-UTS, projects fetched 2026-12-10T06:17:12.048186+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Sener Aeroespacial Sociedad Anonima",
+          "new_value": "Sener Aeroespacial",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SENER AEROESPACIAL SOCIEDAD ANONIMA' (edf_orgs.json organization_name, PIC 899285837); SOCIEDAD ANONIMA is the SA legal form written in full; dropped as on the 25 Spanish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -213979,6 +214438,12 @@
           "description": "1 edf_participation value(s) (EDF-0061) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Sener Aeroespacial Sociedad Anonima' -> 'Sener Aeroespacial'. EDF raw name 'SENER AEROESPACIAL SOCIEDAD ANONIMA' (edf_orgs.json organization_name, PIC 899285837); SOCIEDAD ANONIMA is the SA legal form written in full; dropped as on the 25 Spanish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -224915,7 +225380,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Sybilla Technologies Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Sybilla Technologies Sp Zoo",
       "sector": null,
       "wikidata_id": "Q131896258",
       "sources": {
@@ -225135,6 +225600,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 918136526, 3 projects, €6,519,980 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Sybilla Technologies Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Sybilla Technologies Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SYBILLA TECHNOLOGIES SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 918136526); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -225185,6 +225659,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q131896258). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Sybilla Technologies Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Sybilla Technologies Sp Zoo'. EDF raw name 'SYBILLA TECHNOLOGIES SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 918136526); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -226581,7 +227061,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Tdw Gesellschaft Fur Verteidigungstechnische Wirksysteme Mit Beschrankte Rhaftung",
+      "name": "Tdw Gesellschaft Fur Verteidigungstechnische Wirksysteme",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -226685,6 +227165,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 898301190, 2 projects, €3,203,539 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Tdw Gesellschaft Fur Verteidigungstechnische Wirksysteme Mit Beschrankte Rhaftung",
+          "new_value": "Tdw Gesellschaft Fur Verteidigungstechnische Wirksysteme",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'TDW GESELLSCHAFT FUR VERTEIDIGUNGSTECHNISCHE WIRKSYSTEME MIT BESCHRANKTE RHAFTUNG' (edf_orgs.json organization_name, PIC 898301190); the raw name ends with the GmbH legal form written in full and misspelt (MIT BESCHRANKTE RHAFTUNG); German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -226699,6 +227188,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Tdw Gesellschaft Fur Verteidigungstechnische Wirksysteme Mit Beschrankte Rhaftung' -> 'Tdw Gesellschaft Fur Verteidigungstechnische Wirksysteme'. EDF raw name 'TDW GESELLSCHAFT FUR VERTEIDIGUNGSTECHNISCHE WIRKSYSTEME MIT BESCHRANKTE RHAFTUNG' (edf_orgs.json organization_name, PIC 898301190); the raw name ends with the GmbH legal form written in full and misspelt (MIT BESCHRANKTE RHAFTUNG); German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -245351,7 +245846,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Visionspace Portugal Unipessoal Lda",
+      "name": "Visionspace Portugal Lda",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -245526,6 +246021,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 888475575, 2 projects, €1,029,143 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Visionspace Portugal Unipessoal Lda",
+          "new_value": "Visionspace Portugal Lda",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'VISIONSPACE PORTUGAL, UNIPESSOAL LDA' (edf_orgs.json organization_name, PIC 888475575); UNIPESSOAL (single member) is part of the legal form Unipessoal Lda; dropped and Lda kept as on the 13 Portuguese cards with Lda (IN-0941, raw name 'OPTIMAL STRUCTURAL SOLUTIONS, UNIPESSOAL LDA', is already named 'Optimal Structural Solutions Lda'), and as Single Member and Monoprosopi were dropped from Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -245552,6 +246056,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Visionspace Portugal Unipessoal Lda' -> 'Visionspace Portugal Lda'. EDF raw name 'VISIONSPACE PORTUGAL, UNIPESSOAL LDA' (edf_orgs.json organization_name, PIC 888475575); UNIPESSOAL (single member) is part of the legal form Unipessoal Lda; dropped and Lda kept as on the 13 Portuguese cards with Lda (IN-0941, raw name 'OPTIMAL STRUCTURAL SOLUTIONS, UNIPESSOAL LDA', is already named 'Optimal Structural Solutions Lda'), and as Single Member and Monoprosopi were dropped from Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -248805,7 +249315,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Xysensing Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Xysensing Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -248909,6 +249419,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 888863090, 8 projects, €6,223,304 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Xysensing Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Xysensing Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'XYSENSING SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 888863090); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -248923,6 +249442,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Xysensing Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Xysensing Sp Zoo'. EDF raw name 'XYSENSING SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 888863090); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -249004,7 +249529,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Zaklady Metalowe Dezamet Spolka Akcyjna",
+      "name": "Zaklady Metalowe Dezamet",
       "sector": null,
       "wikidata_id": "Q9206688",
       "sources": {
@@ -249143,6 +249668,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 881619033, 1 projects, €2,137,612 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Zaklady Metalowe Dezamet Spolka Akcyjna",
+          "new_value": "Zaklady Metalowe Dezamet",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'ZAKLADY METALOWE DEZAMET SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 881619033); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -249187,6 +249721,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q9206688). label='Dezamet'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Zaklady Metalowe Dezamet Spolka Akcyjna' -> 'Zaklady Metalowe Dezamet'. EDF raw name 'ZAKLADY METALOWE DEZAMET SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 881619033); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -345414,7 +345954,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Deimos Space Sociedad Limitada Unipersonal",
+      "name": "Deimos Space Slu",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -345467,6 +346007,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999619824, 1 projects, €118,750 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Deimos Space Sociedad Limitada Unipersonal",
+          "new_value": "Deimos Space Slu",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'DEIMOS SPACE SOCIEDAD LIMITADA UNIPERSONAL' (edf_orgs.json organization_name, PIC 999619824); SOCIEDAD LIMITADA UNIPERSONAL is the SLU legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -345475,6 +346024,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Deimos Space Sociedad Limitada Unipersonal' -> 'Deimos Space Slu'. EDF raw name 'DEIMOS SPACE SOCIEDAD LIMITADA UNIPERSONAL' (edf_orgs.json organization_name, PIC 999619824); SOCIEDAD LIMITADA UNIPERSONAL is the SLU legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -345915,7 +346470,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Fyzikalni Ustav Av Cr Vvi",
+      "name": "Fyzikalni Ustav Av Cr",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -345968,6 +346523,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999873867, 1 projects, €450,684 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Fyzikalni Ustav Av Cr Vvi",
+          "new_value": "Fyzikalni Ustav Av Cr",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'FYZIKALNI USTAV AV CR, VVI' (edf_orgs.json organization_name, PIC 999873867); VVI is v.v.i. (public research institution), the legal form of Czech public research institutes; dropped as on IN-1191 'Ustav Fotoniky A Elektroniky Av Cr' (renamed on 2026-12-10). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -345976,6 +346540,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Fyzikalni Ustav Av Cr Vvi' -> 'Fyzikalni Ustav Av Cr'. EDF raw name 'FYZIKALNI USTAV AV CR, VVI' (edf_orgs.json organization_name, PIC 999873867); VVI is v.v.i. (public research institution), the legal form of Czech public research institutes; dropped as on IN-1191 'Ustav Fotoniky A Elektroniky Av Cr' (renamed on 2026-12-10). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -358540,7 +359110,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Delta X Drustvo S Ogranicenom Odgovornoscu Za Racunalne Djelatnosti",
+      "name": "Delta X Doo Za Racunalne Djelatnosti",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -358575,6 +359145,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 880171987, 1 projects, €456,749 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Delta X Drustvo S Ogranicenom Odgovornoscu Za Racunalne Djelatnosti",
+          "new_value": "Delta X Doo Za Racunalne Djelatnosti",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'DELTA X DRUSTVO S OGRANICENOM ODGOVORNOSCU ZA RACUNALNE DJELATNOSTI' (edf_orgs.json organization_name, PIC 880171987); DRUSTVO S OGRANICENOM ODGOVORNOSCU is the d.o.o. legal form written in full; written compact Doo in its place, as on the Croatian cards IN-0491 'Amphinicy Doo Za Racunalne Aktivnosti I Zastupanje' and IN-0902 'Navis Consult Doo Projektiranje I Konstruiranje Broda'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -358583,6 +359162,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Delta X Drustvo S Ogranicenom Odgovornoscu Za Racunalne Djelatnosti' -> 'Delta X Doo Za Racunalne Djelatnosti'. EDF raw name 'DELTA X DRUSTVO S OGRANICENOM ODGOVORNOSCU ZA RACUNALNE DJELATNOSTI' (edf_orgs.json organization_name, PIC 880171987); DRUSTVO S OGRANICENOM ODGOVORNOSCU is the d.o.o. legal form written in full; written compact Doo in its place, as on the Croatian cards IN-0491 'Amphinicy Doo Za Racunalne Aktivnosti I Zastupanje' and IN-0902 'Navis Consult Doo Projektiranje I Konstruiranje Broda'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -364560,7 +365145,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Noctuo Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Noctuo Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -364595,6 +365180,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 888350639, 1 projects, €432,804 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Noctuo Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Noctuo Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'NOCTUO SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 888350639); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -364603,6 +365197,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Noctuo Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Noctuo Sp Zoo'. EDF raw name 'NOCTUO SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 888350639); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -365034,7 +365634,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Optimalsatellite Unipessoal Lda",
+      "name": "Optimalsatellite Lda",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -365069,6 +365669,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 905070335, 1 projects, €380,625 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Optimalsatellite Unipessoal Lda",
+          "new_value": "Optimalsatellite Lda",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'OPTIMALSATELLITE UNIPESSOAL LDA' (edf_orgs.json organization_name, PIC 905070335); UNIPESSOAL (single member) is part of the legal form Unipessoal Lda; dropped and Lda kept as on the 13 Portuguese cards with Lda (IN-0941, raw name 'OPTIMAL STRUCTURAL SOLUTIONS, UNIPESSOAL LDA', is already named 'Optimal Structural Solutions Lda'), and as Single Member and Monoprosopi were dropped from Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -365077,6 +365686,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Optimalsatellite Unipessoal Lda' -> 'Optimalsatellite Lda'. EDF raw name 'OPTIMALSATELLITE UNIPESSOAL LDA' (edf_orgs.json organization_name, PIC 905070335); UNIPESSOAL (single member) is part of the legal form Unipessoal Lda; dropped and Lda kept as on the 13 Portuguese cards with Lda (IN-0941, raw name 'OPTIMAL STRUCTURAL SOLUTIONS, UNIPESSOAL LDA', is already named 'Optimal Structural Solutions Lda'), and as Single Member and Monoprosopi were dropped from Greek cards on 2026-12-10. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -367507,7 +368122,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Societa Per Azioni Fratelli Citterio",
+      "name": "Fratelli Citterio",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -367542,6 +368157,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 888492259, 1 projects, €537,196 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Societa Per Azioni Fratelli Citterio",
+          "new_value": "Fratelli Citterio",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SOCIETA PER AZIONI FRATELLI CITTERIO' (edf_orgs.json organization_name, PIC 888492259); SOCIETA PER AZIONI at the start of the name is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -367550,6 +368174,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Societa Per Azioni Fratelli Citterio' -> 'Fratelli Citterio'. EDF raw name 'SOCIETA PER AZIONI FRATELLI CITTERIO' (edf_orgs.json organization_name, PIC 888492259); SOCIETA PER AZIONI at the start of the name is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -368248,7 +368878,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Tam Cert Magyarorszag Vizsgalo Es Tanusito Korlatolt Felelossegu Tarsasag",
+      "name": "Tam Cert Magyarorszag Vizsgalo Es Tanusito Kft",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -368283,6 +368913,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 872951695, 1 projects, €220,174 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Tam Cert Magyarorszag Vizsgalo Es Tanusito Korlatolt Felelossegu Tarsasag",
+          "new_value": "Tam Cert Magyarorszag Vizsgalo Es Tanusito Kft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'TAM CERT Magyarorszag Vizsgalo es Tanusito Korlatolt Felelossegu Tarsasag' (edf_orgs.json organization_name, PIC 872951695); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -368291,6 +368930,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-10-19"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Tam Cert Magyarorszag Vizsgalo Es Tanusito Korlatolt Felelossegu Tarsasag' -> 'Tam Cert Magyarorszag Vizsgalo Es Tanusito Kft'. EDF raw name 'TAM CERT Magyarorszag Vizsgalo es Tanusito Korlatolt Felelossegu Tarsasag' (edf_orgs.json organization_name, PIC 872951695); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -383178,7 +383823,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Avio Polska Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Avio Polska Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -383213,6 +383858,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 924972310, 1 projects, €41,250 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Avio Polska Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Avio Polska Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'AVIO POLSKA SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 924972310); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -383221,6 +383875,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Avio Polska Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Avio Polska Sp Zoo'. EDF raw name 'AVIO POLSKA SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 924972310); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -383526,7 +384186,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Bhe Bonn Hungary Elektronikai Korlatolt Felelossegu Tarsasag",
+      "name": "Bhe Bonn Hungary Elektronikai Kft",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -383561,6 +384221,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 953622230, 2 projects, €189,741 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Bhe Bonn Hungary Elektronikai Korlatolt Felelossegu Tarsasag",
+          "new_value": "Bhe Bonn Hungary Elektronikai Kft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'BHE BONN HUNGARY ELEKTRONIKAI KORLATOLT FELELOSSEGU TARSASAG' (edf_orgs.json organization_name, PIC 953622230); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -383569,6 +384238,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Bhe Bonn Hungary Elektronikai Korlatolt Felelossegu Tarsasag' -> 'Bhe Bonn Hungary Elektronikai Kft'. EDF raw name 'BHE BONN HUNGARY ELEKTRONIKAI KORLATOLT FELELOSSEGU TARSASAG' (edf_orgs.json organization_name, PIC 953622230); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -384404,7 +385079,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Cidete Ingenieros Sociedad Limitada",
+      "name": "Cidete Ingenieros Sl",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -384439,6 +385114,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998037075, 1 projects, €200,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Cidete Ingenieros Sociedad Limitada",
+          "new_value": "Cidete Ingenieros Sl",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'CIDETE INGENIEROS SOCIEDAD LIMITADA' (edf_orgs.json organization_name, PIC 998037075); SOCIEDAD LIMITADA is the SL legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -384447,6 +385131,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Cidete Ingenieros Sociedad Limitada' -> 'Cidete Ingenieros Sl'. EDF raw name 'CIDETE INGENIEROS SOCIEDAD LIMITADA' (edf_orgs.json organization_name, PIC 998037075); SOCIEDAD LIMITADA is the SL legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -384631,7 +385321,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Consortia Electronica Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Consortia Electronica Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -384666,6 +385356,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 884401672, 1 projects, €375,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Consortia Electronica Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Consortia Electronica Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'CONSORTIA ELECTRONICA SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 884401672); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -384674,6 +385373,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Consortia Electronica Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Consortia Electronica Sp Zoo'. EDF raw name 'CONSORTIA ELECTRONICA SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 884401672); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -387431,7 +388136,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Eurenco Bofors Aktiebolag",
+      "name": "Eurenco Bofors",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -387466,6 +388171,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 989892082, 2 projects, €7,287,669 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Eurenco Bofors Aktiebolag",
+          "new_value": "Eurenco Bofors",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'EURENCO BOFORS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 989892082); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -387474,6 +388188,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Eurenco Bofors Aktiebolag' -> 'Eurenco Bofors'. EDF raw name 'EURENCO BOFORS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 989892082); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -387870,7 +388590,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Exence Spolka Akcyjna",
+      "name": "Exence",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -387905,6 +388625,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 925900406, 1 projects, €512,780 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Exence Spolka Akcyjna",
+          "new_value": "Exence",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'EXENCE SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 925900406); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -387913,6 +388642,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Exence Spolka Akcyjna' -> 'Exence'. EDF raw name 'EXENCE SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 925900406); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -387976,7 +388711,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Exoframe Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Exoframe Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -388011,6 +388746,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 898328932, 2 projects, €383,338 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Exoframe Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Exoframe Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'EXOFRAME SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 898328932); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -388019,6 +388763,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Exoframe Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Exoframe Sp Zoo'. EDF raw name 'EXOFRAME SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 898328932); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -388324,7 +389074,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "F4STER Future 4 Sustainable Transport And Energy Research Institute Zartkoruen Mukodo Tarsasag",
+      "name": "F4STER Future 4 Sustainable Transport And Energy Research Institute Zrt",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -388368,6 +389118,15 @@
           "new_value": "F4STER Future 4 Sustainable Transport And Energy Research Institute Zartkoruen Mukodo Tarsasag",
           "author": "patch_rename_entity.py",
           "note": "Name formed by build_edf_entities.py from the EDF raw name 'F4STER FUTURE 4 SUSTAINABLE TRANSPORT AND ENERGY RESEARCH INSTITUTE ZARTKORUEN MUKODO TARSASAG' (wrong capitals after a digit); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "F4STER Future 4 Sustainable Transport And Energy Research Institute Zartkoruen Mukodo Tarsasag",
+          "new_value": "F4STER Future 4 Sustainable Transport And Energy Research Institute Zrt",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'F4STER FUTURE 4 SUSTAINABLE TRANSPORT AND ENERGY RESEARCH INSTITUTE ZARTKORUEN MUKODO TARSASAG' (edf_orgs.json organization_name, PIC 888447542); ZARTKORUEN MUKODO TARSASAG is the Zrt legal form written in full; the register data reproduced by Nemzeti Cégtár (reopened page https://www.nemzeticegtar.hu/f4ster-future-4-zrt-e10485877.html) give the full name 'F4STER - Future 4 Sustainable Transport and Energy Research Institute Zártkörűen Működő Társaság' and the short name 'F4STER - Future 4 Zrt.'; written compact Zrt as on IN-1210. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -388382,6 +389141,12 @@
           "description": "Name corrected: 'F4Ster Future 4 Sustainable Transport And Energy Research Institute Zartkoruen Mukodo Tarsasag' -> 'F4STER Future 4 Sustainable Transport And Energy Research Institute Zartkoruen Mukodo Tarsasag'. Name formed by build_edf_entities.py from the EDF raw name 'F4STER FUTURE 4 SUSTAINABLE TRANSPORT AND ENERGY RESEARCH INSTITUTE ZARTKORUEN MUKODO TARSASAG' (wrong capitals after a digit); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'F4STER Future 4 Sustainable Transport And Energy Research Institute Zartkoruen Mukodo Tarsasag' -> 'F4STER Future 4 Sustainable Transport And Energy Research Institute Zrt'. EDF raw name 'F4STER FUTURE 4 SUSTAINABLE TRANSPORT AND ENERGY RESEARCH INSTITUTE ZARTKORUEN MUKODO TARSASAG' (edf_orgs.json organization_name, PIC 888447542); ZARTKORUEN MUKODO TARSASAG is the Zrt legal form written in full; the register data reproduced by Nemzeti Cégtár (reopened page https://www.nemzeticegtar.hu/f4ster-future-4-zrt-e10485877.html) give the full name 'F4STER - Future 4 Sustainable Transport and Energy Research Institute Zártkörűen Működő Társaság' and the short name 'F4STER - Future 4 Zrt.'; written compact Zrt as on IN-1210. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -389512,7 +390277,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ge Aerospace Poland Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Ge Aerospace Poland Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -389547,6 +390312,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 992390026, 1 projects, €50,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ge Aerospace Poland Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Ge Aerospace Poland Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'GE AEROSPACE POLAND SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 992390026); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -389555,6 +390329,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Ge Aerospace Poland Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Ge Aerospace Poland Sp Zoo'. EDF raw name 'GE AEROSPACE POLAND SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 992390026); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -389913,7 +390693,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Gesellschaft Fur Angewandte Mikro Und Optoelektronik Mit Beschrankterhaftung Amo",
+      "name": "Gesellschaft Fur Angewandte Mikro Und Optoelektronik Amo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -389948,6 +390728,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999796558, 2 projects, €965,763 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Gesellschaft Fur Angewandte Mikro Und Optoelektronik Mit Beschrankterhaftung Amo",
+          "new_value": "Gesellschaft Fur Angewandte Mikro Und Optoelektronik Amo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'GESELLSCHAFT FUR ANGEWANDTE MIKRO UND OPTOELEKTRONIK MIT BESCHRANKTERHAFTUNG AMO GMBH' (edf_orgs.json organization_name, PIC 999796558); the raw name carries the GmbH legal form twice, once written in full and misspelt (MIT BESCHRANKTERHAFTUNG) and once as GMBH after the acronym AMO; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -389956,6 +390745,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Gesellschaft Fur Angewandte Mikro Und Optoelektronik Mit Beschrankterhaftung Amo' -> 'Gesellschaft Fur Angewandte Mikro Und Optoelektronik Amo'. EDF raw name 'GESELLSCHAFT FUR ANGEWANDTE MIKRO UND OPTOELEKTRONIK MIT BESCHRANKTERHAFTUNG AMO GMBH' (edf_orgs.json organization_name, PIC 999796558); the raw name carries the GmbH legal form twice, once written in full and misspelt (MIT BESCHRANKTERHAFTUNG) and once as GMBH after the acronym AMO; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -392365,7 +393160,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Infodas Gesellschaft Fur Systementwicklung Und Informationsverarbeitung Mbh",
+      "name": "Infodas Gesellschaft Fur Systementwicklung Und Informationsverarbeitung",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -392400,6 +393195,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 886154753, 2 projects, €533,306 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Infodas Gesellschaft Fur Systementwicklung Und Informationsverarbeitung Mbh",
+          "new_value": "Infodas Gesellschaft Fur Systementwicklung Und Informationsverarbeitung",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'INFODAS GESELLSCHAFT FUR SYSTEMENTWICKLUNG UND INFORMATIONSVERARBEITUNG MBH' (edf_orgs.json organization_name, PIC 886154753); MBH (Gesellschaft mbH) is the GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -392408,6 +393212,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Infodas Gesellschaft Fur Systementwicklung Und Informationsverarbeitung Mbh' -> 'Infodas Gesellschaft Fur Systementwicklung Und Informationsverarbeitung'. EDF raw name 'INFODAS GESELLSCHAFT FUR SYSTEMENTWICKLUNG UND INFORMATIONSVERARBEITUNG MBH' (edf_orgs.json organization_name, PIC 886154753); MBH (Gesellschaft mbH) is the GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -393273,7 +394083,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Iqua Robotics Sociedad Limitada",
+      "name": "Iqua Robotics Sl",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -393308,6 +394118,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 916806947, 2 projects, €635,373 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Iqua Robotics Sociedad Limitada",
+          "new_value": "Iqua Robotics Sl",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'IQUA ROBOTICS SOCIEDAD LIMITADA' (edf_orgs.json organization_name, PIC 916806947); SOCIEDAD LIMITADA is the SL legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -393316,6 +394135,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Iqua Robotics Sociedad Limitada' -> 'Iqua Robotics Sl'. EDF raw name 'IQUA ROBOTICS SOCIEDAD LIMITADA' (edf_orgs.json organization_name, PIC 916806947); SOCIEDAD LIMITADA is the SL legal form written in full; written compact as on the Spanish cards whose raw name reads SL or SLU (the build keeps them: 65 cards with Sl, 6 with Slu). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -393485,7 +394310,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Itec Tontechnik Und Industrie-Elektronik Gesellschaft Mbh",
+      "name": "Itec Tontechnik Und Industrie-Elektronik",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -393529,6 +394354,15 @@
           "new_value": "Itec Tontechnik Und Industrie-Elektronik Gesellschaft Mbh",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'ITEC TONTECHNIK UND INDUSTRIE-ELEKTRONIK GESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 892228602); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Itec Tontechnik Und Industrie-Elektronik Gesellschaft Mbh",
+          "new_value": "Itec Tontechnik Und Industrie-Elektronik",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'ITEC TONTECHNIK UND INDUSTRIE-ELEKTRONIK GESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 892228602); GESELLSCHAFT MBH is the GmbH legal form; Austrian legal form dropped, as on the 39 Austrian cards whose raw name carries GMBH. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -393543,6 +394377,12 @@
           "description": "Name corrected: 'Itec Tontechnik Und Industrie Elektronik Gesellschaft Mbh' -> 'Itec Tontechnik Und Industrie-Elektronik Gesellschaft Mbh'. The EDF build dropped the hyphen of the EDF raw name 'ITEC TONTECHNIK UND INDUSTRIE-ELEKTRONIK GESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 892228602); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Itec Tontechnik Und Industrie-Elektronik Gesellschaft Mbh' -> 'Itec Tontechnik Und Industrie-Elektronik'. EDF raw name 'ITEC TONTECHNIK UND INDUSTRIE-ELEKTRONIK GESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 892228602); GESELLSCHAFT MBH is the GmbH legal form; Austrian legal form dropped, as on the 39 Austrian cards whose raw name carries GMBH. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -395142,7 +395982,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Linksystems Gesellschaft Fur Angewandte Datenkommunikation Mbh",
+      "name": "Linksystems Gesellschaft Fur Angewandte Datenkommunikation",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -395177,6 +396017,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 868936768, 1 projects, €829,453 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Linksystems Gesellschaft Fur Angewandte Datenkommunikation Mbh",
+          "new_value": "Linksystems Gesellschaft Fur Angewandte Datenkommunikation",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'LinkSystems Gesellschaft fur angewandte Datenkommunikation mbH' (edf_orgs.json organization_name, PIC 868936768); MBH (Gesellschaft mbH) is the GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -395185,6 +396034,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Linksystems Gesellschaft Fur Angewandte Datenkommunikation Mbh' -> 'Linksystems Gesellschaft Fur Angewandte Datenkommunikation'. EDF raw name 'LinkSystems Gesellschaft fur angewandte Datenkommunikation mbH' (edf_orgs.json organization_name, PIC 868936768); MBH (Gesellschaft mbH) is the GmbH legal form; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -397518,7 +398373,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Mtu Aero Engines Polska Spolka Z Ograniczona Odpowiedzialnoscia",
+      "name": "Mtu Aero Engines Polska Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -397553,6 +398408,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 951219831, 2 projects, €593,638 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Mtu Aero Engines Polska Spolka Z Ograniczona Odpowiedzialnoscia",
+          "new_value": "Mtu Aero Engines Polska Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'MTU AERO ENGINES POLSKA SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 951219831); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -397561,6 +398425,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Mtu Aero Engines Polska Spolka Z Ograniczona Odpowiedzialnoscia' -> 'Mtu Aero Engines Polska Sp Zoo'. EDF raw name 'MTU AERO ENGINES POLSKA SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 951219831); SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -397866,7 +398736,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "N. Sundin Dockstavarvet Aktiebolag",
+      "name": "N. Sundin Dockstavarvet",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -397910,6 +398780,15 @@
           "new_value": "N. Sundin Dockstavarvet Aktiebolag",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the dot of the EDF raw name 'N. SUNDIN DOCKSTAVARVET AKTIEBOLAG' (edf_orgs.json organization_name, PIC 905630122); dot restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "N. Sundin Dockstavarvet Aktiebolag",
+          "new_value": "N. Sundin Dockstavarvet",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'N. SUNDIN DOCKSTAVARVET AKTIEBOLAG' (edf_orgs.json organization_name, PIC 905630122); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -397924,6 +398803,12 @@
           "description": "Name corrected: 'N Sundin Dockstavarvet Aktiebolag' -> 'N. Sundin Dockstavarvet Aktiebolag'. The EDF build dropped the dot of the EDF raw name 'N. SUNDIN DOCKSTAVARVET AKTIEBOLAG' (edf_orgs.json organization_name, PIC 905630122); dot restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'N. Sundin Dockstavarvet Aktiebolag' -> 'N. Sundin Dockstavarvet'. EDF raw name 'N. SUNDIN DOCKSTAVARVET AKTIEBOLAG' (edf_orgs.json organization_name, PIC 905630122); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -398812,7 +399697,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Nfm Poland Spolka Z Organiczona Odpwiedzialnoscia",
+      "name": "Nfm Poland Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -398847,6 +399732,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 873886387, 1 projects, €76,338 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Nfm Poland Spolka Z Organiczona Odpwiedzialnoscia",
+          "new_value": "Nfm Poland Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'NFM POLAND SPOLKA Z ORGANICZONA ODPWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 873886387); the raw name writes the legal form in full with two misspellings (ORGANICZONA ODPWIEDZIALNOSCIA); it is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -398855,6 +399749,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Nfm Poland Spolka Z Organiczona Odpwiedzialnoscia' -> 'Nfm Poland Sp Zoo'. EDF raw name 'NFM POLAND SPOLKA Z ORGANICZONA ODPWIEDZIALNOSCIA' (edf_orgs.json organization_name, PIC 873886387); the raw name writes the legal form in full with two misspellings (ORGANICZONA ODPWIEDZIALNOSCIA); it is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -402959,7 +403859,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Sagax Informatikai Szervezo Es Tanacsado Korlatolt Felelossegu Tarsasag",
+      "name": "Sagax Informatikai Szervezo Es Tanacsado Kft",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -402994,6 +403894,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 892789359, 1 projects, €534,220 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Sagax Informatikai Szervezo Es Tanacsado Korlatolt Felelossegu Tarsasag",
+          "new_value": "Sagax Informatikai Szervezo Es Tanacsado Kft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SAGAX INFORMATIKAI, SZERVEZO ES TANACSADO KORLATOLT FELELOSSEGU TARSASAG' (edf_orgs.json organization_name, PIC 892789359); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -403002,6 +403911,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Sagax Informatikai Szervezo Es Tanacsado Korlatolt Felelossegu Tarsasag' -> 'Sagax Informatikai Szervezo Es Tanacsado Kft'. EDF raw name 'SAGAX INFORMATIKAI, SZERVEZO ES TANACSADO KORLATOLT FELELOSSEGU TARSASAG' (edf_orgs.json organization_name, PIC 892789359); KORLATOLT FELELOSSEGU TARSASAG is the Kft legal form written in full; written compact Kft as on the 6 Hungarian cards that carry it. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -404049,7 +404964,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ska Polska Spolka Z Ograniczona Odpowiedzialno",
+      "name": "Ska Polska Sp Zoo",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -404084,6 +404999,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998941503, 3 projects, €578,444 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ska Polska Spolka Z Ograniczona Odpowiedzialno",
+          "new_value": "Ska Polska Sp Zoo",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'SKA POLSKA SPOLKA Z OGRANICZONA ODPOWIEDZIALNO' (edf_orgs.json organization_name, PIC 998941503); the raw name is cut off in the middle of the legal form (ODPOWIEDZIALNO); SPOLKA Z OGRANICZONA ODPOWIEDZIALNO is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -404092,6 +405016,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Ska Polska Spolka Z Ograniczona Odpowiedzialno' -> 'Ska Polska Sp Zoo'. EDF raw name 'SKA POLSKA SPOLKA Z OGRANICZONA ODPOWIEDZIALNO' (edf_orgs.json organization_name, PIC 998941503); the raw name is cut off in the middle of the legal form (ODPOWIEDZIALNO); SPOLKA Z OGRANICZONA ODPOWIEDZIALNO is the sp. z o.o. legal form, written compact Sp Zoo as on the 9 Polish cards that carry it (the build keeps SP ZOO). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -405759,7 +406689,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Technikon Forschungs- Und Planungsgesellschaft Mbh",
+      "name": "Technikon Forschungs- Und Planungsgesellschaft",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -405803,6 +406733,15 @@
           "new_value": "Technikon Forschungs- Und Planungsgesellschaft Mbh",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'TECHNIKON FORSCHUNGS- UND PLANUNGSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999761735); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Technikon Forschungs- Und Planungsgesellschaft Mbh",
+          "new_value": "Technikon Forschungs- Und Planungsgesellschaft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'TECHNIKON FORSCHUNGS- UND PLANUNGSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999761735); MBH (Gesellschaft mbH) is the GmbH legal form; Austrian legal form dropped, as on the 39 Austrian cards whose raw name carries GMBH. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -405817,6 +406756,12 @@
           "description": "Name corrected: 'Technikon Forschungs Und Planungsgesellschaft Mbh' -> 'Technikon Forschungs- Und Planungsgesellschaft Mbh'. The EDF build dropped the hyphen of the EDF raw name 'TECHNIKON FORSCHUNGS- UND PLANUNGSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999761735); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Technikon Forschungs- Und Planungsgesellschaft Mbh' -> 'Technikon Forschungs- Und Planungsgesellschaft'. EDF raw name 'TECHNIKON FORSCHUNGS- UND PLANUNGSGESELLSCHAFT MBH' (edf_orgs.json organization_name, PIC 999761735); MBH (Gesellschaft mbH) is the GmbH legal form; Austrian legal form dropped, as on the 39 Austrian cards whose raw name carries GMBH. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -405827,7 +406772,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Technisch-Mathematische Studiengesellschaft Mit Beschrankter Haftung",
+      "name": "Technisch-Mathematische Studiengesellschaft",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -405871,6 +406816,15 @@
           "new_value": "Technisch-Mathematische Studiengesellschaft Mit Beschrankter Haftung",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'TECHNISCH-MATHEMATISCHE STUDIENGESELLSCHAFT MIT BESCHRANKTER HAFTUNG' (edf_orgs.json organization_name, PIC 911812514); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Technisch-Mathematische Studiengesellschaft Mit Beschrankter Haftung",
+          "new_value": "Technisch-Mathematische Studiengesellschaft",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'TECHNISCH-MATHEMATISCHE STUDIENGESELLSCHAFT MIT BESCHRANKTER HAFTUNG' (edf_orgs.json organization_name, PIC 911812514); MIT BESCHRANKTER HAFTUNG is the GmbH legal form written in full; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -405885,6 +406839,12 @@
           "description": "Name corrected: 'Technisch Mathematische Studiengesellschaft Mit Beschrankter Haftung' -> 'Technisch-Mathematische Studiengesellschaft Mit Beschrankter Haftung'. The EDF build dropped the hyphen of the EDF raw name 'TECHNISCH-MATHEMATISCHE STUDIENGESELLSCHAFT MIT BESCHRANKTER HAFTUNG' (edf_orgs.json organization_name, PIC 911812514); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Technisch-Mathematische Studiengesellschaft Mit Beschrankter Haftung' -> 'Technisch-Mathematische Studiengesellschaft'. EDF raw name 'TECHNISCH-MATHEMATISCHE STUDIENGESELLSCHAFT MIT BESCHRANKTER HAFTUNG' (edf_orgs.json organization_name, PIC 911812514); MIT BESCHRANKTER HAFTUNG is the GmbH legal form written in full; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -406243,7 +407203,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Testarmy Group Spolka Akcyjna",
+      "name": "Testarmy Group",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -406287,6 +407247,15 @@
           "new_value": "Testarmy Group Spolka Akcyjna",
           "author": "patch_rename_entity.py",
           "note": "Name formed by build_edf_entities.py from the EDF raw name 'TESTARMY GROUP SPOLKA AKCYJNA' (word GROUP lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Testarmy Group Spolka Akcyjna",
+          "new_value": "Testarmy Group",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'TESTARMY GROUP SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 893334305); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -406301,6 +407270,12 @@
           "description": "Name corrected: 'Testarmy Spolka Akcyjna' -> 'Testarmy Group Spolka Akcyjna'. Name formed by build_edf_entities.py from the EDF raw name 'TESTARMY GROUP SPOLKA AKCYJNA' (word GROUP lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Testarmy Group Spolka Akcyjna' -> 'Testarmy Group'. EDF raw name 'TESTARMY GROUP SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 893334305); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -406697,7 +407672,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Trabajos Catastrales Sociedad Unipersonal",
+      "name": "Trabajos Catastrales Sau",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -406732,6 +407707,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 996328905, 2 projects, €1,144,062 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Trabajos Catastrales Sociedad Unipersonal",
+          "new_value": "Trabajos Catastrales Sau",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'TRABAJOS CATASTRALES SA SOCIEDAD UNIPERSONAL' (edf_orgs.json organization_name, PIC 996328905); SA followed by SOCIEDAD UNIPERSONAL is the SAU legal form; written compact Sau as on the 3 Spanish cards that carry it (IN-0449, IN-0560, IN-0983). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -406740,6 +407724,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Trabajos Catastrales Sociedad Unipersonal' -> 'Trabajos Catastrales Sau'. EDF raw name 'TRABAJOS CATASTRALES SA SOCIEDAD UNIPERSONAL' (edf_orgs.json organization_name, PIC 996328905); SA followed by SOCIEDAD UNIPERSONAL is the SAU legal form; written compact Sau as on the 3 Spanish cards that carry it (IN-0449, IN-0560, IN-0983). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -408294,7 +409284,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ustav Experimentalni Mediciny Akademie Ved Ceske Republiky Verejna Vyzkumna Instituce",
+      "name": "Ustav Experimentalni Mediciny Akademie Ved Ceske Republiky",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -408329,6 +409319,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998620045, 1 projects, €400,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ustav Experimentalni Mediciny Akademie Ved Ceske Republiky Verejna Vyzkumna Instituce",
+          "new_value": "Ustav Experimentalni Mediciny Akademie Ved Ceske Republiky",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'USTAV EXPERIMENTALNI MEDICINY AKADEMIE VED CESKE REPUBLIKY VEREJNA VYZKUMNA INSTITUCE' (edf_orgs.json organization_name, PIC 998620045); VEREJNA VYZKUMNA INSTITUCE is v.v.i. written in full, v.v.i. (public research institution), the legal form of Czech public research institutes; dropped as on IN-1191 'Ustav Fotoniky A Elektroniky Av Cr' (renamed on 2026-12-10). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -408337,6 +409336,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Ustav Experimentalni Mediciny Akademie Ved Ceske Republiky Verejna Vyzkumna Instituce' -> 'Ustav Experimentalni Mediciny Akademie Ved Ceske Republiky'. EDF raw name 'USTAV EXPERIMENTALNI MEDICINY AKADEMIE VED CESKE REPUBLIKY VEREJNA VYZKUMNA INSTITUCE' (edf_orgs.json organization_name, PIC 998620045); VEREJNA VYZKUMNA INSTITUCE is v.v.i. written in full, v.v.i. (public research institution), the legal form of Czech public research institutes; dropped as on IN-1191 'Ustav Fotoniky A Elektroniky Av Cr' (renamed on 2026-12-10). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -408627,7 +409632,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Vigo Photonics Spolka Akcyjna",
+      "name": "Vigo Photonics",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -408662,6 +409667,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999659303, 2 projects, €1,606,384 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Vigo Photonics Spolka Akcyjna",
+          "new_value": "Vigo Photonics",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'VIGO PHOTONICS SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 999659303); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -408670,6 +409684,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Vigo Photonics Spolka Akcyjna' -> 'Vigo Photonics'. EDF raw name 'VIGO PHOTONICS SPOLKA AKCYJNA' (edf_orgs.json organization_name, PIC 999659303); SPOLKA AKCYJNA is the SA legal form written in full; dropped as on the 5 Polish cards whose raw name ends with SA (the build drops SA). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -408907,7 +409927,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Wirtschaftsgenossenschaft Deutscher Tierarzte Eg",
+      "name": "Wirtschaftsgenossenschaft Deutscher Tierarzte",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -408942,6 +409962,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 944734993, 1 projects, €1,397,787 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Wirtschaftsgenossenschaft Deutscher Tierarzte Eg",
+          "new_value": "Wirtschaftsgenossenschaft Deutscher Tierarzte",
+          "author": "patch_rename_entity.py",
+          "note": "EDF raw name 'WIRTSCHAFTSGENOSSENSCHAFT DEUTSCHER TIERARZTE EG' (edf_orgs.json organization_name, PIC 944734993); EG (eG, registered cooperative) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -408950,6 +409979,12 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Wirtschaftsgenossenschaft Deutscher Tierarzte Eg' -> 'Wirtschaftsgenossenschaft Deutscher Tierarzte'. EDF raw name 'WIRTSCHAFTSGENOSSENSCHAFT DEUTSCHER TIERARZTE EG' (edf_orgs.json organization_name, PIC 944734993); EG (eG, registered cooperative) is a German legal form; dropped as on 196 of the 216 active German cards, which carry no legal form. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
