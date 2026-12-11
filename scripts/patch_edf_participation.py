@@ -22,6 +22,8 @@ Refused (listed in the report, nothing written for them; the rest is applied):
 Not changed: differences of whitespace only (text fields), of number format only ("100" and "100.0"), an
 `objective` the card does not have yet (that is patch_edf_objectives.py) or a raw objective that is a
 placeholder. Raw rows of a card without a relationship are only counted: import_edf_projects.py creates them.
+Project amounts (`overall_budget`, `eu_contribution`) are written as numbers (floats), like the relationship
+amounts (PR #200, point 6; until then the raw strings); a raw amount that is not a number is refused.
 
 Each changed value gets one history[] entry on the card that holds it (the source card for a relationship,
 the project card for a project field) with `old`, `new`, the raw file, its md5 and the call's
@@ -99,11 +101,15 @@ def raw_field_value(field, project):
         return value[:10] if isinstance(value, str) and value.strip() else None
     if field == "objective":
         return value.strip() if isinstance(value, str) else value
+    if field in NUMBER_FIELDS:
+        return to_number(value)  # numbers since PR #200, point 6 (empty or not a number: None, refused below)
     return value
 
 
 def same_value(field, old, new):
     if field in NUMBER_FIELDS:
+        if is_empty(old) and is_empty(new):
+            return True  # "" on a card not yet converted by patch_edf_amounts.py, null in the raw file
         a, b = to_number(old), to_number(new)
         if a is not None and b is not None:
             return round(a, 2) == round(b, 2)
@@ -329,6 +335,12 @@ def main(argv=None):
                 if is_empty(old) or not is_valid_objective(new or ""):
                     continue  # missing objective: patch_edf_objectives.py; placeholder: not an objective
             if same_value(field, old, new):
+                continue
+            if field in NUMBER_FIELDS and new is None and not is_empty(project.get(field)):
+                refusals.append(("%s %s" % (proj_card, field),
+                                 "raw value %r is not a number; kept %r" % (project.get(field), old)))
+                report_rows.append([proj_card, pid, acronym, proj_card, pe.get("name", ""), field, old, "",
+                                    project.get(field), "", "refused: raw value not a number"])
                 continue
             if is_empty(new):
                 refusals.append(("%s %s" % (proj_card, field), "raw value is empty; kept %r" % old))
