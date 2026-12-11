@@ -4,7 +4,7 @@ enrich_wikidata.py — Fetch Wikidata API data for entities with a confirmed wik
 and populate sources.wikidata in database.json.
 
 Wikidata properties extracted:
-  P31   instance_of      → list[str]  (item labels)
+  P31   instance_of      → list[str]  (item labels; [] when the item has no P31)
   P17   country          → str        (item label)
   P571  inception        → str        (YYYY, YYYY-MM, or YYYY-MM-DD)
   P159  headquarters     → str        (item label)
@@ -31,6 +31,8 @@ Usage:
   --dry-run         Fetch from Wikidata and print what would be written; no DB changes.
   --force           Re-enrich entities that already have sources.wikidata populated.
                     Without --force, already-enriched entities are skipped.
+                    The replaced block is kept whole in the "old" field of the new
+                    history[] entry (since 2026-12-11; before, "old" was null).
   --diff            After --force run, print field-level changes (old → new) for every
                     entity where at least one field changed. Also prints a summary table
                     of which fields changed most. Works with --dry-run too.
@@ -166,11 +168,13 @@ def extract_claim_value(snak: dict, item_labels: dict) -> str | int | None:
 
 def get_best_claim_value(claims: dict, pid: str, item_labels: dict):
     """Get best-rank claim value(s) for a property.
-    P31 (instance_of) returns a list; all others return the first value or None.
+    P31 (instance_of) returns a list, empty when the item has no P31 value
+    (SCHEMA.md: lists are never null); all others return the first value or None.
     """
+    is_list = pid == "P31"
     stmts = claims.get(pid, [])
     if not stmts:
-        return None
+        return [] if is_list else None
 
     preferred = [s for s in stmts if s.get("rank") == "preferred"]
     normal    = [s for s in stmts if s.get("rank") == "normal"]
@@ -186,8 +190,8 @@ def get_best_claim_value(claims: dict, pid: str, item_labels: dict):
             values.append(val)
 
     if not values:
-        return None
-    return values if pid == "P31" else values[0]
+        return [] if is_list else None
+    return values if is_list else values[0]
 
 
 def parse_entity(ent: dict, item_labels: dict) -> dict:
@@ -302,6 +306,27 @@ def select_by_ids(entities: list[dict], ids: list[str]) -> tuple[list[dict], lis
         else:
             selected.append(entity)
     return selected, errors
+
+
+def history_entry(qid: str, old_wd: dict | None) -> dict:
+    """history[] entry for a write of sources.wikidata. When a block already existed
+    (--force), "old" is the whole previous block (UPDATE_PROTOCOL principles 2 and 5,
+    as patch_clear_crunchbase.py does for sources.crunchbase); otherwise "old" is null.
+    "new" keeps the text this script has always written ("sources.wikidata populated (QID)"),
+    which check_b3_branch.py reads for the QID."""
+    description = f"Wikidata entity data fetched via wbgetentities API ({qid})"
+    if old_wd:
+        description += (f"; previous sources.wikidata block (retrieved_at "
+                        f"{old_wd.get('retrieved_at')}) replaced and kept whole in old")
+    return {
+        "date": TODAY,
+        "source": "wikidata",
+        "author": "enrich_wikidata.py",
+        "field": "sources.wikidata",
+        "old": old_wd if old_wd else None,
+        "new": f"sources.wikidata populated ({qid})",
+        "description": description,
+    }
 
 
 def _diff_wd(old: dict | None, new: dict) -> list[tuple[str, object, object]]:
@@ -451,6 +476,9 @@ def main():
             print(f"  [dry] {entity['id']} {entity['name']!r} → {qid}")
             print(f"        label={wd_data['label']!r}  country={wd_data['country']!r}"
                   f"  HQ={wd_data['headquarters']!r}  inception={wd_data['inception']!r}")
+            if old_wd:
+                print(f"        previous block (retrieved_at={old_wd.get('retrieved_at')!r}) "
+                      f"would be replaced and kept whole in history old")
             enriched += 1
             if show_diff and changes:
                 diff_records.append((entity["id"], entity["name"], changes))
@@ -459,15 +487,7 @@ def main():
             continue
 
         entity["sources"]["wikidata"] = wd_data
-        entity["history"].append({
-            "date": TODAY,
-            "source": "wikidata",
-            "author": "enrich_wikidata.py",
-            "field": "sources.wikidata",
-            "old": None,
-            "new": f"sources.wikidata populated ({qid})",
-            "description": f"Wikidata entity data fetched via wbgetentities API ({qid})",
-        })
+        entity["history"].append(history_entry(qid, old_wd))
         entity["validation"].append({
             "status": "wikidata_enriched",
             "description": (

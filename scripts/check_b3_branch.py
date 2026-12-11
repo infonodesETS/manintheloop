@@ -232,8 +232,9 @@ def main():
     # 2e (2026-12-05): sources.wikidata sulle schede con un QID messo. Le voci nuove, in ordine: patch_qid_removed.py
     # --clear-wikidata-block (voce wikidata_id con old_sources_wikidata = blocco intero) e --orphan-wikidata-block
     # (field sources.wikidata, old = blocco intero, new null) lo portano a null; enrich_wikidata.py (field
-    # sources.wikidata, old null, new "sources.wikidata populated (QID)") lo scrive per il QID di quel momento, solo se
-    # prima non c'era un blocco (con --force il blocco vecchio si perderebbe), con una voce wikidata_enriched nuova.
+    # sources.wikidata, new "sources.wikidata populated (QID)") lo scrive per il QID di quel momento, con old null se
+    # prima non c'era un blocco oppure, dal 2026-12-11 (--force), old = blocco sostituito intero; con una voce
+    # wikidata_enriched nuova.
     # Senza voci il blocco resta com'e; se resta un blocco di prima su un QID nuovo, e una nota.
     for i in qid_set:
         if i in new_ret or i in winners or i not in changed:
@@ -257,7 +258,8 @@ def main():
                     errs.append("%s (qid_set): voce sources.wikidata -> null con old diverso dal blocco di quel momento" % i)
                 curb = None
             elif f == "sources.wikidata":
-                if curb:
+                # dal 2026-12-11 enrich_wikidata.py --force conserva il blocco sostituito in old: va bene se e quello
+                if curb and not same(h.get("old"), curb):
                     errs.append("%s (qid_set): sources.wikidata riscritto su un blocco esistente senza conservarlo" % i)
                 if not curq or not re.search(r"\(%s\)" % re.escape(curq), str(h.get("new"))):
                     errs.append("%s (qid_set): voce sources.wikidata %r non e per il QID di quel momento %r" % (i, h.get("new"), curq))
