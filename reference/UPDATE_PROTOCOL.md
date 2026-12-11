@@ -187,6 +187,8 @@ One relationship per case:
 
    > **Rule:** `history[]` is the granular provenance trail (one entry per field per change). `validation[]` is the entity-level enrichment ledger (one entry per enrichment pass per entity). Both are append-only.
 
+   > **Spelling of a value (2026-12-11, PR #200):** writing the same value in another form is not an enrichment and gets a `history[]` entry only, no `validation[]` entry. Country names in `sources.infonodes.country` are written as `United States`, `Russia`, `Netherlands`, `Czechia` (not `USA`, `Russian Federation`, `The Netherlands`, `Czech Republic`): `python3 scripts/patch_normalize_infonodes_country.py` (dry-run, then `--history-letta --apply --why … --author …`) applies this fixed table to active cards; retired cards keep their original value.
+
 5. Bump `_updated`. Run `validate.py` before committing.
 
 ---
