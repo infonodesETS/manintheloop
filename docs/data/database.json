@@ -260558,7 +260558,7 @@
           "country": "China",
           "tax_id": null,
           "main_focus": "Gallium",
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China",
+          "wikipedia_url": null,
           "website": "http://www.chalco.com.cn/"
         },
         "wikidata": {
@@ -260719,6 +260719,15 @@
           "old": "91110000710928925H (USCC)",
           "new": null,
           "description": "91110000710928925H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 5, not H; the organization code inside it (characters 9-17, 710928925) fails the GB 11714 check (expected X, not 5). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The same code is on IN-1268. No value is written until it is decided which legal entity this record describes (Chalco has 911100007109288314, GLEIF 529900TKZUWQLIQN6T48; the Chinalco group 911100007109279199, GLEIF 300300L63AG7GJBUS648). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.wikipedia_url",
+          "old": "https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China",
+          "new": null,
+          "description": "wikipedia_url https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China is the article on the unlisted state group Aluminum Corporation of China ('Chinalco is not a listed entity'), not on Aluminum Corporation of China Limited (Chalco), which holds the gallium business of the group. Removed before the merge into IN-0020, so that the value does not pass to IN-0020. The invalid tax_id of this card was already removed on 2026-12-04. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -260793,6 +260802,15 @@
           "description": "91110000710928925H is not a valid Chinese Unified Social Credit Code: its GB 32100-2015 check character should be 5, not H; the organization code inside it (characters 9-17, 710928925) fails the GB 11714 check (expected X, not 5). It came from the infonodes list of 2026-03-07 (wikidata_inspector/data/full_list.csv, commit 0a6dcf5) and is not the registeredAs value of any GLEIF record (API filter on registeredAs, 2026-12-04). The same code is on IN-1268. No value is written until it is decided which legal entity this record describes (Chalco has 911100007109288314, GLEIF 529900TKZUWQLIQN6T48; the Chinalco group 911100007109279199, GLEIF 300300L63AG7GJBUS648). Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04.",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "wikipedia_url"
+          ],
+          "description": "wikipedia_url https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China is the article on the unlisted state group Aluminum Corporation of China ('Chinalco is not a listed entity'), not on Aluminum Corporation of China Limited (Chalco), which holds the gallium business of the group. Removed before the merge into IN-0020, so that the value does not pass to IN-0020. The invalid tax_id of this card was already removed on 2026-12-04. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-11.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
