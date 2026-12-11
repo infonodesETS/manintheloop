@@ -8,6 +8,8 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-10 · #223 · B3: nomi rovinati dal build EDF corretti (183 schede) e 3 progetti «N/A» rinominati
+- 2026-12-10 · #222 · docs(refactoringDB): update STATUS.md (chiusura della seconda sessione del 2026-12-10)
 - 2026-12-10 · #221 · Dati EDF: estrazione del 2026-12-10, +172 progetti, +519 schede, +2.049 relazioni, 117 importi aggiornati
 - 2026-12-10 · #220 · Sito: la cronologia delle schede mostra oggetti e liste invece di «[object Object]»
 - 2026-12-10 · #219 · B3/EDF: build_edf_entities.py senza voci history di sola data, old con il blocco di prima, più PIC per scheda, file di eccezioni per PIC
