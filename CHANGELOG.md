@@ -8,6 +8,12 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-11 · #252 · dati: paesi uniformi in infonodes.country (60 schede) e patch_normalize_infonodes_country.py
+- 2026-12-11 · #251 · code: enrich_wikidata.py conserva il blocco sostituito; instance_of lista anche senza P31 (5 schede)
+- 2026-12-11 · #249 · code: patch_country_from_cb_hq.py non trasforma più in {} i blocchi null; forme uniformi dei paesi
+- 2026-12-11 · #250 · code: titoli EDF nuovi con spazi normalizzati; schede finte delle prove EDF pronte per la #200
+- 2026-12-11 · #248 · dati: spazi e a capo nei nomi di 8 schede (7 progetti EDF, Shin-Etsu)
+- 2026-12-11 · #247 · docs(refactoringDB): update STATUS.md (chiusura del 2026-12-11, dopo la chiusura: nomi degli agenti in CLAUDE.md)
 - 2026-12-11 · #246 · docs(refactoringDB): update STATUS.md (chiusura del 2026-12-11: decisioni aperte chiuse)
 - 2026-12-11 · #245 · site: la pagina dei paesi non conta più le schede ritirate
 - 2026-12-11 · #244 · code: import_edf_projects, patch_edf_objectives e patch_country_from_cb_hq scrivono solo con --apply
