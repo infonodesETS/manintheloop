@@ -19,6 +19,9 @@ a missing `role` key still means "participant"), or several rows one of which ha
 no numeric eu_contribution, are skipped with a warning (2026-12-10).
 Existing relationships and project fields are not updated here: see
 scripts/patch_edf_participation.py.
+The name of a new project is the raw `title` with its spaces normalised (clean_spaces: line breaks,
+tabs, U+00A0/U+202F and double spaces -> one space, U+200B/U+FEFF removed, ends stripped; 2026-12-11).
+Names of existing projects are not rewritten.
 
 Usage:
   python3 scripts/import_edf_projects.py            # dry run: prints what it would do, writes nothing
@@ -30,6 +33,7 @@ Until 2026-12-11 the script wrote on every run and ignored its arguments (a `--h
 import argparse
 import json
 import os
+import re
 from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,7 +61,23 @@ def next_edf_id(existing_ids: set[str]) -> str:
     return f"EDF-{n:04d}"
 
 
-SKIP_OBJECTIVE_PATTERNS = {"n/a", "not provided", "restricted", "included in part b"}
+# Zero-width characters are removed, not turned into a space (U+200B zero width space, U+FEFF BOM).
+_ZERO_WIDTH = re.compile("[\u200b\ufeff]")
+
+
+def clean_spaces(text):
+    """Normalise the spaces of a raw text, letters and case untouched (2026-12-11).
+
+    Line breaks, tabs and special spaces (U+00A0, U+202F, any Unicode space) become one space;
+    zero-width characters (U+200B, U+FEFF) are removed; runs of spaces become one; ends are stripped.
+    Seven raw EDF titles had such characters (fixed on the cards by PR #248). Non-strings are returned as is.
+    """
+    if not isinstance(text, str):
+        return text
+    return re.sub(r"\s+", " ", _ZERO_WIDTH.sub("", text)).strip()
+
+
+SKIP_OBJECTIVE_PATTERNS ={"n/a", "not provided", "restricted", "included in part b"}
 
 
 def is_valid_objective(text: str) -> bool:
@@ -93,7 +113,7 @@ def make_edf_entity(edf_id: str, project: dict, call_key: str, call_title: str, 
     return {
         "id": edf_id,
         "type": "edf_project",
-        "name": project.get("title", edf_id),
+        "name": clean_spaces(project.get("title", edf_id)),
         "roles": [],
         "sector": None,
         "wikidata_id": None,
