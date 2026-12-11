@@ -34,7 +34,7 @@ VALIDATE = os.path.join(ROOT, "scripts", "validate.py")
 
 def card(eid):
     return {"id": eid, "name": "Card " + eid, "type": "company", "roles": ["manufacturer"], "wikidata_id": None,
-            "sources": {}, "history": [{"date": "2026-04-01", "source": "edf", "author": "test", "field": "*",
+            "sector": None, "tags": [], "sources": {}, "history": [{"date": "2026-04-01", "source": "edf", "author": "test", "field": "*",
                                         "old": None, "new": None, "description": "test"}], "validation": []}
 
 
