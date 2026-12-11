@@ -8,6 +8,9 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-11 · #226 · docs(refactoringDB): update STATUS.md (chiusura della terza sessione del 2026-12-10)
+- 2026-12-11 · #225 · Sito: la ricerca per nome ignora punteggiatura e accenti
+- 2026-12-11 · #224 · B3: nomi EDF, lotto 2: trattini e punti, nomi greci, nomi uguali (125 schede)
 - 2026-12-10 · #223 · B3: nomi rovinati dal build EDF corretti (183 schede) e 3 progetti «N/A» rinominati
 - 2026-12-10 · #222 · docs(refactoringDB): update STATUS.md (chiusura della seconda sessione del 2026-12-10)
 - 2026-12-10 · #221 · Dati EDF: estrazione del 2026-12-10, +172 progetti, +519 schede, +2.049 relazioni, 117 importi aggiornati
