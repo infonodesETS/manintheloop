@@ -260561,29 +260561,7 @@
           "wikipedia_url": null,
           "website": "http://www.chalco.com.cn/"
         },
-        "wikidata": {
-          "retrieved_at": "2026-04-13",
-          "label": "Aluminum Corporation of China",
-          "description": "State-owned aluminium company headquartered in Beijing, China",
-          "aliases": [
-            "Aluminum Corporation of China Limited",
-            "Chinalco",
-            "Chalco"
-          ],
-          "instance_of": [
-            "business",
-            "enterprise",
-            "public company",
-            "Chinese state-owned enterprise"
-          ],
-          "country": "China",
-          "inception": "2001",
-          "headquarters": "Beijing",
-          "official_website": "http://www.chalco.com.cn/",
-          "isin": "CN0007659070",
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Aluminum%20Corporation%20of%20China"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -260728,6 +260706,38 @@
           "old": "https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China",
           "new": null,
           "description": "wikipedia_url https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China is the article on the unlisted state group Aluminum Corporation of China ('Chinalco is not a listed entity'), not on Aluminum Corporation of China Limited (Chalco), which holds the gallium business of the group. Removed before the merge into IN-0020, so that the value does not pass to IN-0020. The invalid tax_id of this card was already removed on 2026-12-04. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-11."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-04-13",
+            "label": "Aluminum Corporation of China",
+            "description": "State-owned aluminium company headquartered in Beijing, China",
+            "aliases": [
+              "Aluminum Corporation of China Limited",
+              "Chinalco",
+              "Chalco"
+            ],
+            "instance_of": [
+              "business",
+              "enterprise",
+              "public company",
+              "Chinese state-owned enterprise"
+            ],
+            "country": "China",
+            "inception": "2001",
+            "headquarters": "Beijing",
+            "official_website": "http://www.chalco.com.cn/",
+            "isin": "CN0007659070",
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Aluminum%20Corporation%20of%20China"
+          },
+          "new": null,
+          "wikidata_id_removed": "Q447855",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q447855 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'Aluminum Corporation of China', not this entity; on Wikidata Q447855 is 'Aluminum Corporation of China'. Why the entity had it: set on 2026-03-17 by playwright_qid_verification and removed on 2026-04-23 (null_wikidata_id); the sources.wikidata block written for Q447855 stayed. The entity is: the gallium row of the infonodes list of 2026-03-07 ('Chinalco (Gallium)'), not a separate legal entity: the gallium business of the Chinalco group belongs to the listed Aluminum Corporation of China Limited (Chalco, IN-0020), which bought it in 2021 from three branches of Chinalco Rare Earth & Metals; this card is to be merged into IN-0020. Q447855 mixes the state group and Chalco: whether IN-0020 takes it is a separate decision, and after this merge it would need a qid_restored entry. Decisive evidence: Wikidata Q447855 (wbgetentities, read 2026-12-04): English label and English Wikipedia sitelink 'Aluminum Corporation of China' (the unlisted state group) and unified social credit code 911100007109279199 of the group (P6795; GLEIF 300300L63AG7GJBUS648), together with LEI 529900TKZUWQLIQN6T48, ISIN CN0007659070 and Crunchbase ID chalco of the listed Chalco. Weak point: The item mixes the group and the listed company. The block is removed because Q447855 had already been removed on 2026-04-23 and so that the merge does not copy it to IN-0020, which has no QID. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-11."
         }
       ],
       "validation": [
@@ -260810,6 +260820,16 @@
           ],
           "description": "wikipedia_url https://en.wikipedia.org/wiki/Aluminum_Corporation_of_China is the article on the unlisted state group Aluminum Corporation of China ('Chinalco is not a listed entity'), not on Aluminum Corporation of China Limited (Chalco), which holds the gallium business of the group. Removed before the merge into IN-0020, so that the value does not pass to IN-0020. The invalid tax_id of this card was already removed on 2026-12-04. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-11.",
           "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q447855",
+          "wikidata_label": "Aluminum Corporation of China",
+          "orphan_block": true,
+          "qid_removed_on": "2026-04-23",
+          "description": "Orphan sources.wikidata block removed: the wikidata_id Q447855 had already been removed from this card on 2026-04-23 (manual patch 2026-04-23), but the block written for that QID (last enrichment 2026-04-13) stayed on the card. The block describes 'Aluminum Corporation of China', not this entity; on Wikidata Q447855 is 'Aluminum Corporation of China'. Why the entity had it: set on 2026-03-17 by playwright_qid_verification and removed on 2026-04-23 (null_wikidata_id); the sources.wikidata block written for Q447855 stayed. The entity is: the gallium row of the infonodes list of 2026-03-07 ('Chinalco (Gallium)'), not a separate legal entity: the gallium business of the Chinalco group belongs to the listed Aluminum Corporation of China Limited (Chalco, IN-0020), which bought it in 2021 from three branches of Chinalco Rare Earth & Metals; this card is to be merged into IN-0020. Q447855 mixes the state group and Chalco: whether IN-0020 takes it is a separate decision, and after this merge it would need a qid_restored entry. Decisive evidence: Wikidata Q447855 (wbgetentities, read 2026-12-04): English label and English Wikipedia sitelink 'Aluminum Corporation of China' (the unlisted state group) and unified social credit code 911100007109279199 of the group (P6795; GLEIF 300300L63AG7GJBUS648), together with LEI 529900TKZUWQLIQN6T48, ISIN CN0007659070 and Crunchbase ID chalco of the listed Chalco. Weak point: The item mixes the group and the listed company. The block is removed because Q447855 had already been removed on 2026-04-23 and so that the merge does not copy it to IN-0020, which has no QID. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-11.",
+          "author": "patch_qid_removed.py",
           "datestamp": "2026-12-11"
         }
       ],
