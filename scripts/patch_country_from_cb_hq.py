@@ -10,6 +10,11 @@ Run:
   python3 scripts/patch_country_from_cb_hq.py --apply    # writes docs/data/database.json
 Until 2026-12-11 the script wrote on every run and ignored unknown arguments (a `--help` wrote the
 database on 2026-12-05): now --help only prints, unknown arguments are an error, and only --apply writes.
+Until 2026-12-11 --apply also turned every null sources.infonodes of the IN-* cards into {} (746 cards on a copy
+of the database of that day, for 1 country written): now the block is created only on a card that gets a country.
+Since 2026-12-11 the country is written in the forms decided in PR #200 (United States, Russia, Netherlands,
+Czechia; see scripts/patch_normalize_infonodes_country.py), not as Crunchbase writes it (The Netherlands,
+Czech Republic, Russian Federation).
 """
 
 import argparse, json, os
@@ -27,6 +32,15 @@ NORMALISE = {
     "US":                         "United States",
     "UK":                         "United Kingdom",
     "Great Britain":              "United Kingdom",
+}
+
+# Forms of sources.infonodes.country decided in PR #200 (2026-12-11), for the country taken from the CB headquarters.
+# Kept apart from NORMALISE so that case 2 (sources.wikidata.country) does not change.
+CB_COUNTRY = {
+    **NORMALISE,
+    "Russian Federation": "Russia",
+    "The Netherlands":    "Netherlands",
+    "Czech Republic":     "Czechia",
 }
 
 
@@ -83,10 +97,7 @@ def main(argv=None):
     for e in db["entities"]:
         if not e["id"].startswith("IN-"):
             continue
-        s   = e.setdefault("sources", {}) or {}
-        if not s.get("infonodes"):
-            s["infonodes"] = {}
-        inf = s["infonodes"]
+        s   = e.get("sources") or {}
         cb  = (s.get("crunchbase") or {})
 
         existing = get_country(e)
@@ -97,12 +108,16 @@ def main(argv=None):
         if not existing and not e.get("wikidata_id") and not has_cb_mismatch(e):
             hq = cb.get("headquarters", "")
             country = extract_country_from_hq(hq)
-            country = NORMALISE.get(country, country)
+            country = CB_COUNTRY.get(country, country)
             if not country:
                 continue
             print(f"  PATCH  {e['id']} {e['name']}: country ← '{country}' (from CB HQ: {hq})")
             if not dry_run:
-                inf["country"] = country
+                # the infonodes block is created only here, where a country is written (a null block stays null)
+                e["sources"] = s
+                if not s.get("infonodes"):
+                    s["infonodes"] = {}
+                s["infonodes"]["country"] = country
                 e.setdefault("history", []).append({
                     "date":   TODAY,
                     "action": "field_set",
