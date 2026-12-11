@@ -351375,7 +351375,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Shin-Etsu Chemical",
+      "name": "Shin-Etsu Chemical",
       "sector": null,
       "wikidata_id": "Q904284",
       "sources": {
@@ -351482,6 +351482,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q904284)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q904284)"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Shin-Etsu Chemical",
+          "new_value": "Shin-Etsu Chemical",
+          "author": "patch_rename_entity.py",
+          "note": "Whitespace normalised in the name: no-break space (U+00A0) replaced or removed. Letters unchanged. Found while checking the names reported by check [13] of PR #200 (validate.py on branch code/validate-struttura). Applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -351502,6 +351511,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q904284). label='Shin-Etsu Chemical'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Shin-Etsu Chemical' -> 'Shin-Etsu Chemical'. Whitespace normalised in the name: no-break space (U+00A0) replaced or removed. Letters unchanged. Found while checking the names reported by check [13] of PR #200 (validate.py on branch code/validate-struttura). Applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
         }
       ]
     },
@@ -417951,7 +417966,7 @@
     {
       "id": "EDF-0167",
       "type": "edf_project",
-      "name": "Disruptive structural radar ABsorBing and EMI shielding cOmposite Technologies",
+      "name": "Disruptive structural radar ABsorBing and EMI shielding cOmposite Technologies",
       "roles": [],
       "sector": null,
       "wikidata_id": null,
@@ -417978,9 +417993,25 @@
           "source": "edf_calls.json",
           "author": "import_edf_projects.py",
           "note": "EDF project ABBOT from call EDF-2024-LS-RA-DIS-NT"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Disruptive structural radar ABsorBing and EMI shielding cOmposite Technologies",
+          "new_value": "Disruptive structural radar ABsorBing and EMI shielding cOmposite Technologies",
+          "author": "patch_rename_entity.py",
+          "note": "Whitespace normalised in the name: narrow no-break space (U+202F) replaced or removed. Letters and capitalisation unchanged (the odd capitals spell the project acronym in the official title). The raw title in rawdata/edf_calls.json keeps the original whitespace. Reported by check [13] of PR #200 (validate.py on branch code/validate-struttura). Applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
-      "validation": [],
+      "validation": [
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Disruptive structural radar ABsorBing and EMI shielding cOmposite Technologies' -> 'Disruptive structural radar ABsorBing and EMI shielding cOmposite Technologies'. Whitespace normalised in the name: narrow no-break space (U+202F) replaced or removed. Letters and capitalisation unchanged (the odd capitals spell the project acronym in the official title). The raw title in rawdata/edf_calls.json keeps the original whitespace. Reported by check [13] of PR #200 (validate.py on branch code/validate-struttura). Applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
+        }
+      ],
       "tags": []
     },
     {
@@ -418336,7 +418367,7 @@
     {
       "id": "EDF-0178",
       "type": "edf_project",
-      "name": "stuDy of Additive ManufActuring for low-cost, low-observable, hiGhly-deployable, expendablE/attritable tuRbojet engines​",
+      "name": "stuDy of Additive ManufActuring for low-cost, low-observable, hiGhly-deployable, expendablE/attritable tuRbojet engines",
       "roles": [],
       "sector": null,
       "wikidata_id": null,
@@ -418363,9 +418394,25 @@
           "source": "edf_calls.json",
           "author": "import_edf_projects.py",
           "note": "EDF project DAMAGER from call EDF-2024-LS-RA-SMERO-NT"
+        },
+        {
+          "date": "2026-12-11",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "stuDy of Additive ManufActuring for low-cost, low-observable, hiGhly-deployable, expendablE/attritable tuRbojet engines​",
+          "new_value": "stuDy of Additive ManufActuring for low-cost, low-observable, hiGhly-deployable, expendablE/attritable tuRbojet engines",
+          "author": "patch_rename_entity.py",
+          "note": "Whitespace normalised in the name: trailing zero-width space (U+200B) removed. Letters and capitalisation unchanged (the odd capitals spell the project acronym in the official title). The raw title in rawdata/edf_calls.json keeps the original whitespace. Reported by check [13] of PR #200 (validate.py on branch code/validate-struttura). Applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
-      "validation": [],
+      "validation": [
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'stuDy of Additive ManufActuring for low-cost, low-observable, hiGhly-deployable, expendablE/attritable tuRbojet engines​' -> 'stuDy of Additive ManufActuring for low-cost, low-observable, hiGhly-deployable, expendablE/attritable tuRbojet engines'. Whitespace normalised in the name: trailing zero-width space (U+200B) removed. Letters and capitalisation unchanged (the odd capitals spell the project acronym in the official title). The raw title in rawdata/edf_calls.json keeps the original whitespace. Reported by check [13] of PR #200 (validate.py on branch code/validate-struttura). Applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
+        }
+      ],
       "tags": []
     },
     {
