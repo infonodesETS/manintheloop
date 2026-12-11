@@ -381780,7 +381780,7 @@
       ],
       "name": "Acondicionamiento Tarrasense Associacion",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30296317",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -381813,6 +381813,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998886116, 1 projects, €376,956 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30296317",
+          "description": "wikidata_id set via search: label='Leitat Technological Center', description='Spanish non-profit technology centre'. Search name used: 'Acondicionamiento Tarrasense Associacion'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -381821,6 +381830,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30296317 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30296317 set by search_missing_qids.py; decision of Nelson on 2026-12-11: of two items for the same body, both with identifiers, the older one. Wikidata item of Leitat Technological Center, the Terrassa centre of the PIC ACONDICIONAMIENTO TARRASENSE ASSOCIACION. Decisive evidence: the item has the alias Asociacion Acondicionamiento Tarrasense, the legal name of the PIC, headquarters Terrassa, the city of the PIC, website leitat.org and ROR 02njs1t69. Weak point: Wikidata has a second item for the same body, Q131905027 (created from the EU Transparency Register, with the legal name), which also carries identifiers; Q30296317 is kept as the older item.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -384595,7 +384616,7 @@
       ],
       "name": "B-Com",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q43896985",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -384637,6 +384658,15 @@
           "new_value": "B-Com",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'B-COM' (edf_orgs.json organization_name, PIC 948011362); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q43896985",
+          "description": "wikidata_id set via search: label='B-com Institute of Research and Technology', description='facility in Rennes, France'. Search name used: 'B-Com'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -384651,6 +384681,18 @@
           "description": "Name corrected: 'B Com' -> 'B-Com'. The EDF build dropped the hyphen of the EDF raw name 'B-COM' (edf_orgs.json organization_name, PIC 948011362); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q43896985 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q43896985 set by search_missing_qids.py; decision of Nelson on 2026-12-11: of two items for the same body, the one that carries the EDF website and the ROR. Wikidata item of the technological research institute b<>com. Decisive evidence: the item's official website b-com.com is the EDF website of PIC 948011362. Weak point: the item gives Rennes, the PIC is in Cesson-Sevigne; no registry identifier; a second item without identifiers, Q16643719, describes the same institute.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -385450,7 +385492,7 @@
       ],
       "name": "Centitvc Centro De Nanotecnologia E Materiais Tecnicos Funcionais E Inteligentes",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30282679",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -385492,6 +385534,15 @@
           "new_value": "Centitvc Centro De Nanotecnologia E Materiais Tecnicos Funcionais E Inteligentes",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'CENTITVC - CENTRO DE NANOTECNOLOGIAE MATERIAIS TECNICOS FUNCIONAIS EINTELIGENTES' (edf_orgs.json organization_name, PIC 998871760); the raw name glues NANOTECNOLOGIA to E and E to INTELIGENTES; the centre writes 'Centro de Nanotecnologia e Materiais Técnicos, Funcionais e Inteligentes' (reopened page https://centi.pt/sobre-nos). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30282679",
+          "description": "wikidata_id set via search: label='CeNTI (Portugal)', description='company in Braga, Portugal'. Search name used: 'Centitvc Centro De Nanotecnologia E Materiais Tecnicos Funcionais E Inteligentes'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -385505,6 +385556,18 @@
           "status": "confirmed",
           "description": "Name corrected: 'Centitvc Centro De Nanotecnologiae Materiais Tecnicos Funcionais Einteligentes' -> 'Centitvc Centro De Nanotecnologia E Materiais Tecnicos Funcionais E Inteligentes'. EDF raw name 'CENTITVC - CENTRO DE NANOTECNOLOGIAE MATERIAIS TECNICOS FUNCIONAIS EINTELIGENTES' (edf_orgs.json organization_name, PIC 998871760); the raw name glues NANOTECNOLOGIA to E and E to INTELIGENTES; the centre writes 'Centro de Nanotecnologia e Materiais Técnicos, Funcionais e Inteligentes' (reopened page https://centi.pt/sobre-nos). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30282679 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30282679 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of CeNTI, Centre for Nanotechnology and Smart Materials. Decisive evidence: the item's official website centi.pt is the EDF website of PIC 998871760. Weak point: the item gives Braga, the PIC is in Vila Nova de Famalicao (Braga district); the label is the acronym; no registry identifier.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
           "datestamp": "2026-12-11"
         }
       ],
@@ -386219,7 +386282,7 @@
       ],
       "name": "Consorzio Creo Centro Ricerche Elettro Ottiche",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30255807",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -386252,6 +386315,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 991972053, 2 projects, €1,063,558 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30255807",
+          "description": "wikidata_id set via search: label='Consorzio CREO', description='company in L’Aquila, Italy'. Search name used: 'Consorzio Creo Centro Ricerche Elettro Ottiche'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -386260,6 +386332,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30255807 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30255807 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of Consorzio CREO in L'Aquila. Decisive evidence: the item carries ROR 05f3k0a16, and the ROR record (api.ror.org) gives for it the website \"http://www.consorziocreo.it/\", the EDF website of PIC 991972053 (CONSORZIO CREO-CENTRO RICERCHE ELETTRO OTTICHE), and the location L'Aquila, the city of the PIC; the item's label is the short legal name and its headquarters is L'Aquila. Weak point: the item itself has no website and no registry identifier; ROR is a research-organisation registry, not a legal register.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -390369,7 +390453,7 @@
       ],
       "name": "Exercito Portugues",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q2542269",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -390402,6 +390486,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 888328426, 2 projects, €473,291 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q2542269",
+          "description": "wikidata_id set via search: label='Portuguese Army', description='land forces of the Armed Forces of Portugal'. Search name used: 'Exercito Portugues'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -390410,6 +390503,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q2542269 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q2542269 set by search_missing_qids.py; decision of Nelson on 2026-12-11: an armed force is accepted as the body of the PIC, as for ministries. Wikidata item of Portuguese Army, the PIC holder EXERCITO PORTUGUES. Decisive evidence: the PIC legal name is EXERCITO PORTUGUES and the Portuguese label of the item is that name; the location is Lisbon, the PIC city. Weak point: the EDF website is the page of the research centre of the Military Academy (CINAMIL, item Q135095535), not exercito.pt: the participant may in practice be the centre, while the PIC holder is the Army; no registry number.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -391096,7 +391201,7 @@
       ],
       "name": "Fh Oo Forschungs & Entwicklungs",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q131898277",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -391138,6 +391243,15 @@
           "new_value": "Fh Oo Forschungs & Entwicklungs",
           "author": "patch_rename_entity.py",
           "note": "Name formed by build_edf_entities.py from the EDF raw name 'FH OO FORSCHUNGS & ENTWICKLUNGS GMBH' (ampersand lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q131898277",
+          "description": "wikidata_id set via search: label='FH OÖ Forschungs & Entwicklungs GmbH', description='منظمة في النمسا'. Search name used: 'Fh Oo Forschungs & Entwicklungs'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -391152,6 +391266,18 @@
           "description": "Name corrected: 'Fh Oo Forschungs Entwicklungs' -> 'Fh Oo Forschungs & Entwicklungs'. Name formed by build_edf_entities.py from the EDF raw name 'FH OO FORSCHUNGS & ENTWICKLUNGS GMBH' (ampersand lost); restored from rawdata/edf_calls.json, field organization_name. Identity review: Dotto 2, Brontolo 2, Gongolo (2026-12-10); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q131898277 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q131898277 set by search_missing_qids.py; decision of Nelson on 2026-12-11: the EU Transparency Register number on the item counts as an identifier, as for IN-1731. Wikidata item of FH OOe Forschungs & Entwicklungs GmbH, not of the University of Applied Sciences Upper Austria (Q1388312). Decisive evidence: the item's label is the legal name of PIC 999663474. Weak point: the item has only an EU Transparency Register number (not reopened), no website and no headquarters.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -391912,7 +392038,7 @@
       ],
       "name": "Fundacion Imdea Energia",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30263850",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -391945,6 +392071,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998683192, 1 projects, €1,031,810 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30263850",
+          "description": "wikidata_id set via search: label='IMDEA Energy Institute', description='facility in Móstoles, Spain'. Search name used: 'Fundacion Imdea Energia'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -391953,6 +392088,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30263850 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30263850 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of the IMDEA Energy Institute (Fundacion IMDEA Energia) in Mostoles. Decisive evidence: the item's official website energy.imdea.org and the EDF website energia.imdea.org of PIC 998683192 are on the same domain, and the item is located in Mostoles, the city of the PIC. Weak point: the label is not the legal name of the foundation; no registry identifier.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -393426,7 +393573,7 @@
       ],
       "name": "Gottfried Wilhelm Leibniz Universitaet Hannover",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q678982",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -393459,6 +393606,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999981828, 1 projects, €752,500 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q678982",
+          "description": "wikidata_id set via search: label='Leibniz University Hannover', description='public university located in Hannover, Germany'. Search name used: 'Gottfried Wilhelm Leibniz Universitaet Hannover'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -393467,6 +393623,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q678982 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q678982 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of Leibniz University Hannover (Gottfried Wilhelm Leibniz Universitaet Hannover), the public university itself. Decisive evidence: the item carries the VAT number DE811245527 (P3608), and the legal notice of the university's website (uni-hannover.de/de/impressum) names the Gottfried Wilhelm Leibniz Universität Hannover, Welfengarten 1, 30167 Hannover, the address of PIC 999981828 in the EDF raw data, with \"Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE 811 245 527\"; the item's website uni-hannover.de is the domain of the EDF website. Weak point: the item carries another PIC, 888893224 (P5785), not the PIC of this card; neither PIC was checked on the EU Participant Portal.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -394692,7 +394860,7 @@
       ],
       "name": "Ihp Leibniz Institute For High Performance Microelectronics",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q829654",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -394725,6 +394893,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999606438, 1 projects, €395,512 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q829654",
+          "description": "wikidata_id set via search: label='Innovations for High Performance Microelectronics', description='German research institute'. Search name used: 'Ihp Leibniz Institute For High Performance Microelectronics'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -394733,6 +394910,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q829654 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q829654 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of IHP GmbH, Leibniz Institute for High Performance Microelectronics, in Frankfurt (Oder), the institute itself, not the Leibniz Association (P749). Decisive evidence: the item's label Innovations for High Performance Microelectronics expands the acronym IHP of the legal name of PIC 999606438, its alias Leibniz-Institut für innovative Mikroelektronik is the institute's German name, and it is located in (P131) Frankfurt (Oder), the city of the PIC. Weak point: the EDF data give no website to compare (the item's website is ihp-microelectronics.com); the label is not the legal name; no registry identifier on the item.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -396092,7 +396281,7 @@
       ],
       "name": "Institutul National De Cercetare-Dezvoltare Pentru Microtehnologie",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q3152424",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -396134,6 +396323,15 @@
           "new_value": "Institutul National De Cercetare-Dezvoltare Pentru Microtehnologie",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'INSTITUTUL NATIONAL DE CERCETAREDEZVOLTARE PENTRU MICROTEHNOLOGIE' (edf_orgs.json organization_name, PIC 999617690); the raw name glues CERCETARE to DEZVOLTARE; the institute is named 'Institutul Național de Cercetare-Dezvoltare pentru Microtehnologie – IMT București (IMT)' (Romanian research infrastructure platform, reopened page https://www.research4industry.ro/ro/node/25), written with the hyphen as on IN-1920. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q3152424",
+          "description": "wikidata_id set via search: label='National Institute for Research and Development in Microtechnologies', description='facility in Bucharest, Romania'. Search name used: 'Institutul National De Cercetare-Dezvoltare Pentru Microtehnologie'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -396147,6 +396345,18 @@
           "status": "confirmed",
           "description": "Name corrected: 'Institutul National De Cercetaredezvoltare Pentru Microtehnologie' -> 'Institutul National De Cercetare-Dezvoltare Pentru Microtehnologie'. EDF raw name 'INSTITUTUL NATIONAL DE CERCETAREDEZVOLTARE PENTRU MICROTEHNOLOGIE' (edf_orgs.json organization_name, PIC 999617690); the raw name glues CERCETARE to DEZVOLTARE; the institute is named 'Institutul Național de Cercetare-Dezvoltare pentru Microtehnologie – IMT București (IMT)' (Romanian research infrastructure platform, reopened page https://www.research4industry.ro/ro/node/25), written with the hyphen as on IN-1920. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q3152424 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q3152424 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of the National Institute for Research and Development in Microtechnologies (IMT Bucharest). Decisive evidence: the item's official website imt.ro is the EDF website of PIC 999617690 and its label is the English translation of the legal name. Weak point: the item gives Bucharest as location (P131) while the PIC is in Voluntari, next to Bucharest; no registry identifier on the item.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
           "datestamp": "2026-12-11"
         }
       ],
@@ -396481,7 +396691,7 @@
       ],
       "name": "Interuniversitair Micro-Electronica Centrum",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q1667937",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -396523,6 +396733,15 @@
           "new_value": "Interuniversitair Micro-Electronica Centrum",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'INTERUNIVERSITAIR MICRO-ELECTRONICA CENTRUM' (edf_orgs.json organization_name, PIC 999981149); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1667937",
+          "description": "wikidata_id set via search: label='Interuniversity Microelectronics Centre', description='R&D and innovation hub in nanoelectronics and digital technologies'. Search name used: 'Interuniversitair Micro-Electronica Centrum'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -396537,6 +396756,18 @@
           "description": "Name corrected: 'Interuniversitair Micro Electronica Centrum' -> 'Interuniversitair Micro-Electronica Centrum'. The EDF build dropped the hyphen of the EDF raw name 'INTERUNIVERSITAIR MICRO-ELECTRONICA CENTRUM' (edf_orgs.json organization_name, PIC 999981149); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1667937 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q1667937 set by search_missing_qids.py; decision of Nelson on 2026-12-11: of two items for the same body, both with identifiers, the older one. Wikidata item of imec (Interuniversitair Micro-Electronica Centrum), the Leuven research centre of the PIC. Decisive evidence: the item's Dutch label is the legal name of the PIC without the form vzw, its headquarters is Leuven, the city of the PIC, its website is imec-int.com and it carries ROR 02kcbn207. Weak point: Wikidata has a second item for the same body, Q131908058 (created from the EU Transparency Register, with the full name and vzw), which also carries identifiers; Q1667937 is kept as the older item with the Wikipedia articles.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -397415,7 +397646,7 @@
       ],
       "name": "Klinikum Der Ludwig-Maximilians-Universitat Munchen",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q55616095",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -397457,6 +397688,15 @@
           "new_value": "Klinikum Der Ludwig-Maximilians-Universitat Munchen",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'KLINIKUM DER LUDWIG-MAXIMILIANS-UNIVERSITAT MUNCHEN' (edf_orgs.json organization_name, PIC 995625946); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q55616095",
+          "description": "wikidata_id set via search: label='LMU Klinikum', description='university hospital with several sites in Bavaria, Germany'. Search name used: 'Klinikum Der Ludwig-Maximilians-Universitat Munchen'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -397471,6 +397711,18 @@
           "description": "Name corrected: 'Klinikum Der Ludwig Maximilians Universitat Munchen' -> 'Klinikum Der Ludwig-Maximilians-Universitat Munchen'. The EDF build dropped the hyphen of the EDF raw name 'KLINIKUM DER LUDWIG-MAXIMILIANS-UNIVERSITAT MUNCHEN' (edf_orgs.json organization_name, PIC 995625946); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q55616095 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q55616095 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of LMU Klinikum, the university hospital of LMU Munich, not the university. Decisive evidence: the item's official website lmu-klinikum.de is the EDF website of PIC 995625946 and its alias Klinikum der Universitaet Muenchen is the legal name of the PIC. Weak point: the item gives Bavaria, not Munich, as location; no registry identifier on the item.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -405080,7 +405332,7 @@
       ],
       "name": "Pirochim Victoria",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q18545445",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -405113,6 +405365,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 877482856, 1 projects, €0 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q18545445",
+          "description": "wikidata_id set via search: label='Pirochim Victoria', description='companie de stat din România'. Search name used: 'Pirochim Victoria'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -405121,6 +405382,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q18545445 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q18545445 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of the Romanian state company Pirochim Victoria S.A. Decisive evidence: the item carries the VAT number RO14469423; for CUI 14469423 the company directories firme.ro and demoanaf.ro give PIROCHIM VICTORIA SA at Aleea Uzinei 8 bis, Victoria, the address of PIC 877482856. Weak point: the registry data come from secondary directories, not from the Romanian trade registry.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -406648,7 +406921,7 @@
       ],
       "name": "Razvojni Center Orodjarstva Slovenije",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30285158",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -406681,6 +406954,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999539993, 1 projects, €200,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30285158",
+          "description": "wikidata_id set via search: label='Tecos (Slovenia)', description='company in Celje, Slovenia'. Search name used: 'Razvojni Center Orodjarstva Slovenije'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -406689,6 +406971,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30285158 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30285158 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of TECOS, the Slovenian Tool and Die Development Centre (Razvojni center orodjarstva Slovenije) in Celje. Decisive evidence: the item's official website tecos.si is the EDF website of PIC 999539993 and its headquarters is Celje, the city of the PIC. Weak point: the label is the acronym, not the legal name; no registry identifier.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -413093,7 +413387,7 @@
       ],
       "name": "Universita Degli Studi Di Firenze",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q820887",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -413126,6 +413420,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999895789, 1 projects, €1,050,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q820887",
+          "description": "wikidata_id set via search: label='University of Florence', description='university in Italy'. Search name used: 'Universita Degli Studi Di Firenze'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -413134,6 +413437,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q820887 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q820887 set by search_missing_qids.py; decision of Nelson on 2026-12-11: the duplicate item on Wikidata (Q131906813, created from the EU Transparency Register) does not block the item that carries the PIC. Wikidata item of University of Florence, headquarters Florence, website unifi.it. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999895789, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name UNIVERSITA DEGLI STUDI DI FIRENZE). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Q131906813 is a second item for the same university, created from the EU Transparency Register (website unifi.it, Transparency Register, SCImago and HAL identifiers, no PIC and no registry identifier): a duplicate, which under Nelson's rule of 2026-12-11 does not block the item that carries the PIC.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -415846,7 +416161,7 @@
       ],
       "name": "Zentrum Fur Luft Und Raumfahrtmedizin Der Luftwaffe",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q15855670",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -415879,6 +416194,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 878608444, 1 projects, €393,380 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q15855670",
+          "description": "wikidata_id set via search: label='Zentrum für Luft- und Raumfahrtmedizin der Luftwaffe', description='deutsche Luftwaffendienststelle'. Search name used: 'Zentrum Fur Luft Und Raumfahrtmedizin Der Luftwaffe'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -415887,6 +416211,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q15855670 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q15855670 set by search_missing_qids.py; decision of Nelson on 2026-12-11: brought to Nelson by the agents (disagreement or medium certainty), approved as the assessor advised. Wikidata item of the Zentrum fuer Luft- und Raumfahrtmedizin der Luftwaffe (German Air Force Centre of Aerospace Medicine). Decisive evidence: the item's official website is the EDF web page of PIC 878608444 on bundeswehr.de and its label is the legal name of the PIC. Weak point: the item has no headquarters statement (the PIC is in Cologne) and no registry identifier; it is a unit of the German Air Force.",
+          "author": "nelsonmau (proposed by Claude, approved 2026-12-11)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
