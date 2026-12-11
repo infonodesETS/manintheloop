@@ -21,12 +21,15 @@ Existing relationships and project fields are not updated here: see
 scripts/patch_edf_participation.py.
 
 Usage:
-  python3 scripts/import_edf_projects.py [--dry-run]
+  python3 scripts/import_edf_projects.py            # dry run: prints what it would do, writes nothing
+  python3 scripts/import_edf_projects.py --apply    # writes docs/data/database.json
+Until 2026-12-11 the script wrote on every run and ignored its arguments (a `--help` made the import on
+2026-12-10): now --help only prints, unknown arguments are an error, and only --apply writes.
 """
 
+import argparse
 import json
 import os
-import sys
 from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,7 +38,6 @@ EDF_CALLS_PATH = os.path.join(BASE, "rawdata", "edf_calls.json")
 EDF_ORGS_PATH = os.path.join(BASE, "docs", "data", "edf_orgs.json")
 
 TODAY = date.today().isoformat()
-DRY_RUN = "--dry-run" in sys.argv
 
 
 def load_json(path):
@@ -124,7 +126,22 @@ def make_rel(db_id: str, edf_id: str, role: str, eu_contribution) -> dict:
     }
 
 
-def main():
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(
+        allow_abbrev=False,
+        description="Create EDF-NNNN project entities and edf_participation relationships in "
+                    "docs/data/database.json from rawdata/edf_calls.json and docs/data/edf_orgs.json. "
+                    "Without --apply it is a dry run: it prints what it would do and writes nothing.")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--apply", action="store_true", help="write docs/data/database.json")
+    g.add_argument("--dry-run", action="store_true",
+                   help="print what would change, write nothing (the default; kept for old commands)")
+    return p.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    dry_run = not args.apply
     db = load_json(DB_PATH)
     edf_calls_data = load_json(EDF_CALLS_PATH)
     edf_orgs_data = load_json(EDF_ORGS_PATH)
@@ -273,8 +290,8 @@ def main():
     print(f"  Skipped (rows, missing amount): {amount_gaps}")
     print(f"  Skipped (rows, empty role):     {empty_roles}")
 
-    if DRY_RUN:
-        print("\n[DRY RUN] No changes written.")
+    if dry_run:
+        print("\n[DRY RUN] No changes written (use --apply to write).")
         return
 
     entities.extend(new_entities)

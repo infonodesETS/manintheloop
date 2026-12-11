@@ -17,7 +17,7 @@ reads or writes the real docs/data/ or rawdata/. Checked:
   - a new participant of an existing project gets its relationship; an existing relationship is not changed
     (that is patch_edf_participation.py); PICs missing from edf_orgs.json or without db_id are skipped with a
     warning;
-  - --dry-run writes nothing; a second run adds nothing; the result passes scripts/validate.py.
+  - --dry-run and no argument write nothing, --apply writes (2026-12-11); a second run adds nothing; the result passes scripts/validate.py.
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_import_edf_projects.py
 (exit 0 if everything passes, 1 otherwise)
@@ -134,9 +134,12 @@ class TestImportEdfProjects(unittest.TestCase):
         out = self.run_import("--dry-run")
         self.assertIn("[DRY RUN]", out)
         self.assertEqual(before, md5(self.db))
+        out = self.run_import()                       # no argument: dry run since 2026-12-11
+        self.assertIn("[DRY RUN]", out)
+        self.assertEqual(before, md5(self.db))
 
     def test_rows_of_one_card_summed(self):
-        out = self.run_import()
+        out = self.run_import("--apply")
         db = leggi(self.db)
         new_id = next(e["id"] for e in db["entities"] if e.get("type") == "edf_project" and e["id"] != "EDF-0001")
         rels = self.rels(db, new_id)
@@ -150,7 +153,7 @@ class TestImportEdfProjects(unittest.TestCase):
         self.assertIn("Rels from several rows (sum):  2", out)
 
     def test_different_roles_skipped_with_warning(self):
-        out = self.run_import()
+        out = self.run_import("--apply")
         db = leggi(self.db)
         self.assertFalse(any(r["source"] == "IN-0005" for r in db["relationships"]))
         self.assertIn("IN-0005 in EDF-0002 (NEW): 2 rows with different roles ['coordinator', 'participant']", out)
@@ -158,7 +161,7 @@ class TestImportEdfProjects(unittest.TestCase):
 
     def test_rows_without_amount_in_a_sum_skipped_with_warning(self):
         # review of Mammolo, note 2: such a row is not dropped silently from the sum
-        out = self.run_import()
+        out = self.run_import("--apply")
         db = leggi(self.db)
         self.assertFalse(any(r["source"] in ("IN-0009", "IN-0010") for r in db["relationships"]))
         self.assertIn("IN-0009 in EDF-0002 (NEW): 2 rows to sum, some without a numeric eu_contribution "
@@ -170,7 +173,7 @@ class TestImportEdfProjects(unittest.TestCase):
     def test_empty_role_skipped_with_warning(self):
         # verdict of Gongolo (VERDETTO-C): "" or None is not a role; until 2026-12-10 the relationship got role ""
         # or None. A missing `role` key still gives "participant", as before.
-        out = self.run_import()
+        out = self.run_import("--apply")
         db = leggi(self.db)
         self.assertFalse(any(r["source"] in ("IN-0011", "IN-0012") for r in db["relationships"]))
         self.assertIn("IN-0011 in EDF-0002 (NEW): a row has an empty role [''] — skipping", out)
@@ -180,7 +183,7 @@ class TestImportEdfProjects(unittest.TestCase):
         self.assertEqual((r13["role"], r13["eu_contribution"]), ("participant", 13.0))
 
     def test_existing_project(self):
-        out = self.run_import()
+        out = self.run_import("--apply")
         db = leggi(self.db)
         rels = self.rels(db, "EDF-0001")
         self.assertEqual(rels["IN-0001"], FAKE_DB["relationships"][0])  # unchanged: patch_edf_participation.py
@@ -191,14 +194,14 @@ class TestImportEdfProjects(unittest.TestCase):
         self.assertEqual(sum(1 for e in db["entities"] if e.get("type") == "edf_project"), 2)
 
     def test_second_run_adds_nothing(self):
-        self.run_import()
+        self.run_import("--apply")
         first = leggi(self.db)
-        out = self.run_import()
+        out = self.run_import("--apply")
         self.assertIn("New edf_participation rels:    0", out)
         self.assertEqual(first, leggi(self.db))
 
     def test_validate_passes(self):
-        self.run_import()
+        self.run_import("--apply")
         p = subprocess.run([sys.executable, "-B", "-I", VALIDATE, self.db], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stdout[-2000:])
         self.assertIn("VALIDATION PASSED", p.stdout)

@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""
+Automatic test, no network, of the command line of three scripts that until 2026-12-11 wrote
+docs/data/database.json on every run, ignoring their arguments (on 2026-12-10 a `--help` of
+import_edf_projects.py made the import): scripts/import_edf_projects.py, scripts/patch_edf_objectives.py,
+scripts/patch_country_from_cb_hq.py.
+
+The scripts have fixed paths (docs/data/database.json, docs/data/edf_orgs.json, rawdata/edf_calls.json under
+the folder above scripts/), so, as in test_import_edf_projects.py, the test copies them into a fake root in a
+temporary folder and runs them there: it never reads or writes the real docs/data/ or rawdata/. For each script:
+  - --help exits 0, prints the usage and changes no file;
+  - an unknown argument exits with an error and changes no file;
+  - no argument (dry run) and --dry-run change no file; --dry-run together with --apply is an error;
+  - --apply writes the change, with the same formatting as the other scripts
+    (json.dump(..., ensure_ascii=False, indent=2); patch_edf_objectives.py wrote one line until 2026-12-11).
+
+Usage (from the repo root):  python3 -B -I scripts/checks/test_script_sicuri.py
+(exit 0 if everything passes, 1 otherwise)
+"""
+import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SCRIPTS = ("import_edf_projects.py", "patch_edf_objectives.py", "patch_country_from_cb_hq.py")
+OBJECTIVE = "A long enough objective for a fake project, with accents (défense, sécurité) " * 2
+
+FAKE_DB = {
+    "_schema": "3.0", "_updated": "2026-01-01",
+    "entities": [
+        {"id": "IN-0001", "name": "Société Test", "type": "company", "roles": ["manufacturer"],
+         "wikidata_id": None, "sources": {"infonodes": None,
+                                          "crunchbase": {"headquarters": "Paris, Ile-de-France, France"}},
+         "history": [], "validation": []},
+        {"id": "EDF-0001", "type": "edf_project", "name": "Old project", "roles": [], "sector": None,
+         "wikidata_id": None, "sources": {"edf_project": {"project_id": "1001", "acronym": "OLD"}},
+         "history": [], "validation": [], "tags": []},
+    ],
+    "relationships": [],
+}
+FAKE_ORGS = {"orgs": {"111": {"pic": "111", "db_id": "IN-0001"}}}
+FAKE_RAW = {"calls": {"CALL-1": {"title": "Call", "projects": [
+    {"project_id": "1001", "acronym": "OLD", "title": "Old project", "objective": OBJECTIVE, "participants": []},
+    {"project_id": "2001", "acronym": "NEW", "title": "New project", "objective": OBJECTIVE,
+     "participants": [{"organization_name": "Société Test", "pic": "111", "role": "coordinator",
+                       "eu_contribution": "10"}]},
+]}}}
+
+
+def scrivi(p, data):
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def md5(p):
+    with open(p, "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()
+
+
+class TestScriptSicuri(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        r = self.tmp.name
+        for d in ("scripts", "rawdata", os.path.join("docs", "data")):
+            os.makedirs(os.path.join(r, d))
+        for s in SCRIPTS:
+            shutil.copy(os.path.join(ROOT, "scripts", s), os.path.join(r, "scripts", s))
+        self.db = os.path.join(r, "docs", "data", "database.json")
+        self.files = [self.db, os.path.join(r, "docs", "data", "edf_orgs.json"),
+                      os.path.join(r, "rawdata", "edf_calls.json")]
+        self.reset()
+        self.real = [os.path.join(ROOT, "docs", "data", "database.json"),
+                     os.path.join(ROOT, "docs", "data", "edf_orgs.json"),
+                     os.path.join(ROOT, "rawdata", "edf_calls.json")]
+        self.real_md5 = [md5(p) for p in self.real if os.path.exists(p)]
+
+    def reset(self):
+        for p, data in zip(self.files, (FAKE_DB, FAKE_ORGS, FAKE_RAW)):
+            scrivi(p, data)
+
+    def tearDown(self):
+        self.assertEqual(self.real_md5, [md5(p) for p in self.real if os.path.exists(p)], "real data touched")
+        self.tmp.cleanup()
+
+    def run_script(self, script, *args):
+        return subprocess.run([sys.executable, "-B", "-I", os.path.join(self.tmp.name, "scripts", script)]
+                              + list(args), capture_output=True, text=True, cwd=self.tmp.name)
+
+    def snapshot(self):
+        return [md5(p) for p in self.files] + sorted(os.listdir(os.path.join(self.tmp.name, "docs", "data")))
+
+    def test_no_write_without_apply(self):
+        for script in SCRIPTS:
+            for args, ok in ((["--help"], True), (["-h"], True), (["--bogus"], False), (["extra"], False), (["--app"], False),
+                             ([], True), (["--dry-run"], True), (["--dry-run", "--apply"], False)):
+                with self.subTest(script=script, args=args):
+                    self.reset()          # fresh files: each case must find something to write
+                    before = self.snapshot()
+                    p = self.run_script(script, *args)
+                    out = p.stdout + p.stderr
+                    if ok:
+                        self.assertEqual(p.returncode, 0, out)
+                    else:
+                        self.assertNotEqual(p.returncode, 0, out)
+                        self.assertIn("error:", p.stderr)
+                    if args and args[0] in ("--help", "-h"):
+                        self.assertIn("usage:", p.stdout)
+                        self.assertIn("--apply", p.stdout)
+                    self.assertEqual(before, self.snapshot(), f"{script} {args} changed a file")
+
+    def written(self):
+        with open(self.db, encoding="utf-8") as f:
+            text = f.read()
+        db = json.loads(text)
+        # same formatting as the other scripts: indented, non-ASCII characters kept as they are
+        self.assertEqual(text, json.dumps(db, ensure_ascii=False, indent=2))
+        return db
+
+    def test_apply_import_edf_projects(self):
+        p = self.run_script("import_edf_projects.py", "--apply")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("Wrote ", p.stdout)
+        db = self.written()
+        new = [e for e in db["entities"] if e.get("type") == "edf_project" and e["id"] != "EDF-0001"]
+        self.assertEqual([e["sources"]["edf_project"]["project_id"] for e in new], ["2001"])
+        self.assertEqual([(r["source"], r["target"]) for r in db["relationships"]], [("IN-0001", new[0]["id"])])
+
+    def test_apply_patch_edf_objectives(self):
+        p = self.run_script("patch_edf_objectives.py", "--apply")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("Wrote ", p.stdout)
+        db = self.written()        # until 2026-12-11 this script wrote the database on one line
+        e = next(e for e in db["entities"] if e["id"] == "EDF-0001")
+        self.assertEqual(e["sources"]["edf_project"]["objective"], OBJECTIVE.strip())
+        self.assertEqual(e["history"][-1]["fields"], ["sources.edf_project.objective"])
+
+    def test_apply_patch_country_from_cb_hq(self):
+        p = self.run_script("patch_country_from_cb_hq.py", "--apply")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("Saved.", p.stdout)
+        db = self.written()
+        e = next(e for e in db["entities"] if e["id"] == "IN-0001")
+        self.assertEqual(e["sources"]["infonodes"]["country"], "France")
+        self.assertEqual(e["history"][-1]["source"], "crunchbase_headquarters")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
