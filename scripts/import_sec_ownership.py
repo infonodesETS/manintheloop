@@ -21,12 +21,17 @@ SCHEMA.md (Relationships); UPDATE_PROTOCOL.md prima di qualunque scrittura sui d
 Ruoli (S7 rivisto il 2026-11-17): per le persone create dall'import, una relazione `role` per (persona, scheda azienda)
 con `roles` (solo i ruoli presenti), da consiglieri.csv, dirigenti.csv e comitati.csv. La mappatura dicitura -> codici
 sta nella tabella rivista a mano `work/b5-release1/proposta-ruoli.csv` (mai decisa dallo script); l'eta non si importa.
+Vocabolario rivisto da Nelson il 2026-11-29 (S7 regole 10-16): ogni riga di dirigenti.csv da anche `executive_officer`
+con `implied_by` (come `director` per consiglieri.csv), anche se la tabella non lo nomina; una dicitura vuota entra
+con role_text «(no wording in source)» ed e elencata nell'output. La tabella si sceglie con `--tabella-ruoli`
+(Release 2: `work/b5-release2/proposta-ruoli.csv`, con la colonna `marcatura`, che l'import non usa).
 
 Senza `--apply` NON scrive nel database: scrive solo i report (cartella `--out`, di default
 work/b5-release1/dry-run/). Con `--apply` scrive nel file indicato da `--db`; se `--db` e il database vero del repo
 serve anche `--database-reale` (decisione di Nelson). Si prova SEMPRE prima su una copia fuori dal repo.
 Uso, dalla radice del repo:
-    python3 scripts/import_sec_ownership.py [--release 2026-10-17] [--db FILE] [--out DIR] [--apply [--database-reale]]
+    python3 scripts/import_sec_ownership.py [--release 2026-10-17] [--db FILE] [--out DIR] [--tabella-ruoli FILE]
+                                            [--apply [--database-reale]]
 """
 import argparse, csv, datetime, json, pathlib, re, sys, collections
 
@@ -37,6 +42,7 @@ OUT = LAV / "dry-run"
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 CAMPI_VALORI = ("pct", "pct_voti", "shares", "as_of", "as_of_origine", "filing_date", "riga_documento")
 CAMPI_RUOLI = ("roles", "as_of", "as_of_origine")   # source_ref no: cambia a ogni release anche a ruoli invariati (come per le quote)
+SENZA_DICITURA = "(no wording in source)"   # role_text di una riga con dicitura vuota (decisione di Nelson, 2026-11-29)
 MESI = {m: i for i, m in enumerate("january february march april may june july august september october november december".split(), 1)}
 MESI.update({m: i for i, m in enumerate("gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(), 1)})
 MESI.update({"aug": 8, "sept": 9, "sep": 9, "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "oct": 10, "nov": 11, "dec": 12})
@@ -107,8 +113,10 @@ def anno_mese(s):
 def costruisci_ruoli(raw, release, per, scheda, quote_al, codici_fn):
     """Relazioni `role` (una per persona e scheda) dalle righe di dirigenti, consiglieri e comitati delle persone in `per`
     ({P#### -> PER-NNNN}). `codici_fn(ruolo_nel_file, dettaglio)` -> (codici, director_implicito) oppure None se la
-    dicitura non e in tabella. Ritorna (relazioni, usi, mancanti, righe_lette); un'eta non entra mai."""
-    coppie, usi, mancanti, lette = collections.OrderedDict(), collections.OrderedDict(), [], [0]
+    dicitura non e in tabella. Ogni riga di dirigenti.csv da anche `executive_officer` con `implied_by` (decisione del
+    2026-11-29); una dicitura vuota entra con role_text SENZA_DICITURA e finisce in `vuote`.
+    Ritorna (relazioni, usi, mancanti, righe_lette, vuote); un'eta non entra mai."""
+    coppie, usi, mancanti, lette, vuote = collections.OrderedDict(), collections.OrderedDict(), [], [0], []
 
     def coppia(p, ticker):
         t = scheda(ticker)
@@ -145,8 +153,14 @@ def costruisci_ruoli(raw, release, per, scheda, quote_al, codici_fn):
         c, res = coppia(r["persona_id"], r["ticker"]), cod("dirigente", r["cariche"])
         if c is None or res is None:
             continue
-        for k in res[0]:
-            aggiungi(c, k, {"role_text": r["cariche"], "fonte": r["fonte"]}, f"{release}/dirigenti.csv#{n}")
+        testo = r["cariche"] or SENZA_DICITURA
+        if not r["cariche"]:
+            vuote.append(f"{release}/dirigenti.csv#{n}")
+        for k in res[0] + ([] if "executive_officer" in res[0] else ["executive_officer"]):
+            det = {"role_text": testo, "fonte": r["fonte"]}
+            if k == "executive_officer":
+                det["implied_by"] = "row listed as executive officer in dirigenti.csv"
+            aggiungi(c, k, det, f"{release}/dirigenti.csv#{n}")
     for n, r in enumerate(leggi(raw / "consiglieri.csv"), start=2):
         if r["persona_id"] not in per:
             continue
@@ -156,8 +170,10 @@ def costruisci_ruoli(raw, release, per, scheda, quote_al, codici_fn):
             continue
         y, m = anno_mese(r["nel_consiglio_dal"])
         ind = {"True": True, "False": False}.get(r["indipendente"])
+        if not r["cariche"]:
+            vuote.append(f"{release}/consiglieri.csv#{n}")
         for k in res[0]:
-            det = {"role_text": r["cariche"]}
+            det = {"role_text": r["cariche"] or SENZA_DICITURA}
             if k == "director":
                 if y:
                     det["since_year"] = y
@@ -195,7 +211,7 @@ def costruisci_ruoli(raw, release, per, scheda, quote_al, codici_fn):
         rels.append({"id": None, "type": "role", "source": p, "target": t, "current": True,
                      "as_of": qa, "as_of_origine": "proxy" if qa else None, "release": release,
                      "roles": roles, "source_ref": c["refs"], "created_at": None, "history": []})
-    return rels, usi, mancanti, lette[0]
+    return rels, usi, mancanti, lette[0], vuote
 
 
 def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, righe_tot, tot, cont, dup, oggi, ruoli, cik_di, cik_agg):
@@ -280,6 +296,8 @@ def main():
     ap.add_argument("--release", default="2026-10-17")
     ap.add_argument("--db", default=str(DB), help="database da leggere (e da scrivere con --apply)")
     ap.add_argument("--out", default=str(OUT), help="cartella dei report")
+    ap.add_argument("--tabella-ruoli", default=str(LAV / "proposta-ruoli.csv"),
+                    help="tabella dicitura -> codici firmata da Nelson (Release 2: work/b5-release2/proposta-ruoli.csv)")
     ap.add_argument("--apply", action="store_true", help="scrive nel database indicato da --db")
     ap.add_argument("--database-reale", action="store_true", help="consente --apply sul database del repo")
     a = ap.parse_args()
@@ -424,13 +442,14 @@ def main():
         return c[0] if c else t_az2.get(ticker, "")
 
     tab_ruoli, non_appr = {}, 0
-    for r in leggi(LAV / "proposta-ruoli.csv"):
+    tab_path = pathlib.Path(a.tabella_ruoli).resolve()
+    for r in leggi(tab_path):
         if not r["revisione_nelson"].strip():
             non_appr += 1
         tab_ruoli[(r["ruolo_nel_file"], r["dettaglio"])] = (r["codici_proposti"].split(" + "), r["director_implicito"] == "si")
     if non_appr:
-        sys.exit(f"STOP: proposta-ruoli.csv ha {non_appr} righe senza revisione_nelson (tabella non approvata)")
-    ruoli_rel, ruoli_usi, ruoli_manc, ruoli_righe = costruisci_ruoli(
+        sys.exit(f"STOP: {tab_path} ha {non_appr} righe senza revisione_nelson (tabella non approvata)")
+    ruoli_rel, ruoli_usi, ruoli_manc, ruoli_righe, ruoli_vuote = costruisci_ruoli(
         raw, a.release, per_final, scheda_ruolo,
         lambda t: (aziende.get(t) or {}).get("quote_al") or None, lambda ru, d: tab_ruoli.get((ru, d)))
     esistenti_r = {(r["source"], r["target"]): r for r in db["relationships"] if r.get("type") == "role"}
@@ -489,6 +508,9 @@ def main():
           f"nuove {len(r_nuove)}, cambiate {len(r_cambiate)}, scomparse {len(r_scomparse)}, non risolte {len(ruoli_manc)}")
     for m in ruoli_manc[:10]:
         print("  ruolo non risolto:", m)
+    print(f"Tabella dei ruoli: {tab_path}; righe con dicitura vuota (role_text «{SENZA_DICITURA}»): {len(ruoli_vuote)}")
+    for m in ruoli_vuote:
+        print("  dicitura vuota:", m)
     print(f"\nRe-import: relazioni cambiate {len(cambiate)}, scomparse dal file {len(scomparse)} (S5: report da guardare a mano)")
     for v, n_ in cambiate[:20]:
         print("  cambiata:", v["source"], v["target"], v.get("classe"), {f: (v.get(f), n_.get(f)) for f in CAMPI_VALORI if v.get(f) != n_.get(f)})
