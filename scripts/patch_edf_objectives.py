@@ -25,6 +25,7 @@ DB   = ROOT / "docs" / "data" / "database.json"
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Add sources.edf_project.objective to EDF-NNNN entities of docs/data/database.json "
                     "that do not have it, from rawdata/edf_calls.json. Without --apply it is a dry run: "
                     "it prints what it would do and writes nothing.")

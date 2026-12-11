@@ -89,7 +89,7 @@ class TestScriptSicuri(unittest.TestCase):
 
     def test_no_write_without_apply(self):
         for script in SCRIPTS:
-            for args, ok in ((["--help"], True), (["-h"], True), (["--bogus"], False), (["extra"], False),
+            for args, ok in ((["--help"], True), (["-h"], True), (["--bogus"], False), (["extra"], False), (["--app"], False),
                              ([], True), (["--dry-run"], True), (["--dry-run", "--apply"], False)):
                 with self.subTest(script=script, args=args):
                     self.reset()          # fresh files: each case must find something to write

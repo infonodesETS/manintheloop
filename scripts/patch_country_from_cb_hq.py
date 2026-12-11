@@ -60,6 +60,7 @@ def has_cb_mismatch(e):
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Set sources.infonodes.country from the Crunchbase headquarters for IN-* entities of "
                     "docs/data/database.json without a country, and normalise known variants of "
                     "sources.wikidata.country. Without --apply it is a dry run: it prints what it would do "

@@ -128,6 +128,7 @@ def make_rel(db_id: str, edf_id: str, role: str, eu_contribution) -> dict:
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Create EDF-NNNN project entities and edf_participation relationships in "
                     "docs/data/database.json from rawdata/edf_calls.json and docs/data/edf_orgs.json. "
                     "Without --apply it is a dry run: it prints what it would do and writes nothing.")
