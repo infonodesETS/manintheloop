@@ -381666,7 +381666,7 @@
       ],
       "name": "Acorde Technologies",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30284440",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -381699,6 +381699,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999796267, 1 projects, €1,319,047 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30284440",
+          "description": "wikidata_id set via search: label='Acorde', description='company in Santander, Spain'. Search name used: 'Acorde Technologies'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -381707,6 +381716,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30284440 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30284440 set by search_missing_qids.py: Wikidata item of Acorde Technologies, company in Santander. Decisive evidence: alias \"Acorde Technologies\" matches the legal name of PIC 999796267 (ACORDE TECHNOLOGIES SA); website http://www.acorde.com/ is the EDF website; headquarters (P159) Santander is the city of the PIC. Weak point: no registry identifier on the item; the label is only \"Acorde\".",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -387152,7 +387173,7 @@
       ],
       "name": "Eas Batteries",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q121328960",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -387185,6 +387206,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 888350833, 1 projects, €1,616,096 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q121328960",
+          "description": "wikidata_id set via search: label='EAS Batteries GmbH', description='battery company'. Search name used: 'Eas Batteries'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -387193,6 +387223,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q121328960 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q121328960 set by search_missing_qids.py: Wikidata item of EAS Batteries GmbH, battery company in Nordhausen. Decisive evidence: label \"EAS Batteries GmbH\" equals the legal name of PIC 888350833; website https://eas-batteries.com/ is the EDF website; headquarters (P159) Nordhausen is the city of the PIC. Weak point: no registry identifier on the item; identity rests on name, website and city.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -387258,7 +387300,7 @@
       ],
       "name": "Ecole Normale Superieure Paris-Saclay",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q273604",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -387300,6 +387342,15 @@
           "new_value": "Ecole Normale Superieure Paris-Saclay",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'ECOLE NORMALE SUPERIEURE PARIS-SACLAY' (edf_orgs.json organization_name, PIC 999849035); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q273604",
+          "description": "wikidata_id set via search: label='École normale supérieure Paris-Saclay', description='French Grande École of the Paris-Saclay University'. Search name used: 'Ecole Normale Superieure Paris-Saclay'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -387314,6 +387365,18 @@
           "description": "Name corrected: 'Ecole Normale Superieure Paris Saclay' -> 'Ecole Normale Superieure Paris-Saclay'. The EDF build dropped the hyphen of the EDF raw name 'ECOLE NORMALE SUPERIEURE PARIS-SACLAY' (edf_orgs.json organization_name, PIC 999849035); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q273604 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q273604 set by search_missing_qids.py: Wikidata item of the École normale supérieure Paris-Saclay. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999849035, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name ECOLE NORMALE SUPERIEURE PARIS-SACLAY). Website https://ens-paris-saclay.fr/ and headquarters Gif-sur-Yvette match the EDF data. Weak point: the PIC statement on Wikidata has no reference.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -388355,7 +388418,7 @@
       ],
       "name": "Eurecom",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q1518473",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -388397,6 +388460,15 @@
           "new_value": "Eurecom",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'EURECOM GIE' (edf_orgs.json organization_name, PIC 999606147) ends with GIE, the French economic interest grouping form ('EURECOM est un GIE (Groupement d'Intérêt Economique)', reopened page https://www.eurecom.fr/fr/eurecom/organisation); legal form dropped as for the other French cards (258 of the 269 active French cards carry no legal form). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1518473",
+          "description": "wikidata_id set via search: label='EURECOM', description='Graduate School and Research Center in Communication Systems'. Search name used: 'Eurecom'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -388410,6 +388482,18 @@
           "status": "confirmed",
           "description": "Name corrected: 'Eurecom Gie' -> 'Eurecom'. EDF raw name 'EURECOM GIE' (edf_orgs.json organization_name, PIC 999606147) ends with GIE, the French economic interest grouping form ('EURECOM est un GIE (Groupement d'Intérêt Economique)', reopened page https://www.eurecom.fr/fr/eurecom/organisation); legal form dropped as for the other French cards (258 of the 269 active French cards carry no legal form). Proposed by Claude (agents Dotto, Brontolo, Gongolo), approved by Nelson on 2026-12-11.",
           "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1518473 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q1518473 set by search_missing_qids.py: Wikidata item of EURECOM (Institut Eurécom), the graduate school and research centre in Sophia Antipolis. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999606147, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name EURECOM GIE). Website http://www.eurecom.fr is the EDF website. Weak point: the PIC statement on Wikidata has no reference; the item describes the school, whose legal form (GIE) is not stated on it.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
           "datestamp": "2026-12-11"
         }
       ],
@@ -388491,7 +388575,7 @@
       ],
       "name": "Eurenco France",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q126876521",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -388524,6 +388608,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 989736009, 2 projects, €68,686,556 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q126876521",
+          "description": "wikidata_id set via search: label='Eurenco France SAS', description=None. Search name used: 'Eurenco France'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -388532,6 +388625,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q126876521 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q126876521 set by search_missing_qids.py: Wikidata item of the French company EURENCO FRANCE SAS (SIREN 449207414), not the Eurenco group item Q10491136. Decisive evidence: the item carries SIREN 449207414; the registry API recherche-entreprises.api.gouv.fr (French Sirene data) gives for that SIREN \"EURENCO FRANCE SAS\" with head office \"123 ALLEE DE BRANTES 84700 SORGUES\", the same street, postcode and city as PIC 989736009 in the EDF raw data. Weak point: the item has no label in English, no website and no headquarters statement; the link between PIC and SIREN rests on the legal name and the address.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -389792,7 +389897,7 @@
       ],
       "name": "Fiocchi Munizioni",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q3745781",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -389825,6 +389930,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 875301132, 1 projects, €3,693,596 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q3745781",
+          "description": "wikidata_id set via search: label='Fiocchi Munizioni', description='Italian business'. Search name used: 'Fiocchi Munizioni'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -389833,6 +389947,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q3745781 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q3745781 set by search_missing_qids.py: Wikidata item of the Italian ammunition maker Fiocchi Munizioni S.p.A. (parent organisation on the item: Czechoslovak Group). Decisive evidence: alias \"Fiocchi Munizioni S.p.A.\" equals the legal name of PIC 875301132; website https://fiocchi.com/ is the EDF website; headquarters (P159) Lecco is the city of the PIC. Weak point: no registry identifier on the item.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -390110,7 +390236,7 @@
       ],
       "name": "Fundacio Institut De Ciencies Fotoniques",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q3775506",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -390143,6 +390269,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999619436, 2 projects, €1,035,342 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q3775506",
+          "description": "wikidata_id set via search: label='ICFO', description='Institute of Photonic Sciences'. Search name used: 'Fundacio Institut De Ciencies Fotoniques'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -390151,6 +390286,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q3775506 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q3775506 set by search_missing_qids.py: Wikidata item of ICFO, the Institute of Photonic Sciences in Castelldefels. Decisive evidence: the item carries LEI 95980020140005370582; the GLEIF record of that LEI gives the legal name \"FUNDACIO INSTITUT DE CIENCIES FOTONIQUES\" and the address \"Av.Carl Friedrich Gauss 3\", Castelldefels, the legal name and address of PIC 999619436 in the EDF raw data. Weak point: GLEIF data are self-reported by the entity.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -390980,7 +391127,7 @@
       ],
       "name": "Gesellschaft Fur Angewandte Mikro Und Optoelektronik Amo",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30261231",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -391022,6 +391169,15 @@
           "new_value": "Gesellschaft Fur Angewandte Mikro Und Optoelektronik Amo",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'GESELLSCHAFT FUR ANGEWANDTE MIKRO UND OPTOELEKTRONIK MIT BESCHRANKTERHAFTUNG AMO GMBH' (edf_orgs.json organization_name, PIC 999796558); the raw name carries the GmbH legal form twice, once written in full and misspelt (MIT BESCHRANKTERHAFTUNG) and once as GMBH after the acronym AMO; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30261231",
+          "description": "wikidata_id set via search: label='AMO', description='company in Aachen, Germany'. Search name used: 'Gesellschaft Fur Angewandte Mikro Und Optoelektronik Amo'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -391035,6 +391191,18 @@
           "status": "confirmed",
           "description": "Name corrected: 'Gesellschaft Fur Angewandte Mikro Und Optoelektronik Mit Beschrankterhaftung Amo' -> 'Gesellschaft Fur Angewandte Mikro Und Optoelektronik Amo'. EDF raw name 'GESELLSCHAFT FUR ANGEWANDTE MIKRO UND OPTOELEKTRONIK MIT BESCHRANKTERHAFTUNG AMO GMBH' (edf_orgs.json organization_name, PIC 999796558); the raw name carries the GmbH legal form twice, once written in full and misspelt (MIT BESCHRANKTERHAFTUNG) and once as GMBH after the acronym AMO; German legal form dropped, as on 125 of the 132 other German cards whose raw name carries GMBH (the build drops it). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30261231 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30261231 set by search_missing_qids.py: Wikidata item of AMO GmbH (Gesellschaft für Angewandte Mikro- und Optoelektronik), Aachen. Decisive evidence: aliases \"AMO GmbH\" and \"Gesellschaft für Angewandte Mikro- und Optoelektronik\" match the legal name of PIC 999796558; website https://www.amo.de is the EDF website; headquarters (P159) Aachen is the city of the PIC. Weak point: no registry identifier on the item; the English label is only \"AMO\".",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
           "datestamp": "2026-12-11"
         }
       ],
@@ -391941,7 +392109,7 @@
       ],
       "name": "Universite Gustave Eiffel",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q65153823",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -391974,6 +392142,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 897556521, 1 projects, €511,165 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q65153823",
+          "description": "wikidata_id set via search: label='Gustave Eiffel University', description='French university specialising in the study of cities and urbanisation processe. Search name used: 'Universite Gustave Eiffel'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -391982,6 +392159,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q65153823 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q65153823 set by search_missing_qids.py: Wikidata item of Université Gustave Eiffel. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 897556521, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name UNIVERSITE GUSTAVE EIFFEL). Website https://www.univ-gustave-eiffel.fr/ is the EDF website. Weak point: the PIC statement on Wikidata has no reference.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -394589,7 +394778,7 @@
       ],
       "name": "Istituto Nazionale Di Ricerca Metrologica",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q3803774",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -394622,6 +394811,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998627805, 1 projects, €1,998,591 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q3803774",
+          "description": "wikidata_id set via search: label='Istituto Nazionale di Ricerca Metrologica', description='research institute in Turin, Italy'. Search name used: 'Istituto Nazionale Di Ricerca Metrologica'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -394630,6 +394828,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q3803774 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q3803774 set by search_missing_qids.py: Wikidata item of the Istituto Nazionale di Ricerca Metrologica (INRiM), Turin. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 998627805, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name ISTITUTO NAZIONALE DI RICERCA METROLOGICA). Weak point: the PIC statement on Wikidata has no reference.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -394725,7 +394935,7 @@
       ],
       "name": "Johannes Gutenberg-Universitat Mainz",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q161982",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -394767,6 +394977,15 @@
           "new_value": "Johannes Gutenberg-Universitat Mainz",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'JOHANNES GUTENBERG-UNIVERSITAT MAINZ' (edf_orgs.json organization_name, PIC 999978627); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q161982",
+          "description": "wikidata_id set via search: label='Johannes Gutenberg University Mainz', description='public university in Mainz, Germany'. Search name used: 'Johannes Gutenberg-Universitat Mainz'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -394781,6 +395000,18 @@
           "description": "Name corrected: 'Johannes Gutenberg Universitat Mainz' -> 'Johannes Gutenberg-Universitat Mainz'. The EDF build dropped the hyphen of the EDF raw name 'JOHANNES GUTENBERG-UNIVERSITAT MAINZ' (edf_orgs.json organization_name, PIC 999978627); hyphen restored, build capitalisation kept. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q161982 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q161982 set by search_missing_qids.py: Wikidata item of Johannes Gutenberg University Mainz. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999978627, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name JOHANNES GUTENBERG-UNIVERSITAT MAINZ). Weak point: the PIC statement on Wikidata has no reference; the university medical centre is a separate card (IN-1178) and keeps no QID.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -395565,7 +395796,7 @@
       ],
       "name": "Laboratoire National De Metrologie Et D'Essais",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q3214502",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -395598,6 +395829,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998801144, 3 projects, €1,254,781 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q3214502",
+          "description": "wikidata_id set via search: label=\"Laboratoire national de métrologie et d'essais\", description='French reference laboratory'. Search name used: \"Laboratoire National De Metrologie Et D'Essais\". Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -395606,6 +395846,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q3214502 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q3214502 set by search_missing_qids.py: Wikidata item of the Laboratoire national de métrologie et d'essais (LNE). Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 998801144, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name LABORATOIRE NATIONAL DE METROLOGIE ET D'ESSAIS). The item's website https://www.lne.fr/ is the EDF website. Weak point: the PIC statement on Wikidata has no reference.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -395792,7 +396044,7 @@
       ],
       "name": "Latitude",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q106599373",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -395825,6 +396077,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 884720802, 1 projects, €3,345,188 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q106599373",
+          "description": "wikidata_id set via search: label='Latitude', description='French privately-funded aerospace developer and manufacturer'. Search name used: 'Latitude'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -395833,6 +396094,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q106599373 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q106599373 set by search_missing_qids.py: Wikidata item of the French launcher company Latitude (formerly Venture Orbital Systems, same SIREN). Decisive evidence: the item carries SIREN 850181918; the registry API recherche-entreprises.api.gouv.fr (French Sirene data) gives for that SIREN \"LATITUDE (LATITUDE)\" at \"53 RUE DU DOCTEUR ALBERT SCHWEITZER 51100 REIMS\", the address of PIC 884720802 in the EDF raw data; the item's website https://www.latitude.eu/ is the EDF website. Weak point: the company was renamed (official name on the item also lists VENTURE ORBITAL SYSTEMS); the rename was not read in a registry filing.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -396261,7 +396534,7 @@
       ],
       "name": "Link Campus University",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q3833046",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -396294,6 +396567,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 951095962, 2 projects, €1,206,204 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q3833046",
+          "description": "wikidata_id set via search: label='Link Campus University', description='Rome, Italy'. Search name used: 'Link Campus University'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -396302,6 +396584,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q3833046 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q3833046 set by search_missing_qids.py: Wikidata item of Link Campus University, Rome. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 951095962, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name LINK CAMPUS UNIVERSITY). Weak point: the PIC statement on Wikidata has no reference; the item lists ten headquarters cities (P159), Rome among them.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -400271,7 +400565,7 @@
       ],
       "name": "Nobelsport",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q131264169",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -400304,6 +400598,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 880046760, 1 projects, €6,180,450 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q131264169",
+          "description": "wikidata_id set via search: label='Nobel Sport', description=None. Search name used: 'Nobelsport'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -400312,6 +400615,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q131264169 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q131264169 set by search_missing_qids.py: Wikidata item of the French company NOBEL SPORT (SIREN 428770820). Decisive evidence: the item carries SIREN 428770820; the registry API recherche-entreprises.api.gouv.fr (French Sirene data) gives for that SIREN \"NOBEL SPORT\" at \"57 RUE PIERRE CHARRON 75008 PARIS\", the same address as PIC 880046760 in the EDF raw data. Weak point: the item was created from Sirene data; its inception (P571, 1999-12-23) is the registration date in the French registry; no website on the item.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -401830,7 +402145,7 @@
       ],
       "name": "Planetek Italia",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30284978",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -401863,6 +402178,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 998881363, 2 projects, €1,296,965 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30284978",
+          "description": "wikidata_id set via search: label='Planetek Italia', description='company in Bari, Italy'. Search name used: 'Planetek Italia'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -401871,6 +402195,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30284978 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30284978 set by search_missing_qids.py: Wikidata item of Planetek Italia, company in Bari. Decisive evidence: label \"Planetek Italia\" matches the legal name of PIC 998881363 (PLANETEK ITALIA SRL); website http://www.planetek.it/ is the EDF website; headquarters (P159) Bari is the city of the PIC. Weak point: no registry identifier on the item; Planetek Hellas (IN-0963) is a separate company.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -404168,7 +404504,7 @@
       ],
       "name": "Safran Helicopter Engines",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q1849871",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -404201,6 +404537,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999957772, 2 projects, €6,300,000 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1849871",
+          "description": "wikidata_id set via search: label='Safran Helicopter Engines', description='aircraft engine manufacturer in France'. Search name used: 'Safran Helicopter Engines'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -404209,6 +404554,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1849871 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q1849871 set by search_missing_qids.py: Wikidata item of Safran Helicopter Engines (formerly Turbomeca), the company itself, with Safran Q1886126 as parent organisation. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999957772, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name SAFRAN HELICOPTER ENGINES). Its headquarters (P159) is Bordes, the city of the PIC. Weak point: the PIC statement on Wikidata has no reference; the SIREN 338481955 on the item was not checked in the French registry.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -408942,7 +409299,7 @@
       ],
       "name": "Universita Degli Studi Di Padova",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q193510",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -408975,6 +409332,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999995602, 3 projects, €1,139,434 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q193510",
+          "description": "wikidata_id set via search: label='University of Padua', description='university in Italy'. Search name used: 'Universita Degli Studi Di Padova'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -408983,6 +409349,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q193510 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q193510 set by search_missing_qids.py: Wikidata item of the University of Padua. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999995602, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name UNIVERSITA DEGLI STUDI DI PADOVA). Weak point: the PIC statement on Wikidata has no reference.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -408995,7 +409373,7 @@
       ],
       "name": "Universita Degli Studi Di Roma La Sapienza",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q209344",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -409028,6 +409406,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999987745, 2 projects, €1,285,555 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q209344",
+          "description": "wikidata_id set via search: label='Sapienza University of Rome', description='Italian university founded in Rome in 1303'. Search name used: 'Universita Degli Studi Di Roma La Sapienza'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -409036,6 +409423,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q209344 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q209344 set by search_missing_qids.py: Wikidata item of Sapienza University of Rome. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999987745, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name UNIVERSITA DEGLI STUDI DI ROMA LA SAPIENZA). Weak point: the PIC statement on Wikidata has no reference.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -409275,7 +409674,7 @@
       ],
       "name": "Universitaet Ulm",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q835662",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -409308,6 +409707,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999882209, 1 projects, €851,938 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q835662",
+          "description": "wikidata_id set via search: label='Ulm University', description='university in Germany'. Search name used: 'Universitaet Ulm'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -409316,6 +409724,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q835662 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q835662 set by search_missing_qids.py: Wikidata item of Ulm University (Universität Ulm). Decisive evidence: German label \"Universität Ulm\" equals the legal name of PIC 999882209; website https://www.uni-ulm.de/ is the EDF website; headquarters (P159) Ulm is the city of the PIC. Weak point: no PIC or registry identifier read on the item (EU VAT DE173703203 on the item was not checked).",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -409381,7 +409801,7 @@
       ],
       "name": "Universitat Politecnica De Valencia",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q2003976",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -409414,6 +409834,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 999864846, 5 projects, €2,367,377 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q2003976",
+          "description": "wikidata_id set via search: label='Technical University of Valencia', description='university in Spain'. Search name used: 'Universitat Politecnica De Valencia'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -409422,6 +409851,18 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q2003976 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-11"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q2003976 set by search_missing_qids.py: Wikidata item of the Universitat Politècnica de València. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999864846, the PIC of this card in the EDF raw data (rawdata/edf_calls.json, organization_name UNIVERSITAT POLITECNICA DE VALENCIA). Weak point: the PIC statement on Wikidata has no reference.",
+          "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agents Dotto and Brontolo, assessed by Gongolo)",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
