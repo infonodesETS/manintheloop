@@ -187,8 +187,14 @@
       return r.json();
     })
     .then(function (db) {
-      state.entities = db.entities;
-      state.relationships = db.relationships;
+      // Retired cards (merge losers) are dropped, as in docs/web/app.js (loadData)
+      var retired = new Set(db.entities.filter(function (e) {
+        return (e.history || []).some(function (h) { return h.action === 'entity_retired'; });
+      }).map(function (e) { return e.id; }));
+      state.entities = db.entities.filter(function (e) { return !retired.has(e.id); });
+      state.relationships = db.relationships.filter(function (r) {
+        return !retired.has(r.source) && !retired.has(r.target);
+      });
       state.entities.forEach(function (e) { state.byId[e.id] = e; e._country = getCountry(e); });
       state.entities.forEach(function (e) {
         if (!e._country) return;
