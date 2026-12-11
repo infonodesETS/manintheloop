@@ -243,6 +243,13 @@ function buildRegistry() {
     // 'role' e 'parte_di': non ancora mostrati dal sito
   }
 
+  // Testi normalizzati per la ricerca (web/search-normalize.js), calcolati una volta sola
+  for (const item of REGISTRY) {
+    item._nameN    = normSearch(item.name);
+    item._countryN = normSearch(item.country);
+    item._keyN     = normSearch(item._key);
+  }
+
   // Build PIC lookup map
   PIC_MAP = {};
   for (const item of REGISTRY) {
@@ -273,14 +280,29 @@ function closeAc() {
   acList = [];
 }
 
+// Testo cercato e testi della scheda nella forma usata per il confronto.
+// Nome, paese e _key si confrontano normalizzati (normSearch: minuscolo, senza accenti,
+// punteggiatura e «&» come spazio). Se il testo cercato è fatto solo di punteggiatura
+// (normalizzato è vuoto) si confronta come prima, solo in minuscolo.
+// L'ID della scheda (IN-0001) si confronta sempre solo in minuscolo, come prima.
+function searchForms(raw) {
+  const lower = raw.trim().toLowerCase();
+  const norm  = normSearch(raw);
+  return { lower, q: norm || lower, useNorm: norm !== '' };
+}
+function itemForms(item, useNorm) {
+  return useNorm
+    ? { n: item._nameN, c: item._countryN, k: item._keyN }
+    : { n: item.name.toLowerCase(), c: (item.country || '').toLowerCase(), k: item._key };
+}
+
 function renderAc(raw) {
-  const q = raw.trim().toLowerCase();
-  if (!q) { renderSuggestions(); return; }
+  const { lower, q, useNorm } = searchForms(raw);
+  if (!lower) { renderSuggestions(); return; }
 
   const pool = filteredRegistry();
   const scored = pool.map(item => {
-    const n = item.name.toLowerCase();
-    const c = (item.country || '').toLowerCase();
+    const { n, c, k } = itemForms(item, useNorm);
     let s = 0;
     if (n === q)               s = 200;
     else if (n.startsWith(q))  s = 100;
@@ -288,12 +310,12 @@ function renderAc(raw) {
     else if (c === q)          s = 40;
     else if (c.startsWith(q))  s = 30;
     else if (c.includes(q))    s = 25;
-    else if (item._key.includes(q)) s = 20;
+    else if (k.includes(q))    s = 20;
     const dbId = (item.dbEntity?.id || '').toLowerCase();
     if (dbId) {
-      if (dbId === q)              s = Math.max(s, 200);
-      else if (dbId.startsWith(q)) s = Math.max(s, 150);
-      else if (dbId.includes(q))   s = Math.max(s, 50);
+      if (dbId === lower)              s = Math.max(s, 200);
+      else if (dbId.startsWith(lower)) s = Math.max(s, 150);
+      else if (dbId.includes(lower))   s = Math.max(s, 50);
     }
     return { item, s };
   }).filter(x => x.s > 0).sort((a,b) => a.item.name.localeCompare(b.item.name));
@@ -305,7 +327,7 @@ function renderAc(raw) {
     return;
   }
 
-  const exactCountryMatches = scored.filter(x => (x.item.country || '').toLowerCase() === q).length;
+  const exactCountryMatches = scored.filter(x => itemForms(x.item, useNorm).c === q).length;
   const countryMode = exactCountryMatches >= 3;
   const groupLimit  = countryMode ? Infinity : null;
 
@@ -461,21 +483,21 @@ function closeAcB() {
 
 function renderAcB(raw) {
   if (!acElB) return;
-  const q = raw.trim().toLowerCase();
-  if (!q) { closeAcB(); return; }
+  const { lower, q, useNorm } = searchForms(raw);
+  if (!lower) { closeAcB(); return; }
 
   const scored = REGISTRY.map(item => {
-    const n = item.name.toLowerCase();
+    const { n, k } = itemForms(item, useNorm);
     let s = 0;
     if (n === q)               s = 200;
     else if (n.startsWith(q))  s = 100;
     else if (n.includes(q))    s = 60;
-    else if (item._key.includes(q)) s = 20;
+    else if (k.includes(q))    s = 20;
     const dbId = (item.dbEntity?.id || '').toLowerCase();
     if (dbId) {
-      if (dbId === q)              s = Math.max(s, 200);
-      else if (dbId.startsWith(q)) s = Math.max(s, 150);
-      else if (dbId.includes(q))   s = Math.max(s, 50);
+      if (dbId === lower)              s = Math.max(s, 200);
+      else if (dbId.startsWith(lower)) s = Math.max(s, 150);
+      else if (dbId.includes(lower))   s = Math.max(s, 50);
     }
     return { item, s };
   }).filter(x => x.s > 0).sort((a,b) => a.item.name.localeCompare(b.item.name));
