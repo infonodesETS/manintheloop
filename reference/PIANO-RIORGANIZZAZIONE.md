@@ -631,3 +631,4 @@ Legenda: ☐ da fare · ◐ in corso · ☑ fatto · ✖ bloccato (motivo nelle 
 | 2026-12-10 | **PR #222** (chiusura della seconda sessione) fusa. | `99e46a7` |
 | 2026-12-10 | **Terza sessione, nomi EDF:** PR #223 (183 rinomine e 3 progetti «N/A») aperta e fusa dall'AI su richiesta di Nelson. | `54c2262` |
 | 2026-12-11 | **PR #224** (nomi EDF, lotto 2, 125 schede) e **#225** (ricerca del sito normalizzata) aperte, controlli di GitHub verdi; merge a Nelson. **Chiusura della terza sessione** (branch `docs/chiusura-sessione-2026-12-10-c`, solo documentazione). | `docs/chiusura-sessione-2026-12-10-c` |
+| 2026-12-11 | **PR #224, #225, #226** fuse dall'AI su richiesta di Nelson, in quest'ordine; pulizia locale di 7 worktree e 19 branch fusi; 15 branch remoti fusi cancellati da Nelson. Aggiornamento di `STATUS.md` (branch `docs/chiusura-sessione-2026-12-11`). | `7ebd41c`, `04ab7f0`, `c7f973e` |

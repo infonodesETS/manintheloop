@@ -1608,3 +1608,10 @@ Tutto in sola lettura (nessuna modifica a repo, GitHub o servizi). Script e risu
 - **Blocchi dei filtri di sicurezza:** nessuno.
 - **Contesto:** una compattazione; circa 106.000 token dopo la compattazione, alla chiusura.
 - **Checklist §0.5:** log ☑; piano ☑ (righe B3 e F5, registro); `CHANGELOG.md` ☑ (#222, #223); `STATUS.md` ☑; git: vedi la Ripartenza.
+
+### 2026-12-11 — Fuse #224, #225, #226; pulizia dei branch ☑ (branch `docs/chiusura-sessione-2026-12-11`)
+
+- **Merge** dall'AI con Claude in Chrome su richiesta di Nelson («Si ok»), in quest'ordine, ognuno verificato con l'API: #224 (`7ebd41c`), #225 (`04ab7f0`), #226 (`c7f973e`). Su due PR il primo clic non ha aperto la conferma (GitHub ricalcolava la possibilità di fondere dopo il merge precedente): ripetuto solo dopo la verifica con l'API. `search-normalize.js` sul sito vivo identico al repo.
+- **Pulizia locale:** checkout principale su `main`; tolti 7 worktree fusi (`agent-a104950da30ffa140`, `agent-a16f3969440895c2a`, `agent-a1782dd5fcc1704b0`, `agent-ab19c7c7e920da9e8`, `agent-ac7d54ed27e41bc10`, `agent-aeea7cebbd59a18d9`, `agent-af75ed532baad0809`) dopo aver controllato che i 4 resoconti non tracciati fossero identici alle copie in `work/agenti-2026-12-10/` e che nessun collegamento simbolico puntasse dentro; 19 branch locali cancellati, ognuno solo se contenuto in `origin/main`.
+- **Branch remoti:** Nelson ha chiesto all'AI di cancellarli; il controllo dei permessi ha negato `git push origin --delete` e l'AI non l'ha aggirato. Nelson ha lanciato il comando: 15 branch fusi cancellati. Restano `main`, `v.2026-c` e i branch delle PR aperte #199, #200, #138.
+- **Misura:** `misura_stato.py` coincide su tutti i valori salvo la lista dei branch locali (aggiornata in questa PR).
