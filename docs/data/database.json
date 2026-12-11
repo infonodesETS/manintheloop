@@ -35836,14 +35836,14 @@
           "website": "https://www.hindustancopper.com"
         },
         "wikidata": {
-          "retrieved_at": "2026-06-03",
+          "retrieved_at": "2026-12-11",
           "label": null,
           "description": "Indian Mining company",
           "aliases": [
             "Hindustan Copper",
             "Hindustan Copper Limited"
           ],
-          "instance_of": null,
+          "instance_of": [],
           "country": "India",
           "inception": null,
           "headquarters": null,
@@ -35925,6 +35925,31 @@
           "old": null,
           "new": "sources.wikidata populated (Q138641866)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q138641866)"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-06-03",
+            "label": null,
+            "description": "Indian Mining company",
+            "aliases": [
+              "Hindustan Copper",
+              "Hindustan Copper Limited"
+            ],
+            "instance_of": null,
+            "country": "India",
+            "inception": null,
+            "headquarters": null,
+            "official_website": null,
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": null
+          },
+          "new": "sources.wikidata populated (Q138641866)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q138641866); previous sources.wikidata block (retrieved_at 2026-06-03) replaced and kept whole in old"
         }
       ],
       "validation": [
@@ -35981,6 +36006,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q138641866). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q138641866). label=None",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -41843,15 +41874,17 @@
           "website": "https://www.jindalstainless.com"
         },
         "wikidata": {
-          "retrieved_at": "2026-06-03",
+          "retrieved_at": "2026-12-11",
           "label": "Jindal Stainless Limited",
           "description": "Indian multinational stainless steel company",
           "aliases": [],
-          "instance_of": null,
-          "country": null,
+          "instance_of": [
+            "industry"
+          ],
+          "country": "India",
           "inception": null,
-          "headquarters": null,
-          "official_website": null,
+          "headquarters": "New Delhi",
+          "official_website": "https://www.jindalstainless.com/",
           "isin": null,
           "employees": null,
           "wikipedia_url": "https://en.wikipedia.org/wiki/Jindal%20Stainless"
@@ -41929,6 +41962,28 @@
           "old": null,
           "new": "sources.wikidata populated (Q118904149)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q118904149)"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-06-03",
+            "label": "Jindal Stainless Limited",
+            "description": "Indian multinational stainless steel company",
+            "aliases": [],
+            "instance_of": null,
+            "country": null,
+            "inception": null,
+            "headquarters": null,
+            "official_website": null,
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Jindal%20Stainless"
+          },
+          "new": "sources.wikidata populated (Q118904149)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q118904149); previous sources.wikidata block (retrieved_at 2026-06-03) replaced and kept whole in old"
         }
       ],
       "validation": [
@@ -41985,6 +42040,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q118904149). label='Jindal Stainless Limited'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q118904149). label='Jindal Stainless Limited'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -47092,14 +47153,17 @@
           "website": "https://www.lithiumamericas.com/"
         },
         "wikidata": {
-          "retrieved_at": "2026-06-03",
+          "retrieved_at": "2026-12-11",
           "label": "Lithium Americas",
           "description": "Canadian mining company",
           "aliases": [],
-          "instance_of": null,
-          "country": null,
-          "inception": null,
-          "headquarters": null,
+          "instance_of": [
+            "public company",
+            "business"
+          ],
+          "country": "Canada",
+          "inception": "2023-10-03",
+          "headquarters": "Vancouver",
           "official_website": "https://www.lithiumamericas.com/",
           "isin": "CA53681J1030",
           "employees": null,
@@ -47178,6 +47242,28 @@
           "old": null,
           "new": "sources.wikidata populated (Q124655501)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q124655501)"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-06-03",
+            "label": "Lithium Americas",
+            "description": "Canadian mining company",
+            "aliases": [],
+            "instance_of": null,
+            "country": null,
+            "inception": null,
+            "headquarters": null,
+            "official_website": "https://www.lithiumamericas.com/",
+            "isin": "CA53681J1030",
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Lithium%20Americas"
+          },
+          "new": "sources.wikidata populated (Q124655501)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q124655501); previous sources.wikidata block (retrieved_at 2026-06-03) replaced and kept whole in old"
         }
       ],
       "validation": [
@@ -47234,6 +47320,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q124655501). label='Lithium Americas'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q124655501). label='Lithium Americas'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -124088,13 +124180,13 @@
           "website": "https://www.combitech.se"
         },
         "wikidata": {
-          "retrieved_at": "2026-06-03",
+          "retrieved_at": "2026-12-11",
           "label": "Combitech AB",
           "description": "Swedish research company",
           "aliases": [
             "Combitech"
           ],
-          "instance_of": null,
+          "instance_of": [],
           "country": null,
           "inception": null,
           "headquarters": null,
@@ -124203,6 +124295,30 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 928766950, 1 projects, €111,322 EU contribution"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-06-03",
+            "label": "Combitech AB",
+            "description": "Swedish research company",
+            "aliases": [
+              "Combitech"
+            ],
+            "instance_of": null,
+            "country": null,
+            "inception": null,
+            "headquarters": null,
+            "official_website": null,
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Combitech%20AB"
+          },
+          "new": "sources.wikidata populated (Q108694742)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q108694742); previous sources.wikidata block (retrieved_at 2026-06-03) replaced and kept whole in old"
         }
       ],
       "validation": [
@@ -124259,6 +124375,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q108694742). label='Combitech AB'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q108694742). label='Combitech AB'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
@@ -268119,13 +268241,15 @@
           "wikipedia_url": "https://en.wikipedia.org/wiki/Hoshine_Silicon_Industry"
         },
         "wikidata": {
-          "retrieved_at": "2026-06-03",
+          "retrieved_at": "2026-12-11",
           "label": "Hoshine Silicon Industry",
           "description": "Chinese Silicon Company",
           "aliases": [
             "Hoshine Silicon"
           ],
-          "instance_of": null,
+          "instance_of": [
+            "company"
+          ],
           "country": null,
           "inception": null,
           "headquarters": null,
@@ -268261,6 +268385,30 @@
           "old": null,
           "new": "913304007782903872 (USCC)",
           "description": "Unified Social Credit Code of 合盛硅业股份有限公司 (Hoshine Silicon Industry Co., Ltd.), the company of this entity (QID Q108003110). Decisive evidence: GLEIF LEI 300300RQV6XQFC4OVX72 '合盛硅业股份有限公司', registration authority RA000092 (China, State Administration for Market Regulation), registeredAs 913304007782903872, Jiaxing (https://api.gleif.org/api/v1/lei-records/300300RQV6XQFC4OVX72, read 2026-12-04). Same code in a filing of the company (stock code 603260) on the Shanghai Stock Exchange (https://static.sse.com.cn/stock/disclosure/announcement/c/202604/603260_20260427_H9ZT.pdf, read 2026-12-04 through a search engine copy, Exa). The code passes the GB 32100-2015 and GB 11714 check characters. Weak point: the GLEIF record is LAPSED (not renewed), so GLEIF does not show the code as current; the filing above is newer. Proposed by Claude (agent Cucciolo), reviewed by an independent agent, approved by Nelson on 2026-12-04. Source: https://api.gleif.org/api/v1/lei-records/300300RQV6XQFC4OVX72"
+        },
+        {
+          "date": "2026-12-11",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-06-03",
+            "label": "Hoshine Silicon Industry",
+            "description": "Chinese Silicon Company",
+            "aliases": [
+              "Hoshine Silicon"
+            ],
+            "instance_of": null,
+            "country": null,
+            "inception": null,
+            "headquarters": null,
+            "official_website": null,
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Hoshine%20Silicon%20Industry"
+          },
+          "new": "sources.wikidata populated (Q108003110)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q108003110); previous sources.wikidata block (retrieved_at 2026-06-03) replaced and kept whole in old"
         }
       ],
       "validation": [
@@ -268330,6 +268478,12 @@
           "source_ref": "https://api.gleif.org/api/v1/lei-records/300300RQV6XQFC4OVX72",
           "author": "patch_set_infonodes.py",
           "datestamp": "2026-12-04"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q108003110). label='Hoshine Silicon Industry'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-11"
         }
       ],
       "tags": []
