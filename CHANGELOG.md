@@ -8,6 +8,10 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-11 · #233 · data: enrich wikidata on 32 EDF participant cards of the QID pilot (2026-12-11)
+- 2026-12-11 · #232 · data: set wikidata_id on 13 EDF participant cards decided by Nelson (QID pilot, 2026-12-11)
+- 2026-12-11 · #231 · data: set wikidata_id on 21 EDF participant cards (QID pilot, 2026-12-11)
+- 2026-12-11 · #230 · docs(refactoringDB): update STATUS.md (nomi EDF lotto 3, #228 e #229)
 - 2026-12-11 · #229 · B3: nomi EDF lotto 3, le 9 righe decise da Nelson
 - 2026-12-11 · #228 · B3: nomi EDF lotto 3, 85 schede (forme legali per esteso e refusi)
 - 2026-12-11 · #227 · docs(refactoringDB): update STATUS.md (merge di #224-#226 e pulizia dei branch)
