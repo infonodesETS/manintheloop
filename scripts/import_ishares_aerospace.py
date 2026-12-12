@@ -104,6 +104,9 @@ MANUAL_ALIASES: dict[str, str] = {
     "SHOPIFY SUBORDINATE VOTING CLA": "IN-0330",  # Shopify
     "SHOUGANG FUSHAN RESOURCES LT": "IN-0331",  # Shougang Fushan Resources Group
     "TONGLING NONFERROUS METALS L": "IN-0386",  # Tongling Nonferrous Metals Group
+    # Names chosen by Nelson on 2026-12-12 (share class kept: IN-0313 is the share_class_variant of IN-0312)
+    "SAMSUNG ELECTRONICS NON VOTING PRE": "IN-0313",  # Samsung Electronics Preferred (005935)
+    "TELEFONICA BRASIL ADS REPRESENTING": "IN-0368",  # Telefonica Brasil (ADS, NYSE VIV)
 }
 
 
