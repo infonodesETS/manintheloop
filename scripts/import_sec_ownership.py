@@ -16,7 +16,11 @@ SCHEMA.md (Relationships); UPDATE_PROTOCOL.md prima di qualunque scrittura sui d
     classe, assegnati in ordine alfabetico del nome; le schede esistenti (aziende e depositanti gia nel DB) NON
     si toccano; `sources.sec` porta solo release, righe di origine e P####/E#### (mai indirizzi);
   - re-import (S5): stessa chiave e stessi valori = 0 modifiche; valori diversi = voce in `history[]` della
-    relazione con il valore vecchio; riga scomparsa = `current: false` con voce in `history[]`, mai cancellata.
+    relazione con il valore vecchio; riga scomparsa = `current: false` con voce in `history[]`, mai cancellata;
+  - nota (#157, decisione di Nelson del 2026-12-12): se `detentori-oltre-5.csv` ha la colonna `nota`, il testo non
+    vuoto va nel campo `note` della relazione, copiato com'e (tolti solo gli spazi in testa e in coda); nota vuota =
+    nessun campo. Una nota cambiata, comparsa o tolta fra due release e un valore come gli altri (voce in `history[]`).
+    Se la colonna manca (release fino alla 2026-11-21) il campo `note` non si legge e non si tocca.
 
 Ruoli (S7 rivisto il 2026-11-17): per le persone create dall'import, una relazione `role` per (persona, scheda azienda)
 con `roles` (solo i ruoli presenti), da consiglieri.csv, dirigenti.csv e comitati.csv. La mappatura dicitura -> codici
@@ -24,7 +28,8 @@ sta nella tabella rivista a mano `work/b5-release1/proposta-ruoli.csv` (mai deci
 
 Senza `--apply` NON scrive nel database: scrive solo i report (cartella `--out`, di default
 work/b5-release1/dry-run/). Con `--apply` scrive nel file indicato da `--db`; se `--db` e il database vero del repo
-serve anche `--database-reale` (decisione di Nelson). Si prova SEMPRE prima su una copia fuori dal repo.
+serve anche `--database-reale` (decisione di Nelson): vale per qualunque file che si chiama
+`docs/data/database.json`, anche quello di un altro checkout. Si prova SEMPRE prima su una copia fuori dal repo.
 Uso, dalla radice del repo:
     python3 scripts/import_sec_ownership.py [--release 2026-10-17] [--db FILE] [--out DIR] [--apply [--database-reale]]
 """
@@ -36,6 +41,7 @@ LAV = RAIZ / "work/b5-release1"
 OUT = LAV / "dry-run"
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 CAMPI_VALORI = ("pct", "pct_voti", "shares", "as_of", "as_of_origine", "filing_date", "riga_documento")
+CAMPI_FACOLTATIVI = ("riga_documento", "note")   # se il valore nuovo e None il campo si toglie (mai `null`)
 CAMPI_RUOLI = ("roles", "as_of", "as_of_origine")   # source_ref no: cambia a ogni release anche a ruoli invariati (come per le quote)
 MESI = {m: i for i, m in enumerate("january february march april may june july august september october november december".split(), 1)}
 MESI.update({m: i for i, m in enumerate("gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(), 1)})
@@ -204,7 +210,8 @@ def sopra_soglia(r):
     return (pct is not None and pct >= 5) or (voti is not None and voti >= 5)
 
 
-def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, righe_tot, tot, cont, dup, oggi, ruoli, cik_di, cik_agg):
+def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, righe_tot, tot, cont, dup, oggi, ruoli, cik_di, cik_agg,
+            campi=CAMPI_VALORI):
     """Scrive nel database (solo con --apply). Si ferma prima di scrivere se qualcosa non torna."""
     if tot != righe_tot or cont.get("bloccata", 0) or dup or ruoli["mancanti"]:
         sys.exit(f"STOP: riconciliazione {tot}/{righe_tot}, bloccate {cont.get('bloccata', 0)}, chiavi duplicate {len(dup)}, "
@@ -235,11 +242,11 @@ def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, rig
             "tags": []})
     for vecchio, nuovo_ in cambiate:     # S5 regola 2: il valore vecchio resta in history[]
         h = vecchio.setdefault("history", [])
-        for f in CAMPI_VALORI + ("current",):
+        for f in campi + ("current",):
             nv = True if f == "current" else nuovo_.get(f)
             if vecchio.get(f) != nv:
                 h.append({"date": oggi, "release": a.release, "source_ref": nuovo_["source_ref"], "field": f, "old": vecchio.get(f), "new": nv})
-                if f == "riga_documento" and nv is None:   # la riga non fa piu parte di un gruppo: si toglie il campo (#114)
+                if f in CAMPI_FACOLTATIVI and nv is None:   # riga fuori da un gruppo (#114) o nota tolta (#157): si toglie il campo
                     vecchio.pop(f)
                 else:
                     vecchio[f] = nv
@@ -294,12 +301,18 @@ def main():
     a = ap.parse_args()
     db_path = pathlib.Path(a.db).resolve()
     out = pathlib.Path(a.out).resolve()
-    if a.apply and db_path == DB.resolve() and not a.database_reale:
-        sys.exit("--apply sul database del repo richiede --database-reale (prima si prova su una copia con --db)")
+    # anche il database di un altro checkout o worktree (D7 di Antonioli, 2026-12-12): si guarda il percorso, non il repo
+    reale = db_path == DB.resolve() or db_path.parts[-3:] == ("docs", "data", "database.json")
+    if a.apply and reale and not a.database_reale:
+        sys.exit(f"--apply su {db_path} (database di un repo) richiede --database-reale (prima si prova su una copia con --db)")
     oggi = datetime.date.today().isoformat()
     raw = RAIZ / "rawdata/sec-edgar" / a.release
     righe = leggi(raw / "detentori-oltre-5.csv")
-    n_riga_doc = collections.Counter(r.get("riga_documento") for r in righe if r.get("riga_documento") and sopra_soglia(r))   # solo righe importate (#114)
+    ha_nota = bool(righe) and "nota" in righe[0]   # colonna aggiunta da Andrea dalla Release 2 (#157)
+    campi = CAMPI_VALORI + (("note",) if ha_nota else ())
+    # gruppi di `riga_documento` contati sulle righe sopra soglia (#114), bloccate comprese: una bloccata diventa per forza
+    # una relazione prima dell'apply (proposta-gestori.csv non ha una decisione «scarta»), quindi conta (Maldini, 2026-12-12)
+    n_riga_doc = collections.Counter(r.get("riga_documento") for r in righe if r.get("riga_documento") and sopra_soglia(r))
     cik_di = {r["persona_id"]: r["cik"] for r in leggi(raw / "persone.csv") if r.get("cik")}   # vuoto se piu CIK non controllati
     aziende = {r["ticker"]: r for r in leggi(raw / "aziende.csv")}
     t_az = {r["ticker"]: r for r in leggi(LAV / "proposta-aziende.csv")}
@@ -390,11 +403,14 @@ def main():
                "source_ref": f"{a.release}/detentori-oltre-5.csv#{n}", "created_at": oggi, "history": []}
         if n_riga_doc[r.get("riga_documento")] > 1:   # stessa riga del documento su piu righe: si conta una volta (SCHEMA.md)
             rel["riga_documento"] = r["riga_documento"]
+        nota = (r.get("nota") or "").strip() if ha_nota else ""
+        if nota:   # testo del documento copiato com'e (#157)
+            rel["note"] = nota
         k = (source, target, "ownership", r["classe"])
         viste.add(k)
         if k in esistenti:
             vecchio = esistenti[k]
-            uguale = all(vecchio.get(f) == rel.get(f) for f in CAMPI_VALORI) and vecchio.get("current") is True
+            uguale = all(vecchio.get(f) == rel.get(f) for f in campi) and vecchio.get("current") is True
             if not uguale:
                 cambiate.append((vecchio, rel))
             esito.append({**base, "esito": "gia nel DB (invariata)" if uguale else "gia nel DB (valori diversi: andrebbe in history)", "motivo": ""})
@@ -499,7 +515,7 @@ def main():
         print("  ruolo non risolto:", m)
     print(f"\nRe-import: relazioni cambiate {len(cambiate)}, scomparse dal file {len(scomparse)} (S5: report da guardare a mano)")
     for v, n_ in cambiate[:20]:
-        print("  cambiata:", v["source"], v["target"], v.get("classe"), {f: (v.get(f), n_.get(f)) for f in CAMPI_VALORI if v.get(f) != n_.get(f)})
+        print("  cambiata:", v["source"], v["target"], v.get("classe"), {f: (v.get(f), n_.get(f)) for f in campi if v.get(f) != n_.get(f)})
     for v in scomparse[:20]:
         print("  scomparsa:", v["source"], v["target"], v.get("classe"), v.get("source_ref"))
     # CIK delle persone gia nel database: solo schede attive create dall'import (person_ids), solo se cambia
@@ -517,7 +533,8 @@ def main():
           f"persone nuove con CIK: {sum(1 for e in nuove.values() if any(p in cik_di for p in e.get('person_ids', [])))} su {sum(1 for i in nuove if i.startswith('PER'))}")
     if not a.apply:
         return 0
-    return applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, righe_tot, tot, cont, dup, oggi, ruoli, cik_di, cik_agg)
+    return applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, righe_tot, tot, cont, dup, oggi, ruoli, cik_di, cik_agg,
+                   campi)
 
 
 if __name__ == "__main__":
