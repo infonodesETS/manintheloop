@@ -112,6 +112,9 @@ jobs:
       - name: Prova di import_sec_ownership.py (nota delle quote, senza rete)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_import_sec_note.py
+      - name: Prova dei gruppi riga_documento fra due release (import, validate e sito; serve node)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_sec_gruppi.py
       - name: Prova degli script che scrivono solo con --apply
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_script_sicuri.py

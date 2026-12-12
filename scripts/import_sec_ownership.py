@@ -210,6 +210,21 @@ def sopra_soglia(r):
     return (pct is not None and pct >= 5) or (voti is not None and voti >= 5)
 
 
+# conteggi scritti in reference/S4-DATI-SEC.md (soglia), solo per la release su cui sono stati misurati (D6, 2026-12-12)
+ATTESE_S4 = {"2026-10-17": (546, 25)}
+
+
+def riga_s4(release, sopra, sotto):
+    """Riga del report sulla soglia S4: confronto con i numeri di S4 se S4 li ha per questa release, altrimenti i soli
+    conteggi della release letta (sopra = importabili + bloccate + gia nel DB)."""
+    if release in ATTESE_S4:
+        att = ATTESE_S4[release]
+        return (f"Attese da S4 per la release {release}: {att[0]} importate (somma importabili + bloccate + gia nel DB) e "
+                f"{att[1]} scartate; trovate: {sopra} e {sotto} -> {'OK' if (sopra, sotto) == att else 'DIVERSE'}")
+    return (f"Soglia S4 sulla release {release}: {sopra} importate (somma importabili + bloccate + gia nel DB) e {sotto} scartate "
+            f"(S4 ha conteggi scritti solo per {', '.join(sorted(ATTESE_S4))})")
+
+
 def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, righe_tot, tot, cont, dup, oggi, ruoli, cik_di, cik_agg,
             campi=CAMPI_VALORI):
     """Scrive nel database (solo con --apply). Si ferma prima di scrivere se qualcosa non torna."""
@@ -493,8 +508,7 @@ def main():
     rep = [f"# Dry-run import SEC, release {a.release} (nessuna scrittura nel database)\n",
            f"Righe nel file: {righe_tot}", *[f"- {k}: {v}" for k, v in sorted(cont.items())],
            f"Riconciliazione: {tot} = {righe_tot} -> {'OK' if tot == righe_tot else 'NON TORNA'}",
-           f"Attese da S4: 546 importate (somma importabili + bloccate + gia nel DB) e 25 scartate; "
-           f"trovate: {tot - cont.get('scartata', 0)} e {cont.get('scartata', 0)}",
+           riga_s4(a.release, tot - cont.get("scartata", 0), cont.get("scartata", 0)),
            f"Chiavi duplicate tra le relazioni da creare: {len(dup)}",
            f"Entita nuove (ID provvisori): PER {sum(1 for i in nuove if i.startswith('PER'))}, IV {sum(1 for i in nuove if i.startswith('IV'))}",
            f"Relazioni `ownership` da creare: {len(rels)} (da REL-{max_rel + 1:04d})", "", "## Righe bloccate (motivi)"]

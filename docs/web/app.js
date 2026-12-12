@@ -1315,17 +1315,25 @@ function fmtPct(v) {
   return v == null ? null : Number(v).toLocaleString('en', { maximumFractionDigits: 2 }) + '%';
 }
 
-// righe della stessa riga del documento (`riga_documento`, SCHEMA.md): stessa quantita per classe, voti totali su tutte le classi
+// righe della stessa riga del documento (`riga_documento`, SCHEMA.md): stessa quantita per classe, voti totali su tutte le classi.
+// Chiave del gruppo senza `release` (l'import la aggiorna solo sulle quote cambiate, S5): le quote correnti per `riga_documento`;
+// una quota con current: false solo con quelle uscite nella stessa release (voce di history current -> false).
+// Stessa regola di own_group_key() in scripts/validate.py.
+function ownGroupKey(r) {
+  if (r.current !== false) return `current|${r.riga_documento}`;
+  const h = [...(r.history || [])].reverse().find(x => x && x.field === 'current' && x.new === false);
+  return `left in ${(h && h.release) || r.release}|${r.riga_documento}`;
+}
 let OWN_GROUPS = null;
 function ownGroup(rel) {
   if (!rel.riga_documento) return [];
   if (!OWN_GROUPS) {
     OWN_GROUPS = {};
     for (const r of (DB.relationships || [])) {
-      if (r.type === 'ownership' && r.riga_documento) (OWN_GROUPS[`${r.release}|${r.riga_documento}`] ||= []).push(r);
+      if (r.type === 'ownership' && r.riga_documento) (OWN_GROUPS[ownGroupKey(r)] ||= []).push(r);
     }
   }
-  return OWN_GROUPS[`${rel.release}|${rel.riga_documento}`] || [];
+  return OWN_GROUPS[ownGroupKey(rel)] || [];
 }
 
 function ownershipBody(list, side) {
