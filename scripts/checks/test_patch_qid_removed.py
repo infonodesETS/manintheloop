@@ -30,7 +30,8 @@ VALIDATE = os.path.join(ROOT, "scripts", "validate.py")
 
 
 def _ret(canonical):
-    return {"action": "entity_retired", "canonical": canonical, "note": "Duplicate (test)."}
+    return {"action": "entity_retired", "canonical": canonical, "note": "Duplicate (test).", "author": "test",
+            "datestamp": "2026-04-01"}
 
 
 def _set(d, q):
@@ -46,6 +47,7 @@ def _null(d, q):
 def _orphan(eid, q):
     """Scheda attiva con wikidata_id gia null e blocco orfano a label null, arricchito per q."""
     return {"id": eid, "name": "Card %s" % eid, "type": "company", "roles": ["manufacturer"], "wikidata_id": None,
+            "sector": None, "tags": [],
             "sources": {"wikidata": {"label": None, "retrieved_at": "2026-01-02"}, "infonodes": None},
             "history": [_set("2026-01-01", q),
                         {"date": "2026-01-02", "source": "wikidata", "author": "enrich_wikidata.py",
@@ -62,6 +64,7 @@ def _nolabel(card):
 
 def _card(eid, qid, history, validation=None, block=True):
     return {"id": eid, "name": "Card %s" % eid, "type": "company", "roles": ["manufacturer"], "wikidata_id": qid,
+            "sector": None, "tags": [],
             "sources": {"wikidata": {"label": "Label %s" % qid, "retrieved_at": "2026-01-02"} if block and qid else None,
                         "infonodes": None},
             "history": history, "validation": validation or []}

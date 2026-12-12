@@ -4,6 +4,8 @@
 
 `database.json` is a graph-based database integrating iShares ETF holdings (Mining, Tech, Comm Services) with EDF beneficiary data. It follows the same graph structure as the `refactoring/` v2.0 schema, extended with a `person` entity type and an `ishares` source block.
 
+**Structure check (F5.7, 2026-12-06).** `scripts/validate.py` (check 13) accepts only the keys listed in its tables `TOP_KEYS`, `ENTITY_KEYS`, `SOURCE_BLOCKS` and `REL_KEYS`, with their types: an unknown key, a missing required key or a wrong type is an error. A new field enters the database together with a line in those tables and in this file. Entries of `history` and `validation` only need to be objects with a date (`date` or `datestamp`).
+
 ---
 
 ## Top-level structure
@@ -50,7 +52,7 @@
 
 ### Required fields
 
-`id`, `name`, `type`, `roles`, `history`
+All ten keys of an entity: `id`, `type`, `roles`, `name`, `sector`, `wikidata_id`, `sources`, `history`, `validation`, `tags`. `sector` and `wikidata_id` can be `null`, the others cannot. A missing key, an unknown key or a wrong type is an error of `validate.py` (check 13).
 
 ### ID prefixes
 
@@ -105,7 +107,6 @@ Array — one entry per ETF the entity appears in.
     "etf_name": "iShares MSCI Global Metals & Mining Producers ETF",
     "etf_ticker": "PICK",
     "gics_code": "151040",
-    "gics_sector": "Materials",
     "stock_ticker": "BHP",
     "stock_sector": "Materials",
     "weight_pct": 12.25,
@@ -244,9 +245,56 @@ Added in B1 (decisions S1, S4, S7 in `reference/S1…S7`). **Reference to the so
 }
 ```
 
+`headquarters` (string) is only in `IN-1249` (AMD): the headquarters set by hand on 2026-04-23 by `patch_hq_conflicts.py` after a conflict with Crunchbase, which then gave Cologne; checked against the 10-K on 2026-12-02 and kept.
+
+### `sources.edf`
+
+Companies and other organisations that took part in a European Defence Fund (EDF) project, built by `scripts/build_edf_entities.py` from `edf_calls.json` (EU Funding & Tenders portal). `null` for entities with no EDF participation. Keys and types as checked by `validate.py` (check 13, 2026-12-06):
+
+| Field | Type | Notes |
+|---|---|---|
+| `pic` | string | Participant Identification Code of the portal, 9 digits |
+| `eu_url` | string | page of the organisation on the portal |
+| `activity_type`, `type_code` | string | type of organisation as written by the portal (for example `Private for profit organisation`, `PRC`) |
+| `sme` | boolean | small or medium-sized enterprise, as declared on the portal |
+| `country`, `country_code` | string | country name and two-letter code given by the portal |
+| `city` | string or `null` | |
+| `web_link` | string or `null` | website given by the portal |
+| `total_eu_contribution` | number | sum of the EU contribution over its participations, euro, two decimals |
+| `project_count`, `call_count`, `coordinator_count` | number | distinct projects, distinct calls, projects it coordinates |
+| `extracted_at` | string | `YYYY-MM-DD` |
+| `source_file` | string | `edf_calls.json` |
+
+### `sources.edf_project`
+
+Only on `EDF-NNNN` entities (type `edf_project`), written by `scripts/import_edf_projects.py`; `objective` added by `scripts/patch_edf_objectives.py` when the portal has one.
+
+| Field | Type | Notes |
+|---|---|---|
+| `project_id` | string | project number on the portal |
+| `acronym`, `call_id`, `call_title`, `status`, `type_of_action` | string | as written by the portal |
+| `start_date`, `end_date` | string | `YYYY-MM-DD` |
+| `overall_budget`, `eu_contribution` | string | euro, a number written as a string (for example `"99999977"`); the `eu_contribution` of `edf_participation` relationships is a number |
+| `url` | string | project page on the portal |
+| `objective` | string, optional | project summary from the portal |
+
 ### `sources.wikidata`
 
-`null` at initial import. Script-managed cache — never edit manually.
+`null` at initial import. Script-managed cache (`scripts/enrich_wikidata.py`) — never edit manually.
+
+| Field | Type | Notes |
+|---|---|---|
+| `label`, `description` | string or `null` | English label and description of the item |
+| `aliases` | list | English aliases |
+| `instance_of` | list (`null` on 5 entities on 2026-12-06) | labels of P31 |
+| `country` | string or `null` | label of P17 |
+| `headquarters` | string or `null` | label of P159 |
+| `inception` | string or `null` | P571: `YYYY`, `YYYY-MM` or `YYYY-MM-DD` |
+| `employees` | number or `null` | P1128 |
+| `isin` | string or `null` | P946 |
+| `official_website` | string or `null` | P856 |
+| `wikipedia_url` | string or `null` | English Wikipedia article |
+| `retrieved_at` | string | `YYYY-MM-DD` |
 
 ---
 

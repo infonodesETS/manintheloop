@@ -16,7 +16,9 @@ Rows of one project whose PICs lead to the same card (the same PIC twice, or two
 PICs of one card in edf_orgs.json) make one relationship with the summed
 eu_contribution; rows with different roles, a row with an empty role ("" or None;
 a missing `role` key still means "participant"), or several rows one of which has
-no numeric eu_contribution, are skipped with a warning (2026-12-10).
+no numeric eu_contribution, are skipped with a warning (2026-12-10). A single row without a
+numeric eu_contribution is skipped with a warning too: until 2026-12-12 it made a relationship
+with eu_contribution null, which check [13] of validate.py refuses.
 Existing relationships and project fields are not updated here: see
 scripts/patch_edf_participation.py.
 The name of a new project is the raw `title` with its spaces normalised (clean_spaces: line breaks,
@@ -279,17 +281,19 @@ def main(argv=None):
                         eu_contrib = None
                     if eu_contrib is not None:
                         amounts.append(eu_contrib)
-                if len(rows) > 1 and len(amounts) < len(rows):
-                    # A row without a numeric amount is not dropped silently from a sum.
+                if len(amounts) < len(rows):
+                    # A row without a numeric amount is not dropped silently from a sum, and a single
+                    # one does not make a relationship with eu_contribution null (check [13], 2026-12-12).
                     amount_gaps += 1
                     bad = ", ".join(f"PIC {r.get('pic')} {r.get('eu_contribution')!r}" for r in rows)
+                    what = f"{len(rows)} rows to sum, some" if len(rows) > 1 else "1 row"
                     print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
-                          f"{len(rows)} rows to sum, some without a numeric eu_contribution ({bad}) — skipping")
+                          f"{what} without a numeric eu_contribution ({bad}) — skipping")
                     continue
                 if len(rows) == 1:
-                    eu_contrib = amounts[0] if amounts else None
+                    eu_contrib = amounts[0]
                 else:
-                    eu_contrib = round(sum(amounts), 2) if amounts else None
+                    eu_contrib = round(sum(amounts), 2)
                     summed_rels += 1
                     pics = ", ".join(sorted({str(r.get("pic")) for r in rows}))
                     print(f"  INFO: {db_id} in {edf_id} ({project.get('acronym')}): "
