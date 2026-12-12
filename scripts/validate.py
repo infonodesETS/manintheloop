@@ -126,8 +126,7 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
     "sec": {"release": (S,), "refs": (L,), "person_ids": (L,), "entity_ids": (L,), "ciks": (L,)},
     "wikidata": dict({k: (S, Z) for k in ("country", "description", "headquarters", "inception", "isin", "label",
                                           "official_website", "wikipedia_url")},
-                     aliases=(L,), employees=(N, Z), retrieved_at=(S,),
-                     instance_of=(L, Z)),   # null on 5 entities on 2026-12-06 (SCHEMA.md: never null for arrays)
+                     aliases=(L,), employees=(N, Z), retrieved_at=(S,), instance_of=(L,)),
 }
 REL_COMMON = {"source": (S,), "target": (S,), "type": (S,)}   # required on every relationship
 REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new types are checked in [11]

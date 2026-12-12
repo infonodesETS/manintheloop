@@ -286,7 +286,7 @@ Only on `EDF-NNNN` entities (type `edf_project`), written by `scripts/import_edf
 |---|---|---|
 | `label`, `description` | string or `null` | English label and description of the item |
 | `aliases` | list | English aliases |
-| `instance_of` | list (`null` on 5 entities on 2026-12-06) | labels of P31 |
+| `instance_of` | list | labels of P31; `[]` when the item has no P31 (`null` on 5 entities until 2026-12-11, PR #200 point 8) |
 | `country` | string or `null` | label of P17 |
 | `headquarters` | string or `null` | label of P159 |
 | `inception` | string or `null` | P571: `YYYY`, `YYYY-MM` or `YYYY-MM-DD` |
