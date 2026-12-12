@@ -19,7 +19,7 @@ Checks:
  13. Structure of the JSON (F5.7): keys allowed in the file, in an entity, in each `sources` block and in each
      relationship type, with their types; an unknown key, a missing required key or a wrong type is an error.
      `history` and `validation` entries only need to be objects with a date. Warnings (not errors): the same
-     country written in two ways in one field, entity names with line breaks or extra spaces.
+     country written in two ways in one field (retired entities are skipped, 2026-12-12), entity names with line breaks or extra spaces.
  12. A wikidata_id removed from an entity (history `null_wikidata_id`, history field wikidata_id
      old=QID new=null, validation `qid_removed` / `qid_nulled_duplicate`) must not come back on an
      active entity (retired entities are skipped). Known cases from before B3 are listed in

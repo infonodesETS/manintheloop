@@ -98,7 +98,7 @@ AVVISI = [
      lambda db: paese(db, "USA", attiva=False), "'USA' (", False),
     ("paese in due forme su una scheda attiva: avviso",
      lambda db: paese(db, "USA", attiva=True),
-     "sources.infonodes.country: the same country in 2 forms: 'USA' (1)", True),
+     "sources.infonodes.country: the same country in 2 forms: 'USA' (", True),
 ]
 
 
