@@ -27,7 +27,12 @@ Casi iShares:
 - nome che porta a una scheda ritirata: aggiornata la canonica attiva, la ritirata resta identica;
 - società nuova: scheda nuova con il nome di sempre («Newco SA»: display_name non cambia);
 - seconda corsa: database identico; --dry-run non scrive;
-- due schede attive con la stessa chiave e nessun ticker che decida: riga REFUSED, exit 1, nulla scritto.
+- due schede attive con la stessa chiave e nessun ticker che decida: riga REFUSED, exit 1, nulla scritto;
+- (revisione di Fuser) ticker e borsa su due schede attive: nome che non decide → REFUSED, exit 1, nulla scritto;
+  nome che decide → abbinata quella; ticker presente solo su una scheda ritirata: non conta; ticker su una scheda e
+  nome esatto su un'altra scheda attiva → REFUSED, exit 1, nulla scritto;
+- NOTE per ogni abbinamento con la chiave senza forme legali e per un abbinamento per ticker con un nome che non è
+  prefisso di quello della scheda né viceversa (ticker forse riassegnato).
 
 Casi EDF (build_edf_entities.py):
 - PIC nuovo «FOO FORSCHUNG EV» e scheda «Foo Forschung» (rinominata senza «EV»): il PIC va alla scheda, nessuna
@@ -35,7 +40,7 @@ Casi EDF (build_edf_entities.py):
 - PIC nuovo «BAR INSTITUT E.V.» senza scheda: scheda nuova «Bar Institut»; «BAZ WERKE EG» → «Baz Werke».
 
 Sul codice di origin/main prima della correzione falliscono i casi match_key, rinomina, tronco, NYSE, «Gamma»,
-ritirata, REFUSED ed EDF.
+ritirata, REFUSED, ticker contro nome ed EDF.
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_ishares_abbinamento.py
 (exit 0 se tutto passa, 1 altrimenti)
@@ -206,6 +211,67 @@ class IsharesImport(unittest.TestCase):
         self.assertIn("REFUSED", p.stdout)
         self.assertIn("GAMMA SA", p.stdout)
         self.assertEqual(before, md5(self.db))
+
+    def scenario(self, cards, rows):
+        """Database with FAKE_DB plus cards, CSV with only rows."""
+        db = copy.deepcopy(FAKE_DB)
+        db["entities"].extend(cards)
+        scrivi(self.db, db)
+        with open(self.csv, "w", encoding="utf-8") as f:
+            f.write("\n".join([CSV_HEADER] + rows) + "\n")
+        return md5(self.db)
+
+    def test_ticker_su_due_schede_nome_non_decide(self):
+        hk = "Hong Kong Exchanges And Clearing Ltd"
+        before = self.scenario([card("IN-0021", "Alpha Mining", [ish("PICK", "88", hk)]),
+                                card("IN-0022", "Beta Metals", [ish("PICK", "88", hk)])],
+                               [csv_row("88", "GAMMA RESOURCES LTD", "1.00", "China", hk, "HKD")])
+        p = self.run_import(code=1)
+        self.assertIn("REFUSED", p.stdout)
+        self.assertEqual(before, md5(self.db))
+
+    def test_ticker_su_due_schede_nome_decide(self):
+        hk = "Hong Kong Exchanges And Clearing Ltd"
+        self.scenario([card("IN-0021", "Alpha Mining", [ish("PICK", "88", hk)]),
+                       card("IN-0022", "Beta Metals", [ish("PICK", "88", hk)])],
+                      [csv_row("88", "BETA METALS LTD", "1.00", "China", hk, "HKD")])
+        p = self.run_import()
+        db = leggi(self.db)
+        self.assertEqual([b["stock_ticker"] for b in self.dfnd(ent(db, "IN-0022"))], ["88"], p.stdout)
+        self.assertEqual(ent(db, "IN-0021")["sources"]["ishares"], [ish("PICK", "88", hk)])
+        self.assertEqual(len(db["entities"]), len(FAKE_DB["entities"]) + 2)
+
+    def test_ticker_solo_su_ritirata(self):
+        # the retired card's ticker does not count: the row goes by name; a renamed canonical is not found
+        # through the retired card's block, so a new card is created (no write on the retired card)
+        self.scenario([card("IN-0021", "Old Delta", [ish("PICK", "DLT", "NASDAQ")], retired_to="IN-0022"),
+                       card("IN-0022", "Delta Canonical")],
+                      [csv_row("DLT", "EPSILON CORP", "1.00", "United States", "NASDAQ", "USD")])
+        p = self.run_import()
+        db = leggi(self.db)
+        self.assertEqual(ent(db, "IN-0021"), card("IN-0021", "Old Delta", [ish("PICK", "DLT", "NASDAQ")],
+                                                  retired_to="IN-0022"))
+        self.assertEqual(ent(db, "IN-0022"), card("IN-0022", "Delta Canonical"), p.stdout)
+        self.assertEqual([e["name"] for e in db["entities"][len(FAKE_DB["entities"]) + 2:]], ["Epsilon"])
+
+    def test_ticker_contro_nome_esatto(self):
+        hk = "Hong Kong Exchanges And Clearing Ltd"
+        before = self.scenario([card("IN-0021", "Old Co", [ish("PICK", "77", hk)]),
+                                card("IN-0022", "New Dragon Mining")],
+                               [csv_row("77", "NEW DRAGON MINING LTD", "1.00", "China", hk, "HKD")])
+        p = self.run_import(code=1)
+        self.assertIn("REFUSED", p.stdout)
+        self.assertIn("IN-0022", p.stdout)
+        self.assertEqual(before, md5(self.db))
+
+    def test_note(self):
+        hk = "Hong Kong Exchanges And Clearing Ltd"
+        self.scenario([card("IN-0021", "Old Co", [ish("PICK", "77", hk)]), card("IN-0022", "Zeta")],
+                      [csv_row("77", "TOTALLY OTHER LTD", "1.00", "China", hk, "HKD"),
+                       csv_row("ZET", "ZETA SA", "1.00", "France", PARIS, "EUR")])
+        out = self.run_import("--dry-run").stdout
+        self.assertRegex(out, r"NOTE 77 TOTALLY OTHER LTD: matched by ticker to IN-0021 .*name differs")
+        self.assertRegex(out, r"NOTE ZET ZETA SA: matched by match_key to IN-0022 ")
 
 
 EDF_RAW = {"calls": {"CALL-A": {"projects": [{"project_id": "P1", "participants": [

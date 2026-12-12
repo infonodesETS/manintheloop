@@ -182,6 +182,12 @@ class MatchIndex:
         (a retired card is followed to its active canonical); (4) match_key() of the card name, one active
         card only. card is None when nothing matches (a new card may be created) and also when the row must
         not be imported automatically: then method is "REFUSED" and note says why.
+
+        Refused (2026-12-12): ticker on several active cards and the name does not pick one of them; ticker
+        on one card X while the exact name (3) leads to another active card Y (ticker reassigned, or a wrong
+        card); match_key on several active cards. A note is always given for a match by match_key (it can
+        tie a listed company to a subsidiary with the same name) and for a match by ticker whose name key is
+        not a prefix of the card's key nor the other way round (ticker possibly reassigned, or card renamed).
         """
         nk = row["name_key"]
         if aliases and nk in aliases and aliases[nk] in self.by_id:
@@ -207,16 +213,23 @@ class MatchIndex:
         t_ids = self.by_ticker.get(tk, []) if tk[0] else []
         if len(t_ids) == 1:
             card = self.by_id[t_ids[0]]
-            note = ""
             if by_name is not None and by_name["id"] != card["id"]:
-                note = f"name points to {by_name['id']} {by_name['name']}"
-            return card, "ticker", note
+                if name_method.startswith("name_key"):
+                    return None, "REFUSED", (f"ticker {tk[0]} ({tk[1]}) on {card['id']} {card['name']}, "
+                                             f"exact name on {by_name['id']} {by_name['name']}")
+                return card, "ticker", f"match_key points to {by_name['id']} {by_name['name']}"
+            rk, ck = match_key(row.get("name_raw") or nk), match_key(card["name"])
+            if not (rk.startswith(ck) or ck.startswith(rk)):
+                return card, "ticker", f"name differs from the card (CSV key {rk!r}, card key {ck!r})"
+            return card, "ticker", ""
         if len(t_ids) > 1:
             if by_name is not None and by_name["id"] in t_ids:
                 return by_name, name_method, f"ticker on {', '.join(t_ids)}"
             return None, "REFUSED", f"ticker {tk[0]} ({tk[1]}) on {', '.join(t_ids)}, name does not decide"
 
         if by_name is not None:
+            if name_method == "match_key":
+                return by_name, name_method, "matched without legal forms, accents and punctuation: check the card"
             return by_name, name_method, ""
         if name_method and name_method.startswith("match_key ambiguous"):
             return None, "REFUSED", name_method
