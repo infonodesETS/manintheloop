@@ -38,6 +38,10 @@
     .lang-btn:hover { color: var(--text-primary); border-color: var(--text-muted); }
     .lang-btn.active { color: var(--accent); border-color: var(--accent); }
   </style>
+  <!-- Statistiche di visita (Umami): anonime, senza cookie, nessun dato personale.
+       Stesso conteggio del sito www.infonodes.org: nel pannello Umami si separano
+       i siti con il filtro "Hostname". data-domains: non conta le prove in locale. -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="d87b84d4-ec29-4d0b-891d-b011d04c34d1" data-domains="mitl.infonodes.org"></script>
 </head>
 <body>
 
@@ -123,9 +127,11 @@
       <li>...</li>
     </ul>
     <p data-i18n="about.limits_data_label" style="font-family: var(--font); font-size: var(--fs-sm); color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 8px;">Limiti dei dati</p>
-    <ul data-i18n-html="about.limits_data" style="font-size: var(--fs-body); color: var(--text-secondary); line-height: var(--lh-body); padding-left: 20px; margin-bottom: 32px; display: flex; flex-direction: column; gap: 10px;">
+    <ul data-i18n-html="about.limits_data" style="font-size: var(--fs-body); color: var(--text-secondary); line-height: var(--lh-body); padding-left: 20px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px;">
       <li>...</li>
     </ul>
+    <p data-i18n="about.stats_label" style="font-family: var(--font); font-size: var(--fs-sm); color: var(--text-muted); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 8px;">Statistiche di visita</p>
+    <p data-i18n="about.stats" style="font-size: var(--fs-body); color: var(--text-secondary); line-height: var(--lh-body); margin-bottom: 32px;">Per contare le visite usiamo Umami, in forma anonima e aggregata: nessun cookie, nessun dato personale.</p>
 
     <div class="tbd-prompt" style="margin-bottom: 12px;">$ links</div>
     <ul style="list-style: none; padding: 0; margin: 0 0 32px; display: flex; flex-direction: column; gap: 8px; font-family: var(--font); font-size: var(--fs-sm); color: var(--text-secondary);">

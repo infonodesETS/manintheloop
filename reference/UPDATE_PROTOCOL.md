@@ -15,7 +15,7 @@ This document defines the rules for updating `database.json` when new data is av
 3. **Validation survives updates.** Existing `validation[]` entries are preserved; new ones may be appended.
 4. **IDs are assigned alphabetically.** New entities get the next available sequential ID in their class.
 5. **Full provenance is required.** Every history entry must be traceable back to its raw source. Specify the raw source file, the exact field/value, and — when correcting — both the original entry and the evidence used.
-6. **`sources.wikidata` is script-managed.** Never manually edit it; edits will be silently lost on the next `enrich_wikidata.py` run. The only exception is `scripts/patch_qid_removed.py --clear-wikidata-block`, which moves the whole block into the `history[]` entry (field `old`) and sets it to `null` when the `wikidata_id` is removed; nothing is lost and `enrich_wikidata.py` does not recreate a block for an entity without QID. A second exception (2026-12-03) is `scripts/patch_qid_removed.py --orphan-wikidata-block`, for a block left on a card whose `wikidata_id` had already been removed earlier (cases `IN-1300`, `IN-1338`): the script checks that the history records the removal of that QID and that the block was written for it, then moves the whole block into a `history[]` entry (field `old`), sets it to `null` and appends a `qid_removed` entry with `orphan_block: true`.
+6. **`sources.wikidata` is script-managed.** Never manually edit it; edits will be silently lost on the next `enrich_wikidata.py` run. Since 2026-12-11, when `enrich_wikidata.py --force` replaces an existing block, its `history[]` entry keeps the whole previous block in `old` (before, `old` was `null` and the replaced block was lost); a first write has `old: null`. The only exception is `scripts/patch_qid_removed.py --clear-wikidata-block`, which moves the whole block into the `history[]` entry (field `old`) and sets it to `null` when the `wikidata_id` is removed; nothing is lost and `enrich_wikidata.py` does not recreate a block for an entity without QID. A second exception (2026-12-03) is `scripts/patch_qid_removed.py --orphan-wikidata-block`, for a block left on a card whose `wikidata_id` had already been removed earlier (cases `IN-1300`, `IN-1338`): the script checks that the history records the removal of that QID and that the block was written for it, then moves the whole block into a `history[]` entry (field `old`), sets it to `null` and appends a `qid_removed` entry with `orphan_block: true`.
 7. **Every data change must produce a dedicated git commit.** A commit modifying `database.json` must be atomic (one logical change), include a descriptive message naming affected entities, and pass `validate.py` before pushing.
 8. **Text written into `history[]` and `validation[]` is in English** (decision of Nelson, 2026-11-14), with correct spelling; identifiers, QIDs, registry numbers and proper names stay as they are. Entries are append-only, so a wrong-language entry is not rewritten. Between 2026-11-12 and 2026-11-14 about 15 entries were written in Italian (cases `IN-0365`, `IN-0682`, `IN-0803`, `IN-0863`, `IN-1247`, `IN-1249`, `IN-1290`, `IN-1294`, `IN-1311`, `IN-1318`, `IN-1352`): they stay as they are. Notes, logs, documents and sheets outside `database.json` remain in Italian.
 
@@ -181,10 +181,13 @@ One relationship per case:
    | `infonodes_field_removed` | A field of `sources.infonodes` (`tax_id`, `website`, …) was set to `null` because it described another entity or does not exist; the old value is in the `history[]` entry (`patch_clear_infonodes.py`) |
    | `infonodes_field_set` | A `sources.infonodes` field that was empty was written with a value taken from a primary source named in `source_ref` (`patch_set_infonodes.py`: `tax_id`, and since 2026-12-06 `website`, whose value and `source_ref` must be http(s) URLs; the `history[]` entry also carries `source_ref`). A `website` written this way gets `infonodes_field_set`, not `website_enriched` |
    | `relationships_removed` | Duplicate `edf_participation` relationships were removed from a card because each is an identical copy (same project, role and EU contribution) of a relationship on another active card; the full relationships are in the `history[]` entry (`patch_remove_edf_duplicates.py`); or `investment` relationships created from a wrong Crunchbase profile were removed from the target card without being moved to another card, with the `source_ref` and the sources in the entry (`patch_remove_relationships.py`, 2026-12-03); or `investment` relationships from a right Crunchbase profile whose investor held a stake only in a subsidiary of the target company, which has no card of its own (rule approved by Nelson on 2026-12-05: a stake held in a subsidiary is not an investment in its parent; cases BT `IN-0059` and Saab `IN-1329`, earlier POSCO) |
+   | `edf_participation_updated` | Existing EDF data set to the value of the raw EDF file (`patch_edf_participation.py`, 2026-12-10): on a participant card, the `eu_contribution` or `role` of its `edf_participation` relationships; on a project card (`EDF-NNNN`), fields of `sources.edf_project`. One entry per changed card per run; each changed value has its own `history[]` entry with `old`, `new`, the raw file, its md5 and the call's `_projects_fetched_at` |
    | `cb_wrong_entity` | The `sources.crunchbase` block described another entity (a subsidiary, the parent group, a namesake) and was removed: the block is kept whole in the `history[]` entry (field `old`), the URL in `cb_url_removed` (`patch_clear_crunchbase.py`). In use before this table listed it (25 entries on 2026-12-03) |
    | `bad_crunchbase_match` | `sources.crunchbase` block contains data from a wrong Crunchbase match; block should be removed and re-matched in a future Crunchbase cycle |
 
    > **Rule:** `history[]` is the granular provenance trail (one entry per field per change). `validation[]` is the entity-level enrichment ledger (one entry per enrichment pass per entity). Both are append-only.
+
+   > **Spelling of a value (2026-12-11, PR #200):** writing the same value in another form is not an enrichment and gets a `history[]` entry only, no `validation[]` entry. Country names in `sources.infonodes.country` are written as `United States`, `Russia`, `Netherlands`, `Czechia` (not `USA`, `Russian Federation`, `The Netherlands`, `Czech Republic`): `python3 scripts/patch_normalize_infonodes_country.py` (dry-run, then `--history-letta --apply --why … --author …`) applies this fixed table to active cards; retired cards keep their original value.
 
 5. Bump `_updated`. Run `validate.py` before committing.
 
@@ -193,7 +196,7 @@ One relationship per case:
 ## EDF data refresh pipeline
 
 Run this pipeline whenever new EDF call/project data is available from the EU Participant Portal.
-The goal is: raw data fetched → new org entities created → project entities created → relationships wired → objectives patched → validated → committed.
+The goal is: raw data fetched → new org entities created → project entities created → relationships wired → existing relationships and project fields updated → objectives patched → validated → committed.
 
 ### Step 1 — Fetch raw data
 
@@ -215,6 +218,8 @@ python3 scripts/fetch_edf_bulk.py --output /path/edf_calls_fetch_YYYY-MM-DD.json
 cp rawdata/edf_calls.json rawdata/edf_calls_YYYY-MM-DD.json
 python3 scripts/merge_edf_calls.py rawdata/edf_calls_YYYY-MM-DD.json /path/edf_calls_fetch_YYYY-MM-DD.json
 ```
+
+**When the fetch contains the whole archive (decision of Nelson, 2026-12-10).** `merge_edf_calls.py` keeps the archived version of a project the fetch also returns, so amounts changed on the portal never enter. On 2026-12-10 the full fetch contained every archived call and project (checked before: same calls, every archived `project_id` in the same call), so it was adopted as `rawdata/edf_calls.json` instead (without `_fetch_report`), with the archive kept unchanged as `rawdata/edf_calls_2026-12-10.json`. For projects the portal still returns, the fetch wins; existing relationships and project fields are then updated with `scripts/patch_edf_participation.py` (Step 3b). A later `--update --output` run on the same day is merged with `merge_edf_calls.py rawdata/edf_calls.json <file>` **without a second `cp`**, which would overwrite the dated copy. Build, import and `patch_edf_participation.py` go into one data PR: published alone, the build would show page totals that do not match the relationships. `check_b3_branch.py` does not apply to an import (it rejects new cards and relationships by design): that PR was checked with `work/agenti-2026-12-10-b/coordinatore/confronto_import.py` (not tracked) against `origin/main`.
 
 What the fetcher does since 2026-12-10 (details in `reference/SCRIPTS.md`, *EDF raw data fetch*):
 
@@ -249,25 +254,46 @@ python3 scripts/build_edf_entities.py
 - It also tries to match new orgs against existing entities by normalised name. Verify the dry-run: a wrong name match would assign the wrong `db_id` in `edf_orgs.json`, causing a future project relationship to point at the wrong entity.
 - New `IN-NNNN` IDs are assigned sequentially after the current max — correct per schema rules, no action needed.
 - `edf_orgs.json` is rewritten by this script. After running, spot-check a few existing PICs to confirm their `db_id` values are unchanged.
+- (2026-12-10) A card whose `sources.edf` block differs only by `extracted_at` is left untouched: a history entry means the EDF data of that card changed. The entry keeps the previous block whole in `old`. Several PICs on one card give one block (identity fields of the primary PIC, amounts summed, projects, calls and coordinated projects counted once); the dry-run lists these cards. Details in `reference/SCRIPTS.md`.
+- **PIC exceptions** (2026-12-10, rule of Nelson). When the identity review of the dry-run decides that a name match is wrong, or that a new PIC belongs to an existing card, add one row per PIC to `scripts/data/edf_pic_exceptions.json` (versioned) with `reason` and `source` (both are copied into the history entry of the card): `"action": "new_entity"` (new card, no name matching) or `"action": "assign", "db_id": "IN-NNNN"` (or `IV-NNNN`; existing, not retired). Then run the dry-run again and read the "PIC exceptions applied" lines. A PIC already in `edf_orgs.json` keeps its `db_id`: a row that contradicts it stops the script, nothing is written. The row goes in the same PR as the build it changes.
 
 ### Step 3 — Import project entities and relationships
 
 ```bash
 # Dry-run: shows new EDF-NNNN entities + new edf_participation rels
 # Also reports any PICs still missing from edf_orgs.json (should be 0 after Step 2)
-python3 scripts/import_edf_projects.py --dry-run
+# Without arguments it is a dry run (since 2026-12-11; --dry-run still accepted)
+python3 scripts/import_edf_projects.py
 
 # Apply (re-run safe: skips existing EDF-NNNN entities and duplicate rels)
-python3 scripts/import_edf_projects.py
+python3 scripts/import_edf_projects.py --apply
 ```
+
+Since 2026-12-10, rows of one project whose PICs lead to the same card (the same PIC twice, or two PICs of one card) make one relationship with the summed `eu_contribution`, rounded to cents; rows of one card with different roles, a row with an empty role (`""` or `null`; a row without the `role` key still counts as `participant`), or several rows of one card one of which has no numeric amount, make no relationship and print a `WARN` (read them: the relationship is then missing). New participants of projects already in the database get their relationship. Existing relationships and project cards are **not** updated by the import: that is the next step.
+
+#### Step 3b — Update existing relationships and project fields
+
+The import only creates. Amounts, roles and project fields (`status`, dates, budget, contribution, objective) that changed on the portal are brought in with `patch_edf_participation.py`, on the same raw file, in the same data PR as Step 2 and Step 3: published alone, the import leaves entity pages whose top figure (from `edf_orgs.json`) differs from the sum of their project shares (91 pages with the 2026-12-10 extraction, 1 after this step).
+
+```bash
+python3 scripts/patch_edf_participation.py --report /path/report.csv [--archive rawdata/edf_calls_YYYY-MM-DD.json]
+# read the report: every change, and every REFUSED line
+python3 scripts/patch_edf_participation.py --why "reason, in English" --apply
+python3 scripts/validate.py
+```
+
+- It never creates or removes a relationship. A relationship with no row in the raw project is refused and stays as it is (case `IN-0775` → `EDF-0006`, decision of Nelson pending); so are rows of one card with different roles, a raw row with an empty role, several rows to sum one of which has no numeric amount, retired cards, projects absent from the raw file and empty raw values. Refusals are listed and the rest is applied; each one goes to Nelson.
+- Values are compared and written as the import writes them (dates `YYYY-MM-DD`, project amounts as raw strings, relationship amounts as numbers, sums rounded to cents): a difference of format or whitespace only is not a change.
+- Each changed value gets a `history[]` entry on the card that holds it (`old`, `new`, raw file, md5, call, `_projects_fetched_at`, `--why`), and each changed card one `edf_participation_updated` validation entry. A second run prints "Nothing to do.".
 
 ### Step 4 — Patch objectives for any new project entities
 
 ```bash
 # Adds sources.edf_project.objective to EDF-NNNN entities that lack it
 # Skips entities that already have objective set — safe to re-run
-python3 scripts/patch_edf_objectives.py --dry-run
+# Without arguments it is a dry run; only --apply writes (since 2026-12-11)
 python3 scripts/patch_edf_objectives.py
+python3 scripts/patch_edf_objectives.py --apply
 ```
 
 > **Note:** `import_edf_projects.py` already writes `objective` at creation time for newly created entities. This patch is only needed for entities created before that logic was added (EDF-0001–0084 created before 2026-06-03), or if the API later adds objectives to projects that previously had none.

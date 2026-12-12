@@ -8,6 +8,46 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-12 · #254 · github_aperti.py --contenuti: commenti, revisioni e commit di PR e issue all'avvio
+- 2026-12-12 · #255 · B5: apply della release SEC 2026-11-21 (17 quote senza riga_documento, 1 ruolo nuovo)
+- 2026-12-12 · #199 · B5: import SEC, riga_documento tolto invece di null e gruppi contati solo sulle righe importate (Andrea)
+- 2026-12-11 · #253 · docs(refactoringDB): update STATUS.md (chiusura della sesta sessione del 2026-12-11)
+- 2026-12-11 · #252 · dati: paesi uniformi in infonodes.country (60 schede) e patch_normalize_infonodes_country.py
+- 2026-12-11 · #251 · code: enrich_wikidata.py conserva il blocco sostituito; instance_of lista anche senza P31 (5 schede)
+- 2026-12-11 · #249 · code: patch_country_from_cb_hq.py non trasforma più in {} i blocchi null; forme uniformi dei paesi
+- 2026-12-11 · #250 · code: titoli EDF nuovi con spazi normalizzati; schede finte delle prove EDF pronte per la #200
+- 2026-12-11 · #248 · dati: spazi e a capo nei nomi di 8 schede (7 progetti EDF, Shin-Etsu)
+- 2026-12-11 · #247 · docs(refactoringDB): update STATUS.md (chiusura del 2026-12-11, dopo la chiusura: nomi degli agenti in CLAUDE.md)
+- 2026-12-11 · #246 · docs(refactoringDB): update STATUS.md (chiusura del 2026-12-11: decisioni aperte chiuse)
+- 2026-12-11 · #245 · site: la pagina dei paesi non conta più le schede ritirate
+- 2026-12-11 · #244 · code: import_edf_projects, patch_edf_objectives e patch_country_from_cb_hq scrivono solo con --apply
+- 2026-12-11 · #243 · data: Rockwell Collins Deutschland IN-1003, tolto il profilo Crunchbase della Rockwell Collins americana
+- 2026-12-11 · #242 · data: Chinalco (Gallium) IN-1267 unita in Chalco IN-0020, dopo la pulizia
+- 2026-12-11 · #240 · docs: riforma del processo (B3 chiusa, manutenzione dei dati, una chiusura al giorno)
+- 2026-12-11 · #239 · docs(refactoringDB): update STATUS.md (chiusura della terza sessione, secondo giro)
+- 2026-12-11 · #238 · data: set wikidata_id on 16 EDF institution cards decided by Nelson (2026-12-11)
+- 2026-12-11 · #237 · data: enrich wikidata on 57 EDF institution cards (QID second round, 2026-12-11)
+- 2026-12-11 · #236 · data: set wikidata_id on 59 EDF institution cards (QID second round, 2026-12-11)
+- 2026-12-11 · #235 · data: enrich wikidata on IN-1940 KNDS CBRN; Wikidata fix for IN-2166 left to Nelson (CAPTCHA)
+- 2026-12-11 · #234 · docs(refactoringDB): update STATUS.md (QID EDF, pilota: #231, #232, #233)
+- 2026-12-11 · #233 · data: enrich wikidata on 32 EDF participant cards of the QID pilot (2026-12-11)
+- 2026-12-11 · #232 · data: set wikidata_id on 13 EDF participant cards decided by Nelson (QID pilot, 2026-12-11)
+- 2026-12-11 · #231 · data: set wikidata_id on 21 EDF participant cards (QID pilot, 2026-12-11)
+- 2026-12-11 · #230 · docs(refactoringDB): update STATUS.md (nomi EDF lotto 3, #228 e #229)
+- 2026-12-11 · #229 · B3: nomi EDF lotto 3, le 9 righe decise da Nelson
+- 2026-12-11 · #228 · B3: nomi EDF lotto 3, 85 schede (forme legali per esteso e refusi)
+- 2026-12-11 · #227 · docs(refactoringDB): update STATUS.md (merge di #224-#226 e pulizia dei branch)
+- 2026-12-11 · #226 · docs(refactoringDB): update STATUS.md (chiusura della terza sessione del 2026-12-10)
+- 2026-12-11 · #225 · Sito: la ricerca per nome ignora punteggiatura e accenti
+- 2026-12-11 · #224 · B3: nomi EDF, lotto 2: trattini e punti, nomi greci, nomi uguali (125 schede)
+- 2026-12-10 · #223 · B3: nomi rovinati dal build EDF corretti (183 schede) e 3 progetti «N/A» rinominati
+- 2026-12-10 · #222 · docs(refactoringDB): update STATUS.md (chiusura della seconda sessione del 2026-12-10)
+- 2026-12-10 · #221 · Dati EDF: estrazione del 2026-12-10, +172 progetti, +519 schede, +2.049 relazioni, 117 importi aggiornati
+- 2026-12-10 · #220 · Sito: la cronologia delle schede mostra oggetti e liste invece di «[object Object]»
+- 2026-12-10 · #219 · B3/EDF: build_edf_entities.py senza voci history di sola data, old con il blocco di prima, più PIC per scheda, file di eccezioni per PIC
+- 2026-12-10 · #218 · B3/EDF: patch_edf_participation.py (importi e campi di progetto esistenti) e import che somma le righe della stessa scheda
+- 2026-12-10 · #217 · docs(refactoringDB): update STATUS.md (chiusura della sessione del 2026-12-10)
+- 2026-12-10 · #209 · Statistiche di visita con Umami e nota nella pagina About (branch dell'account infonodes, fusa da nelsonmau)
 - 2026-12-10 · #216 · code: patch_qid_removed.py non va più in errore con l'etichetta Wikidata null
 - 2026-12-10 · #215 · code: tabella dei topic gemelli EDF 2021, aggiunti EPW e SGNS
 - 2026-12-10 · #214 · B3: tolto il QID rimesso per errore da 5 schede ritirate

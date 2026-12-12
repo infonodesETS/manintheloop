@@ -243,6 +243,13 @@ function buildRegistry() {
     // 'role' e 'parte_di': non ancora mostrati dal sito
   }
 
+  // Testi normalizzati per la ricerca (web/search-normalize.js), calcolati una volta sola
+  for (const item of REGISTRY) {
+    item._nameN    = normSearch(item.name);
+    item._countryN = normSearch(item.country);
+    item._keyN     = normSearch(item._key);
+  }
+
   // Build PIC lookup map
   PIC_MAP = {};
   for (const item of REGISTRY) {
@@ -273,14 +280,29 @@ function closeAc() {
   acList = [];
 }
 
+// Testo cercato e testi della scheda nella forma usata per il confronto.
+// Nome, paese e _key si confrontano normalizzati (normSearch: minuscolo, senza accenti,
+// punteggiatura e «&» come spazio). Se il testo cercato è fatto solo di punteggiatura
+// (normalizzato è vuoto) si confronta come prima, solo in minuscolo.
+// L'ID della scheda (IN-0001) si confronta sempre solo in minuscolo, come prima.
+function searchForms(raw) {
+  const lower = raw.trim().toLowerCase();
+  const norm  = normSearch(raw);
+  return { lower, q: norm || lower, useNorm: norm !== '' };
+}
+function itemForms(item, useNorm) {
+  return useNorm
+    ? { n: item._nameN, c: item._countryN, k: item._keyN }
+    : { n: item.name.toLowerCase(), c: (item.country || '').toLowerCase(), k: item._key };
+}
+
 function renderAc(raw) {
-  const q = raw.trim().toLowerCase();
-  if (!q) { renderSuggestions(); return; }
+  const { lower, q, useNorm } = searchForms(raw);
+  if (!lower) { renderSuggestions(); return; }
 
   const pool = filteredRegistry();
   const scored = pool.map(item => {
-    const n = item.name.toLowerCase();
-    const c = (item.country || '').toLowerCase();
+    const { n, c, k } = itemForms(item, useNorm);
     let s = 0;
     if (n === q)               s = 200;
     else if (n.startsWith(q))  s = 100;
@@ -288,12 +310,12 @@ function renderAc(raw) {
     else if (c === q)          s = 40;
     else if (c.startsWith(q))  s = 30;
     else if (c.includes(q))    s = 25;
-    else if (item._key.includes(q)) s = 20;
+    else if (k.includes(q))    s = 20;
     const dbId = (item.dbEntity?.id || '').toLowerCase();
     if (dbId) {
-      if (dbId === q)              s = Math.max(s, 200);
-      else if (dbId.startsWith(q)) s = Math.max(s, 150);
-      else if (dbId.includes(q))   s = Math.max(s, 50);
+      if (dbId === lower)              s = Math.max(s, 200);
+      else if (dbId.startsWith(lower)) s = Math.max(s, 150);
+      else if (dbId.includes(lower))   s = Math.max(s, 50);
     }
     return { item, s };
   }).filter(x => x.s > 0).sort((a,b) => a.item.name.localeCompare(b.item.name));
@@ -305,7 +327,7 @@ function renderAc(raw) {
     return;
   }
 
-  const exactCountryMatches = scored.filter(x => (x.item.country || '').toLowerCase() === q).length;
+  const exactCountryMatches = scored.filter(x => itemForms(x.item, useNorm).c === q).length;
   const countryMode = exactCountryMatches >= 3;
   const groupLimit  = countryMode ? Infinity : null;
 
@@ -461,21 +483,21 @@ function closeAcB() {
 
 function renderAcB(raw) {
   if (!acElB) return;
-  const q = raw.trim().toLowerCase();
-  if (!q) { closeAcB(); return; }
+  const { lower, q, useNorm } = searchForms(raw);
+  if (!lower) { closeAcB(); return; }
 
   const scored = REGISTRY.map(item => {
-    const n = item.name.toLowerCase();
+    const { n, k } = itemForms(item, useNorm);
     let s = 0;
     if (n === q)               s = 200;
     else if (n.startsWith(q))  s = 100;
     else if (n.includes(q))    s = 60;
-    else if (item._key.includes(q)) s = 20;
+    else if (k.includes(q))    s = 20;
     const dbId = (item.dbEntity?.id || '').toLowerCase();
     if (dbId) {
-      if (dbId === q)              s = Math.max(s, 200);
-      else if (dbId.startsWith(q)) s = Math.max(s, 150);
-      else if (dbId.includes(q))   s = Math.max(s, 50);
+      if (dbId === lower)              s = Math.max(s, 200);
+      else if (dbId.startsWith(lower)) s = Math.max(s, 150);
+      else if (dbId.includes(lower))   s = Math.max(s, 50);
     }
     return { item, s };
   }).filter(x => x.s > 0).sort((a,b) => a.item.name.localeCompare(b.item.name));
@@ -1165,6 +1187,79 @@ function edfProjectListHtml(projRels) {
   return h + `</ul>`;
 }
 
+// History values can be objects or lists (e.g. a whole sources.edf block in `old`).
+// histBrief() turns any value into a short plain-text summary; the caller escapes it.
+// In summaries "→" is kept for old → new; relationships read "source to target".
+const HIST_MAX_STR = 120, HIST_MAX_ITEMS = 5, HIST_MAX_KEYS = 8, HIST_MAX_LISTDIFF = 20;
+// Keys shown first when a single object is summarised (amounts, counts, profile link).
+const HIST_PREF_KEYS = ['total_eu_contribution', 'project_count', 'call_count', 'coordinator_count', 'profile_url'];
+const histIsObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const histPlural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+function histCut(s) { s = String(s); return s.length > HIST_MAX_STR ? s.slice(0, HIST_MAX_STR - 1) + '…' : s; }
+function histKeyRank(k, x) {
+  const p = HIST_PREF_KEYS.indexOf(k);
+  if (p >= 0) return p;
+  if (typeof x === 'number' || typeof x === 'boolean') return 100;
+  if (typeof x === 'object' || /^(https?:\/\/|www\.)/i.test(String(x)) || String(x).length > 60) return 300;
+  return 200;
+}
+function histBrief(v, depth = 0) {
+  if (v === null || v === undefined) return '—';
+  if (Array.isArray(v)) {
+    if (!v.length) return '(empty list)';
+    if (depth > 0) return v.every(x => x === null || typeof x !== 'object') ? histCut(v.join(', ')) : `[${histPlural(v.length, 'item')}]`;
+    const shown = v.slice(0, HIST_MAX_ITEMS).map(x => histBrief(x, 1));
+    const more = v.length > HIST_MAX_ITEMS ? ` (+${v.length - HIST_MAX_ITEMS} more)` : '';
+    const hasObj = v.some(x => x !== null && typeof x === 'object');
+    return (hasObj ? `${histPlural(v.length, 'item')}: ` : '') + shown.join(hasObj ? '; ' : ', ') + more;
+  }
+  if (histIsObj(v)) {
+    // Relationship-like objects read best as "source to target (type)".
+    if (v.source && v.target) return histCut(`${v.source} to ${v.target}${v.type ? ` (${v.type})` : ''}`);
+    if (depth > 0) return `{${histPlural(Object.keys(v).length, 'field')}}`;
+    // Preferred keys first, then numbers and booleans, then short texts; URLs, long texts and nested values last.
+    const keys = Object.keys(v).filter(k => v[k] !== null && v[k] !== '' && !(Array.isArray(v[k]) && !v[k].length))
+      .sort((a, b) => histKeyRank(a, v[a]) - histKeyRank(b, v[b]));
+    if (!keys.length) return '(empty)';
+    const shown = keys.slice(0, HIST_MAX_KEYS).map(k => `${k}: ${histBrief(v[k], 1)}`);
+    const more = keys.length > HIST_MAX_KEYS ? ` (+${keys.length - HIST_MAX_KEYS} more fields)` : '';
+    return shown.join('; ') + more;
+  }
+  return histCut(v);
+}
+function histListPart(items, cls, label) {
+  if (!items.length) return '';
+  const shown = items.slice(0, HIST_MAX_LISTDIFF).map(x => histBrief(x, 1)).join(items.some(x => x !== null && typeof x === 'object') ? '; ' : ', ');
+  const more = items.length > HIST_MAX_LISTDIFF ? ` (+${items.length - HIST_MAX_LISTDIFF} more)` : '';
+  return `<div>${label}: <span class="${cls}">${esc(shown + more)}</span></div>`;
+}
+function histDiffHtml(oldV, newV) {
+  const isComplex = v => v !== null && typeof v === 'object';
+  if (!isComplex(oldV) && !isComplex(newV)) {
+    // Plain values: unchanged rendering.
+    return `${oldV != null ? `<span class="hist-old">${esc(String(oldV))}</span> → ` : ''}${newV != null ? `<span class="hist-new">${esc(String(newV))}</span>` : ''}`;
+  }
+  if (Array.isArray(oldV) && Array.isArray(newV)) {
+    // Two lists: items removed and items added.
+    const key = x => JSON.stringify(x);
+    const oldK = new Set(oldV.map(key)), newK = new Set(newV.map(key));
+    const removed = oldV.filter(x => !newK.has(key(x))), added = newV.filter(x => !oldK.has(key(x)));
+    if (!removed.length && !added.length) return 'same items, new order';
+    return histListPart(removed, 'hist-old', 'removed') + histListPart(added, 'hist-new', 'added');
+  }
+  if (histIsObj(oldV) && histIsObj(newV)) {
+    // Two objects: only the keys whose value changed, one line each.
+    const keys = [...new Set([...Object.keys(oldV), ...Object.keys(newV)])]
+      .filter(k => JSON.stringify(oldV[k]) !== JSON.stringify(newV[k]));
+    if (!keys.length) return 'no field changes';
+    const lines = keys.slice(0, HIST_MAX_KEYS * 2).map(k =>
+      `<div>${esc(k)}: <span class="hist-old">${esc(histBrief(oldV[k], 1))}</span> → <span class="hist-new">${esc(histBrief(newV[k], 1))}</span></div>`);
+    if (keys.length > HIST_MAX_KEYS * 2) lines.push(`<div>(+${keys.length - HIST_MAX_KEYS * 2} more changed fields)</div>`);
+    return lines.join('');
+  }
+  return `${oldV != null ? `<span class="hist-old">${esc(histBrief(oldV))}</span> → ` : ''}${newV != null ? `<span class="hist-new">${esc(histBrief(newV))}</span>` : ''}`;
+}
+
 function histCardBody(hist) {
   const entries = [...hist].reverse();
   let h = `<ol class="hist-list">`;
@@ -1177,7 +1272,7 @@ function histCardBody(hist) {
         ${e.author ? `<span class="hist-source" style="opacity:.6">${esc(e.author)}</span>` : ''}
       </div>
       <div class="hist-desc">${esc(e.description || '')}</div>
-      ${(e.old != null || e.new != null) ? `<div class="hist-diff">${e.old != null ? `<span class="hist-old">${esc(String(e.old))}</span> → ` : ''}${e.new != null ? `<span class="hist-new">${esc(String(e.new))}</span>` : ''}</div>` : ''}
+      ${(e.old != null || e.new != null) ? `<div class="hist-diff">${histDiffHtml(e.old, e.new)}</div>` : ''}
     </li>`;
   }
   return h + `</ol>`;

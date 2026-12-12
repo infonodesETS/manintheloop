@@ -6,16 +6,23 @@ for IN-* entities that have no country in infonodes/wikidata/edf sources.
 CB headquarters format: "City, State, Country"  (last segment = country)
 
 Run:
-  python3 scripts/patch_country_from_cb_hq.py [--dry-run]
+  python3 scripts/patch_country_from_cb_hq.py            # dry run: prints what it would do, writes nothing
+  python3 scripts/patch_country_from_cb_hq.py --apply    # writes docs/data/database.json
+Until 2026-12-11 the script wrote on every run and ignored unknown arguments (a `--help` wrote the
+database on 2026-12-05): now --help only prints, unknown arguments are an error, and only --apply writes.
+Until 2026-12-11 --apply also turned every null sources.infonodes of the IN-* cards into {} (746 cards on a copy
+of the database of that day, for 1 country written): now the block is created only on a card that gets a country.
+Since 2026-12-11 the country is written in the forms decided in PR #200 (United States, Russia, Netherlands,
+Czechia; see scripts/patch_normalize_infonodes_country.py), not as Crunchbase writes it (The Netherlands,
+Czech Republic, Russian Federation).
 """
 
-import json, os, sys
+import argparse, json, os
 from datetime import date
 
 BASE          = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATABASE_PATH = os.path.join(BASE, "docs", "data", "database.json")
 TODAY         = date.today().isoformat()
-DRY_RUN       = "--dry-run" in sys.argv
 
 # Normalise known Wikidata country variants
 NORMALISE = {
@@ -25,6 +32,15 @@ NORMALISE = {
     "US":                         "United States",
     "UK":                         "United Kingdom",
     "Great Britain":              "United Kingdom",
+}
+
+# Forms of sources.infonodes.country decided in PR #200 (2026-12-11), for the country taken from the CB headquarters.
+# Kept apart from NORMALISE so that case 2 (sources.wikidata.country) does not change.
+CB_COUNTRY = {
+    **NORMALISE,
+    "Russian Federation": "Russia",
+    "The Netherlands":    "Netherlands",
+    "Czech Republic":     "Czechia",
 }
 
 
@@ -56,7 +72,22 @@ def has_cb_mismatch(e):
     return False
 
 
-def main():
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(
+        allow_abbrev=False,
+        description="Set sources.infonodes.country from the Crunchbase headquarters for IN-* entities of "
+                    "docs/data/database.json without a country, and normalise known variants of "
+                    "sources.wikidata.country. Without --apply it is a dry run: it prints what it would do "
+                    "and writes nothing.")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--apply", action="store_true", help="write docs/data/database.json")
+    g.add_argument("--dry-run", action="store_true",
+                   help="print what would change, write nothing (the default; kept for old commands)")
+    return p.parse_args(argv)
+
+
+def main(argv=None):
+    dry_run = not parse_args(argv).apply
     with open(DATABASE_PATH, "r", encoding="utf-8") as f:
         db = json.load(f)
 
@@ -66,10 +97,7 @@ def main():
     for e in db["entities"]:
         if not e["id"].startswith("IN-"):
             continue
-        s   = e.setdefault("sources", {}) or {}
-        if not s.get("infonodes"):
-            s["infonodes"] = {}
-        inf = s["infonodes"]
+        s   = e.get("sources") or {}
         cb  = (s.get("crunchbase") or {})
 
         existing = get_country(e)
@@ -80,12 +108,16 @@ def main():
         if not existing and not e.get("wikidata_id") and not has_cb_mismatch(e):
             hq = cb.get("headquarters", "")
             country = extract_country_from_hq(hq)
-            country = NORMALISE.get(country, country)
+            country = CB_COUNTRY.get(country, country)
             if not country:
                 continue
             print(f"  PATCH  {e['id']} {e['name']}: country ← '{country}' (from CB HQ: {hq})")
-            if not DRY_RUN:
-                inf["country"] = country
+            if not dry_run:
+                # the infonodes block is created only here, where a country is written (a null block stays null)
+                e["sources"] = s
+                if not s.get("infonodes"):
+                    s["infonodes"] = {}
+                s["infonodes"]["country"] = country
                 e.setdefault("history", []).append({
                     "date":   TODAY,
                     "action": "field_set",
@@ -105,7 +137,7 @@ def main():
         if wd_country and wd_country in NORMALISE:
             normed = NORMALISE[wd_country]
             print(f"  NORM   {e['id']} {e['name']}: wikidata.country '{wd_country}' → '{normed}'")
-            if not DRY_RUN:
+            if not dry_run:
                 wd["country"] = normed
                 e.setdefault("history", []).append({
                     "date":   TODAY,
@@ -118,8 +150,8 @@ def main():
             normalised += 1
 
     print(f"\nSummary: {patched} patched, {normalised} normalised", end="")
-    if DRY_RUN:
-        print("  (DRY RUN — no writes)")
+    if dry_run:
+        print("  (DRY RUN — no writes; use --apply to write)")
     else:
         print()
         with open(DATABASE_PATH, "w", encoding="utf-8") as f:

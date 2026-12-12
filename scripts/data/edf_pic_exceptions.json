@@ -1,0 +1,24 @@
+{
+  "_about": "PIC exceptions for scripts/build_edf_entities.py, decided by a person (rule of Nelson, 2026-12-10). One row per PIC: {\"pic\", \"action\", \"db_id\" (assign only), \"reason\", \"source\"}. action \"new_entity\": the PIC gets a new IN-NNNN entity, no name matching. action \"assign\": the PIC goes to db_id, an existing active IN-/IV-NNNN entity, no name matching. A PIC already in docs/data/edf_orgs.json keeps its db_id: a row that contradicts it stops the build (a remap is a merge decision, not an exception). reason and source are required, in English.",
+  "_example_row": {
+    "pic": "999999999",
+    "action": "new_entity",
+    "reason": "Different company from IN-NNNN: another PIC in the same project, other SME status.",
+    "source": "EU Funding & Tenders portal, participant list of project NNNNNNNNN, read YYYY-MM-DD"
+  },
+  "rows": [
+    {
+      "pic": "868402395",
+      "action": "new_entity",
+      "reason": "MB PHARMA GROUP s.r.o. (Czech company ID 08114731, registered 2019-05-01) is a different legal entity from MB PHARMA s.r.o. (company ID 25687191, founded 1998), the company of PIC 897113231 on IN-0861. The exact name match only came from stripping the word GROUP. Both PICs are listed side by side in project RESILIENCE (101121411). Decision of Nelson, 2026-12-10.",
+      "source": "rawdata/edf_calls.json, call EDF-2022-FPA-MCBRN-MCM, project 101121411: two participant rows, PIC 897113231 'MB PHARMA S.R.O.' and PIC 868402395 'MB PHARMA GROUP s.r.o.'; Czech commercial register via https://rejstr.cz/08114731/mb-pharma-group ('MB PHARMA GROUP s.r.o. IČO 08114731') and https://www.podnikatel.cz/rejstrik/mb-pharma-s-r-o-25687191/ ('MB PHARMA s.r.o., společnost s ručením omezeným ... C 61199'), read 2026-12-10"
+    },
+    {
+      "pic": "881995878",
+      "action": "assign",
+      "db_id": "IN-1238",
+      "reason": "SIA 'ORIGIN ROBOTICS' (Latvia) is the company of IN-1238 Origin Robotics: the Latvian register number 40203387459 is the tax_id of IN-1238 (LV40203387459), the registration date 18.03.2022 is the founded_date of its Crunchbase block, and the register address Marupe, Dzirnieku iela 26 is the street of the PIC in the EDF file. No name match because of the legal form SIA and the quotes. Decision of Nelson, 2026-12-10.",
+      "source": "rawdata/edf_calls.json, project MPortISTAR: PIC 881995878 'SIA 'ORIGIN ROBOTICS'', street 'DZIRNIEKU IELA 26', postal code 2167, city MARUPE; Lursoft register page https://www.lursoft.lv/previous-addresses/40203387459 ('Reģistrācijas numurs | 40203387459', '14.09.2022 | 03.07.2025 | Mārupes nov., Mārupe, Dzirnieku iela 26'), read 2026-12-10"
+    }
+  ]
+}

@@ -16,6 +16,19 @@
 # (QID tolto e rimesso per errore su una scheda ritirata; database finto, 2026-12-10).
 # scripts/checks/test_fetch_edf_bulk.py, prova di fetch_edf_bulk.py con portale finto
 # (errore diverso da lista vuota, ccm2Id, topic gemelli 2021, --update, --output; senza rete; 2026-12-10).
+# scripts/checks/test_build_edf_entities.py, prova di build_edf_entities.py in una radice finta
+# (extracted_at, old in history, più PIC sulla stessa scheda, nomi, file delle eccezioni per PIC; 2026-12-10).
+# scripts/checks/test_patch_edf_participation.py, prova dello strumento che aggiorna importi, ruoli e campi
+# di progetto EDF esistenti dai grezzi (database finto; 2026-12-10).
+# scripts/checks/test_import_edf_projects.py, prova dell'import EDF in una radice finta: righe dello stesso
+# PIC o della stessa scheda sommate, ruoli diversi saltati con avviso (2026-12-10).
+# scripts/checks/test_script_sicuri.py, prova che import_edf_projects.py, patch_edf_objectives.py e
+# patch_country_from_cb_hq.py non scrivano senza --apply (--help, argomenti sconosciuti; radice finta; 2026-12-11).
+# Dal 2026-12-11 prova anche patch_normalize_infonodes_country.py (paesi uniformi, PR #200).
+# scripts/checks/test_site_search.py, ricerca per nome del sito che ignora punteggiatura e accenti
+# (docs/web/search-normalize.js provato con node, senza browser; 2026-12-10).
+# scripts/checks/test_github_aperti.py, prova di github_aperti.py --contenuti con un GitHub finto
+# (novità dopo una data, richieste fallite, --dopo non valido; senza rete; 2026-12-12).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -84,3 +97,21 @@ jobs:
       - name: Prova di fetch_edf_bulk.py (senza rete)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_fetch_edf_bulk.py
+      - name: Prova di build_edf_entities.py
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_build_edf_entities.py
+      - name: Prova di patch_edf_participation.py
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_patch_edf_participation.py
+      - name: Prova di import_edf_projects.py (righe della stessa scheda)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_edf_projects.py
+      - name: Prova degli script che scrivono solo con --apply
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_script_sicuri.py
+      - name: Prova della ricerca del sito (punteggiatura e accenti)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_site_search.py
+      - name: Prova di github_aperti.py (contenuti di PR e issue)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_github_aperti.py
