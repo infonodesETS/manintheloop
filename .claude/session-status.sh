@@ -97,9 +97,11 @@ fi
 
 # PR e issue aperte su GitHub (API pubblica, sola lettura; `gh` non c'è). Serve python3:
 # se manca si salta, l'hook resta senza dipendenze obbligatorie.
+# Con --contenuti (regola di Nelson del 2026-12-12) scarica anche commenti, revisioni e commit,
+# stampa le novità dopo l'ultima chiusura di sessione e salva tutto in .git/github-aperti/.
 RADICE_GH=$(git rev-parse --show-toplevel 2>/dev/null)
 if command -v python3 >/dev/null 2>&1 && [ -f "${RADICE_GH:-.}/scripts/github_aperti.py" ]; then
-  python3 -I "${RADICE_GH:-.}/scripts/github_aperti.py" 2>&1
+  python3 -I "${RADICE_GH:-.}/scripts/github_aperti.py" --contenuti 2>&1
 else
   echo "PR e issue aperte non lette (manca python3 o scripts/github_aperti.py)."
 fi
