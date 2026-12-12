@@ -19,7 +19,7 @@ Checks:
  13. Structure of the JSON (F5.7): keys allowed in the file, in an entity, in each `sources` block and in each
      relationship type, with their types; an unknown key, a missing required key or a wrong type is an error.
      `history` and `validation` entries only need to be objects with a date. Warnings (not errors): the same
-     country written in two ways in one field, entity names with line breaks or extra spaces.
+     country written in two ways in one field (retired entities are skipped, 2026-12-12), entity names with line breaks or extra spaces.
  12. A wikidata_id removed from an entity (history `null_wikidata_id`, history field wikidata_id
      old=QID new=null, validation `qid_removed` / `qid_nulled_duplicate`) must not come back on an
      active entity (retired entities are skipped). Known cases from before B3 are listed in
@@ -126,8 +126,7 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
     "sec": {"release": (S,), "refs": (L,), "person_ids": (L,), "entity_ids": (L,), "ciks": (L,)},
     "wikidata": dict({k: (S, Z) for k in ("country", "description", "headquarters", "inception", "isin", "label",
                                           "official_website", "wikipedia_url")},
-                     aliases=(L,), employees=(N, Z), retrieved_at=(S,),
-                     instance_of=(L, Z)),   # null on 5 entities on 2026-12-06 (SCHEMA.md: never null for arrays)
+                     aliases=(L,), employees=(N, Z), retrieved_at=(S,), instance_of=(L,)),
 }
 REL_COMMON = {"source": (S,), "target": (S,), "type": (S,)}   # required on every relationship
 REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new types are checked in [11]
@@ -142,7 +141,8 @@ REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new 
     "parte_di": ({}, {k: (S, N, B, L, O, Z) for k in (
         "id", "source_ref", "created_at", "current", "history", "forma", "as_of", "fino_al", "diretta")}),
 }
-# same country written in two ways in one field (warning; the form to keep is a decision of Nelson)
+# same country written in two ways in one field (warning; the form to keep is a decision of Nelson);
+# retired entities (history action entity_retired, as retired_ids in [11]) are left out
 COUNTRY_SAME = [{"United States", "USA", "United States of America"}, {"Russia", "Russian Federation"},
                 {"Netherlands", "The Netherlands"}, {"Czechia", "Czech Republic"},
                 {"China", "People's Republic of China"}, {"United Kingdom", "UK"}]
@@ -208,6 +208,9 @@ def check_structure(db: dict) -> tuple[list[str], list[str]]:
     for b in ("infonodes", "wikidata", "edf"):
         seen: dict[str, int] = {}
         for e in db.get("entities") or []:
+            if isinstance(e, dict) and isinstance(e.get("history"), list) and any(
+                    isinstance(h, dict) and h.get("action") == "entity_retired" for h in e["history"]):
+                continue   # retired entities: not on the site, not corrected (Nelson, 2026-12-12)
             blk = (e.get("sources") or {}).get(b) if isinstance(e, dict) and isinstance(e.get("sources"), dict) else None
             v = blk.get("country") if isinstance(blk, dict) else None
             if isinstance(v, str):
