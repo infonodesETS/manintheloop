@@ -22,6 +22,9 @@
 # di progetto EDF esistenti dai grezzi (database finto; 2026-12-10).
 # scripts/checks/test_import_edf_projects.py, prova dell'import EDF in una radice finta: righe dello stesso
 # PIC o della stessa scheda sommate, ruoli diversi saltati con avviso (2026-12-10).
+# scripts/checks/test_edf_amounts.py, stessa regola di lettura degli importi EDF (scripts/edf_amounts.py) in
+# import_edf_projects.py, patch_edf_participation.py e patch_edf_amounts.py: rifiutati "NaN", "inf", "1e6",
+# "-5", " 5 ", cifre non ASCII (radice finta, senza i dati veri; 2026-12-12).
 # scripts/checks/test_script_sicuri.py, prova che import_edf_projects.py, patch_edf_objectives.py e
 # patch_country_from_cb_hq.py non scrivano senza --apply (--help, argomenti sconosciuti; radice finta; 2026-12-11).
 # Dal 2026-12-11 prova anche patch_normalize_infonodes_country.py (paesi uniformi, PR #200).
@@ -106,6 +109,9 @@ jobs:
       - name: Prova di import_edf_projects.py (righe della stessa scheda)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_import_edf_projects.py
+      - name: Prova della regola sugli importi EDF (edf_amounts.py)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_edf_amounts.py
       - name: Prova degli script che scrivono solo con --apply
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_script_sicuri.py

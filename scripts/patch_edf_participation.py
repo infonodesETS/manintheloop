@@ -24,6 +24,8 @@ Not changed: differences of whitespace only (text fields), of number format only
 placeholder. Raw rows of a card without a relationship are only counted: import_edf_projects.py creates them.
 Project amounts (`overall_budget`, `eu_contribution`) are written as numbers (floats), like the relationship
 amounts (PR #200, point 6; until then the raw strings); a raw amount that is not a number is refused.
+Amounts are read with the rule of scripts/edf_amounts.py (2026-12-12): plain ASCII decimals and finite,
+non-negative JSON numbers only ("NaN", "inf", "1e6", "1_000", " 5 ", "-5", non-ASCII digits are not numbers).
 
 Each changed value gets one history[] entry on the card that holds it (the source card for a relationship,
 the project card for a project field) with `old`, `new`, the raw file, its md5 and the call's
@@ -46,6 +48,8 @@ from collections import OrderedDict, defaultdict
 from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+from edf_amounts import amount_or_reason  # noqa: E402  (one rule for EDF amounts, 2026-12-12)
 DB_PATH = os.path.join(BASE, "docs", "data", "database.json")
 EDF_ORGS_PATH = os.path.join(BASE, "docs", "data", "edf_orgs.json")
 RAW_PATH = os.path.join(BASE, "rawdata", "edf_calls.json")
@@ -77,13 +81,15 @@ def retired(entity):
 
 
 def to_number(value):
-    """Float for a raw amount (strings in the raw file), None when empty or not a number."""
-    if value is None or (isinstance(value, str) and not value.strip()):
-        return None
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
+    """Float for a raw amount (strings in the raw file), None when empty or not a number.
+    Rule of edf_amounts.py (2026-12-12): plain ASCII decimals and finite, non-negative JSON numbers only;
+    until then float() also read "NaN", "inf", "1e6", "1_000", " 5 ", "-5" and non-ASCII digits."""
+    return amount_or_reason(value)[0]
+
+
+def amount_reason(value):
+    """Why a non-empty amount is not a number (None when it is a number or empty)."""
+    return amount_or_reason(value)[1]
 
 
 def squash(text):
@@ -288,8 +294,11 @@ def main(argv=None):
                 # a row without a numeric amount is not dropped silently from a sum (Mammolo, note 2)
                 bad = ", ".join("PIC %s %r" % (x.get("pic"), x.get("eu_contribution")) for x in rows
                                 if to_number(x.get("eu_contribution")) is None)
+                why_not = "; ".join("PIC %s: %s" % (x.get("pic"), amount_reason(x.get("eu_contribution")))
+                                    for x in rows if amount_reason(x.get("eu_contribution")))
                 refusals.append((rel_label(r), "%d raw rows to sum, but some have no numeric eu_contribution "
-                                               "(%s); kept %r" % (len(rows), bad, r.get("eu_contribution"))))
+                                               "(%s); kept %r%s" % (len(rows), bad, r.get("eu_contribution"),
+                                                                     " (%s)" % why_not if why_not else "")))
                 report_rows.append([proj_card, pid, acronym, r["source"], name, "eu_contribution",
                                     r.get("eu_contribution"), "", "", "", "refused: row without amount in a sum"])
                 continue
@@ -308,7 +317,16 @@ def main(argv=None):
                 old, new = r.get(field), new_values[field]
                 if field == "eu_contribution":
                     if new is None:
-                        if old is not None:
+                        why_not = "; ".join("PIC %s: %s" % (x.get("pic"), amount_reason(x.get("eu_contribution")))
+                                            for x in rows if amount_reason(x.get("eu_contribution")))
+                        if why_not:
+                            # a raw amount that is not a number is never silent (2026-12-12)
+                            refusals.append((rel_label(r), "raw eu_contribution is not a number (%s); kept %r"
+                                             % (why_not, old)))
+                            report_rows.append([proj_card, pid, acronym, r["source"], name, "eu_contribution",
+                                                old, "", rows[0].get("eu_contribution"), "",
+                                                "refused: raw value not a number"])
+                        elif old is not None:
                             refusals.append((rel_label(r), "raw rows have no eu_contribution; kept %r" % old))
                         continue
                     if to_number(old) is not None and round(to_number(old), 2) == round(new, 2):
@@ -338,7 +356,8 @@ def main(argv=None):
                 continue
             if field in NUMBER_FIELDS and new is None and not is_empty(project.get(field)):
                 refusals.append(("%s %s" % (proj_card, field),
-                                 "raw value %r is not a number; kept %r" % (project.get(field), old)))
+                                 "raw value %r is not a number (%s); kept %r"
+                                 % (project.get(field), amount_reason(project.get(field)), old)))
                 report_rows.append([proj_card, pid, acronym, proj_card, pe.get("name", ""), field, old, "",
                                     project.get(field), "", "refused: raw value not a number"])
                 continue
