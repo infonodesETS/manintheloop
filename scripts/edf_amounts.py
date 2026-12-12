@@ -19,6 +19,11 @@ The rule (read_amount):
 
 Negative amounts are refused: an EU contribution or a project budget is never below zero, and none of the
 raw files or database values of 2026-12-12 is negative (patch_edf_amounts.py already refused "-5").
+The number -0.0 is not refused but written as 0.0: its value is zero, a valid amount, and the sign would only
+put "-0.0" into database.json. The string "-0" is refused like any string with a sign.
+A JSON integer too large for a float (310 digits or more) is an AmountError, not an OverflowError.
+A sum of valid amounts can still overflow to inf: the scripts that sum (import_edf_projects.py,
+patch_edf_participation.py) check the sum with is_finite_amount and treat an infinite sum as not a number.
 
 This file is a module, not a command: the three scripts import it from their own folder
 (sys.path.insert, as build_database.py does with parse_ishares.py), so it works with python3 -I too.
@@ -46,12 +51,16 @@ def read_amount(value):
     if isinstance(value, bool):
         raise AmountError("%r is a boolean, not an amount" % (value,))
     if isinstance(value, (int, float)):
-        number = float(value)
+        try:
+            number = float(value)
+        except OverflowError:  # a JSON integer of 310 digits or more (review of Gambaro, 2026-12-12)
+            raise AmountError("%s... (an integer of %d digits) is too large to be a finite number"
+                              % (str(value)[:20], len(str(abs(value))))) from None
         if not math.isfinite(number):
             raise AmountError("%r is not a finite number" % (value,))
         if number < 0:
             raise AmountError("%r is negative" % (value,))
-        return number
+        return number + 0.0  # -0.0 -> 0.0: a zero amount, not a negative one
     if not isinstance(value, str):
         raise AmountError("%r is a %s, not a number or a string" % (value, type(value).__name__))
     if not PLAIN_DECIMAL.fullmatch(value):
@@ -61,6 +70,11 @@ def read_amount(value):
     if not math.isfinite(number):
         raise AmountError("%r is too large to be a finite number" % (value,))
     return number
+
+
+def is_finite_amount(number):
+    """True for a finite float (use it on sums: two valid amounts of 1e308 add up to inf)."""
+    return number is not None and math.isfinite(number)
 
 
 def amount_or_reason(value):

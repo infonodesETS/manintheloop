@@ -46,7 +46,7 @@ from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
-from edf_amounts import amount_or_reason  # noqa: E402  (one rule for EDF amounts, 2026-12-12)
+from edf_amounts import amount_or_reason, is_finite_amount  # noqa: E402  (one rule for EDF amounts, 2026-12-12)
 DB_PATH = os.path.join(BASE, "docs", "data", "database.json")
 EDF_CALLS_PATH = os.path.join(BASE, "rawdata", "edf_calls.json")
 EDF_ORGS_PATH = os.path.join(BASE, "docs", "data", "edf_orgs.json")
@@ -316,6 +316,13 @@ def main(argv=None):
                     eu_contrib = amounts[0]
                 else:
                     eu_contrib = round(sum(amounts), 2)
+                    if not is_finite_amount(eu_contrib):
+                        # valid amounts whose sum overflows: not a number, never Infinity in the file
+                        amount_gaps += 1
+                        bad = ", ".join(f"PIC {r.get('pic')} {r.get('eu_contribution')!r}" for r in rows)
+                        print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
+                              f"{len(rows)} rows to sum, the sum is not a finite number ({bad}) — skipping")
+                        continue
                     summed_rels += 1
                     pics = ", ".join(sorted({str(r.get("pic")) for r in rows}))
                     print(f"  INFO: {db_id} in {edf_id} ({project.get('acronym')}): "

@@ -16,14 +16,17 @@ Checked:
   - patch_edf_participation.py: a raw "1e6" for a relationship and a raw "-5" for a project amount are
     REFUSED with the reason, and the values stay as they were;
   - patch_edf_amounts.py: a card with an amount in non-ASCII digits, or a number NaN, is REFUSED, nothing
-    written (exit 1).
+    written (exit 1);
+  - (review of Gambaro) a JSON integer of 400 digits is refused with a reason, not an OverflowError traceback;
+    -0.0 is read as 0.0; two valid amounts of 1e308 whose sum is inf make no relationship in the import and are
+    REFUSED by patch_edf_participation.py: Infinity never enters the file.
 The scripts are copied with the module into a fake root in a temporary folder: the real docs/data/ and
 rawdata/ are never read or written (their md5 is checked before and after).
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_edf_amounts.py
 (exit 0 if everything passes, 1 otherwise)
 """
-import copy, hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+import copy, hashlib, json, math, os, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -33,9 +36,9 @@ SCRIPTS = ("import_edf_projects.py", "patch_edf_participation.py", "patch_edf_am
 
 REFUSE = ["NaN", "nan", "inf", "-inf", "Infinity", "1e6", "1E6", "1_000", " 5 ", "5 ", " 5", "-5", "+5",
           "-0", "٥", "١٢.٥", "５", "1,000", "5.", ".5", "1.2.3", "0x10", "5\n",
-          "9" * 400, float("nan"), float("inf"), float("-inf"), -1, -0.5, True, False, [], {}, b"5"]
+          "9" * 400, 10 ** 400, 10 ** 309, float("nan"), float("inf"), float("-inf"), -1, -0.5, True, False, [], {}, b"5"]
 ACCEPT = [("0", 0.0), ("5", 5.0), ("007", 7.0), ("44936143.62", 44936143.62), ("60000000", 60000000.0),
-          ("0.30", 0.3), (0, 0.0), (5, 5.0), (5.5, 5.5), (1e6, 1000000.0), (412023.14, 412023.14)]
+          ("0.30", 0.3), (0, 0.0), (-0.0, 0.0), (5, 5.0), (5.5, 5.5), (1e6, 1000000.0), (412023.14, 412023.14)]
 EMPTY = [None, "", "   ", "\t", " "]
 
 
@@ -109,6 +112,7 @@ class TestReadAmount(unittest.TestCase):
                 got = read_amount(v)
                 self.assertIsInstance(got, float)
                 self.assertEqual(got, expected)
+                self.assertEqual(math.copysign(1, got), 1.0)  # -0.0 is written as 0.0
                 self.assertEqual(amount_or_reason(v), (expected, None))
 
     def test_empty(self):
@@ -172,6 +176,39 @@ class TestScripts(unittest.TestCase):
         src = [e for e in db["entities"] if e["id"] == "EDF-0001"][0]["sources"]["edf_project"]
         self.assertEqual((src["overall_budget"], src["eu_contribution"]), (None, 44936143.62))
         self.assertIn("project 2001 overall_budget 'inf' is not a number ('inf' is not a plain decimal", out)
+
+    def test_import_overflow_and_infinite_sum(self):
+        scrivi(self.db, {"_schema": "3.0", "_updated": "2026-01-01", "entities": copy.deepcopy(CARDS),
+                         "relationships": []})
+        big = "1" + "0" * 308   # 1e308: valid alone, the sum of two is inf
+        rows = [row("100", "12.5"), row("101", 10 ** 400), row("102", big), row("102", big)]
+        scrivi(self.raw, {"calls": {"CALL-A": {"title": "Call A", "projects": [raw_project("2001", rows)]}}})
+        code, out = self.run_script("import_edf_projects.py", "--apply")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("Traceback", out)
+        db = strict_load(self.db)  # no NaN / Infinity in the file
+        self.assertEqual([(x["source"], x["eu_contribution"]) for x in db["relationships"]], [("IN-0001", 12.5)])
+        self.assertIn("not a number: PIC 101: 10000000000000000000... (an integer of 401 digits) is too large", out)
+        self.assertIn("IN-0003 in EDF-0001 (P2001): 2 rows to sum, the sum is not a finite number", out)
+        self.assertIn("Skipped (rows, missing amount): 2", out)
+
+    def test_participation_infinite_sum(self):
+        big = "1" + "0" * 308
+        rels = [{"source": "IN-0001", "target": "EDF-0001", "type": "edf_participation", "role": "participant",
+                 "eu_contribution": 7.0, "created_at": "2026-04-23"}]
+        scrivi(self.db, {"_schema": "3.0", "_updated": "2026-01-01",
+                         "entities": copy.deepcopy(CARDS) + [project_card("EDF-0001", "2001", 10.0, 9.0)],
+                         "relationships": rels})
+        scrivi(self.raw, {"calls": {"CALL-A": {"title": "Call A", "_projects_fetched_at": "2026-12-10",
+                                               "projects": [raw_project("2001", [row("100", big), row("100", big)])]}}})
+        before = md5(self.db)
+        code, out = self.run_script("patch_edf_participation.py", "--db", self.db, "--edf-orgs", self.orgs,
+                                    "--raw", self.raw, "--why", "test", "--apply")
+        self.assertEqual(code, 0, out)
+        self.assertIn("REFUSED IN-0001 -> EDF-0001: 2 raw rows to sum, but the sum is not a finite number", out)
+        self.assertIn("Nothing to do.", out)
+        self.assertEqual(before, md5(self.db))
+        strict_load(self.db)
 
     def test_participation_refuses_bad_amounts(self):
         rels = [{"source": "IN-0001", "target": "EDF-0001", "type": "edf_participation", "role": "participant",

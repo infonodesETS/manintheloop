@@ -49,7 +49,7 @@ from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
-from edf_amounts import amount_or_reason  # noqa: E402  (one rule for EDF amounts, 2026-12-12)
+from edf_amounts import amount_or_reason, is_finite_amount  # noqa: E402  (one rule for EDF amounts, 2026-12-12)
 DB_PATH = os.path.join(BASE, "docs", "data", "database.json")
 EDF_ORGS_PATH = os.path.join(BASE, "docs", "data", "edf_orgs.json")
 RAW_PATH = os.path.join(BASE, "rawdata", "edf_calls.json")
@@ -310,6 +310,14 @@ def main(argv=None):
                 continue
             pics = sorted({str(x.get("pic")) for x in rows})
             new_values = {"eu_contribution": summed(rows), "role": roles[0]}
+            if new_values["eu_contribution"] is not None and not is_finite_amount(new_values["eu_contribution"]):
+                # valid amounts whose sum overflows: not a number, never Infinity in the file (2026-12-12)
+                refusals.append((rel_label(r), "%d raw rows to sum, but the sum is not a finite number (%s); kept %r"
+                                 % (len(rows), ", ".join("PIC %s %r" % (x.get("pic"), x.get("eu_contribution"))
+                                                         for x in rows), r.get("eu_contribution"))))
+                report_rows.append([proj_card, pid, acronym, r["source"], name, "eu_contribution",
+                                    r.get("eu_contribution"), "", "", "", "refused: sum not finite"])
+                continue
             arch_rows = arch_grouped.get(r["source"]) if arch_grouped is not None else None
             arch_values = {"eu_contribution": summed(arch_rows) if arch_rows else None,
                            "role": arch_rows[0].get("role") if arch_rows else None}
