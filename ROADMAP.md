@@ -73,9 +73,9 @@ Starburst: `IV-0525` (Parigi, PIC 889335480, prima scheda `IV-` con un PIC) e `I
 
 **Altri lavori del piano:** F6.2 (licenza: serve O7), F6.7 (Discussions), F6.8 (pulizia locale, con ok). Residui dei duplicati (ex B3): controllo 12 esteso; Thales Italia `IN-1143` e Sichuan Yahua sopra.
 
-### Dopo la #200 (controllo [13] di Andrea)
+### Strumenti EDF: importi letti con `float()` senza filtro
 
-Aggiunto il 2026-12-11, sesta sessione. Pronti, da fare quando la #200 è fusa: (a) importi dei progetti EDF come numeri: branch locale `code/edf-importi-numeri` (Tassotti, `111a245`: `patch_edf_amounts.py`, import e `patch_edf_participation.py` che scrivono numeri, tabella del controllo [13]; provato su una copia, revisione di Costacurta), da rifare su `main` aggiornato e da applicare nella stessa PR dei dati (600 importi su 301 schede, EDF-0051 vuoto diventa null); (b) controllo [13] con `instance_of` solo lista: commit `c1cc22b` del branch locale `code/instance-of-lista-vuota` (Baresi); i dati sono già in `main` (#251); (c) `import_edf_projects.py` scrive `eu_contribution` null su una relazione quando una riga non ha importo: chiesto ad Andrea nella #200 (saltare con un WARN, proposta nostra, o accettare null); (d) l'avviso del controllo [13] «USA (3) / United States (177)» viene dalle 3 schede ritirate (`IV-0031`, `IV-0384`, `IV-0423`), che restano come sono: decidere se il controllo deve escludere le ritirate.
+Aggiunto il 2026-12-12 (rilievi di Baresi nella revisione della #260; la sezione «Dopo la #200» è chiusa: #200, #259 e #260 fuse). `import_edf_projects.py` e `patch_edf_participation.py` convertono gli importi con `float()` senza filtro: accetterebbero `"NaN"`, `"inf"`, `"1e6"`, `"1_000"`, `" 5 "`, `"-5"` e cifre non ASCII, e un `NaN` entrerebbe nel database (non è JSON valido e il controllo [13] lo accetterebbe). `patch_edf_amounts.py` invece li rifiuta; la sua regex usa `\d` (cifre Unicode) invece di `[0-9]`. Proposta: la stessa regola nei tre script, con una prova. Nessun dato di oggi è toccato (i grezzi hanno solo decimali semplici). Da fare al prossimo lavoro sugli script EDF.
 
 ### Conflitti sulla sede
 

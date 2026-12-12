@@ -8,6 +8,10 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-12 · #260 · dati: importi dei progetti EDF come numeri (301 schede, 602 campi) e patch_edf_amounts.py
+- 2026-12-12 · #259 · code: controllo [13], instance_of solo lista; l'avviso dei paesi esclude le schede ritirate
+- 2026-12-12 · #200 · F5.7: controllo della struttura del JSON in validate.py, con prova (Andrea)
+- 2026-12-12 · #258 · docs(refactoringDB): update STATUS.md (chiusura della seconda sessione del 2026-12-12)
 - 2026-12-12 · #257 · github_aperti.py --leggi: contenuto di PR e issue stampato per intero, senza tagli
 - 2026-12-12 · #256 · docs(refactoringDB): update STATUS.md (chiusura della sessione del mattino del 2026-12-12)
 - 2026-12-12 · #254 · github_aperti.py --contenuti: commenti, revisioni e commit di PR e issue all'avvio
