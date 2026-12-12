@@ -8,8 +8,9 @@ Checked:
     one entry {status, description, author, datestamp} at the end of validation[], with "Decisive evidence" and
     "Weak point" in the description, `_updated` set, nothing else changed (history, other cards, relationships);
     the result passes scripts/validate.py;
-  - refused (exit not 0, nothing written): a card with a wikidata_id, a missing or empty --evidence or
-    --weak-point, a retired card, an unknown card, --wikidata-id with this status;
+  - refused (exit not 0, nothing written): a card with a wikidata_id, an edf_project card, a missing or blank
+    --evidence or --weak-point, an empty or blank --why (with confirmed too), a retired card, an unknown card,
+    --wikidata-id with this status; the keys of the entry are checked in their order (review of Gambaro);
   - the other statuses work as before: confirmed without --evidence / --weak-point writes the --why text only;
     qid_restored still needs --wikidata-id equal to the card's QID.
 The real docs/data/database.json is never read or written (its md5 is checked before and after).
@@ -40,7 +41,12 @@ def card(eid, qid=None, retired=False):
 
 
 FAKE_DB = {"_schema": "3.0", "_updated": "2026-01-01",
-           "entities": [card("IN-0001"), card("IN-0002", qid="Q42"), card("IN-0003", retired=True), card("IN-0004")],
+           "entities": [card("IN-0001"), card("IN-0002", qid="Q42"), card("IN-0003", retired=True), card("IN-0004"),
+                        {"id": "EDF-0001", "type": "edf_project", "name": "Project P1", "roles": [], "sector": None,
+                         "wikidata_id": None, "tags": [], "validation": [],
+                         "sources": {"edf_project": {"project_id": "1001", "acronym": "P1"}},
+                         "history": [{"date": "2026-04-23", "action": "created", "source": "edf_calls.json",
+                                      "author": "import_edf_projects.py", "note": "test"}]}],
            "relationships": []}
 NO_ENTRY = ("--status", "confirmed_no_entry",
             "--why", "Searched on Wikidata for this company: no element found",
@@ -101,7 +107,7 @@ class TestAddValidation(unittest.TestCase):
         e = db["entities"][0]
         self.assertEqual(e["validation"][:-1], FAKE_DB["entities"][0]["validation"])
         v = e["validation"][-1]
-        self.assertEqual(sorted(v), ["author", "datestamp", "description", "status"])  # as on IN-1353, IN-1356
+        self.assertEqual(list(v), ["status", "description", "author", "datestamp"])  # keys and order of IN-1353, IN-1356
         self.assertEqual(v["status"], "confirmed_no_entry")
         self.assertEqual(v["author"], AUTHOR)
         self.assertEqual(v["datestamp"], TODAY)
@@ -129,6 +135,12 @@ class TestAddValidation(unittest.TestCase):
         self.refused("IN-0001", *(base[:i] + ["--evidence", "  "] + base[i + 2:]), msg="serve --evidence")
         j = base.index("--weak-point")
         self.refused("IN-0001", *(base[:j] + base[j + 2:]), msg="serve --weak-point")
+        self.refused("IN-0001", *(base[:j] + ["--weak-point", "   "] + base[j + 2:]), msg="serve --weak-point")
+        k = base.index("--why")
+        for empty in ("", "   "):
+            self.refused("IN-0001", *(base[:k] + ["--why", empty] + base[k + 2:]), msg="--why vuoto")
+            self.refused("IN-0004", "--status", "confirmed", "--why", empty, msg="--why vuoto")
+        self.refused("EDF-0001", *NO_ENTRY, msg="EDF-0001 e una scheda di progetto EDF")
         self.refused("IN-0001", *NO_ENTRY, "--wikidata-id", "Q1", msg="--wikidata-id vale solo con --status qid_restored")
 
     def test_other_statuses_unchanged(self):

@@ -14,7 +14,7 @@ stessa societa (S3 R5): il testo nomina gli ID fratelli; nessun dato cambia e nu
 il controllo 12 di validate.py e search_missing_qids.py). Non cambia il wikidata_id.
 `confirmed_no_entry` (2026-12-12) registra che la scheda e stata cercata su Wikidata senza trovare un elemento (forma
 delle voci gia presenti su IN-1353 e IN-1356: status, description, author, datestamp). Solo su una scheda senza
-wikidata_id; richiede --evidence (cosa si e cercato: identificativi, interrogazioni, data) e --weak-point (cosa la
+wikidata_id e non di progetto EDF (type edf_project: non prende mai un QID); richiede --evidence (cosa si e cercato: identificativi, interrogazioni, data) e --weak-point (cosa la
 ricerca non esclude: un'assenza non e mai provata). Non cambia nessun dato.
 --evidence e --weak-point valgono anche con gli altri stati (facoltativi): il testo diventa
 "<why> Decisive evidence: <...>. Weak point: <...>.", come in patch_qid_removed.py (METODO-AGENTICO.md).
@@ -66,6 +66,9 @@ def main():
     elif a.wikidata_id:
         sys.exit("ERRORE: --wikidata-id vale solo con --status qid_restored.")
     if a.status == "confirmed_no_entry":
+        if e.get("type") == "edf_project":
+            sys.exit("ERRORE: %s e una scheda di progetto EDF: non prende mai un QID, confirmed_no_entry non vale."
+                     % a.entity)
         if e.get("wikidata_id"):
             sys.exit("ERRORE: %s ha wikidata_id %s: confirmed_no_entry vale solo per una scheda senza QID "
                      "(un QID sbagliato si toglie con patch_qid_removed.py)." % (a.entity, e["wikidata_id"]))
