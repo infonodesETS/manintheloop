@@ -22,6 +22,8 @@ reads or writes the real docs/data/ or rawdata/. Checked:
   - the name of a new project is the raw title with its spaces normalised (line breaks, tabs, U+00A0, U+202F,
     double spaces -> one space; U+200B, U+FEFF removed; ends stripped; letters and case untouched); an existing
     project keeps its name (2026-12-11);
+  - project amounts (overall_budget, eu_contribution) written as numbers, empty or non-numeric raw values as
+    null with a warning (PR #200, point 6);
   - --dry-run and no argument write nothing, --apply writes (2026-12-11); a second run adds nothing; the result passes scripts/validate.py.
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_import_edf_projects.py
@@ -228,6 +230,23 @@ class TestImportEdfProjects(unittest.TestCase):
         out = self.run_import("--apply")
         self.assertIn("New edf_participation rels:    0", out)
         self.assertEqual(first, leggi(self.db))
+
+    def test_project_amounts_are_numbers(self):
+        # PR #200, point 6: sources.edf_project amounts as numbers, an empty raw value as null
+        raw = json.loads(json.dumps(FAKE_RAW))
+        raw["calls"]["CALL-EMPTY"] = {"title": "Empty amounts", "projects": [
+            dict(project("3002", "EMPTY", []), overall_budget="", eu_contribution="n/a")]}
+        scrivi(os.path.join(self.tmp.name, "rawdata", "edf_calls.json"), raw)
+        out = self.run_import("--apply")
+        db = leggi(self.db)
+        src = {e["sources"]["edf_project"]["acronym"]: e["sources"]["edf_project"]
+               for e in db["entities"] if e.get("type") == "edf_project"}
+        self.assertEqual((src["NEW"]["overall_budget"], src["NEW"]["eu_contribution"]), (10.0, 9.0))
+        self.assertIsInstance(src["NEW"]["overall_budget"], float)
+        self.assertEqual((src["EMPTY"]["overall_budget"], src["EMPTY"]["eu_contribution"]), (None, None))
+        self.assertIn("project 3002 eu_contribution 'n/a' is not a number", out)
+        p = subprocess.run([sys.executable, "-B", "-I", VALIDATE, self.db], capture_output=True, text=True)
+        self.assertNotIn("sources.edf_project", p.stdout)   # check 13 on the project amounts
 
     def test_validate_passes(self):
         self.run_import("--apply")

@@ -77,6 +77,9 @@ CASI = [
      lambda db: scheda(db)["sources"].update(wikidata="Q1"), "sources.wikidata: string, expected object or null"),
     ("voce di history senza data",
      lambda db: scheda(db)["history"].append({"note": "x"}), "expected an object with 'date'"),
+    ("importo di progetto EDF scritto come stringa (PR #200, punto 6)",
+     lambda db: next(e for e in db["entities"] if e["type"] == "edf_project")["sources"]["edf_project"]
+     .update(eu_contribution="44936143.62"), "sources.edf_project.eu_contribution: string, expected number or null"),
     ("chiave sconosciuta in una relazione vecchia",
      lambda db: relazione(db, "investment").update(lead=True), "unknown key 'lead'"),
     ("chiave obbligatoria mancante in una relazione vecchia",

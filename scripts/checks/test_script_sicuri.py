@@ -3,8 +3,9 @@
 Automatic test, no network, of the command line of three scripts that until 2026-12-11 wrote
 docs/data/database.json on every run, ignoring their arguments (on 2026-12-10 a `--help` of
 import_edf_projects.py made the import): scripts/import_edf_projects.py, scripts/patch_edf_objectives.py,
-scripts/patch_country_from_cb_hq.py; and of scripts/patch_normalize_infonodes_country.py (2026-12-11, PR #200),
-written with the same rules.
+scripts/patch_country_from_cb_hq.py; of scripts/patch_normalize_infonodes_country.py (2026-12-11, PR #200),
+written with the same rules; and of scripts/patch_edf_amounts.py (PR #200, point 6), written on the
+same model.
 
 The scripts have fixed paths (docs/data/database.json, docs/data/edf_orgs.json, rawdata/edf_calls.json under
 the folder above scripts/), so, as in test_import_edf_projects.py, the test copies them into a fake root in a
@@ -27,7 +28,7 @@ import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SCRIPTS = ("import_edf_projects.py", "patch_edf_objectives.py", "patch_country_from_cb_hq.py",
-           "patch_normalize_infonodes_country.py")
+           "patch_normalize_infonodes_country.py", "patch_edf_amounts.py")
 NORM = "patch_normalize_infonodes_country.py"
 NORM_APPLY = ("--history-letta", "--why", "Same country, one spelling (test).", "--author", "test (approved)", "--apply")
 OBJECTIVE = "A long enough objective for a fake project, with accents (défense, sécurité) " * 2
@@ -40,7 +41,8 @@ FAKE_DB = {
                                           "crunchbase": {"headquarters": "Paris, Ile-de-France, France"}},
          "history": [], "validation": []},
         {"id": "EDF-0001", "type": "edf_project", "name": "Old project", "roles": [], "sector": None,
-         "wikidata_id": None, "sources": {"edf_project": {"project_id": "1001", "acronym": "OLD"}},
+         "wikidata_id": None, "sources": {"edf_project": {"project_id": "1001", "acronym": "OLD",
+                                                         "eu_contribution": "5", "overall_budget": ""}},
          "history": [], "validation": [], "tags": []},
         # cards for patch_normalize_infonodes_country.py (IV-: the other scripts do not touch them)
         {"id": "IV-0001", "type": "investor", "name": "Fund A", "roles": ["investor"], "wikidata_id": None,
@@ -249,6 +251,33 @@ class TestScriptSicuri(unittest.TestCase):
                           "IN-0004": {"country": "Czechia"}, "IN-0005": {"country": "Russia"}})
         self.assertEqual(out["IN-0008"]["sources"]["infonodes"], {"tax_id": "X", "country": "France"})
         self.assertEqual(out["IN-0002"]["history"][-1]["value"], "United States")
+
+    def test_apply_patch_edf_amounts(self):
+        p = self.run_script("patch_edf_amounts.py", "--apply")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("Wrote ", p.stdout)
+        db = self.written()
+        src = next(e for e in db["entities"] if e["id"] == "EDF-0001")["sources"]["edf_project"]
+        self.assertEqual((src["eu_contribution"], src["overall_budget"]), (5.0, None))
+        h = next(e for e in db["entities"] if e["id"] == "EDF-0001")["history"]
+        self.assertEqual([(x["field"], x["old"], x["new"]) for x in h],
+                         [("sources.edf_project.eu_contribution", "5", 5.0),
+                          ("sources.edf_project.overall_budget", "", None)])
+        p = self.run_script("patch_edf_amounts.py", "--apply")      # idempotent
+        self.assertIn("Nothing to do.", p.stdout)
+        self.assertEqual(db, self.written())
+
+    def test_patch_edf_amounts_refuses_unclear_values(self):
+        for bad in ("1,000.50", " 5", "5 000", "-5", "abc"):
+            with self.subTest(value=bad):
+                fake = json.loads(json.dumps(FAKE_DB))
+                fake["entities"][1]["sources"]["edf_project"]["eu_contribution"] = bad
+                scrivi(self.db, fake)
+                before = md5(self.db)
+                p = self.run_script("patch_edf_amounts.py", "--apply")
+                self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+                self.assertIn("REFUSED EDF-0001 eu_contribution", p.stdout)
+                self.assertEqual(before, md5(self.db))
 
 
 if __name__ == "__main__":

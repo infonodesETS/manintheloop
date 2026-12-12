@@ -8,7 +8,7 @@ never reads or writes docs/data/ or rawdata/. Checked:
     twice and of two PICs of the same card are summed and rounded to cents (83437.64 + 772175 -> 855612.64,
     no float residue, the second run changes nothing);
   - project fields status, start_date, end_date, overall_budget, eu_contribution, objective, with the same
-    transformations as import_edf_projects.py (dates cut to YYYY-MM-DD, project amounts kept as raw strings,
+    transformations as import_edf_projects.py (dates cut to YYYY-MM-DD, project amounts as numbers,
     objective stripped); differences of format only ("100" / "100.00", whitespace) are not changes; a card
     without objective and a placeholder objective are left alone;
   - refused and listed, the rest applied: a relationship without raw row (case IN-0775, the other relationships
@@ -44,7 +44,7 @@ def card(eid, name, retired=False):
 def project_card(eid, pid, **fields):
     src = {"project_id": pid, "acronym": "P" + pid, "call_id": "CALL-" + pid, "call_title": "t",
            "status": "Ongoing", "start_date": "2024-01-01", "end_date": "2026-12-31",
-           "overall_budget": "1000000", "eu_contribution": "900000", "url": "u", "type_of_action": "x",
+           "overall_budget": 1000000.0, "eu_contribution": 900000.0, "url": "u", "type_of_action": "x",
            "objective": OBJ}
     src.update(fields)
     if src["objective"] is None:
@@ -83,8 +83,8 @@ FAKE_DB = {
         # EDF-0001: amount and role changes, a relationship without raw row, project fields of format only
         project_card("EDF-0001", "1001"),
         # EDF-0002: same PIC twice (rounding), two PICs on one card, different roles, retired source card
-        project_card("EDF-0002", "1002", status="Ongoing", end_date="2025-06-30", overall_budget="500",
-                     eu_contribution="400", objective="Old objective text that is long enough to be a valid one, "
+        project_card("EDF-0002", "1002", status="Ongoing", end_date="2025-06-30", overall_budget=500.0,
+                     eu_contribution=400.0, objective="Old objective text that is long enough to be a valid one, "
                                                       "it has more than sixty characters."),
         # EDF-0003: project not in the raw file
         project_card("EDF-0003", "1003"),
@@ -241,7 +241,7 @@ class TestPatchEdfParticipation(unittest.TestCase):
         self.assertEqual(ent(db, "EDF-0001")["history"], FAKE_DB["entities"][8]["history"])
         s2 = ent(db, "EDF-0002")["sources"]["edf_project"]
         self.assertEqual((s2["status"], s2["end_date"], s2["overall_budget"], s2["eu_contribution"]),
-                         ("Ended", "2026-03-31", "600.5", "400"))  # 400 vs "400.00": format only
+                         ("Ended", "2026-03-31", 600.5, 400.0))  # 400.0 vs "400.00": format only; numbers (PR #200, point 6)
         self.assertTrue(s2["objective"].startswith("New objective text"))
         s4 = ent(db, "EDF-0004")["sources"]["edf_project"]
         self.assertNotIn("objective", s4)                    # patch_edf_objectives.py adds it, not this tool
@@ -250,6 +250,27 @@ class TestPatchEdfParticipation(unittest.TestCase):
         fields = [h["field"] for h in ent(db, "EDF-0002")["history"][1:]]
         self.assertEqual(fields, ["sources.edf_project.status", "sources.edf_project.end_date",
                                   "sources.edf_project.overall_budget", "sources.edf_project.objective"])
+
+    def test_project_amounts_numbers(self):
+        # PR #200, point 6: a changed amount is written as a number; a raw amount that is not a number is
+        # refused; an empty amount on a card not yet converted ("") and empty in the raw file is not a change
+        db0 = copy.deepcopy(FAKE_DB)
+        ent(db0, "EDF-0001")["sources"]["edf_project"].update(overall_budget="", eu_contribution="900000")
+        scrivi(self.db, db0)
+        raw = copy.deepcopy(FAKE_RAW)
+        raw["calls"]["CALL-A"]["projects"][0].update(overall_budget="", eu_contribution="1,000,000")
+        scrivi(self.raw, raw)
+        out, db = self.apply("--ids", "EDF-0001")
+        s1 = ent(db, "EDF-0001")["sources"]["edf_project"]
+        self.assertEqual((s1["overall_budget"], s1["eu_contribution"]), ("", "900000"))
+        self.assertIn("REFUSED EDF-0001 eu_contribution: raw value '1,000,000' is not a number", out)
+        self.assertNotIn("EDF-0001 overall_budget", out)
+        raw["calls"]["CALL-A"]["projects"][0].update(eu_contribution="950000.5")
+        scrivi(self.raw, raw)
+        out, db = self.apply("--ids", "EDF-0001")
+        self.assertEqual(ent(db, "EDF-0001")["sources"]["edf_project"]["eu_contribution"], 950000.5)
+        h = ent(db, "EDF-0001")["history"][-1]
+        self.assertEqual((h["field"], h["old"], h["new"]), ("sources.edf_project.eu_contribution", "900000", 950000.5))
 
     def test_history_and_validation(self):
         _, db = self.apply()

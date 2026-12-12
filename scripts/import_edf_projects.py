@@ -24,6 +24,8 @@ scripts/patch_edf_participation.py.
 The name of a new project is the raw `title` with its spaces normalised (clean_spaces: line breaks,
 tabs, U+00A0/U+202F and double spaces -> one space, U+200B/U+FEFF removed, ends stripped; 2026-12-11).
 Names of existing projects are not rewritten.
+Project amounts (`overall_budget`, `eu_contribution` of sources.edf_project) are written as numbers, an empty
+raw value as null (PR #200, point 6; until then the raw strings; cards made before: patch_edf_amounts.py).
 
 Usage:
   python3 scripts/import_edf_projects.py            # dry run: prints what it would do, writes nothing
@@ -94,6 +96,19 @@ def is_valid_objective(text: str) -> bool:
     return True
 
 
+def project_amount(project: dict, field: str):
+    """Project amount as a number (PR #200, point 6): the raw string -> float, empty -> None.
+    A value that is not a number becomes None with a warning (the raw file keeps it)."""
+    value = project.get(field)
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        print(f"  WARN: project {project.get('project_id')} {field} {value!r} is not a number — written as null")
+        return None
+
+
 def make_edf_entity(edf_id: str, project: dict, call_key: str, call_title: str, objective: str | None) -> dict:
     start = project.get("start_date", "") or ""
     end = project.get("end_date", "") or ""
@@ -105,8 +120,8 @@ def make_edf_entity(edf_id: str, project: dict, call_key: str, call_title: str, 
         "status": project.get("status"),
         "start_date": start[:10] if start else None,
         "end_date": end[:10] if end else None,
-        "overall_budget": project.get("overall_budget"),
-        "eu_contribution": project.get("eu_contribution"),
+        "overall_budget": project_amount(project, "overall_budget"),
+        "eu_contribution": project_amount(project, "eu_contribution"),
         "url": project.get("url"),
         "type_of_action": project.get("type_of_action"),
     }

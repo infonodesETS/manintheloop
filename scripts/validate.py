@@ -115,8 +115,10 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
                            "source_file", "type_code")},
         **{k: (N,) for k in ("call_count", "coordinator_count", "project_count", "total_eu_contribution")},
         city=(S, Z), web_link=(S, Z), sme=(B,)),
-    "edf_project": {k: (S,) for k in ("acronym", "call_id", "call_title", "end_date", "eu_contribution", "objective",
-                                      "overall_budget", "project_id", "start_date", "status", "type_of_action", "url")},
+    "edf_project": dict({k: (S,) for k in ("acronym", "call_id", "call_title", "end_date", "objective", "project_id",
+                                           "start_date", "status", "type_of_action", "url")},
+                        # numbers since PR #200 point 6 (patch_edf_amounts.py); null when missing (EDF-0051)
+                        eu_contribution=(N, Z), overall_budget=(N, Z)),
     "infonodes": dict({k: (S, Z) for k in ("country", "extracted_at", "main_focus", "sector", "tax_id", "website",
                                            "wikipedia_url")},
                       headquarters=(S,)),   # only IN-1249 (AMD), set by hand: see reference/SCHEMA.md
