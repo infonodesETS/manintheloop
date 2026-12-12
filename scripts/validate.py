@@ -225,6 +225,17 @@ def check_structure(db: dict) -> tuple[list[str], list[str]]:
     return errs, warns
 
 
+def own_group_key(r: dict) -> tuple[str, str]:
+    """Group of an `ownership` with `riga_documento` (SCHEMA.md): ("current", riga_documento) for a current row;
+    ("left in <release>", riga_documento) for a row with current: false, <release> taken from its last history entry
+    current -> false (the release field when there is none). Same rule as ownGroupKey() in docs/web/app.js."""
+    if r.get("current") is not False:
+        return ("current", r["riga_documento"])
+    uscita = next((h.get("release") for h in reversed(r.get("history") or [])
+                   if isinstance(h, dict) and h.get("field") == "current" and h.get("new") is False), None)
+    return (f"left in {uscita or r.get('release')}", r["riga_documento"])
+
+
 def err(msg: str):
     print(f"  ✗ {msg}")
 
@@ -605,7 +616,11 @@ def main():
             seen.add(x)
             stack.extend(parent_of.get(x, ()))
     # ownership rows from the same row of the source document (`riga_documento`, schema B1): same quantity per class,
-    # same voting share for the whole group; to sum, count one row per (release, riga_documento, classe)
+    # same voting share for the whole group; to sum, count one row per (riga_documento, classe) among the current rows.
+    # Group key (SCHEMA.md, D3 and D4 of 2026-12-12): `release` is NOT in the key, because the import updates it only on
+    # the rows whose values changed (S5 rules 2 and 4), so one group can carry two releases; a current row always has the
+    # riga_documento of the latest imported release. A row with current: false keeps the field (where it came from) and
+    # groups only with the rows that left in the same release (release of its history entry current -> false).
     gruppi = {}
     for r in relationships:
         if r.get("type") != "ownership" or "riga_documento" not in r:
@@ -613,8 +628,10 @@ def main():
         if not isinstance(r["riga_documento"], str) or not r["riga_documento"]:
             bad(r, "riga_documento must be a non-empty string when present")
             continue
-        gruppi.setdefault((r.get("release"), r["riga_documento"]), []).append(r)
+        gruppi.setdefault(own_group_key(r), []).append(r)
     for (rel_, rd), rs in gruppi.items():
+        if rel_ == "current" and len(rs) < 2:
+            bad(rs[0], f"riga_documento {rd} ({rel_}): the only current row of its group (the field is set only on groups of two or more rows)")
         if len({x.get("pct_voti") for x in rs}) > 1:
             bad(rs[0], f"riga_documento {rd} ({rel_}): pct_voti differs inside the group")
         per_classe = {}
