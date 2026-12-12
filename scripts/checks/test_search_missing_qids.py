@@ -13,7 +13,11 @@ Checked:
   - with include_no_entry (`--include-no-entry`) the card is searched like the others;
   - `--search --dry-run` (command line, with --db and --candidates): lists what would be searched and the cards
     not searched, calls no network (proxy set to a closed port), writes nothing;
-  - `--include-no-entry` or `--dry-run` without `--search` is an error and writes nothing.
+  - `--include-no-entry` or `--dry-run` without `--search` is an error and writes nothing; `--db` without
+    `--candidates` (or the reverse) is an error (it would write the real candidates file; review of Albertini);
+  - with include_no_entry the summary counts only the cards really searched (not those resumed from the file).
+Command-line tests run only if the script has --dry-run: the code before 2026-12-12 ignored --db and would have
+worked on the real files (an `--apply` there is a real write), so on that code they fail without running it.
 The real docs/data/database.json and work/qid_candidates.json are never written (md5 checked before and after).
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_search_missing_qids.py
@@ -130,12 +134,27 @@ class TestSearchMissingQids(unittest.TestCase):
         out, data = self.search(include_no_entry=True)
         self.assertEqual(self.calls, ["Alpha Widgets", "Bravo Avionics", "Echo Systems", "Foxtrot Rotors"])
         self.assertEqual(self.ids(data), ["IN-0001", "IN-0002", "IN-0005", "IN-0006"])
-        self.assertIn("searched again (--include-no-entry): 2", out)
+        self.assertIn("searched again (--include-no-entry): 2 (IN-0002, IN-0005)", out)
 
-    def run_cli(self, *args):
+    def test_include_no_entry_counts_only_searched(self):
+        prev = {"entity_id": "IN-0002", "entity_name": "Bravo Avionics", "search_name": "Bravo Avionics",
+                "status": "skipped", "reason": "no results from Wikidata search", "qid": None, "label": None,
+                "description": None}
+        with open(self.cand, "w", encoding="utf-8") as f:
+            json.dump({"candidates": [prev]}, f)
+        out, data = self.search(include_no_entry=True)
+        self.assertEqual(self.calls, ["Alpha Widgets", "Echo Systems", "Foxtrot Rotors"])  # IN-0002 resumed
+        self.assertIn("searched again (--include-no-entry): 1 (IN-0005); 1 not searched because already in the "
+                      "candidates file", out)
+
+    def run_cli(self, *args, copies=True):
+        with open(SCRIPT, encoding="utf-8") as f:
+            if "--dry-run" not in f.read():
+                self.fail("script without --dry-run (code before 2026-12-12): command-line tests not run")
         env = dict(os.environ, http_proxy="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9",
                    HTTP_PROXY="http://127.0.0.1:9", HTTPS_PROXY="http://127.0.0.1:9", no_proxy="", NO_PROXY="")
-        p = subprocess.run([sys.executable, "-B", "-I", SCRIPT, *args, "--db", self.db, "--candidates", self.cand],
+        paths = ["--db", self.db, "--candidates", self.cand] if copies else []
+        p = subprocess.run([sys.executable, "-B", "-I", SCRIPT, *args, *paths],
                            capture_output=True, text=True, cwd=self.tmp.name, env=env, timeout=60)
         return p.returncode, p.stdout + p.stderr
 
@@ -168,6 +187,16 @@ class TestSearchMissingQids(unittest.TestCase):
             self.assertIn("go with --search", out)
             code, out = self.run_cli("--apply", opt)
             self.assertNotEqual(code, 0, out)
+        self.assertEqual(before, md5(self.db))
+        self.assertFalse(os.path.exists(self.cand))
+
+    def test_cli_db_and_candidates_together(self):
+        before = md5(self.db)
+        for args in (["--search", "--dry-run", "--db", self.db], ["--search", "--dry-run", "--candidates", self.cand],
+                     ["--apply", "--db", self.db]):
+            code, out = self.run_cli(*args, copies=False)
+            self.assertEqual(code, 2, out)
+            self.assertIn("--db and --candidates go together", out)
         self.assertEqual(before, md5(self.db))
         self.assertFalse(os.path.exists(self.cand))
 

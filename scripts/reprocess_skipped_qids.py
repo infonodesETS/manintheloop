@@ -42,6 +42,12 @@ Runs four strategies in sequence, each feeding the next:
     Batches pageprops and wbgetentities calls to reduce API round-trips.
     Delay: 1.5s per Wikipedia search (same as Wikidata search API).
 
+Cards already searched without an element (2026-12-12, review of Albertini):
+  a card with a validation entry status="confirmed_no_entry" (add_validation.py) is not a target of any
+  phase (no network query, never proposed); the start of the run gives their count and IDs. Their entries in
+  qid_candidates.json stay as they are. To include them on purpose: --include-no-entry.
+  Same rule as search_missing_qids.py --search and sparql_search_qids.py.
+
 Safety guarantees (same as original pipeline):
   - Never overwrites accepted/rejected/proposed entries.
   - No writes to database.json — output is qid_candidates.json only.
@@ -49,6 +55,7 @@ Safety guarantees (same as original pipeline):
   - Rate limiting: 2s delay for SPARQL, 1.5s for Wikidata API.
 """
 
+import argparse
 import json
 import os
 import re
@@ -63,6 +70,8 @@ DATABASE_PATH = os.path.join(BASE, "docs", "data", "database.json")
 CANDIDATES_PATH = os.path.join(BASE, "work", "qid_candidates.json")
 
 TODAY = date.today().isoformat()
+# IDs of cards with a confirmed_no_entry validation entry: no phase searches them (set by main()).
+NO_ENTRY_IDS: set = set()
 SPARQL_ENDPOINT = "https://query.wikidata.org/sparql"
 WD_API = "https://www.wikidata.org/w/api.php"
 
@@ -294,6 +303,8 @@ def upgrade_to_proposed(candidates: list[dict], by_id: dict[str, dict],
     Never downgrades accepted/rejected/proposed entries.
     """
     eid = entry["entity_id"]
+    if eid in NO_ENTRY_IDS:
+        return False
     existing = by_id.get(eid)
     if existing and existing["status"] in ("accepted", "proposed", "rejected"):
         return False
@@ -329,7 +340,7 @@ def phase_a(candidates: list[dict], by_id: dict[str, dict]) -> int:
 
     upgraded = 0
     for c in list(candidates):
-        if c["status"] != "skipped":
+        if c["status"] != "skipped" or c["entity_id"] in NO_ENTRY_IDS:
             continue
         qid = c.get("qid")
         description = c.get("description") or ""
@@ -422,6 +433,8 @@ def phase_b(candidates: list[dict], by_id: dict[str, dict],
         if e.get("type") != "company" or e.get("wikidata_id"):
             continue
         eid = e["id"]
+        if eid in NO_ENTRY_IDS:
+            continue
         existing = by_id.get(eid)
         if existing and existing["status"] in ("accepted", "proposed", "rejected"):
             continue
@@ -545,6 +558,7 @@ def phase_c(candidates: list[dict], by_id: dict[str, dict],
         and c.get("reason") == "no description"
         and c.get("qid")
         and c.get("label")
+        and c["entity_id"] not in NO_ENTRY_IDS
     ]
     print(f"  No-description targets: {len(targets)}")
 
@@ -655,6 +669,7 @@ def phase_d(candidates: list[dict], by_id: dict[str, dict],
         if c["status"] == "skipped"
         and c.get("reason") in ("no org keyword in description",)
         and c.get("entity_name")
+        and c["entity_id"] not in NO_ENTRY_IDS
     ]
     print(f"  Wrong-top-result targets: {len(targets)}")
 
@@ -792,6 +807,7 @@ def phase_e(candidates: list[dict], by_id: dict[str, dict],
         c for c in candidates
         if c["status"] == "skipped"
         and c.get("reason") == "no results from Wikidata search"
+        and c["entity_id"] not in NO_ENTRY_IDS
     ]
     print(f"  Targets: {len(targets)}")
 
@@ -872,7 +888,7 @@ def phase_e(candidates: list[dict], by_id: dict[str, dict],
 
 # ── Main ───────────────────────────────────────────────────────────────────────
 
-def main():
+def main(include_no_entry: bool = False):
     if not os.path.exists(CANDIDATES_PATH):
         print(f"ERROR: {CANDIDATES_PATH} not found.")
         print("Run python3 scripts/search_missing_qids.py --search first.")
@@ -883,6 +899,18 @@ def main():
     print(f"Date: {TODAY}")
 
     data, candidates, by_id = load_candidates()
+
+    with open(DATABASE_PATH, encoding="utf-8") as f:
+        db = json.load(f)
+    no_entry = sorted(e["id"] for e in db["entities"]
+                      if any(v.get("status") == "confirmed_no_entry" for v in (e.get("validation") or [])))
+    NO_ENTRY_IDS.clear()
+    if include_no_entry:
+        print(f"Cards with confirmed_no_entry: {len(no_entry)}, included (--include-no-entry)")
+    else:
+        NO_ENTRY_IDS.update(no_entry)
+        print(f"Cards with confirmed_no_entry, not searched in any phase (use --include-no-entry to include them): "
+              f"{len(no_entry)}" + (f" ({', '.join(no_entry)})" if no_entry else ""))
 
     initial_proposed = sum(1 for c in candidates if c["status"] == "proposed")
     initial_skipped = sum(1 for c in candidates if c["status"] == "skipped")
@@ -919,4 +947,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description="Second-pass QID recovery (writes work/qid_candidates.json only; uses the network).")
+    ap.add_argument("--include-no-entry", action="store_true",
+                    help="also search cards with a confirmed_no_entry validation entry")
+    main(include_no_entry=ap.parse_args().include_no_entry)

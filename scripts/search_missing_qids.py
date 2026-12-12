@@ -42,7 +42,7 @@ CARDS ALREADY SEARCHED WITHOUT AN ELEMENT (2026-12-12)
   No-network preview (reads the database and the candidates file, calls nothing, writes nothing):
       python3 scripts/search_missing_qids.py --search --dry-run [--include-no-entry]
 
-  Options for copies: --db PATH (database), --candidates PATH (candidates file).
+  Options for copies: --db PATH (database) and --candidates PATH (candidates file), always together.
 """
 
 import argparse
@@ -276,7 +276,7 @@ def phase_search(include_no_entry: bool = False, dry_run: bool = False):
     print(f"Companies missing wikidata_id: {len(missing)}")
     no_entry = [e for e in missing if has_no_entry(e)]
     if include_no_entry:
-        print(f"Cards with confirmed_no_entry: {len(no_entry)}, searched again (--include-no-entry)\n")
+        print(f"Cards with confirmed_no_entry: {len(no_entry)}, included in the search (--include-no-entry)\n")
     else:
         print(f"Cards with confirmed_no_entry, not searched (use --include-no-entry to search them): {len(no_entry)}"
               + (f" ({', '.join(e['id'] for e in no_entry)})" if no_entry else "") + "\n")
@@ -311,6 +311,8 @@ def phase_search(include_no_entry: bool = False, dry_run: bool = False):
     already_done = 0
 
     kept_no_entry = 0
+    no_entry_ids = {e["id"] for e in no_entry}
+    searched_no_entry = []   # confirmed_no_entry cards really searched (--include-no-entry, not resumed)
 
     for idx, entity in enumerate(missing, 1):
         eid = entity["id"]
@@ -328,6 +330,9 @@ def phase_search(include_no_entry: bool = False, dry_run: bool = False):
             candidates.append(existing[eid])
             already_done += 1
             continue
+
+        if eid in no_entry_ids:
+            searched_no_entry.append(eid)
 
         search_name = clean_search_name(name)
 
@@ -422,7 +427,10 @@ def phase_search(include_no_entry: bool = False, dry_run: bool = False):
     print(f"  Proposed (review needed):    {proposed}")
     print(f"  Skipped (no safe match):     {skipped}")
     if include_no_entry:
-        print(f"  confirmed_no_entry cards searched again (--include-no-entry): {len(no_entry)}")
+        print(f"  confirmed_no_entry cards searched again (--include-no-entry): {len(searched_no_entry)}"
+              + (f" ({', '.join(searched_no_entry)})" if searched_no_entry else "")
+              + (f"; {len(no_entry) - len(searched_no_entry)} not searched because already in the candidates file"
+                 " (resume: remove their entry to search them again)" if len(searched_no_entry) < len(no_entry) else ""))
     else:
         print(f"  Not searched (confirmed_no_entry): {len(no_entry)}"
               + (f" ({', '.join(e['id'] for e in no_entry)}; {kept_no_entry} entries kept in the candidates file)"
@@ -538,10 +546,10 @@ def phase_apply():
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 
-USAGE = """Usage:
+USAGE = """
   python3 scripts/search_missing_qids.py --search [--include-no-entry] [--dry-run]
   python3 scripts/search_missing_qids.py --apply
-  options: --db PATH  --candidates PATH   (to work on copies)"""
+  options: --db PATH --candidates PATH   (to work on copies: both or neither)"""
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(add_help=True, usage=USAGE)
@@ -555,9 +563,11 @@ if __name__ == "__main__":
     ap.add_argument("--db", default=None, help="database path (default docs/data/database.json)")
     ap.add_argument("--candidates", default=None, help="candidates file path (default work/qid_candidates.json)")
     a = ap.parse_args()
+    # --db alone would read a copy and write the real work/qid_candidates.json (review of Albertini, 1c)
+    if bool(a.db) != bool(a.candidates):
+        ap.error("--db and --candidates go together (to work on copies give both)")
     if a.db:
         DATABASE_PATH = a.db
-    if a.candidates:
         CANDIDATES_PATH = a.candidates
     if (a.include_no_entry or a.dry_run) and not a.search:
         ap.error("--include-no-entry and --dry-run go with --search")
@@ -567,5 +577,5 @@ if __name__ == "__main__":
         phase_apply()
     else:
         print(__doc__)
-        print("\n" + USAGE)
+        print("\nUsage:" + USAGE)
         sys.exit(1)

@@ -16,6 +16,7 @@ Last run: 2026-04-12 — 455/1149 companies matched (39.6% coverage).
 - Filters results by: label match + description keyword lists (org/disqualify)
 - Writes `work/qid_candidates.json` with `status=proposed` or `status=skipped`
 - Saves checkpoint every 50 entries — safe to interrupt and resume
+- Cards with a `confirmed_no_entry` validation entry (searched on Wikidata, no element) are not searched, in this phase or in Phase 1b and the second pass (`sparql_search_qids.py`, `reprocess_skipped_qids.py`), since 2026-12-12; `--include-no-entry` includes them, `--search --dry-run` previews without network. Details in `reference/SCRIPTS.md`, *QID enrichment pipeline*
 - **No writes to database.json**
 
 ### Phase 1b — SPARQL + Reconciliation fallback
