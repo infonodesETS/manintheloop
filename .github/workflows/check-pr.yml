@@ -39,6 +39,9 @@
 # (docs/web/search-normalize.js provato con node, senza browser; 2026-12-10).
 # scripts/checks/test_github_aperti.py, prova di github_aperti.py --contenuti con un GitHub finto
 # (novità dopo una data, richieste fallite, --dopo non valido; senza rete; 2026-12-12).
+# scripts/checks/test_ishares_abbinamento.py, prova che una scheda iShares rinominata («… SA» senza «SA»,
+# nome tronco scritto per intero) sia ritrovata dall'import (ticker e borsa, chiave senza «SA») e che il build
+# EDF tolga «e.V.» ed «eG» (radice finta; 2026-12-12).
 # scripts/checks/test_import_sec_note.py, prova di import_sec_ownership.py in una radice finta: campo `note`
 # delle quote (#157), release senza colonna `nota`, seconda corsa senza modifiche, guardia di --database-reale,
 # e il controllo di `note` in validate.py (senza rete; 2026-12-12).
@@ -151,3 +154,6 @@ jobs:
       - name: Prova di github_aperti.py (contenuti di PR e issue)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_github_aperti.py
+      - name: Prova dell'abbinamento iShares (schede rinominate) e dei nomi EDF
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_ishares_abbinamento.py

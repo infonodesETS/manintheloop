@@ -6,9 +6,15 @@ Input:  rawdata/ishare_aerospace_defense_GICS201010_en.csv  (converted from Ital
 Output: docs/data/database.json
 
 For each equity row:
-  - If a matching company already exists (by normalized name or MANUAL_ALIASES):
-      append a new sources.ishares entry (if this ETF not already recorded)
+  - If a matching company already exists: append a new sources.ishares entry (if this ETF not
+    already recorded). Matching (parse_ishares.MatchIndex, since 2026-12-12): MANUAL_ALIASES, then
+    ticker and exchange already in the sources.ishares of one active card, then the normalized name
+    (normalize_name; a retired card is followed to its canonical), then the matching key (match_key:
+    "SA", accents and punctuation ignored) of one active card. A card renamed after the import is
+    therefore found again, not duplicated.
   - If no match: create a new IN-NNNN entity
+  - A row whose ticker is on several active cards and whose name does not decide, or whose matching
+    key is on several active cards, is REFUSED: nothing is written (exit 1), the rows are listed.
 
 Usage:
     python3 scripts/import_ishares_aerospace.py [--dry-run]
@@ -27,7 +33,7 @@ from datetime import date
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "scripts"))
 
-from parse_ishares import parse_csv, normalize_name
+from parse_ishares import parse_csv, MatchIndex
 
 DATABASE_PATH = os.path.join(BASE, "docs", "data", "database.json")
 CSV_PATH = os.path.join(BASE, "rawdata", "ishare_aerospace_defense_GICS201010_en.csv")
@@ -85,15 +91,8 @@ def main():
 
     entities = db["entities"]
 
-    # ── Build name_key lookup (company entities only) ─────────────────────────
-    db_by_key: dict[str, dict] = {}
-    for e in entities:
-        if e.get("type") == "company":
-            nk = normalize_name(e["name"])
-            db_by_key[nk] = e  # last writer wins for true duplicates
-
-    # Also build id → entity index for MANUAL_ALIASES lookups
-    db_by_id: dict[str, dict] = {e["id"]: e for e in entities}
+    # ── Matching indexes (ticker, name; see parse_ishares.MatchIndex) ─────────
+    index = MatchIndex(entities)
 
     # ── Find max IN-NNNN ID ───────────────────────────────────────────────────
     max_in = max(
@@ -120,25 +119,23 @@ def main():
     print(f"  After intra-ETF dedup: {len(rows)} rows")
 
     # ── Match / create ─────────────────────────────────────────────────────────
-    stats = {"updated": 0, "created": 0, "skipped": 0}
+    stats = {"updated": 0, "created": 0, "skipped": 0, "refused": 0}
     new_entities: list[dict] = []
+    refused: list[str] = []
 
     for row in rows:
-        nk = row["name_key"]
         block = build_ishares_block(row)
 
-        # 1. Check manual alias
-        entity = None
-        if nk in MANUAL_ALIASES:
-            alias_id = MANUAL_ALIASES[nk]
-            entity = db_by_id.get(alias_id)
-            if entity:
-                match_method = f"manual_alias→{alias_id}"
+        entity, match_method, note = index.find(row, MANUAL_ALIASES)
+        if note and entity is not None:
+            print(f"  NOTE {row['stock_ticker']} {row['name_raw']}: matched by {match_method} "
+                  f"to {entity['id']} {entity['name']} ({note})")
 
-        # 2. Check normalized name match
-        if entity is None and nk in db_by_key:
-            entity = db_by_key[nk]
-            match_method = "name_key"
+        if match_method == "REFUSED":
+            print(f"  REFUSED {row['stock_ticker']} {row['name_raw']}: {note}")
+            refused.append(f"{row['stock_ticker']} {row['name_raw']}: {note}")
+            stats["refused"] += 1
+            continue
 
         if entity is not None:
             # ── Update existing entity ─────────────────────────────────────
@@ -215,8 +212,7 @@ def main():
             new_entities.append(new_entity)
             if not dry:
                 entities.append(new_entity)
-                db_by_key[nk] = new_entity
-                db_by_id[new_id] = new_entity
+                index.add(new_entity)
             stats["created"] += 1
 
     # ── Summary ────────────────────────────────────────────────────────────────
@@ -224,12 +220,21 @@ def main():
     print(f"  Updated (existing entities): {stats['updated']}")
     print(f"  Created (new entities):      {stats['created']}")
     print(f"  Skipped (ETF already set):   {stats['skipped']}")
+    if refused:
+        print(f"  Refused (decide by hand):    {stats['refused']}")
 
     if new_entities:
         print(f"\nNew entities ({len(new_entities)}):")
         for e in new_entities:
             ishares = e["sources"]["ishares"][0]
             print(f"  {e['id']}  {e['name']:45s}  ({ishares['location']})")
+
+    if refused:
+        print(f"\nREFUSED rows ({len(refused)}): nothing written. Add a MANUAL_ALIASES row for each "
+              f"(name_key -> card ID) after checking the card, then run again.")
+        for r in refused:
+            print(f"  {r}")
+        sys.exit(1)
 
     if dry:
         print("\nDry run — no changes written.")
