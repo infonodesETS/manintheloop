@@ -11,7 +11,11 @@ URL -> risposta) e controlla:
      non quelli prima; dice «nessuna novità» quando non ce ne sono;
   3. errori: una richiesta che fallisce con 403 segna la voce «non letti» con il limite
      orario e lo script va avanti; l'elenco irraggiungibile dà exit 0 e un avviso;
-     --dopo non valido dà exit 2 senza chiamare la rete.
+     --dopo non valido dà exit 2 senza chiamare la rete;
+  4. --leggi (2026-12-12): senza rete stampa per intero il file salvato (un testo di 5000
+     caratteri e un commento di 3000 escono interi, nessun «…»), tutti i commenti e i commit
+     con il messaggio completo; --voce N stampa solo quella voce; un numero di commenti diverso
+     da quello contato da GitHub dà exit 1; file mancante dà exit 2.
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_github_aperti.py
 (exit 0 se tutto passa, 1 altrimenti)
@@ -142,6 +146,50 @@ class Prova(unittest.TestCase):
         self.assertEqual(codice, 0)
         self.assertIn("GitHub non raggiungibile (HTTP 403", out)
         self.assertFalse(os.path.exists(self.uscita))
+
+    def _salva(self, risposte):
+        finto = GitHubFinto(risposte)
+        codice, _ = lancia(["--repo", "finto/repo", "--contenuti", "--dopo", "2026-12-31",
+                            "--uscita", self.uscita], finto)
+        self.assertEqual(codice, 0)
+
+    def test_leggi_tutto_senza_tagli(self):
+        risposte = github_finto()
+        lungo = "INIZIO " + "x" * 5000 + " FINE-CORPO"
+        risposte[f"{R}/issues?state=open&per_page=100"][0]["body"] = lungo
+        risposte[f"{R}/issues/7/comments"][1]["body"] = "C" * 3000 + " FINE-COMMENTO"
+        self._salva(risposte)
+        finto = GitHubFinto({})
+        codice, out = lancia(["--leggi", self.uscita], finto)
+        self.assertEqual(codice, 0, out)
+        self.assertEqual(finto.chiamate, [])  # nessuna rete
+        for atteso in (lungo, "C" * 3000 + " FINE-COMMENTO", "commento VECCHIO", "commit VECCHIO",
+                       "commit NUOVO\n\ncorpo", "revisione approved", "issue #3 Issue senza commenti",
+                       "issue #9 Issue nuova", "(coincidono)"):
+            self.assertIn(atteso, out)
+        self.assertNotIn("…", out)
+
+    def test_leggi_una_voce(self):
+        self._salva(github_finto())
+        codice, out = lancia(["--leggi", self.uscita, "--voce", "9"], GitHubFinto({}))
+        self.assertEqual(codice, 0, out)
+        self.assertIn("aperta oggi", out)
+        self.assertNotIn("PR finta", out)
+        codice, out = lancia(["--leggi", self.uscita, "--voce", "99"], GitHubFinto({}))
+        self.assertEqual(codice, 2)
+
+    def test_leggi_segnala_mancanze(self):
+        risposte = github_finto()
+        risposte[f"{R}/issues?state=open&per_page=100"][0]["comments"] = 3  # GitHub ne conta 3, arrivano 2
+        self._salva(risposte)
+        codice, out = lancia(["--leggi", self.uscita], GitHubFinto({}))
+        self.assertEqual(codice, 1)
+        self.assertIn("COMMENTI MANCANTI: GitHub ne conta 3, nel file ce ne sono 2", out)
+
+    def test_leggi_senza_file(self):
+        codice, out = lancia(["--leggi", os.path.join(self.tmp.name, "manca.json")], GitHubFinto({}))
+        self.assertEqual(codice, 2)
+        self.assertIn("Nessun file dei contenuti", out)
 
     def test_dopo_non_valido(self):
         finto = GitHubFinto(github_finto())

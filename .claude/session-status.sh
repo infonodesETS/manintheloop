@@ -99,6 +99,7 @@ fi
 # se manca si salta, l'hook resta senza dipendenze obbligatorie.
 # Con --contenuti (regola di Nelson del 2026-12-12) scarica anche commenti, revisioni e commit,
 # stampa le novità dopo l'ultima chiusura di sessione e salva tutto in .git/github-aperti/.
+# Il contenuto si legge per intero con github_aperti.py --leggi (STATUS.md, avvio, punto 2).
 RADICE_GH=$(git rev-parse --show-toplevel 2>/dev/null)
 if command -v python3 >/dev/null 2>&1 && [ -f "${RADICE_GH:-.}/scripts/github_aperti.py" ]; then
   python3 -I "${RADICE_GH:-.}/scripts/github_aperti.py" --contenuti 2>&1
