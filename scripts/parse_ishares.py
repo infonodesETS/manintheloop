@@ -23,6 +23,7 @@ import argparse
 import os
 import re
 import sys
+import unicodedata
 
 
 # Legal suffixes to strip when building a normalized name for deduplication.
@@ -79,6 +80,147 @@ def normalize_name(raw: str) -> str:
     # Collapse multiple spaces
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+# ── Matching an iShares row to an existing card (2026-12-12) ─────────────────
+#
+# normalize_name() is kept as it was: build_database.py uses it for its keys and display_name() for the
+# names of new cards, and their output must not change. Matching uses the functions below, so that a card
+# renamed after the import ("Exosens SA" -> "Exosens", or a name truncated at 34 characters by the iShares
+# export written in full) is still found by the next import instead of getting a duplicate.
+
+# Forms left in the key by normalize_name() (it strips "S.A." but not "SA"), stripped from the end of
+# the key for matching only, repeatedly ("PUBLICIS GROUPE SA" -> "PUBLICIS"). Same forms that
+# build_edf_entities.py strips.
+_MATCH_TAIL = re.compile(r"(?:^|\s)(?:SA|S A|SAS|SARL|SRL|BV|KG|GROUPE)$")
+
+# Two spellings of the same exchange in the CSVs: the UCITS file (DFND) writes
+# "New York Stock Exchange Inc.", the US files (PICK, IXN, IXP) write "NYSE".
+_EXCHANGE_ALIASES = {"NEW YORK STOCK EXCHANGE INC.": "NYSE"}
+
+
+def match_key(raw: str) -> str:
+    """Name key for matching: normalize_name(), accents and punctuation ignored, "SA" and the forms of
+    _MATCH_TAIL stripped from the end. "ORANGE SA", "Orange S.A.", "Orange S A" and "Orange" give "ORANGE".
+    Never empty when normalize_name() is not: a name made only of forms keeps its last form."""
+    s = unicodedata.normalize("NFKD", normalize_name(raw or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"[^0-9A-Z]+", " ", s.upper()).strip()
+    while True:
+        t = _MATCH_TAIL.sub("", s).strip()
+        if t == s or not t:
+            return s
+        s = t
+
+
+def exchange_key(exchange) -> str:
+    """Exchange name for matching: upper case, known aliases merged."""
+    x = (exchange or "").strip().upper()
+    return _EXCHANGE_ALIASES.get(x, x)
+
+
+def is_retired(entity: dict) -> bool:
+    """Retired card: history entry action == "entity_retired" (the rule of list_retired.py)."""
+    return any(isinstance(h, dict) and h.get("action") == "entity_retired"
+               for h in entity.get("history") or [])
+
+
+def canonical_of(entity: dict, by_id: dict) -> dict | None:
+    """The active card a retired card was merged into (following the chain), else None."""
+    seen = set()
+    while entity is not None and is_retired(entity):
+        if entity["id"] in seen:
+            return None
+        seen.add(entity["id"])
+        target = None
+        for h in entity.get("history") or []:
+            if isinstance(h, dict) and h.get("action") == "entity_retired":
+                target = h.get("canonical")
+        entity = by_id.get(target) if target else None
+    return entity
+
+
+class MatchIndex:
+    """Indexes of the company cards of a database for matching iShares rows.
+
+    by_ticker: (stock_ticker, exchange_key) of every sources.ishares entry of an active card -> card IDs.
+    by_key:    normalize_name(name) -> card, on every company card, last one wins (the index used by
+               import_ishares_aerospace.py before 2026-12-12; a retired card is followed to its canonical).
+    by_match:  match_key(name) -> card IDs, active cards only.
+    """
+
+    def __init__(self, entities: list[dict]):
+        self.by_id = {e["id"]: e for e in entities}
+        self.by_ticker: dict[tuple, list[str]] = {}
+        self.by_key: dict[str, dict] = {}
+        self.by_match: dict[str, list[str]] = {}
+        for e in entities:
+            self.add(e)
+
+    def add(self, e: dict) -> None:
+        self.by_id[e["id"]] = e
+        if e.get("type") != "company":
+            return
+        self.by_key[normalize_name(e["name"])] = e
+        if is_retired(e):
+            return
+        for b in (e.get("sources") or {}).get("ishares") or []:
+            if isinstance(b, dict) and b.get("stock_ticker"):
+                k = (b["stock_ticker"].strip().upper(), exchange_key(b.get("exchange")))
+                ids = self.by_ticker.setdefault(k, [])
+                if e["id"] not in ids:
+                    ids.append(e["id"])
+        ids = self.by_match.setdefault(match_key(e["name"]), [])
+        if e["id"] not in ids:
+            ids.append(e["id"])
+
+    def find(self, row: dict, aliases: dict | None = None):
+        """Return (card, method, note) for a parsed CSV row.
+
+        Order: (1) manual alias on the row's name_key; (2) ticker and exchange already recorded in the
+        sources.ishares of one active card; (3) normalize_name() of the card name, as before 2026-12-12
+        (a retired card is followed to its active canonical); (4) match_key() of the card name, one active
+        card only. card is None when nothing matches (a new card may be created) and also when the row must
+        not be imported automatically: then method is "REFUSED" and note says why.
+        """
+        nk = row["name_key"]
+        if aliases and nk in aliases and aliases[nk] in self.by_id:
+            return self.by_id[aliases[nk]], f"manual_alias→{aliases[nk]}", ""
+
+        by_name, name_method = None, None
+        hit = self.by_key.get(nk)
+        if hit is not None:
+            if is_retired(hit):
+                hit = canonical_of(hit, self.by_id)
+                name_method = "name_key→canonical"
+            else:
+                name_method = "name_key"
+            by_name = hit
+        if by_name is None:
+            ids = self.by_match.get(match_key(row.get("name_raw") or nk), [])
+            if len(ids) == 1:
+                by_name, name_method = self.by_id[ids[0]], "match_key"
+            elif len(ids) > 1:
+                name_method = "match_key ambiguous: " + ", ".join(ids)
+
+        tk = ((row.get("stock_ticker") or "").strip().upper(), exchange_key(row.get("exchange")))
+        t_ids = self.by_ticker.get(tk, []) if tk[0] else []
+        if len(t_ids) == 1:
+            card = self.by_id[t_ids[0]]
+            note = ""
+            if by_name is not None and by_name["id"] != card["id"]:
+                note = f"name points to {by_name['id']} {by_name['name']}"
+            return card, "ticker", note
+        if len(t_ids) > 1:
+            if by_name is not None and by_name["id"] in t_ids:
+                return by_name, name_method, f"ticker on {', '.join(t_ids)}"
+            return None, "REFUSED", f"ticker {tk[0]} ({tk[1]}) on {', '.join(t_ids)}, name does not decide"
+
+        if by_name is not None:
+            return by_name, name_method, ""
+        if name_method and name_method.startswith("match_key ambiguous"):
+            return None, "REFUSED", name_method
+        return None, None, ""
 
 
 def display_name(raw: str) -> str:
