@@ -198,6 +198,12 @@ def costruisci_ruoli(raw, release, per, scheda, quote_al, codici_fn):
     return rels, usi, mancanti, lette[0]
 
 
+def sopra_soglia(r):
+    """S4: si importa la riga con capitale o voti dal 5% in su."""
+    pct, voti = num(r["percentuale"]), num(r["percentuale_voti"])
+    return (pct is not None and pct >= 5) or (voti is not None and voti >= 5)
+
+
 def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, righe_tot, tot, cont, dup, oggi, ruoli, cik_di, cik_agg):
     """Scrive nel database (solo con --apply). Si ferma prima di scrivere se qualcosa non torna."""
     if tot != righe_tot or cont.get("bloccata", 0) or dup or ruoli["mancanti"]:
@@ -233,7 +239,10 @@ def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, rig
             nv = True if f == "current" else nuovo_.get(f)
             if vecchio.get(f) != nv:
                 h.append({"date": oggi, "release": a.release, "source_ref": nuovo_["source_ref"], "field": f, "old": vecchio.get(f), "new": nv})
-                vecchio[f] = nv
+                if f == "riga_documento" and nv is None:   # la riga non fa piu parte di un gruppo: si toglie il campo (#114)
+                    vecchio.pop(f)
+                else:
+                    vecchio[f] = nv
         vecchio["release"], vecchio["source_ref"] = a.release, nuovo_["source_ref"]
     for v in scomparse:                  # S5 regola 3: mai cancellare
         v.setdefault("history", []).append({"date": oggi, "release": a.release, "source_ref": v.get("source_ref"),
@@ -290,7 +299,7 @@ def main():
     oggi = datetime.date.today().isoformat()
     raw = RAIZ / "rawdata/sec-edgar" / a.release
     righe = leggi(raw / "detentori-oltre-5.csv")
-    n_riga_doc = collections.Counter(r.get("riga_documento") for r in righe if r.get("riga_documento"))
+    n_riga_doc = collections.Counter(r.get("riga_documento") for r in righe if r.get("riga_documento") and sopra_soglia(r))   # solo righe importate (#114)
     cik_di = {r["persona_id"]: r["cik"] for r in leggi(raw / "persone.csv") if r.get("cik")}   # vuoto se piu CIK non controllati
     aziende = {r["ticker"]: r for r in leggi(raw / "aziende.csv")}
     t_az = {r["ticker"]: r for r in leggi(LAV / "proposta-aziende.csv")}
@@ -330,9 +339,8 @@ def main():
     for n, r in enumerate(righe, start=2):   # n = numero di riga del file (intestazione = 1)
         pct, voti, az = num(r["percentuale"]), num(r["percentuale_voti"]), num(r["azioni"])
         ok_cap = pct is not None and pct >= 5
-        ok_voti = voti is not None and voti >= 5
         base = {"riga": n, "ticker": r["ticker"], "titolare": r["nome"], "tipo": r["tipo"], "classe": r["classe"]}
-        if not (ok_cap or ok_voti):
+        if not sopra_soglia(r):
             motivo = "sotto la soglia di S4 (capitale <5 o vuoto, voti <5 o assenti)"
             esito.append({**base, "esito": "scartata", "motivo": motivo})
             continue
