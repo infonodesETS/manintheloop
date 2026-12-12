@@ -15,6 +15,8 @@ Questo file dice dove sono le cose. Le regole di lavoro sono in [`WORKFLOW.md`](
 5. Vedere il sito in locale
 6. Le cartelle del repository
 7. Licenza
+8. Come citare
+9. Contatti
 
 ## 1. Cosa è online
 
@@ -36,12 +38,12 @@ Ogni entità del database porta con sé la provenienza dei suoi dati, nel blocco
 
 | Fonte | Cosa fornisce | Dati grezzi | Condizioni d'uso |
 |---|---|---|---|
-| iShares (ETF di BlackRock) | l'universo di partenza: le aziende di 4 ETF settoriali (aerospazio e difesa, tecnologia, servizi di comunicazione, metalli e miniere) | CSV in [`rawdata/`](rawdata/), descritti in [`rawdata/ISHARES.md`](rawdata/ISHARES.md) | in verifica |
-| EDF, Fondo europeo per la difesa | i progetti finanziati e chi vi partecipa | [`rawdata/edf_calls.json`](rawdata/edf_calls.json), aggiornato con `scripts/merge_edf_calls.py` (non con `fetch_edf_bulk.py`, che sovrascriverebbe il file) | CC BY 4.0 (Commissione europea) |
-| SEC EDGAR | quote oltre il 5% e ruoli di consiglieri e dirigenti, dai documenti depositati da 161 aziende quotate negli Stati Uniti | [`rawdata/sec-edgar/`](rawdata/sec-edgar/), una cartella per release, ognuna con il suo README (per esempio [`rawdata/sec-edgar/2026-11-21/README.md`](rawdata/sec-edgar/2026-11-21/README.md)) | riuso libero, con citazione della fonte |
+| iShares (ETF di BlackRock) | l'universo di partenza: le aziende di 4 ETF settoriali (aerospazio e difesa, tecnologia, servizi di comunicazione, metalli e miniere) | CSV in [`rawdata/`](rawdata/), descritti in [`rawdata/ISHARES.md`](rawdata/ISHARES.md) | termini di BlackRock: uso personale e non commerciale, copia e distribuzione vietate (nota nei CSV e termini del sito iShares); cosa fare dei file lo decide Davide (F6.4) |
+| EDF, Fondo europeo per la difesa | i progetti finanziati e chi vi partecipa | [`rawdata/edf_calls.json`](rawdata/edf_calls.json), aggiornato con `scripts/merge_edf_calls.py` (non con `fetch_edf_bulk.py`, che sovrascriverebbe il file) | CC BY 4.0, Commissione europea ([legal notice](https://commission.europa.eu/legal-notice_en)): riuso con attribuzione e indicazione delle modifiche |
+| SEC EDGAR | quote oltre il 5% e ruoli di consiglieri e dirigenti, dai documenti depositati da 161 aziende quotate negli Stati Uniti | [`rawdata/sec-edgar/`](rawdata/sec-edgar/), una cartella per release, ognuna con il suo README (per esempio [`rawdata/sec-edgar/2026-11-21/README.md`](rawdata/sec-edgar/2026-11-21/README.md)) | riuso libero; la SEC chiede di citarla come fonte ([sec.gov/privacy](https://www.sec.gov/privacy), «Website Dissemination») |
 | Crunchbase | profili delle aziende, round di finanziamento, investitori principali | export CSV in [`work/crunchbase/`](work/crunchbase/), processo in [`work/crunchbase/CRUNCHBASE.md`](work/crunchbase/CRUNCHBASE.md); anche il CSV `mintl-update-companies-…` in `rawdata/` è un export Crunchbase | termini di Crunchbase: estratti a fini di ricerca, senza concorrenza al servizio e con attribuzione (link «Crunchbase» nelle schede); valutazione di infonodes del 2026-11-29 |
-| Wikidata | identificativo univoco (QID) e dati anagrafici aperti | letti dalle API di Wikidata con gli script `enrich_wikidata.py`, `search_missing_qids.py` e simili | non verificate |
-| infonodes | settore, Paese, identificativo fiscale e note del team, scritti a mano | direttamente nel database | dati del team |
+| Wikidata | identificativo univoco (QID) e dati anagrafici aperti | letti dalle API di Wikidata con gli script `enrich_wikidata.py`, `search_missing_qids.py` e simili | CC0, pubblico dominio ([Wikidata:Licensing](https://www.wikidata.org/wiki/Wikidata:Licensing)) |
+| infonodes | settore, Paese, identificativo fiscale e note del team, scritti a mano | direttamente nel database | CC BY 4.0 (vedi punto 7) |
 
 L'inventario completo delle fonti, con i conteggi, è in [`reference/DATABASE-E-DATI.md`](reference/DATABASE-E-DATI.md).
 
@@ -119,6 +121,36 @@ Alcune cartelle esistono solo in locale e sono escluse da git (`.gitignore`): `t
 
 ## 7. Licenza
 
-Licenza: da decidere (decisione aperta O7).
+Il codice del progetto (gli script in `scripts/`, le pagine e i file in `docs/web/`, i workflow in `.github/`) è distribuito con licenza MIT: il testo è in [`LICENSE`](LICENSE). Titolare: info.nodes ETS.
 
-Le condizioni d'uso delle fonti, per quanto verificato finora, sono nella tabella del punto 2. Per iShares la verifica è in corso.
+I dati prodotti dal progetto e i testi del sito sono distribuiti con licenza [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): la struttura del database, le relazioni fra le entità, i blocchi `sources.infonodes`, `history` e `validation`, le correzioni, le pagine, il glossario e l'elenco delle pubblicazioni. Chi li riusa deve citare info.nodes e Man in the Loop, mettere il link alla licenza e dire se li ha modificati.
+
+I dati presi dalle fonti restano sotto le condizioni delle fonti, elencate nella tabella del punto 2 e in [`LICENSE-DATA.md`](LICENSE-DATA.md). In breve:
+
+- EDF (Commissione europea): CC BY 4.0, va citata la Commissione;
+- SEC EDGAR: riuso libero, la SEC chiede di essere citata;
+- Wikidata: CC0, pubblico dominio;
+- Crunchbase (blocchi `sources.crunchbase` ed export CSV): non sono coperti dalla licenza del progetto. Sono pubblicati come estratti a fini di ricerca, con il link a Crunchbase. Per altri usi valgono i [termini di Crunchbase](https://about.crunchbase.com/terms-of-service);
+- iShares (blocchi `sources.ishares` e CSV in `rawdata/`): non sono coperti dalla licenza del progetto e restano soggetti ai termini di BlackRock.
+
+`docs/web/cytoscape.min.js` è una libreria di terzi (The Cytoscape Consortium) e ha la sua licenza, in testa al file.
+
+## 8. Come citare
+
+Per citare il progetto:
+
+> info.nodes, *Man in the Loop*, [anno], https://mitl.infonodes.org/
+
+Per citare i dati, aggiungere la data dell'aggiornamento (in `docs/data/last_update.json`, mostrata anche nel sito) e, se si usa una versione precisa, il commit o il tag del repository:
+
+> info.nodes, *Man in the Loop*, dati aggiornati al [data], https://github.com/infonodesETS/manintheloop (commit [sha]), licenza CC BY 4.0.
+
+Se si riusano dati EDF va citata anche la Commissione europea come fonte; se si riusano dati SEC, la SEC.
+
+Se hai usato Man in the Loop per una ricerca o un'inchiesta, scrivici: la possiamo aggiungere alla pagina [Pubblicazioni](https://mitl.infonodes.org/publications.html).
+
+## 9. Contatti
+
+Errori nei dati, segnalazioni di società mancanti, pubblicazioni che usano il progetto: [comunicazione@infonodes.org](mailto:comunicazione@infonodes.org).
+
+Problemi sul codice o sul sito: le [issue del repository](https://github.com/infonodesETS/manintheloop/issues).
