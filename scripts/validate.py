@@ -137,7 +137,7 @@ REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new 
     "board_membership": ({"created_at": (S,)}, {"source_ref": (S,), "history": (L,)}),
     "ownership": ({}, {k: (S, N, B, L, O, Z) for k in (
         "id", "source_ref", "created_at", "current", "history", "classe", "holder_type", "pct", "pct_voti", "shares",
-        "filing_date", "as_of", "as_of_origine", "release", "riga_documento")}),
+        "filing_date", "as_of", "as_of_origine", "release", "riga_documento", "note")}),   # note: #157
     "role": ({}, {k: (S, N, B, L, O, Z) for k in (
         "id", "source_ref", "created_at", "current", "history", "roles", "as_of", "as_of_origine", "release")}),
     "parte_di": ({}, {k: (S, N, B, L, O, Z) for k in (
@@ -534,6 +534,9 @@ def main():
                 bad(r, f"as_of_origine must be one of {sorted(AS_OF_ORIGINS)} when as_of is set")
             if r.get("as_of") is None and r.get("as_of_origine") is not None:
                 bad(r, "as_of_origine set but as_of is null")
+            # note (#157, Nelson 2026-12-12): English text of the source document, copied as is; absent when there is none
+            if "note" in r and (not isinstance(r["note"], str) or not r["note"].strip()):
+                bad(r, "note must be a non-empty string when present")
         elif t == "role":
             if sp != "PER" or tp != "IN":
                 bad(r, "role goes from PER- (person) to IN- (company)")
