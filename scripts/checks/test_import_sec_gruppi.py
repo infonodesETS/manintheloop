@@ -15,6 +15,9 @@ Casi:
   2. D3 (caso 1 di Antonioli, FOX): una classe del gruppo scende sotto il 5% ed esce (current: false). Tiene
      `riga_documento` (da dove veniva), ma non sta più nel gruppo delle correnti, né per il sito né per validate.py;
      validate.py passa, e rifiuta invece una quota corrente rimasta sola nel suo gruppo;
+  2b-2d. D3 sulle quote uscite: F esce e nella stessa release cambiano i voti di A e B (validate passa, la F non si
+     confronta con loro); A e F escono insieme con `release` diverse (stesso gruppo nel sito e in validate.py, che
+     rifiuta una `pct_voti` diversa fra le due); F esce, rientra ed esce di nuovo con A (conta l'ultima uscita);
   3. D6: il report non stampa i conteggi di S4 della release 2026-10-17 (546 e 25) per un'altra release; per una
      release che si chiama 2026-10-17 li confronta con quelli trovati.
 
@@ -157,6 +160,77 @@ class ProvaGruppi(unittest.TestCase):
         codice, out = self.valida_db(db)
         self.assertEqual(codice, 1, out)
         self.assertIn("riga_documento INTC-oltre5-9 (current): the only current row of its group", out)
+
+    def assert_stesso_gruppo(self, db, quote, etichetta):
+        """Le quote stanno nello stesso gruppo per il sito e per validate.py (una pct_voti diversa messa a mano su una
+        sola fa fallire validate con l'etichetta del gruppo)."""
+        ids = sorted(x["id"] for x in quote)
+        g = self.gruppi_sito(db)
+        for x in quote:
+            self.assertEqual(g[x["id"]], ids)
+        quote[0]["pct_voti"] = 99.0
+        codice, out = self.valida_db(db)
+        self.assertEqual(codice, 1, out)
+        self.assertIn(f"riga_documento {RD} ({etichetta}): pct_voti differs inside the group", out)
+
+    # 2b: F esce e nella stessa release cambiano i voti delle correnti: la storica non si confronta con loro
+    def test_d3_uscita_con_voti_cambiati(self):
+        self.r.release("2027-01-01", righe_karp(), con_nota=False)
+        self.apply_ok("2027-01-01")
+        self.r.release("2027-02-01", righe_karp(**{"Class A Common Stock": ("6432258", "", "10.0"),
+                                                   "Class B Common Stock": ("86907993", "64.0", "10.0"),
+                                                   "Class F Common Stock": ("335000", "1.0", "")}), con_nota=False)
+        p = self.apply_ok("2027-02-01")
+        self.assertIn("2 cambiate, 1 scomparse", p.stdout)
+        q = per_classe(self.r.leggi())
+        a, b, f = (q[c] for c in KARP)
+        self.assertEqual((a["pct_voti"], b["pct_voti"], f["pct_voti"], f["current"]), (10.0, 10.0, 11.4, False))
+        codice, out = base.valida(self.r.db)
+        self.assertEqual(codice, 0, out)
+        g = self.gruppi_sito(self.r.leggi())
+        self.assertEqual(g[a["id"]], sorted([a["id"], b["id"]]))
+        self.assertEqual(g[f["id"]], [f["id"]])
+
+    # 2c: due quote escono insieme con `release` diverse (la F era cambiata prima): stesso gruppo
+    def test_d3_uscita_insieme_con_release_diverse(self):
+        self.r.release("2027-01-01", righe_karp(), con_nota=False)
+        self.apply_ok("2027-01-01")
+        self.r.release("2027-02-01", righe_karp(**{"Class F Common Stock": ("999999", "33.3", "11.4")}), con_nota=False)
+        self.apply_ok("2027-02-01")
+        sotto = ("1", "1.0", "")
+        self.r.release("2027-03-01", righe_karp(**{"Class A Common Stock": sotto, "Class F Common Stock": sotto}), con_nota=False)
+        p = self.apply_ok("2027-03-01")
+        self.assertIn("1 cambiate, 2 scomparse", p.stdout)   # B resta sola e perde il campo
+        db = self.r.leggi()
+        q = per_classe(db)
+        a, b, f = (q[c] for c in KARP)
+        self.assertEqual((a["current"], f["current"], b["current"]), (False, False, True))
+        self.assertEqual((a["release"], f["release"]), ("2027-01-01", "2027-02-01"))
+        self.assertNotIn("riga_documento", b)
+        codice, out = base.valida(self.r.db)
+        self.assertEqual(codice, 0, out)
+        self.assert_stesso_gruppo(db, [a, f], "left in 2027-03-01")
+
+    # 2d: la F esce, rientra ed esce di nuovo insieme alla A: conta l'ultima uscita, non la prima
+    def test_d3_uscita_dopo_rientro(self):
+        sotto = ("1", "1.0", "")
+        self.r.release("2027-01-01", righe_karp(), con_nota=False)
+        self.apply_ok("2027-01-01")
+        self.r.release("2027-02-01", righe_karp(**{"Class F Common Stock": sotto}), con_nota=False)
+        self.assertIn("0 cambiate, 1 scomparse", self.apply_ok("2027-02-01").stdout)
+        self.r.release("2027-03-01", righe_karp(), con_nota=False)
+        self.assertIn("1 cambiate, 0 scomparse", self.apply_ok("2027-03-01").stdout)   # la F rientra
+        self.r.release("2027-04-01", righe_karp(**{"Class A Common Stock": sotto, "Class F Common Stock": sotto}), con_nota=False)
+        self.assertIn("1 cambiate, 2 scomparse", self.apply_ok("2027-04-01").stdout)
+        db = self.r.leggi()
+        q = per_classe(db)
+        a, b, f = (q[c] for c in KARP)
+        uscite_f = [h["release"] for h in f["history"] if h["field"] == "current" and h["new"] is False]
+        self.assertEqual(uscite_f, ["2027-02-01", "2027-04-01"])
+        self.assertEqual((a["current"], f["current"]), (False, False))
+        codice, out = base.valida(self.r.db)
+        self.assertEqual(codice, 0, out)
+        self.assert_stesso_gruppo(db, [a, f], "left in 2027-04-01")
 
     # 3
     def test_d6_conteggi_s4(self):

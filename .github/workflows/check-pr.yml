@@ -32,6 +32,8 @@
 # scripts/checks/test_import_sec_note.py, prova di import_sec_ownership.py in una radice finta: campo `note`
 # delle quote (#157), release senza colonna `nota`, seconda corsa senza modifiche, guardia di --database-reale,
 # e il controllo di `note` in validate.py (senza rete; 2026-12-12).
+# scripts/checks/test_import_sec_gruppi.py, gruppi `riga_documento` delle quote SEC fra due release (D3, D4, D6):
+# import in una radice finta, validate.py e il raggruppamento del sito (app.js provato con node; 2026-12-12).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
