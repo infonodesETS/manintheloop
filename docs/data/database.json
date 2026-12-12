@@ -70942,7 +70942,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Samsung Electronics NON Voting PRE",
+      "name": "Samsung Electronics Preferred",
       "sector": null,
       "wikidata_id": "Q20718",
       "sources": {
@@ -71064,6 +71064,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q20718)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q20718)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Samsung Electronics NON Voting PRE",
+          "new_value": "Samsung Electronics Preferred",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXN row 'SAMSUNG ELECTRONICS NON VOTING PRE' (ticker 005935, Korea Exchange (Stock Market)): the non-voting preferred shares of Samsung Electronics; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20718 'Samsung Electronics' (the same QID as IN-0312). This card is the share_class_variant of IN-0312 Samsung Electronics (common shares, 005930), kept separate by Nelson's decision of 2026-12-02, so the share class stays in the name, at the end as on the other share-class pairs (e.g. 'FOX Class A', 'Heico Class A'). Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12."
         }
       ],
       "validation": [
@@ -71127,6 +71136,12 @@
           "description": "Share class variant of Samsung Electronics Co., Ltd.: non-voting preferred shares, ticker 005935 on the Korea Exchange (iShares IXN). Sibling entity IN-0312 is the common shares (005930); same issuer and Wikidata ID Q20718, kept separate, no merge (S3 R1).",
           "author": "nelsonmau (proposed by Claude, approved 2026-11-21)",
           "datestamp": "2026-11-21"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Samsung Electronics NON Voting PRE' -> 'Samsung Electronics Preferred'. iShares CSV IXN row 'SAMSUNG ELECTRONICS NON VOTING PRE' (ticker 005935, Korea Exchange (Stock Market)): the non-voting preferred shares of Samsung Electronics; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20718 'Samsung Electronics' (the same QID as IN-0312). This card is the share_class_variant of IN-0312 Samsung Electronics (common shares, 005930), kept separate by Nelson's decision of 2026-12-02, so the share class stays in the name, at the end as on the other share-class pairs (e.g. 'FOX Class A', 'Heico Class A'). Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -83609,7 +83624,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Telefonica Brasil ADS Representing",
+      "name": "Telefonica Brasil",
       "sector": null,
       "wikidata_id": "Q20059505",
       "sources": {
@@ -83771,6 +83786,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q20059505)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q20059505)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Telefonica Brasil ADS Representing",
+          "new_value": "Telefonica Brasil",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXP row 'TELEFONICA BRASIL ADS REPRESENTING' (ticker VIV, NYSE): American depositary shares of Telefonica Brasil; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20059505 'Telefônica Brasil'. The card is the only one of the company, so the depositary-share wording is dropped (as on IN-0123 Ericsson and IN-0228 Meta Platforms); accent not written, as in the name batches of 2026-12-10/11 and on IN-0369 Telefonica. Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12."
         }
       ],
       "validation": [
@@ -83821,6 +83845,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q20059505). label='Telefônica Brasil'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Telefonica Brasil ADS Representing' -> 'Telefonica Brasil'. iShares CSV IXP row 'TELEFONICA BRASIL ADS REPRESENTING' (ticker VIV, NYSE): American depositary shares of Telefonica Brasil; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20059505 'Telefônica Brasil'. The card is the only one of the company, so the depositary-share wording is dropped (as on IN-0123 Ericsson and IN-0228 Meta Platforms); accent not written, as in the name batches of 2026-12-10/11 and on IN-0369 Telefonica. Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
