@@ -4,7 +4,9 @@ Prova del controllo [13] di scripts/validate.py (struttura del JSON, F5.7).
 
 Lancia validate.py sul database del repo, che deve passare, e su copie
 modificate in una cartella temporanea, una modifica per copia: ognuna deve
-fallire con il messaggio atteso. Il database del repo non viene toccato.
+fallire con il messaggio atteso. I casi di AVVISI invece devono passare e
+mostrare (o non mostrare) un avviso: per ora quello dei paesi scritti in due
+forme, che esclude le schede ritirate (decisione di Nelson, 2026-12-12). Il database del repo non viene toccato.
 
 Quando si aggiunge una chiave nelle tabelle di validate.py (TOP_KEYS,
 ENTITY_KEYS, SOURCE_BLOCKS, REL_KEYS) questa prova continua a passare; se un
@@ -29,6 +31,30 @@ def scheda(db, tipo=None):
     sys.exit("nessuna scheda con i blocchi edf e infonodes: i casi vanno rivisti")
 
 
+def con_wikidata(db):
+    """Prima scheda con il blocco sources.wikidata."""
+    return next(e for e in db["entities"] if isinstance(e["sources"].get("wikidata"), dict))
+
+
+def ritirata(db, attiva=False):
+    """Prima scheda ritirata (attiva=False) o attiva (attiva=True) con il blocco sources.infonodes,
+    con lo stesso criterio di validate.py (una voce entity_retired in history)."""
+    for e in db["entities"]:
+        rit = any(h.get("action") == "entity_retired" for h in e.get("history", []))
+        if rit != attiva and isinstance(e["sources"].get("infonodes"), dict):
+            return e
+    sys.exit("nessuna scheda adatta con il blocco infonodes: i casi degli avvisi vanno rivisti")
+
+
+def paese(db, valore, attiva):
+    """Mette 'United States' su una scheda attiva (così il gruppo ha sempre due forme possibili)
+    e `valore` sul paese infonodes di una scheda ritirata o attiva."""
+    attive = [e for e in db["entities"] if isinstance(e["sources"].get("infonodes"), dict)
+              and not any(h.get("action") == "entity_retired" for h in e.get("history", []))]
+    attive[0]["sources"]["infonodes"]["country"] = "United States"
+    (attive[1] if attiva else ritirata(db))["sources"]["infonodes"]["country"] = valore
+
+
 def relazione(db, tipo):
     return next(r for r in db["relationships"] if r["type"] == tipo)
 
@@ -51,12 +77,31 @@ CASI = [
      lambda db: scheda(db)["sources"].update(wikidata="Q1"), "sources.wikidata: string, expected object or null"),
     ("voce di history senza data",
      lambda db: scheda(db)["history"].append({"note": "x"}), "expected an object with 'date'"),
+    ("importo di progetto EDF scritto come stringa (PR #200, punto 6)",
+     lambda db: next(e for e in db["entities"] if e["type"] == "edf_project")["sources"]["edf_project"]
+     .update(eu_contribution="44936143.62"), "sources.edf_project.eu_contribution: string, expected number or null"),
     ("chiave sconosciuta in una relazione vecchia",
      lambda db: relazione(db, "investment").update(lead=True), "unknown key 'lead'"),
     ("chiave obbligatoria mancante in una relazione vecchia",
      lambda db: relazione(db, "edf_participation").pop("role"), "missing key 'role'"),
     ("chiave sconosciuta in una relazione nuova",
      lambda db: relazione(db, "ownership").update(nota="x"), "unknown key 'nota'"),
+    ("instance_of come testo",
+     lambda db: con_wikidata(db)["sources"]["wikidata"].update(instance_of="company"),
+     "sources.wikidata.instance_of: string, expected list"),
+    ("instance_of null",
+     lambda db: con_wikidata(db)["sources"]["wikidata"].update(instance_of=None),
+     "sources.wikidata.instance_of: null, expected list"),
+]
+
+# avvisi (non bloccanti): validate.py deve passare (exit 0) e il testo deve comparire o no
+# (nome, modifica della copia, testo, deve comparire)
+AVVISI = [
+    ("paese in due forme su una scheda ritirata: nessun avviso",
+     lambda db: paese(db, "USA", attiva=False), "'USA' (", False),
+    ("paese in due forme su una scheda attiva: avviso",
+     lambda db: paese(db, "USA", attiva=True),
+     "sources.infonodes.country: the same country in 2 forms: 'USA' (", True),
 ]
 
 
@@ -86,7 +131,19 @@ def main():
             else:
                 falliti += 1
                 print(f"FAIL  {nome}: exit {codice}, atteso il messaggio «{atteso}»")
-    print(f"\n{len(CASI) + 1 - falliti} casi ok, {falliti} falliti")
+        for n, (nome, modifica, testo, compare) in enumerate(AVVISI, 1):
+            db = copy.deepcopy(originale)
+            modifica(db)
+            copia = pathlib.Path(tmp) / f"avviso-{n}.json"
+            copia.write_text(json.dumps(db, ensure_ascii=False), encoding="utf-8")
+            codice, out = lancia(copia)
+            if codice == 0 and (testo in out) == compare:
+                print(f"ok    {nome}")
+            else:
+                falliti += 1
+                print(f"FAIL  {nome}: exit {codice} (atteso 0), «{testo}» {'assente' if compare else 'presente'}")
+    totale = len(CASI) + len(AVVISI) + 1
+    print(f"\n{totale - falliti} casi ok, {falliti} falliti")
     sys.exit(1 if falliti else 0)
 
 

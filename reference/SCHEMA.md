@@ -76,7 +76,7 @@ IDs are zero-padded to 4 digits and assigned in alphabetical order by name withi
 | `person` | Individual (board member, executive) |
 | `investor` | Investor entity (393 in use at 2026-11-12; `IV-` class) |
 | `public_fund` | Public fund (52 in use) |
-| `edf_project` | EDF project (`EDF-NNNN`, 129 in use; see `UPDATE_PROTOCOL.md`) |
+| `edf_project` | EDF project (`EDF-NNNN`, 301 in use on 2026-12-11; see `UPDATE_PROTOCOL.md`) |
 
 > The list above is the set accepted by `scripts/validate.py` (check 5). `investor`, `public_fund` and `edf_project` were in use but missing from this table until B1 (2026-11).
 
@@ -274,7 +274,7 @@ Only on `EDF-NNNN` entities (type `edf_project`), written by `scripts/import_edf
 | `project_id` | string | project number on the portal |
 | `acronym`, `call_id`, `call_title`, `status`, `type_of_action` | string | as written by the portal |
 | `start_date`, `end_date` | string | `YYYY-MM-DD` |
-| `overall_budget`, `eu_contribution` | string | euro, a number written as a string (for example `"99999977"`); the `eu_contribution` of `edf_participation` relationships is a number |
+| `overall_budget`, `eu_contribution` | number or `null` | euro, a float like the `eu_contribution` of `edf_participation` relationships; `null` when the portal gives no amount (`EDF-0051` RESILIENCE, empty in the raw file too). Until PR #200 (point 6) the raw strings (for example `"99999977"`): the cards made before were converted by `scripts/patch_edf_amounts.py`, with one `history[]` entry per field |
 | `url` | string | project page on the portal |
 | `objective` | string, optional | project summary from the portal |
 
@@ -286,7 +286,7 @@ Only on `EDF-NNNN` entities (type `edf_project`), written by `scripts/import_edf
 |---|---|---|
 | `label`, `description` | string or `null` | English label and description of the item |
 | `aliases` | list | English aliases |
-| `instance_of` | list (`null` on 5 entities on 2026-12-06) | labels of P31 |
+| `instance_of` | list | labels of P31; `[]` when the item has no P31 (`null` on 5 entities until 2026-12-11, corrected by PR #251, PR #200 point 8). `validate.py` check 13 accepts only a list (2026-12-12) |
 | `country` | string or `null` | label of P17 |
 | `headquarters` | string or `null` | label of P159 |
 | `inception` | string or `null` | P571: `YYYY`, `YYYY-MM` or `YYYY-MM-DD` |

@@ -283,8 +283,12 @@ python3 scripts/validate.py
 ```
 
 - It never creates or removes a relationship. A relationship with no row in the raw project is refused and stays as it is (case `IN-0775` → `EDF-0006`, decision of Nelson pending); so are rows of one card with different roles, a raw row with an empty role, several rows to sum one of which has no numeric amount, retired cards, projects absent from the raw file and empty raw values. Refusals are listed and the rest is applied; each one goes to Nelson.
-- Values are compared and written as the import writes them (dates `YYYY-MM-DD`, project amounts as raw strings, relationship amounts as numbers, sums rounded to cents): a difference of format or whitespace only is not a change.
+- Values are compared and written as the import writes them (dates `YYYY-MM-DD`, project amounts and relationship amounts as numbers since PR #200 point 6, sums rounded to cents): a difference of format or whitespace only is not a change. A raw project amount that is not a number is refused.
 - Each changed value gets a `history[]` entry on the card that holds it (`old`, `new`, raw file, md5, call, `_projects_fetched_at`, `--why`), and each changed card one `edf_participation_updated` validation entry. A second run prints "Nothing to do.".
+
+#### Project amounts as numbers (one-off, PR #200 point 6)
+
+`overall_budget` and `eu_contribution` of `sources.edf_project` were strings until PR #200; `validate.py` (check 13) now wants a number or `null`. The cards already in the database are converted once with `scripts/patch_edf_amounts.py` (it does not read the raw file: it converts the value on the card, same value checked with `Decimal`; `""` becomes `null`; anything else stops it with nothing written). Dry-run, then `--apply`, then `validate.py`; one `history[]` entry per converted field, no `validation[]` entry (a change of format only). The code (check 13, import, `patch_edf_participation.py`) and the converted data go into the same PR: with only one of the two `validate.py` fails.
 
 ### Step 4 — Patch objectives for any new project entities
 
