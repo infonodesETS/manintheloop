@@ -15,7 +15,8 @@ Casi:
   3. nota cambiata in una release dopo: valore nuovo e voce in `history` con il vecchio;
   4. nota tolta (cella vuota): il campo si toglie (mai `null`), voce in `history` con `new: null`;
   5. validate.py passa sui database scritti e rifiuta `note` numero, vuota, di soli spazi o su una relazione `role`;
-  6. un gruppo di `riga_documento` con una riga bloccata (titolare senza decisione) non conta la bloccata (D2);
+  6. un gruppo di `riga_documento` con una riga bloccata (titolare senza decisione) conta anche la bloccata, come in
+     main: una bloccata diventa per forza una relazione prima dell'apply (revisione di Maldini, 2026-12-12);
   7. `--apply` su un file che si chiama docs/data/database.json fuori dal repo dello script si ferma senza
      `--database-reale` e non scrive (D7).
 
@@ -242,9 +243,7 @@ class ProvaNote(unittest.TestCase):
         self.assertIn("- bloccata: 1", p.stdout)
         anteprima = json.loads((self.r.dir / "out" / "2027-01-01" / "relazioni-anteprima.json").read_text(encoding="utf-8"))
         self.assertEqual(len(anteprima), 1)
-        self.assertNotIn("riga_documento", anteprima[0])   # la bloccata non conta: gruppo di una riga
-        with open(self.r.dir / "out" / "2027-01-01" / "riconciliazione.csv", encoding="utf-8") as f:
-            self.assertEqual([int(x["riga"]) for x in csv.DictReader(f)], [2, 3])   # report in ordine di riga
+        self.assertEqual(anteprima[0].get("riga_documento"), "INTC-oltre5-1")   # la bloccata conta: gruppo di due righe
 
     # 7
     def test_guardia_database_di_un_repo(self):

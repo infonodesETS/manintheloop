@@ -310,6 +310,9 @@ def main():
     righe = leggi(raw / "detentori-oltre-5.csv")
     ha_nota = bool(righe) and "nota" in righe[0]   # colonna aggiunta da Andrea dalla Release 2 (#157)
     campi = CAMPI_VALORI + (("note",) if ha_nota else ())
+    # gruppi di `riga_documento` contati sulle righe sopra soglia (#114), bloccate comprese: una bloccata diventa per forza
+    # una relazione prima dell'apply (proposta-gestori.csv non ha una decisione «scarta»), quindi conta (Maldini, 2026-12-12)
+    n_riga_doc = collections.Counter(r.get("riga_documento") for r in righe if r.get("riga_documento") and sopra_soglia(r))
     cik_di = {r["persona_id"]: r["cik"] for r in leggi(raw / "persone.csv") if r.get("cik")}   # vuoto se piu CIK non controllati
     aziende = {r["ticker"]: r for r in leggi(raw / "aziende.csv")}
     t_az = {r["ticker"]: r for r in leggi(LAV / "proposta-aziende.csv")}
@@ -343,7 +346,6 @@ def main():
         return nuovo_id[chiave]
 
     esito = []          # una voce per riga del file
-    pronte = []         # righe che diventano relazioni (sopra soglia e non bloccate), confrontate dopo il ciclo
     rels = []
     cambiate, viste = [], set()
     da_controllare = []
@@ -399,18 +401,11 @@ def main():
                "holder_type": htype, "pct": pct, "pct_voti": voti, "shares": az, "filing_date": filing,
                "as_of": as_of, "as_of_origine": orig, "release": a.release, "current": True,
                "source_ref": f"{a.release}/detentori-oltre-5.csv#{n}", "created_at": oggi, "history": []}
-        pronte.append((r, base, ok_cap, rel))
-
-    # gruppi di `riga_documento` contati solo sulle righe che diventano relazioni: sopra soglia (#114) e non bloccate
-    # (D2 di Antonioli, 2026-12-12; prima contavano anche le bloccate, con effetto solo sul dry-run)
-    n_riga_doc = collections.Counter(r["riga_documento"] for r, *_ in pronte if r.get("riga_documento"))
-    for r, base, ok_cap, rel in pronte:
         if n_riga_doc[r.get("riga_documento")] > 1:   # stessa riga del documento su piu righe: si conta una volta (SCHEMA.md)
             rel["riga_documento"] = r["riga_documento"]
         nota = (r.get("nota") or "").strip() if ha_nota else ""
         if nota:   # testo del documento copiato com'e (#157)
             rel["note"] = nota
-        source, target = rel["source"], rel["target"]
         k = (source, target, "ownership", r["classe"])
         viste.add(k)
         if k in esistenti:
@@ -422,7 +417,6 @@ def main():
             continue
         rels.append(rel)
         esito.append({**base, "esito": "importabile", "motivo": "per voti >=5" if not ok_cap else ""})
-    esito.sort(key=lambda e: e["riga"])   # le righe confrontate dopo il ciclo tornano al loro posto nel report
 
     # ID reali per le entita nuove: primo libero della classe, ordine alfabetico del nome (UPDATE_PROTOCOL, principio 4)
     base = {p: max([int(i.split("-")[1]) for i in ents if i.startswith(p + "-")] or [0]) for p in ("PER", "IV")}
