@@ -141,7 +141,8 @@ REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new 
     "parte_di": ({}, {k: (S, N, B, L, O, Z) for k in (
         "id", "source_ref", "created_at", "current", "history", "forma", "as_of", "fino_al", "diretta")}),
 }
-# same country written in two ways in one field (warning; the form to keep is a decision of Nelson)
+# same country written in two ways in one field (warning; the form to keep is a decision of Nelson);
+# retired entities (history action entity_retired, as retired_ids in [11]) are left out
 COUNTRY_SAME = [{"United States", "USA", "United States of America"}, {"Russia", "Russian Federation"},
                 {"Netherlands", "The Netherlands"}, {"Czechia", "Czech Republic"},
                 {"China", "People's Republic of China"}, {"United Kingdom", "UK"}]
@@ -207,6 +208,9 @@ def check_structure(db: dict) -> tuple[list[str], list[str]]:
     for b in ("infonodes", "wikidata", "edf"):
         seen: dict[str, int] = {}
         for e in db.get("entities") or []:
+            if isinstance(e, dict) and isinstance(e.get("history"), list) and any(
+                    isinstance(h, dict) and h.get("action") == "entity_retired" for h in e["history"]):
+                continue   # retired entities: not on the site, not corrected (Nelson, 2026-12-12)
             blk = (e.get("sources") or {}).get(b) if isinstance(e, dict) and isinstance(e.get("sources"), dict) else None
             v = blk.get("country") if isinstance(blk, dict) else None
             if isinstance(v, str):
