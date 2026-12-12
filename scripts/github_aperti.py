@@ -24,9 +24,18 @@ Richieste: 1 per l'elenco, 4 per ogni PR, 1 per ogni issue con commenti (con 3 P
 circa 20). Se una richiesta fallisce (rete, limite superato) la voce e segnata «non letta» e
 si continua con le altre.
 
+Con --leggi [FILE] (regola di Nelson del 2026-12-12, dopo un avvio in cui il file era stato
+letto con un comando scritto a mano che tagliava i testi) non usa la rete: stampa per intero il
+file JSON salvato da --contenuti (per default il piu recente in .git/github-aperti/), voce per
+voce: testo della PR o issue, commenti, revisioni, commenti alle righe, commit con il messaggio
+completo, in ordine di data. Nessun testo e tagliato. In fondo a ogni voce e alla fine stampa
+quanti caratteri di testo ha stampato su quanti ne ha il file: devono coincidere. Con --voce N
+stampa solo la voce N (per leggere a pezzi se l'output e troppo lungo, invece di tagliare).
+
 Uso (dalla radice del repo):
     python3 -I scripts/github_aperti.py [--repo proprietario/nome]
     python3 -I scripts/github_aperti.py --contenuti [--dopo 2026-12-11] [--uscita FILE]
+    python3 -I scripts/github_aperti.py --leggi [FILE] [--voce N]
 """
 import argparse, json, os, re, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -176,15 +185,105 @@ def percorso_uscita():
     return os.path.join(os.path.abspath(git_dir), "github-aperti", f"aperti-{oggi}.json")
 
 
+def file_piu_recente():
+    cartella = os.path.dirname(percorso_uscita())
+    try:
+        nomi = sorted(n for n in os.listdir(cartella) if n.startswith("aperti-") and n.endswith(".json"))
+    except FileNotFoundError:
+        return None
+    return os.path.join(cartella, nomi[-1]) if nomi else None
+
+
+def testi_voce(voce):
+    """Tutti i testi di una voce, interi: (data, autore, tipo, testo), in ordine di data."""
+    out = [(voce.get("created_at"), (voce.get("user") or {}).get("login"), "testo", voce.get("body"))]
+    for c in voce.get("commenti") or []:
+        out.append((c.get("created_at"), (c.get("user") or {}).get("login"), "commento", c.get("body")))
+    for r in voce.get("revisioni") or []:
+        out.append((r.get("submitted_at"), (r.get("user") or {}).get("login"),
+                    f"revisione {(r.get('state') or '').lower()}", r.get("body")))
+    for c in voce.get("commenti_righe") or []:
+        dove = f"{c.get('path')}, riga {c.get('line') or c.get('original_line')}"
+        out.append((c.get("created_at"), (c.get("user") or {}).get("login"),
+                    f"commento alla riga ({dove})", c.get("body")))
+    for c in voce.get("commit") or []:
+        info = c.get("commit") or {}
+        autore = (c.get("author") or {}).get("login") or (info.get("author") or {}).get("name")
+        data = (info.get("committer") or {}).get("date") or (info.get("author") or {}).get("date")
+        out.append((data, autore, f"commit {c.get('sha', '')[:7]}", info.get("message")))
+    return sorted(((d or "", a or "?", t, x or "") for d, a, t, x in out), key=lambda e: e[0])
+
+
+def leggi(percorso, voce_n=None):
+    """Stampa per intero il file salvato da --contenuti. Exit 0 se i conteggi tornano, 1 se no."""
+    percorso = percorso or file_piu_recente()
+    if not percorso or not os.path.exists(percorso):
+        print("Nessun file dei contenuti: lanciare prima github_aperti.py --contenuti.")
+        return 2
+    with open(percorso, encoding="utf-8") as f:
+        dati = json.load(f)
+    voci = dati.get("voci") or []
+    if voce_n is not None:
+        voci = [v for v in voci if v.get("number") == voce_n]
+        if not voci:
+            print(f"La voce #{voce_n} non è nel file {percorso}.")
+            return 2
+    print(f"File: {percorso}")
+    print(f"Scaricato: {dati.get('scaricato')}; novità contate dopo: {dati.get('dopo')}")
+    tot_file = tot_stampati = mancanze = 0
+    for v in voci:
+        tipo = "PR" if "pull_request" in v else "issue"
+        print()
+        print("=" * 78)
+        print(f"{tipo} #{v.get('number')} {v.get('title')} ({(v.get('user') or {}).get('login')}, "
+              f"aperta {(v.get('created_at') or '')[:10]}, aggiornata {(v.get('updated_at') or '')[:10]})")
+        print(v.get("html_url") or "")
+        if v.get("non_letti"):
+            print(f"!! NON LETTI (richieste fallite, rilanciare --contenuti): {', '.join(v['non_letti'])}")
+            mancanze += 1
+        attesi, presenti = v.get("comments"), len(v.get("commenti") or [])
+        if isinstance(attesi, int) and attesi != presenti:
+            print(f"!! COMMENTI MANCANTI: GitHub ne conta {attesi}, nel file ce ne sono {presenti}")
+            mancanze += 1
+        testi = testi_voce(v)
+        nel_file = sum(len(t[3]) for t in testi)
+        stampati = 0
+        for data, autore, cosa, testo in testi:
+            print()
+            print(f"--- {data}  {autore}  {cosa}")
+            print(testo)
+            stampati += len(testo)
+        print()
+        print(f"[#{v.get('number')}: {len(testi)} testi, stampati {stampati} caratteri su {nel_file}]")
+        tot_file += nel_file
+        tot_stampati += stampati
+    print()
+    esito = "coincidono" if tot_stampati == tot_file else "NON COINCIDONO"
+    print(f"Totale: {len(voci)} voci, stampati {tot_stampati} caratteri di testo su {tot_file} nel file "
+          f"({esito}).")
+    if mancanze:
+        print(f"!! {mancanze} voci con contenuti mancanti nel file: rilanciare --contenuti.")
+    return 0 if tot_stampati == tot_file and not mancanze else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="PR e issue aperte su GitHub, in sola lettura.")
     ap.add_argument("--repo", default=None)
+    ap.add_argument("--leggi", nargs="?", const="", default=None, metavar="FILE",
+                    help="stampa per intero, senza rete, il file salvato da --contenuti "
+                         "(default: il più recente)")
+    ap.add_argument("--voce", type=int, default=None, help="con --leggi: solo la PR o issue N")
     ap.add_argument("--contenuti", action="store_true",
                     help="scarica anche commenti, revisioni e commit e stampa le novità")
     ap.add_argument("--dopo", default=None,
                     help="data di riferimento delle novità (default: ultima chiusura di sessione)")
     ap.add_argument("--uscita", default=None, help="file JSON dei contenuti (default: dentro .git)")
     args = ap.parse_args(argv)
+    if args.voce is not None and args.leggi is None:
+        print("--voce si usa solo con --leggi.")
+        return 2
+    if args.leggi is not None:
+        return leggi(args.leggi or None, args.voce)
     try:
         dopo_esplicito = leggi_data(args.dopo) if args.dopo else None
     except ValueError:
@@ -208,8 +307,6 @@ def main(argv=None):
         print(f"  PR    #{v['number']}  {v['user']['login']:<10} {v['created_at'][:10]}  {v['title']}")
     for v in issues:
         print(f"  issue #{v['number']}  {v['user']['login']:<10} {v['created_at'][:10]}  {v['title']}")
-    if len(voci) >= 100:
-        print("  (elenco troncato a 100 voci)")
     if not args.contenuti:
         return 0
 
@@ -241,6 +338,7 @@ def main(argv=None):
     if not con_novita:
         print("  nessuna novità in nessuna PR o issue aperta.")
     print(f"Contenuto completo (testo, commenti, revisioni, commit): {uscita}")
+    print("Per leggerlo per intero, senza tagli: python3 -I scripts/github_aperti.py --leggi")
     return 0
 
 
