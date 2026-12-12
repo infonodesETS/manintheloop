@@ -22,6 +22,8 @@
 # di progetto EDF esistenti dai grezzi (database finto; 2026-12-10).
 # scripts/checks/test_import_edf_projects.py, prova dell'import EDF in una radice finta: righe dello stesso
 # PIC o della stessa scheda sommate, ruoli diversi saltati con avviso (2026-12-10).
+# scripts/checks/test_add_validation.py, prova di add_validation.py con lo stato confirmed_no_entry
+# (scheda cercata su Wikidata senza elemento; database finto; 2026-12-12).
 # scripts/checks/test_edf_amounts.py, stessa regola di lettura degli importi EDF (scripts/edf_amounts.py) in
 # import_edf_projects.py, patch_edf_participation.py e patch_edf_amounts.py: rifiutati "NaN", "inf", "1e6",
 # "-5", " 5 ", cifre non ASCII (radice finta, senza i dati veri; 2026-12-12).
@@ -114,6 +116,9 @@ jobs:
       - name: Prova di import_edf_projects.py (righe della stessa scheda)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_import_edf_projects.py
+      - name: Prova di add_validation.py (confirmed_no_entry)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_add_validation.py
       - name: Prova della regola sugli importi EDF (edf_amounts.py)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_edf_amounts.py
