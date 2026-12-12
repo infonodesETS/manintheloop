@@ -28,8 +28,24 @@ WORKFLOW
       → Applies only entries with status="accepted".
       → Appends history + validation entries to each entity in database.json.
       → Does not call any external API.
+
+CARDS ALREADY SEARCHED WITHOUT AN ELEMENT (2026-12-12)
+──────────────────────────────────────────────────────
+  A card with a validation entry status="confirmed_no_entry" (searched on Wikidata, no element found;
+  written by add_validation.py) is NOT searched again by --search: the summary counts and lists these cards.
+  Its entry already in work/qid_candidates.json, if any, is kept as it is (not searched, not removed).
+  To search them again on purpose (e.g. months later, since an absence is never proven):
+      python3 scripts/search_missing_qids.py --search --include-no-entry
+  A card that already has an entry in the candidates file is not searched again either way (resume):
+  remove its entry from the file first.
+
+  No-network preview (reads the database and the candidates file, calls nothing, writes nothing):
+      python3 scripts/search_missing_qids.py --search --dry-run [--include-no-entry]
+
+  Options for copies: --db PATH (database), --candidates PATH (candidates file).
 """
 
+import argparse
 import json
 import os
 import re
@@ -238,8 +254,16 @@ def qid_is_blocked(entity: dict, qid: str) -> bool:
     return not any(d >= removed for d in restored)
 
 
-def phase_search():
-    print("Phase 1 — Search (no database writes)")
+# ── Schede gia cercate senza elemento (2026-12-12, revisione di Gambaro) ───────
+# Una voce validation `confirmed_no_entry` (add_validation.py) dice che la scheda e stata cercata su Wikidata
+# senza trovare un elemento: --search non la cerca di nuovo, salvo --include-no-entry. Conta anche una voce
+# copiata da un'unione (from_entity): l'unione dice che perdente e vincitore sono la stessa entita.
+def has_no_entry(entity: dict) -> bool:
+    return any(v.get("status") == "confirmed_no_entry" for v in entity.get("validation", []))
+
+
+def phase_search(include_no_entry: bool = False, dry_run: bool = False):
+    print("Phase 1 — Search (no database writes)" + (" — DRY-RUN: no network, nothing written" if dry_run else ""))
     print("=" * 60)
 
     with open(DATABASE_PATH, encoding="utf-8") as f:
@@ -249,7 +273,13 @@ def phase_search():
         e for e in db["entities"]
         if e.get("type") == "company" and not e.get("wikidata_id") and not is_retired(e)
     ]
-    print(f"Companies missing wikidata_id: {len(missing)}\n")
+    print(f"Companies missing wikidata_id: {len(missing)}")
+    no_entry = [e for e in missing if has_no_entry(e)]
+    if include_no_entry:
+        print(f"Cards with confirmed_no_entry: {len(no_entry)}, searched again (--include-no-entry)\n")
+    else:
+        print(f"Cards with confirmed_no_entry, not searched (use --include-no-entry to search them): {len(no_entry)}"
+              + (f" ({', '.join(e['id'] for e in no_entry)})" if no_entry else "") + "\n")
 
     # Load existing candidates to allow resuming
     existing: dict[str, dict] = {}
@@ -259,14 +289,39 @@ def phase_search():
         existing = {c["entity_id"]: c for c in prev.get("candidates", [])}
         print(f"Resuming: {len(existing)} entries already in candidates file.\n")
 
+    skip_ids = set() if include_no_entry else {e["id"] for e in no_entry}
+    if dry_run:
+        to_search = [e for e in missing if e["id"] not in existing and e["id"] not in skip_ids]
+        for e in to_search:
+            print(f"  WOULD SEARCH  {e['id']}  {e['name']!r}")
+        if not include_no_entry:
+            for e in no_entry:
+                print(f"  NOT SEARCHED (confirmed_no_entry)  {e['id']}  {e['name']!r}"
+                      + ("  [entry kept in candidates file]" if e["id"] in existing else ""))
+        print(f"\n{'=' * 60}")
+        print("DRY-RUN complete: no network call, nothing written.")
+        print(f"  Would search:                        {len(to_search)}")
+        print(f"  Already in candidates file (resume): {len(missing) - len(skip_ids) - len(to_search)}")
+        print(f"  Not searched (confirmed_no_entry):   {0 if include_no_entry else len(no_entry)}")
+        return
+
     candidates = []
     proposed = 0
     skipped = 0
     already_done = 0
 
+    kept_no_entry = 0
+
     for idx, entity in enumerate(missing, 1):
         eid = entity["id"]
         name = entity["name"]
+
+        # confirmed_no_entry: not searched; its entry already in the candidates file is kept as it is
+        if eid in skip_ids:
+            if eid in existing:
+                candidates.append(existing[eid])
+                kept_no_entry += 1
+            continue
 
         # Skip if already processed (allows resume)
         if eid in existing:
@@ -366,6 +421,12 @@ def phase_search():
     print(f"  Already processed (skipped): {already_done}")
     print(f"  Proposed (review needed):    {proposed}")
     print(f"  Skipped (no safe match):     {skipped}")
+    if include_no_entry:
+        print(f"  confirmed_no_entry cards searched again (--include-no-entry): {len(no_entry)}")
+    else:
+        print(f"  Not searched (confirmed_no_entry): {len(no_entry)}"
+              + (f" ({', '.join(e['id'] for e in no_entry)}; {kept_no_entry} entries kept in the candidates file)"
+                 if no_entry else ""))
     print(f"\nNext steps:")
     print(f"  1. Review work/qid_candidates.json")
     print(f"     Change status from 'proposed' to 'accepted' for correct matches.")
@@ -477,14 +538,34 @@ def phase_apply():
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 
+USAGE = """Usage:
+  python3 scripts/search_missing_qids.py --search [--include-no-entry] [--dry-run]
+  python3 scripts/search_missing_qids.py --apply
+  options: --db PATH  --candidates PATH   (to work on copies)"""
+
 if __name__ == "__main__":
-    if "--search" in sys.argv:
-        phase_search()
-    elif "--apply" in sys.argv:
+    ap = argparse.ArgumentParser(add_help=True, usage=USAGE)
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--search", action="store_true")
+    mode.add_argument("--apply", action="store_true")
+    ap.add_argument("--include-no-entry", action="store_true",
+                    help="with --search: search also cards with a confirmed_no_entry validation entry")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="with --search: list what would be searched, no network call, nothing written")
+    ap.add_argument("--db", default=None, help="database path (default docs/data/database.json)")
+    ap.add_argument("--candidates", default=None, help="candidates file path (default work/qid_candidates.json)")
+    a = ap.parse_args()
+    if a.db:
+        DATABASE_PATH = a.db
+    if a.candidates:
+        CANDIDATES_PATH = a.candidates
+    if (a.include_no_entry or a.dry_run) and not a.search:
+        ap.error("--include-no-entry and --dry-run go with --search")
+    if a.search:
+        phase_search(include_no_entry=a.include_no_entry, dry_run=a.dry_run)
+    elif a.apply:
         phase_apply()
     else:
         print(__doc__)
-        print("\nUsage:")
-        print("  python3 scripts/search_missing_qids.py --search")
-        print("  python3 scripts/search_missing_qids.py --apply")
+        print("\n" + USAGE)
         sys.exit(1)

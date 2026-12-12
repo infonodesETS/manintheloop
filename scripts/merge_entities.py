@@ -11,6 +11,8 @@ Differenze rispetto a dedup_entities.py:
   - due relazioni 'uguali' per (source, target, type, classe, role_code) con contenuto diverso FERMANO l'operazione;
   - le voci del perdente che lo dichiarano ritirato (validation 'retired', history 'entity_retired') non passano
     al vincitore come voci attive: finiscono in 'preserved' (il vincitore non eredita lo stato di scheda ritirata);
+  - (2026-12-12) le voci validation 'confirmed_no_entry' del perdente (nessun elemento Wikidata) non passano al
+    vincitore se dopo l'unione ha un wikidata_id: finiscono in 'preserved' e il dry-run lo segnala (riga SEGNALE);
   - i blocchi iShares si deduplicano per (ETF, ticker, file) e non solo per ticker;
   - docs/data/edf_orgs.json viene aggiornato (db_id del perdente -> vincitore).
 
@@ -282,12 +284,28 @@ def main():
     retire_marks = [h for h in (l.get("history") or []) if h.get("action") == "entity_retired"] \
         + [v for v in (l.get("validation") or []) if v.get("status") == "retired"]
     w_hist_add = [dict(h, from_entity=a.loser) for h in (l.get("history") or []) if h.get("action") != "entity_retired"]
+    # confirmed_no_entry (2026-12-12, revisione di Gambaro): "cercata su Wikidata, nessun elemento". Se dopo
+    # l'unione il vincitore ha un wikidata_id (suo o adottato dal perdente), la voce del perdente copiata sul
+    # vincitore sarebbe falsa: non si copia, resta sulla scheda ritirata e, in copia, in 'preserved' (come le voci
+    # di ritiro). Senza QID finale si copia come prima (stessa entita, la ricerca vale anche per il vincitore).
+    final_qid = w.get("wikidata_id")
+    no_entry_marks = [v for v in (l.get("validation") or []) if v.get("status") == "confirmed_no_entry"] if final_qid else []
     w_statuses = {v.get("status") for v in (w.get("validation") or [])}
     w_val_add = [dict(v, from_entity=a.loser) for v in (l.get("validation") or [])
-                 if v.get("status") not in w_statuses and v.get("status") != "retired"]
+                 if v.get("status") not in w_statuses and v.get("status") != "retired"
+                 and not (final_qid and v.get("status") == "confirmed_no_entry")]
     if retire_marks:
         preserved["loser_retirement_entries"] = copy.deepcopy(retire_marks)
         absorbed.append("voci che dichiarano ritirato il perdente: %d non copiate tra history/validation del vincitore, conservate in history" % len(retire_marks))
+    segnali_unione = []
+    if no_entry_marks:
+        preserved["loser_no_entry_entries_not_copied"] = copy.deepcopy(no_entry_marks)
+        absorbed.append("voci confirmed_no_entry del perdente: %d non copiate sul vincitore (che ha il wikidata_id %s), conservate in history" % (len(no_entry_marks), final_qid))
+        segnali_unione.append("il perdente %s ha %d voci confirmed_no_entry (nessun elemento Wikidata) ma il vincitore ha il wikidata_id %s%s: non copiate sul vincitore, conservate in 'preserved'; spiegare nel --why"
+                              % (a.loser, len(no_entry_marks), final_qid, " (adottato dal perdente)" if not wq else ""))
+    if not wq and lq and any(v.get("status") == "confirmed_no_entry" for v in (w.get("validation") or [])):
+        segnali_unione.append("il vincitore %s ha una voce confirmed_no_entry e riceve dal perdente il wikidata_id %s: la voce resta (validation solo in aggiunta), spiegare nel --why"
+                              % (a.winner, lq))
     decision = {
         "date": TODAY, "action": "dedup_decision", "author": AUTHOR, "field": "entity",
         "old": None, "new": "merged from %s" % a.loser,
@@ -307,7 +325,7 @@ def main():
 
     # --- lettura della history (passo obbligatorio del processo, richiesta di Nelson 2026-11-12) ---
     SEGNALI = {"qid_removed", "cb_wrong_entity", "accepted_duplicate", "share_class_variant", "retired",
-               "qid_nulled_duplicate", "duplicate_wikidata_id", "field_conflict", "merged_from"}
+               "qid_nulled_duplicate", "duplicate_wikidata_id", "field_conflict", "merged_from", "confirmed_no_entry"}
     for ent in (w, l):
         print("\n  HISTORY di %s (%s): %d voci di history, %d di validation" % (ent["id"], ent.get("name"), len(ent.get("history", [])), len(ent.get("validation", []))))
         for h in ent.get("history", []):
@@ -326,6 +344,8 @@ def main():
     print("  history del perdente copiate sul vincitore: %d | validation: %d" % (len(w_hist_add), len(w_val_add)))
     print("  edf_orgs.json: %d PIC da riassegnare %s" % (len(eo_hits), eo_hits))
     print("  il perdente resta nel database come SCHEDA RITIRATA (canonical = %s)" % a.winner)
+    for x in segnali_unione:
+        print("  SEGNALE:", x)
     if not a.apply:
         print("\nDRY-RUN: nessuna modifica scritta.")
         return
