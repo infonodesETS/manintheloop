@@ -18,10 +18,16 @@ Runs after search_missing_qids.py --search. Handles two cases:
 Adds new "proposed" entries to work/qid_candidates.json.
 Existing entries with status accepted/proposed/rejected are never overwritten.
 
+Cards already searched without an element (2026-12-12, review of Albertini): a card with a validation entry
+status="confirmed_no_entry" in docs/data/database.json is not a target of Phase A or B (no network query, never
+proposed); the start of the run gives their count and IDs; their entries in the file stay as they are.
+To include them on purpose: --include-no-entry. Same rule as search_missing_qids.py --search.
+
 After running, review qid_candidates.json and run:
     python3 scripts/search_missing_qids.py --apply
 """
 
+import argparse
 import json
 import os
 import re
@@ -32,6 +38,9 @@ from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CANDIDATES_PATH = os.path.join(BASE, "work", "qid_candidates.json")
+DATABASE_PATH = os.path.join(BASE, "docs", "data", "database.json")
+# IDs of cards with a confirmed_no_entry validation entry: not searched (set by main()).
+NO_ENTRY_IDS: set = set()
 
 SPARQL_ENDPOINT = "https://query.wikidata.org/sparql"
 RECONCILE_ENDPOINT = "https://wikidata-reconciliation.wmcloud.org/en/api"
@@ -266,6 +275,8 @@ def merge_into_candidates(candidates: list[dict], new_found: list[dict],
     added = 0
     for r in new_found:
         eid = r["entity_id"]
+        if eid in NO_ENTRY_IDS:
+            continue
         existing = existing_by_id.get(eid)
         if existing and existing["status"] in ("accepted", "proposed", "rejected"):
             continue
@@ -310,9 +321,21 @@ def save_candidates(data: dict, candidates: list[dict]):
 
 # ── Main ───────────────────────────────────────────────────────────────────────
 
-def main():
+def main(include_no_entry: bool = False):
     with open(CANDIDATES_PATH, encoding="utf-8") as f:
         data = json.load(f)
+
+    with open(DATABASE_PATH, encoding="utf-8") as f:
+        db = json.load(f)
+    no_entry = sorted(e["id"] for e in db["entities"]
+                      if any(v.get("status") == "confirmed_no_entry" for v in (e.get("validation") or [])))
+    NO_ENTRY_IDS.clear()
+    if include_no_entry:
+        print(f"Cards with confirmed_no_entry: {len(no_entry)}, included (--include-no-entry)")
+    else:
+        NO_ENTRY_IDS.update(no_entry)
+        print(f"Cards with confirmed_no_entry, not searched (use --include-no-entry to include them): "
+              f"{len(no_entry)}" + (f" ({', '.join(no_entry)})" if no_entry else ""))
 
     candidates = data["candidates"]
     existing_by_id = {c["entity_id"]: c for c in candidates}
@@ -320,7 +343,7 @@ def main():
     # ── Collect Phase A targets (label-mismatch) ──────────────────────────────
     label_mismatch_entries = []
     for c in candidates:
-        if c["status"] != "skipped":
+        if c["status"] != "skipped" or c["entity_id"] in NO_ENTRY_IDS:
             continue
         m = re.search(r"label mismatch: '([^']+)' vs '([^']+)'", c.get("reason", ""))
         if not m:
@@ -346,6 +369,7 @@ def main():
         if c["status"] == "skipped"
         and c.get("reason") == "no results from Wikidata search"
         and len(c.get("search_name", "")) >= 5
+        and c["entity_id"] not in NO_ENTRY_IDS
     ]
 
     print(f"Phase A — label-mismatch targets: {len(label_mismatch_entries)}")
@@ -421,4 +445,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description="Phase 1b QID search (writes work/qid_candidates.json only; uses the network).")
+    ap.add_argument("--include-no-entry", action="store_true",
+                    help="also search cards with a confirmed_no_entry validation entry")
+    main(include_no_entry=ap.parse_args().include_no_entry)
