@@ -26,6 +26,8 @@
 # Dal 2026-12-11 prova anche patch_normalize_infonodes_country.py (paesi uniformi, PR #200).
 # scripts/checks/test_site_search.py, ricerca per nome del sito che ignora punteggiatura e accenti
 # (docs/web/search-normalize.js provato con node, senza browser; 2026-12-10).
+# scripts/checks/test_github_aperti.py, prova di github_aperti.py --contenuti con un GitHub finto
+# (novità dopo una data, richieste fallite, --dopo non valido; senza rete; 2026-12-12).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -106,3 +108,6 @@ jobs:
       - name: Prova della ricerca del sito (punteggiatura e accenti)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_site_search.py
+      - name: Prova di github_aperti.py (contenuti di PR e issue)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_github_aperti.py
