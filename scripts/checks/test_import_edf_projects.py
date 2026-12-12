@@ -123,6 +123,8 @@ class TestImportEdfProjects(unittest.TestCase):
         for d in ("scripts", "rawdata", os.path.join("docs", "data")):
             os.makedirs(os.path.join(r, d))
         shutil.copy(IMPORT, os.path.join(r, "scripts", "import_edf_projects.py"))
+        # module with the rule for amounts, imported by the script (2026-12-12)
+        shutil.copy(os.path.join(ROOT, "scripts", "edf_amounts.py"), os.path.join(r, "scripts", "edf_amounts.py"))
         self.db = os.path.join(r, "docs", "data", "database.json")
         scrivi(self.db, FAKE_DB)
         scrivi(os.path.join(r, "docs", "data", "edf_orgs.json"), FAKE_ORGS)
