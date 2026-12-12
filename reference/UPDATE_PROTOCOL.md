@@ -283,7 +283,7 @@ python3 scripts/validate.py
 ```
 
 - It never creates or removes a relationship. A relationship with no row in the raw project is refused and stays as it is (case `IN-0775` → `EDF-0006`, decision of Nelson pending); so are rows of one card with different roles, a raw row with an empty role, several rows to sum one of which has no numeric amount, retired cards, projects absent from the raw file and empty raw values. Refusals are listed and the rest is applied; each one goes to Nelson.
-- Values are compared and written as the import writes them (dates `YYYY-MM-DD`, project amounts and relationship amounts as numbers since PR #200 point 6, sums rounded to cents): a difference of format or whitespace only is not a change. A raw project amount that is not a number is refused.
+- Values are compared and written as the import writes them (dates `YYYY-MM-DD`, project amounts and relationship amounts as numbers since PR #200 point 6, sums rounded to cents): a difference of format or whitespace only is not a change. A raw project amount that is not a number is refused. What counts as a number is the same in the import, in this tool and in `patch_edf_amounts.py` since 2026-12-12 (`scripts/edf_amounts.py`): ASCII digits with at most one decimal point, or a finite, non-negative JSON number; `"NaN"`, `"inf"`, `"1e6"`, `"-5"`, `" 5 "` or non-ASCII digits are not numbers (until then the import and this tool read them with `float()`).
 - Each changed value gets a `history[]` entry on the card that holds it (`old`, `new`, raw file, md5, call, `_projects_fetched_at`, `--why`), and each changed card one `edf_participation_updated` validation entry. A second run prints "Nothing to do.".
 
 #### Project amounts as numbers (one-off, PR #200 point 6)
