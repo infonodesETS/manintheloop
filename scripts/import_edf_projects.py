@@ -26,6 +26,9 @@ tabs, U+00A0/U+202F and double spaces -> one space, U+200B/U+FEFF removed, ends 
 Names of existing projects are not rewritten.
 Project amounts (`overall_budget`, `eu_contribution` of sources.edf_project) are written as numbers, an empty
 raw value as null (PR #200, point 6; until then the raw strings; cards made before: patch_edf_amounts.py).
+Amounts are read with the rule of scripts/edf_amounts.py (2026-12-12): plain ASCII decimals and finite,
+non-negative JSON numbers only. Until then float() also read "NaN", "inf", "1e6", "1_000", " 5 ", "-5" and
+non-ASCII digits; now such a value is not a number (a warning, as for "abc").
 
 Usage:
   python3 scripts/import_edf_projects.py            # dry run: prints what it would do, writes nothing
@@ -38,9 +41,12 @@ import argparse
 import json
 import os
 import re
+import sys
 from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+from edf_amounts import amount_or_reason, is_finite_amount  # noqa: E402  (one rule for EDF amounts, 2026-12-12)
 DB_PATH = os.path.join(BASE, "docs", "data", "database.json")
 EDF_CALLS_PATH = os.path.join(BASE, "rawdata", "edf_calls.json")
 EDF_ORGS_PATH = os.path.join(BASE, "docs", "data", "edf_orgs.json")
@@ -98,15 +104,14 @@ def is_valid_objective(text: str) -> bool:
 
 def project_amount(project: dict, field: str):
     """Project amount as a number (PR #200, point 6): the raw string -> float, empty -> None.
-    A value that is not a number becomes None with a warning (the raw file keeps it)."""
+    A value that is not a plain amount (rule of edf_amounts.py, 2026-12-12: no NaN, inf, exponents, signs,
+    blanks, non-ASCII digits) becomes None with a warning (the raw file keeps it)."""
     value = project.get(field)
-    if value is None or (isinstance(value, str) and not value.strip()):
-        return None
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        print(f"  WARN: project {project.get('project_id')} {field} {value!r} is not a number — written as null")
-        return None
+    number, reason = amount_or_reason(value)
+    if reason:
+        print(f"  WARN: project {project.get('project_id')} {field} {value!r} is not a number ({reason})"
+              f" — written as null")
+    return number
 
 
 def make_edf_entity(edf_id: str, project: dict, call_key: str, call_title: str, objective: str | None) -> dict:
@@ -287,13 +292,13 @@ def main(argv=None):
                     continue
                 role = roles.pop()
 
-                amounts = []
+                amounts, reasons = [], []
                 for r in rows:
-                    eu_contrib = r.get("eu_contribution")
-                    try:
-                        eu_contrib = float(eu_contrib) if eu_contrib is not None else None
-                    except (TypeError, ValueError):
-                        eu_contrib = None
+                    # rule of edf_amounts.py (2026-12-12): empty -> None; "NaN", "inf", "1e6", "-5", " 5 ",
+                    # non-ASCII digits -> None with the reason (until then float() accepted them)
+                    eu_contrib, reason = amount_or_reason(r.get("eu_contribution"))
+                    if reason:
+                        reasons.append(f"PIC {r.get('pic')}: {reason}")
                     if eu_contrib is not None:
                         amounts.append(eu_contrib)
                 if len(amounts) < len(rows):
@@ -304,11 +309,20 @@ def main(argv=None):
                     what = f"{len(rows)} rows to sum, some" if len(rows) > 1 else "1 row"
                     print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
                           f"{what} without a numeric eu_contribution ({bad}) — skipping")
+                    for reason in reasons:
+                        print(f"        not a number: {reason}")
                     continue
                 if len(rows) == 1:
                     eu_contrib = amounts[0]
                 else:
                     eu_contrib = round(sum(amounts), 2)
+                    if not is_finite_amount(eu_contrib):
+                        # valid amounts whose sum overflows: not a number, never Infinity in the file
+                        amount_gaps += 1
+                        bad = ", ".join(f"PIC {r.get('pic')} {r.get('eu_contribution')!r}" for r in rows)
+                        print(f"  WARN: {db_id} in {edf_id} ({project.get('acronym')}): "
+                              f"{len(rows)} rows to sum, the sum is not a finite number ({bad}) — skipping")
+                        continue
                     summed_rels += 1
                     pics = ", ".join(sorted({str(r.get("pic")) for r in rows}))
                     print(f"  INFO: {db_id} in {edf_id} ({project.get('acronym')}): "

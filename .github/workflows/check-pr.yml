@@ -22,6 +22,16 @@
 # di progetto EDF esistenti dai grezzi (database finto; 2026-12-10).
 # scripts/checks/test_import_edf_projects.py, prova dell'import EDF in una radice finta: righe dello stesso
 # PIC o della stessa scheda sommate, ruoli diversi saltati con avviso (2026-12-10).
+# scripts/checks/test_add_validation.py, prova di add_validation.py con lo stato confirmed_no_entry
+# (scheda cercata su Wikidata senza elemento; database finto; 2026-12-12).
+# scripts/checks/test_search_missing_qids.py e scripts/checks/test_merge_entities.py: search_missing_qids.py --search
+# salta le schede con confirmed_no_entry; merge_entities.py non copia quella voce su un vincitore con QID e la
+# segnala nel dry-run (database finti, senza rete; 2026-12-12).
+# scripts/checks/test_qid_pipeline_no_entry.py: sparql_search_qids.py e reprocess_skipped_qids.py non cercano
+# le schede con confirmed_no_entry (funzioni di rete finte; 2026-12-12).
+# scripts/checks/test_edf_amounts.py, stessa regola di lettura degli importi EDF (scripts/edf_amounts.py) in
+# import_edf_projects.py, patch_edf_participation.py e patch_edf_amounts.py: rifiutati "NaN", "inf", "1e6",
+# "-5", " 5 ", cifre non ASCII (radice finta, senza i dati veri; 2026-12-12).
 # scripts/checks/test_script_sicuri.py, prova che import_edf_projects.py, patch_edf_objectives.py e
 # patch_country_from_cb_hq.py non scrivano senza --apply (--help, argomenti sconosciuti; radice finta; 2026-12-11).
 # Dal 2026-12-11 prova anche patch_normalize_infonodes_country.py (paesi uniformi, PR #200).
@@ -32,6 +42,11 @@
 # scripts/checks/test_ishares_abbinamento.py, prova che una scheda iShares rinominata («… SA» senza «SA»,
 # nome tronco scritto per intero) sia ritrovata dall'import (ticker e borsa, chiave senza «SA») e che il build
 # EDF tolga «e.V.» ed «eG» (radice finta; 2026-12-12).
+# scripts/checks/test_import_sec_note.py, prova di import_sec_ownership.py in una radice finta: campo `note`
+# delle quote (#157), release senza colonna `nota`, seconda corsa senza modifiche, guardia di --database-reale,
+# e il controllo di `note` in validate.py (senza rete; 2026-12-12).
+# scripts/checks/test_import_sec_gruppi.py, gruppi `riga_documento` delle quote SEC fra due release (D3, D4, D6):
+# import in una radice finta, validate.py e il raggruppamento del sito (app.js provato con node; 2026-12-12).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -109,6 +124,27 @@ jobs:
       - name: Prova di import_edf_projects.py (righe della stessa scheda)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_import_edf_projects.py
+      - name: Prova di add_validation.py (confirmed_no_entry)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_add_validation.py
+      - name: Prova di search_missing_qids.py (schede confirmed_no_entry, senza rete)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_search_missing_qids.py
+      - name: Prova di merge_entities.py (voci confirmed_no_entry)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_merge_entities.py
+      - name: Prova di sparql_search_qids.py e reprocess_skipped_qids.py (schede confirmed_no_entry, senza rete)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_qid_pipeline_no_entry.py
+      - name: Prova della regola sugli importi EDF (edf_amounts.py)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_edf_amounts.py
+      - name: Prova di import_sec_ownership.py (nota delle quote, senza rete)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_sec_note.py
+      - name: Prova dei gruppi riga_documento fra due release (import, validate e sito; serve node)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_sec_gruppi.py
       - name: Prova degli script che scrivono solo con --apply
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_script_sicuri.py

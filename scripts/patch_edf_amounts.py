@@ -15,6 +15,9 @@ Rules:
   - a number or null: left as it is (a second run prints "Nothing to do.");
   - anything else (commas, spaces inside, signs, letters, a float that would not keep the value): the card is
     REFUSED, listed, and nothing is written for any card (exit 1), so the case is looked at first.
+    Since 2026-12-12 the rule is the one of scripts/edf_amounts.py, shared with import_edf_projects.py and
+    patch_edf_participation.py: ASCII digits only (the regex used \\d before), and a number already on the
+    card that is NaN, infinite or negative is refused too.
 Each converted field gets one history[] entry on its card (`field`, `old`, `new`, `author`, `source`,
 `description`);
 no validation[] entry (a change of format, not of value). `_updated` is set to the day of the run.
@@ -30,17 +33,17 @@ Then: python3 scripts/validate.py
 import argparse
 import json
 import os
-import re
 import sys
 from datetime import date
 from decimal import Decimal
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+from edf_amounts import amount_or_reason, is_empty_amount  # noqa: E402  (one rule for EDF amounts, 2026-12-12)
 DB_PATH = os.path.join(BASE, "docs", "data", "database.json")
 AUTHOR = "patch_edf_amounts.py"
 FIELDS = ("eu_contribution", "overall_budget")
 TODAY = date.today().isoformat()
-PLAIN_NUMBER = re.compile(r"\d+(\.\d+)?")
 
 
 def parse_args(argv=None):
@@ -58,16 +61,17 @@ def parse_args(argv=None):
 
 
 def convert(value):
-    """(new value, None) for a value to convert, (value, None) when nothing to do, (None, reason) if refused."""
+    """(new value, None) for a value to convert, (value, None) when nothing to do, (None, reason) if refused.
+    The rule is the one of edf_amounts.py (2026-12-12), shared with import_edf_projects.py and
+    patch_edf_participation.py: until then the regex here used \\d, which also matches non-ASCII digits, and a
+    number already on the card was left as it was even if NaN, infinite or negative."""
+    number, reason = amount_or_reason(value)
+    if reason:
+        return None, reason
     if value is None or (isinstance(value, (int, float)) and not isinstance(value, bool)):
         return value, None
-    if not isinstance(value, str):
-        return None, "not a string or a number: %r" % (value,)
-    if not value.strip():
+    if is_empty_amount(value):
         return None, None
-    if not PLAIN_NUMBER.fullmatch(value):
-        return None, "not a plain decimal number: %r" % value
-    number = float(value)
     if Decimal(repr(number)) != Decimal(value):
         return None, "%r would become %r as a float" % (value, number)
     return number, None

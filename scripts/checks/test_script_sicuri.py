@@ -88,7 +88,7 @@ class TestScriptSicuri(unittest.TestCase):
         r = self.tmp.name
         for d in ("scripts", "rawdata", os.path.join("docs", "data")):
             os.makedirs(os.path.join(r, d))
-        for s in SCRIPTS:
+        for s in SCRIPTS + ("edf_amounts.py",):  # module imported by the EDF scripts (2026-12-12)
             shutil.copy(os.path.join(ROOT, "scripts", s), os.path.join(r, "scripts", s))
         self.db = os.path.join(r, "docs", "data", "database.json")
         self.files = [self.db, os.path.join(r, "docs", "data", "edf_orgs.json"),
