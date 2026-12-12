@@ -8,6 +8,8 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-12 · #257 · github_aperti.py --leggi: contenuto di PR e issue stampato per intero, senza tagli
+- 2026-12-12 · #256 · docs(refactoringDB): update STATUS.md (chiusura della sessione del mattino del 2026-12-12)
 - 2026-12-12 · #254 · github_aperti.py --contenuti: commenti, revisioni e commit di PR e issue all'avvio
 - 2026-12-12 · #255 · B5: apply della release SEC 2026-11-21 (17 quote senza riga_documento, 1 ruolo nuovo)
 - 2026-12-12 · #199 · B5: import SEC, riga_documento tolto invece di null e gruppi contati solo sulle righe importate (Andrea)
