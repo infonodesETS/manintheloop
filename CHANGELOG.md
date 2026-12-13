@@ -8,6 +8,15 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-12 · #269 · sito: cartella temporanea prova-mobile/ per provare dal telefono il prototipo mobile
+- 2026-12-12 · #267 · code: iShares abbinati per ticker e senza forma legale, così le rinomine non creano doppioni; build EDF toglie «e.V.» ed «eG»
+- 2026-12-12 · #266 · code: pipeline QID, nessuna fase ricerca più le schede confirmed_no_entry; segnale in merge_entities.py
+- 2026-12-12 · #265 · code: add_validation.py, stato confirmed_no_entry
+- 2026-12-12 · #264 · code: una sola regola per leggere gli importi nei tre script EDF
+- 2026-12-12 · #268 · code: quote SEC, gruppi riga_documento senza release (punto (a) della #114), quote uscite fuori dalle correnti, conteggi del report per release
+- 2026-12-12 · #263 · code: campo note sulle relazioni ownership (#157); guardia di --database-reale e prova dell'import SEC
+- 2026-12-12 · #262 · docs: licenza del progetto (O7, F6.2), codice MIT, dati e testi del sito CC BY 4.0
+- 2026-12-12 · #261 · docs: chiusura della seconda sessione del 2026-12-12
 - 2026-12-12 · #260 · dati: importi dei progetti EDF come numeri (301 schede, 602 campi) e patch_edf_amounts.py
 - 2026-12-12 · #259 · code: controllo [13], instance_of solo lista; l'avviso dei paesi esclude le schede ritirate
 - 2026-12-12 · #200 · F5.7: controllo della struttura del JSON in validate.py, con prova (Andrea)
