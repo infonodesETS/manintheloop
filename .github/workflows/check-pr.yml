@@ -10,6 +10,8 @@
 # blocca se l'indice è rotto, avvisa senza bloccare se è solo vecchio.
 # scripts/checks/test_check_investment_branch.py, prova di check_investment_branch.py
 # su un database finto in una cartella temporanea, senza i dati veri (2026-12-09).
+# scripts/checks/test_check_b3_branch.py, prova di check_b3_branch.py (rinomina, arricchimento Wikidata su QID
+# invariato, confirmed_no_entry) su un database finto, con --base-file, senza git e senza rete (2026-12-13).
 # scripts/checks/test_import_investors_crunchbase.py, prova che l'import da Crunchbase
 # non ricrei le relazioni investment tolte (database finto, senza rete; 2026-12-09).
 # scripts/checks/test_patch_qid_removed.py, prova di patch_qid_removed.py --retired-duplicate
@@ -103,6 +105,9 @@ jobs:
       - name: Prova di check_investment_branch.py
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_check_investment_branch.py
+      - name: Prova di check_b3_branch.py (rinomine, arricchimento Wikidata, confirmed_no_entry)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_check_b3_branch.py
       - name: Prova di enrich_wikidata.py e fetch_wikidata_websites.py
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_wikidata_scripts.py
