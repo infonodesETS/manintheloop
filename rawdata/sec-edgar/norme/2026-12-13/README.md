@@ -4,14 +4,14 @@ Copie locali delle norme e delle pagine della SEC che obbligano consiglieri, dir
 
 ## Come sono state scaricate
 
-- `ecfr/`: testi ufficiali del Code of Federal Regulations, dall'API dell'eCFR (`https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-17.xml?section=...`), versione aggiornata al 2026-12-10. La Section 16 dell'Exchange Act (15 U.S.C. 78p) è la pagina del Legal Information Institute della Cornell University.
+- `ecfr/`: testi ufficiali del Code of Federal Regulations, dall'API dell'eCFR (`https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-17.xml?section=...`), versione aggiornata al 2026-12-10. La Section 16 dell'Exchange Act (15 U.S.C. 78p) è il testo ufficiale dello U.S. Code, edizione 2023, da govinfo.gov (`https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2B-sec78p.htm`).
 - `sec-gov/`: copie testuali delle pagine e dei PDF di sec.gov, ottenute con Exa (`/contents`), perché sec.gov rifiuta le richieste automatiche senza un'email di contatto. In testa a ogni file c'è l'URL originale. `exa-contents-risposta.json` è la risposta completa di Exa.
 
 ## Documenti
 
 | File | Fonte | Cosa stabilisce |
 |---|---|---|
-| `ecfr/15-USC-78p.html` | Securities Exchange Act, Section 16 | (a) consiglieri, dirigenti e chi ha più del 10% devono dichiarare alla SEC le loro azioni e ogni cambiamento |
+| `ecfr/15-USC-78p-govinfo-2023.htm` | Securities Exchange Act, Section 16 | (a) consiglieri, dirigenti e chi ha più del 10% devono dichiarare alla SEC le loro azioni e ogni cambiamento |
 | `ecfr/17-CFR-240.16a-3.xml` | Rule 16a-3 | le dichiarazioni si fanno con i Form 3, 4 e 5 |
 | `ecfr/17-CFR-240.16a-1.xml` | Rule 16a-1 | (a)(2)(ii)(A): le azioni dei familiari conviventi («immediate family sharing the same household») sono interesse indiretto dell'insider |
 | `ecfr/17-CFR-240.16a-2.xml` | Rule 16a-2 | chi è soggetto alla Section 16 |
@@ -28,7 +28,7 @@ Copie locali delle norme e delle pagine della SEC che obbligano consiglieri, dir
 ## Impronte (sha256)
 
 ```
-644ed685250988b81f85f5e735bfe8b92c4dc750effd676b9f98ff704c165efe  ecfr/15-USC-78p.html
+a5d2725ff39c5b400e52ac80579e2a7a9f0267b2b3309f8d4bdd23cf8eed5c0f  ecfr/15-USC-78p-govinfo-2023.htm
 a024c93749d90b5d116e41a964cc1a0e4a8c121618ed9229ec2a45dfb2fd7a54  ecfr/17-CFR-229.401.xml
 47d6363643aa07fdcd926c0ff9854cbfe407cc2a4d5ddff9e5fc3a8d27f3d86d  ecfr/17-CFR-229.403.xml
 2e9234d2959441ad3e6f3b42631943f0cc5c04abf2a46fe4efffa4c926d63c87  ecfr/17-CFR-240.14a-101.xml
