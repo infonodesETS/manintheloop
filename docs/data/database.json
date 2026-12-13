@@ -50306,7 +50306,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Mechel PREF",
+      "name": "Mechel",
       "sector": null,
       "wikidata_id": "Q1915579",
       "sources": {
@@ -50417,6 +50417,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1915579)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1915579)"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Mechel PREF",
+          "new_value": "Mechel",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'MECHEL PREF' (ticker MTLRP): preferred shares of Mechel. Wikidata Q1915579, label 'Mechel', ticker MTLRP on the Moscow Exchange next to the common shares MTLR. 'PREF' is the share class, dropped as on IN-0056 Bradespar and IN-0142 Gerdau; the card is the only one of the company. Proposed by Evani, independent review by Fuser; applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -50461,6 +50470,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1915579). label='Mechel'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Mechel PREF' -> 'Mechel'. iShares CSV PICK row 'MECHEL PREF' (ticker MTLRP): preferred shares of Mechel. Wikidata Q1915579, label 'Mechel', ticker MTLRP on the Moscow Exchange next to the common shares MTLR. 'PREF' is the share class, dropped as on IN-0056 Bradespar and IN-0142 Gerdau; the card is the only one of the company. Proposed by Evani, independent review by Fuser; applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
