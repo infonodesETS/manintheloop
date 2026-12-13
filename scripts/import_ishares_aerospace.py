@@ -109,6 +109,9 @@ MANUAL_ALIASES: dict[str, str] = {
     "TELEFONICA BRASIL ADS REPRESENTING": "IN-0368",  # Telefonica Brasil (ADS, NYSE VIV)
     # Batch of 2026-12-13 (Evani, review Fuser): share class in the name
     "MECHEL PREF": "IN-0225",  # Mechel (preferred, MTLRP)
+    # Names chosen by Nelson on 2026-12-13 (proposals of Fuser)
+    "BUENAVENTURA ADR REPRESENTING": "IN-0060",  # Buenaventura (ADR, NYSE BVN)
+    "FERBASA PREF": "IN-0129",  # Ferbasa (preferred, FESA4)
 }
 
 

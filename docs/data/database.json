@@ -13516,7 +13516,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Buenaventura ADR Representing",
+      "name": "Buenaventura",
       "sector": null,
       "wikidata_id": "Q1001788",
       "sources": {
@@ -13684,6 +13684,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1001788)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1001788)"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Buenaventura ADR Representing",
+          "new_value": "Buenaventura",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'BUENAVENTURA ADR REPRESENTING' (ticker BVN, NYSE): American depositary receipts of the Peruvian company; the row names the listing, not only the company. Source: Wikidata Q1001788, English label 'Buenaventura', NYSE ticker BVN (P414, P249), ISIN US2044481040 as in the sources.wikidata block of the card. The card is the only one of the company, so the depositary-receipt wording is dropped, as chosen by Nelson for IN-0368 Telefonica Brasil on 2026-12-12. Short name as in the CSV row and the English label; the legal name is 'Compañía de Minas Buenaventura S.A.A.' (Spanish label of Q1001788). Name chosen by Nelson on 2026-12-13 (proposal by Fuser; Evani had proposed the legal name)."
         }
       ],
       "validation": [
@@ -13740,6 +13749,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1001788). label='Buenaventura'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Buenaventura ADR Representing' -> 'Buenaventura'. iShares CSV PICK row 'BUENAVENTURA ADR REPRESENTING' (ticker BVN, NYSE): American depositary receipts of the Peruvian company; the row names the listing, not only the company. Source: Wikidata Q1001788, English label 'Buenaventura', NYSE ticker BVN (P414, P249), ISIN US2044481040 as in the sources.wikidata block of the card. The card is the only one of the company, so the depositary-receipt wording is dropped, as chosen by Nelson for IN-0368 Telefonica Brasil on 2026-12-12. Short name as in the CSV row and the English label; the legal name is 'Compañía de Minas Buenaventura S.A.A.' (Spanish label of Q1001788). Name chosen by Nelson on 2026-12-13 (proposal by Fuser; Evani had proposed the legal name).",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -29581,7 +29596,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Ferbasa PREF",
+      "name": "Ferbasa",
       "sector": null,
       "wikidata_id": "Q105602307",
       "sources": {
@@ -29745,6 +29760,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q105602307)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q105602307)"
+        },
+        {
+          "date": "2026-12-13",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Ferbasa PREF",
+          "new_value": "Ferbasa",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'FERBASA PREF' (ticker FESA4, XBSP): preferred shares of Companhia de Ferro Ligas da Bahia (Ferbasa). Source: Wikidata Q105602307, label 'Ferbasa', tickers FESA3 and FESA4 on B3 (P414, P249), ISINs BRFESAACNOR8 and BRFESAACNPR5. 'PREF' is the share class (preferred shares, FESA4), dropped as on IN-0056 Bradespar, IN-0142 Gerdau and IN-0230 Metalurgica Gerdau; the card is the only one of the company. Name chosen by Nelson on 2026-12-13 (proposal by Fuser; Evani had proposed the legal name)."
         }
       ],
       "validation": [
@@ -29795,6 +29819,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q105602307). label='Ferbasa\\u200f'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Ferbasa PREF' -> 'Ferbasa'. iShares CSV PICK row 'FERBASA PREF' (ticker FESA4, XBSP): preferred shares of Companhia de Ferro Ligas da Bahia (Ferbasa). Source: Wikidata Q105602307, label 'Ferbasa', tickers FESA3 and FESA4 on B3 (P414, P249), ISINs BRFESAACNOR8 and BRFESAACNPR5. 'PREF' is the share class (preferred shares, FESA4), dropped as on IN-0056 Bradespar, IN-0142 Gerdau and IN-0230 Metalurgica Gerdau; the card is the only one of the company. Name chosen by Nelson on 2026-12-13 (proposal by Fuser; Evani had proposed the legal name).",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
