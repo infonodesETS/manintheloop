@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-12",
+  "_updated": "2026-12-13",
   "entities": [
     {
       "id": "IN-0001",
@@ -98337,7 +98337,27 @@
           "wikipedia_url": null,
           "website": "https://www.demokritos.gr"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "National Centre of Scientific Research \"DEMOKRITOS\"",
+          "description": "largest research center in Greece",
+          "aliases": [
+            "Demokritos",
+            "National Centre for Scientific Research \"Demokritos\" (NCSR)",
+            "NCSR"
+          ],
+          "instance_of": [
+            "research institute",
+            "organization"
+          ],
+          "country": "Greece",
+          "inception": "1959",
+          "headquarters": null,
+          "official_website": "http://www.demokritos.gr/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/National%20Centre%20of%20Scientific%20Research%20%22Demokritos%22"
+        }
       },
       "history": [
         {
@@ -98549,6 +98569,15 @@
           "old": null,
           "new": "Q3559155",
           "description": "wikidata_id set via search: label='National Centre of Scientific Research \"DEMOKRITOS\"', description='largest research center in Greece'. Search name used: 'National Center for Scientific Research \"Demokritos\"'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q3559155)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q3559155)"
         }
       ],
       "validation": [
@@ -98587,6 +98616,12 @@
           "description": "QID Q3559155 set by search_missing_qids.py: Wikidata item of the National Centre for Scientific Research Demokritos, Agia Paraskevi, website demokritos.gr. Decisive evidence: the item's label is the legal name of PIC 999978239 (edf_orgs.json, AGIA PARASKEVI, www.demokritos.gr), its website (P856) demokritos.gr is the PIC's website and its location (P131) is Agia Paraskevi Municipality, the PIC's city. Weak point: no PIC and no registry number on the item; a second item, Q131906406 (Greek legal name in capitals, website demokritos.gr/el, EU Transparency Register ID 579979894521-68, no PIC), describes the same centre: under Nelson's rule of 2026-12-11 the older item, which carries the website, location and ROR, is chosen. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q3559155). label='National Centre of Scientific Research \"DEMOKRITOS\"'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -99240,7 +99275,27 @@
           "wikipedia_url": null,
           "website": "https://www.aau.dk"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Aalborg University",
+          "description": "public university in Denmark",
+          "aliases": [
+            "AAU",
+            "University of Aalborg"
+          ],
+          "instance_of": [
+            "university",
+            "open-access publisher",
+            "organization"
+          ],
+          "country": "Denmark",
+          "inception": "1974",
+          "headquarters": "Aalborg",
+          "official_website": "https://www.aau.dk",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Aalborg%20University"
+        }
       },
       "history": [
         {
@@ -99321,6 +99376,15 @@
           "old": null,
           "new": "Q601956",
           "description": "wikidata_id set via search: label='Aalborg University', description='public university in Denmark'. Search name used: 'Aalborg Universitet'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q601956)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q601956)"
         }
       ],
       "validation": [
@@ -99347,6 +99411,12 @@
           "description": "QID Q601956 set by search_missing_qids.py: Wikidata item of Aalborg University, Aalborg, website aau.dk. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999904034, the PIC of this card in the EDF raw data (edf_orgs.json organization_name AALBORG UNIVERSITET, Aalborg). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q601956). label='Aalborg University'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -106957,7 +107027,27 @@
           "wikipedia_url": null,
           "website": "https://www.ait.ac.at/"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Austrian Institute of Technology",
+          "description": "application-oriented R&D company",
+          "aliases": [
+            "Austrian Research Centers",
+            "ait.ac.at"
+          ],
+          "instance_of": [
+            "built structure",
+            "research institute",
+            "organization"
+          ],
+          "country": "Austria",
+          "inception": "1956",
+          "headquarters": "Vienna",
+          "official_website": "http://www.ait.ac.at/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Austrian%20Institute%20of%20Technology"
+        }
       },
       "history": [
         {
@@ -107056,6 +107146,15 @@
           "old": null,
           "new": "Q783627",
           "description": "wikidata_id set via search: label='Austrian Institute of Technology', description='application-oriented R&D company'. Search name used: 'Ait Austrian Institute Of Technology'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q783627)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q783627)"
         }
       ],
       "validation": [
@@ -107088,6 +107187,12 @@
           "description": "QID Q783627 set by search_missing_qids.py: Wikidata item of AIT Austrian Institute of Technology, headquarters Vienna. Decisive evidence: the item's website ait.ac.at is the EDF website of PIC 999584128 (edf_orgs.json organization_name AIT AUSTRIAN INSTITUTE OF TECHNOLOGY GMBH, Wien), one of its labels is Austrian Institute of Technology GmbH and its headquarters is Vienna. Weak point: no registry identifier links the item to the PIC. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q783627). label='Austrian Institute of Technology'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -107130,7 +107235,26 @@
           "wikipedia_url": null,
           "website": "https://www.mod.gov.lv/en"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Ministry of Defence of Latvia",
+          "description": "Latvian government ministry responsible for military and national defense matters",
+          "aliases": [
+            "Latvian Ministry of Defence",
+            "MoD Latvia"
+          ],
+          "instance_of": [
+            "defence ministry",
+            "Ministry of Latvia"
+          ],
+          "country": "Latvia",
+          "inception": "1991-11-13",
+          "headquarters": "Riga",
+          "official_website": "https://www.mod.gov.lv/",
+          "isin": null,
+          "employees": 1200,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Ministry%20of%20Defence%20%28Latvia%29"
+        }
       },
       "history": [
         {
@@ -107177,6 +107301,15 @@
           "old": null,
           "new": "Q3315274",
           "description": "wikidata_id set via search: label='Ministry of Defence of Latvia', description='Latvian government ministry responsible for military and national defense matte. Search name used: 'Aizsardzibas Ministrija'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q3315274)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q3315274)"
         }
       ],
       "validation": [
@@ -107203,6 +107336,12 @@
           "description": "QID Q3315274 set by search_missing_qids.py: Wikidata item of the Ministry of Defence of Latvia (Aizsardzības ministrija), headquarters Riga. Decisive evidence: the item's website mod.gov.lv is the EDF website of PIC 885602144 (edf_orgs.json organization_name AIZSARDZIBAS MINISTRIJA, Riga) and its Latvian label is Latvijas Republikas Aizsardzības ministrija. Weak point: no registry identifier links the item to the PIC; a ministry is part of the State, not a separate legal person. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q3315274). label='Ministry of Defence of Latvia'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -120172,7 +120311,28 @@
           "wikipedia_url": null,
           "website": "http://www.bmvg.de/portal/a/bmvg"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Federal Ministry of Defence of Germany",
+          "description": "Ministry of Defence of Germany",
+          "aliases": [
+            "Federal Ministry of Defence",
+            "Bundesverteidigungsministerium"
+          ],
+          "instance_of": [
+            "Federal Ministry in Germany",
+            "defence ministry",
+            "command of the Bundeswehr",
+            "Q1510111"
+          ],
+          "country": "Germany",
+          "inception": "1955-06-07",
+          "headquarters": "Hardthöhe",
+          "official_website": "https://www.bmvg.de/",
+          "isin": null,
+          "employees": 2500,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Federal%20Ministry%20of%20Defence%20%28Germany%29"
+        }
       },
       "history": [
         {
@@ -120271,6 +120431,15 @@
           "old": null,
           "new": "Q493353",
           "description": "wikidata_id set via search: label='Federal Ministry of Defence of Germany', description='Ministry of Defence of Germany'. Search name used: 'Bundesministerium Der Verteidigung'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q493353)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q493353)"
         }
       ],
       "validation": [
@@ -120303,6 +120472,12 @@
           "description": "QID Q493353 set by search_missing_qids.py: Wikidata item of the German Federal Ministry of Defence (Bundesministerium der Verteidigung), seats Hardthöhe (Bonn) and Bendlerblock (Berlin). Decisive evidence: the item's official name (P1448) Bundesministerium der Verteidigung is the legal name of PIC 966006220 (edf_orgs.json, Bonn), its website bmvg.de is the EDF website of the PIC, and its seat Hardthöhe is in Bonn. Weak point: no registry identifier links the item to the PIC; a ministry is part of the State, not a separate legal person. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q493353). label='Federal Ministry of Defence of Germany'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -125155,7 +125330,25 @@
           "wikipedia_url": null,
           "website": "https://www.cea.fr"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Alternative Energies and Atomic Energy Commission",
+          "description": "French research organisation",
+          "aliases": [
+            "CEA",
+            "Commissariat a l'energie atomique"
+          ],
+          "instance_of": [
+            "organization"
+          ],
+          "country": "France",
+          "inception": "1945",
+          "headquarters": "Paris",
+          "official_website": "http://www.cea.fr",
+          "isin": null,
+          "employees": 22105,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/French%20Alternative%20Energies%20and%20Atomic%20Energy%20Commission"
+        }
       },
       "history": [
         {
@@ -125254,6 +125447,15 @@
           "old": null,
           "new": "Q868550",
           "description": "wikidata_id set via search: label='Alternative Energies and Atomic Energy Commission', description='French research organisation'. Search name used: 'Commissariat A L Energie Atomique Et Aux Energies Alternatives'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q868550)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q868550)"
         }
       ],
       "validation": [
@@ -125286,6 +125488,12 @@
           "description": "QID Q868550 set by search_missing_qids.py: Wikidata item of Alternative Energies and Atomic Energy Commission (CEA), headquarters Paris, website cea.fr, SIREN 775685019. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999992401, the PIC of this card in the EDF data (edf_orgs.json organization_name COMMISSARIAT A L ENERGIE ATOMIQUE ET AUX ENERGIES ALTERNATIVES). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q868550). label='Alternative Energies and Atomic Energy Commission'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -126347,7 +126555,30 @@
           "wikipedia_url": null,
           "website": "https://www.cnr.it"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Consiglio Nazionale delle Ricerche",
+          "description": "Italian national research funding organization",
+          "aliases": [
+            "National Research Council (Italy)",
+            "CNR",
+            "Italian National Research Council",
+            "cnr.it",
+            "National Research Council of Italy"
+          ],
+          "instance_of": [
+            "government agency",
+            "open-access publisher",
+            "organization"
+          ],
+          "country": "Italy",
+          "inception": "1923-01-01",
+          "headquarters": "Rome",
+          "official_website": "https://www.cnr.it",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/National%20Research%20Council%20%28Italy%29"
+        }
       },
       "history": [
         {
@@ -126428,6 +126659,15 @@
           "old": null,
           "new": "Q902464",
           "description": "wikidata_id set via search: label='Consiglio Nazionale delle Ricerche', description='Italian national research funding organization'. Search name used: 'Consiglio Nazionale Delle Ricerche'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q902464)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q902464)"
         }
       ],
       "validation": [
@@ -126454,6 +126694,12 @@
           "description": "QID Q902464 set by search_missing_qids.py: Wikidata item of the Consiglio Nazionale delle Ricerche, Rome, website cnr.it. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999979500, the PIC of this card in the EDF raw data (edf_orgs.json organization_name CONSIGLIO NAZIONALE DELLE RICERCHE, Roma). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q902464). label='Consiglio Nazionale delle Ricerche'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -126624,7 +126870,22 @@
           "wikipedia_url": null,
           "website": "https://www.cnit.it/"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "National Inter-University Consortium for Telecommunications",
+          "description": "organization",
+          "aliases": [],
+          "instance_of": [
+            "consortium"
+          ],
+          "country": "Italy",
+          "inception": null,
+          "headquarters": null,
+          "official_website": "http://www.cnit.it/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -126705,6 +126966,15 @@
           "old": null,
           "new": "Q3687527",
           "description": "wikidata_id set via search: label='National Inter-University Consortium for Telecommunications', description='organization'. Search name used: 'Consorzio Nazionale Interuniversitario Per Le Telecomunicazioni'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q3687527)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q3687527)"
         }
       ],
       "validation": [
@@ -126731,6 +127001,12 @@
           "description": "QID Q3687527 set by search_missing_qids.py: Wikidata item of CNIT (Consorzio Nazionale Interuniversitario per le Telecomunicazioni), website cnit.it. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999649603, the PIC of this card in the EDF raw data (edf_orgs.json organization_name CONSORZIO NAZIONALE INTERUNIVERSITARIO PER LE TELECOMUNICAZIONI (CNIT), Parma). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q3687527). label='National Inter-University Consortium for Telecommunications'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -133535,7 +133811,26 @@
           "wikipedia_url": null,
           "website": "https://www.dlr.de"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "German Aerospace Center",
+          "description": "research center of the Federal Republic of Germany for aerospace and power engineering, transport and security",
+          "aliases": [
+            "DLR",
+            "Deutsches Zentrum für Luft- und Raumfahrt",
+            "German Aerospace Centre"
+          ],
+          "instance_of": [
+            "research institute"
+          ],
+          "country": "Germany",
+          "inception": "1907",
+          "headquarters": "Cologne",
+          "official_website": "https://www.dlr.de/de",
+          "isin": null,
+          "employees": 8000,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/German%20Aerospace%20Center"
+        }
       },
       "history": [
         {
@@ -133652,6 +133947,15 @@
           "old": null,
           "new": "Q157332",
           "description": "wikidata_id set via search: label='German Aerospace Center', description='research center of the Federal Republic of Germany for aerospace and power engi. Search name used: 'Deutsches Zentrum Fur Luft- Und Raumfahrt'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q157332)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q157332)"
         }
       ],
       "validation": [
@@ -133696,6 +134000,12 @@
           "description": "QID Q157332 set by search_missing_qids.py: Wikidata item of the German Aerospace Center (Deutsches Zentrum für Luft- und Raumfahrt, DLR), headquarters Cologne, website dlr.de. Decisive evidence: the item carries LEI 5299003C15H5J63RUC02, whose GLEIF record gives legal name Deutsches Zentrum für Luft- und Raumfahrt e. V., Cologne, registered as VR 2780, the legal name and city of PIC 999981731 (edf_orgs.json organization_name DEUTSCHES ZENTRUM FUR LUFT - UND RAUMFAHRT EV, KOLN). Weak point: the PIC is linked to the LEI by name and city only. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q157332). label='German Aerospace Center'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -148594,7 +148904,25 @@
           "wikipedia_url": null,
           "website": "https://www.ffi.no/"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Norwegian Defence Research Establishment",
+          "description": "Norwegian military R&D institute",
+          "aliases": [
+            "Forsvarets forskningsinstitutt",
+            "FFI"
+          ],
+          "instance_of": [
+            "administrative agency in Norway"
+          ],
+          "country": "Norway",
+          "inception": "1946-01-01",
+          "headquarters": "Kjeller",
+          "official_website": "http://www.ffi.no/",
+          "isin": null,
+          "employees": 800,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Norwegian%20Defence%20Research%20Establishment"
+        }
       },
       "history": [
         {
@@ -148711,6 +149039,15 @@
           "old": null,
           "new": "Q1770047",
           "description": "wikidata_id set via search: label='Norwegian Defence Research Establishment', description='Norwegian military R&D institute'. Search name used: 'Forsvarets Forskninginstitutt'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1770047)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1770047)"
         }
       ],
       "validation": [
@@ -148743,6 +149080,12 @@
           "description": "QID Q1770047 set by search_missing_qids.py: Wikidata item of the Norwegian Defence Research Establishment (Forsvarets forskningsinstitutt, FFI), headquarters Kjeller. Decisive evidence: the item carries Norwegian organisation number 970963340 (P2333), which the Norwegian register of legal entities (data.brreg.no) gives for FORSVARETS FORSKNINGSINSTITUTT, Kjeller, website www.ffi.no; this is the legal name, city and EDF website of PIC 999789574 (edf_orgs.json). Weak point: the PIC is linked to the organisation number by name, city and website only. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1770047). label='Norwegian Defence Research Establishment'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -149220,7 +149563,25 @@
           "wikipedia_url": null,
           "website": "https://www.fraunhofer.de"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Fraunhofer Society",
+          "description": "German research organization",
+          "aliases": [
+            "Fraunhofer Gesellschaft"
+          ],
+          "instance_of": [
+            "scientific society",
+            "nonprofit organization"
+          ],
+          "country": "Germany",
+          "inception": "1949-03-26",
+          "headquarters": "Munich",
+          "official_website": "http://www.fraunhofer.de/",
+          "isin": null,
+          "employees": 30350,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Fraunhofer-Gesellschaft"
+        }
       },
       "history": [
         {
@@ -149328,6 +149689,15 @@
           "old": null,
           "new": "Q161057",
           "description": "wikidata_id set via search: label='Fraunhofer Society', description='German research organization'. Search name used: 'Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q161057)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q161057)"
         }
       ],
       "validation": [
@@ -149366,6 +149736,12 @@
           "description": "QID Q161057 set by search_missing_qids.py: Wikidata item of the Fraunhofer Society (Fraunhofer-Gesellschaft), headquarters Munich, website fraunhofer.de. Decisive evidence: the item carries LEI 529900IU48N7TF5QC051, whose GLEIF record gives legal name Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung eingetragener Verein, Munich, the legal name and city of PIC 999984059 (edf_orgs.json organization_name FRAUNHOFER GESELLSCHAFT ZUR FORDERUNG DER ANGEWANDTEN FORSCHUNG EV). Weak point: the PIC is linked to the LEI by name and city only; the item also carries a French SIREN (520158734), not checked. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q161057). label='Fraunhofer Society'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -153240,7 +153616,22 @@
           "wikipedia_url": null,
           "website": "https://gra.lrv.lt/lt/"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Defence Resource Agency of Lithuania",
+          "description": "governmental agency of Lithuania",
+          "aliases": [],
+          "instance_of": [
+            "government agency"
+          ],
+          "country": "Lithuania",
+          "inception": null,
+          "headquarters": "Vilnius",
+          "official_website": "https://gra.lrv.lt",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -153312,6 +153703,15 @@
           "old": null,
           "new": "Q138088204",
           "description": "wikidata_id set via search: label='Defence Resource Agency of Lithuania', description='governmental agency of Lithuania'. Search name used: 'Gynybos Resursu Agentura Prie Krasto Apsaugos Ministerijos'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q138088204)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q138088204)"
         }
       ],
       "validation": [
@@ -153344,6 +153744,12 @@
           "description": "QID Q138088204 set by search_missing_qids.py: Wikidata item of the Lithuanian Defence Resource Agency, Vilnius, website gra.lrv.lt. Decisive evidence: the item carries P10772 (Lithuanian company code) 304740061; the agency's own legal-information page (gra.lrv.lt/lt/teisine-informacija/, reopened on 2026-12-12) names 'Gynybos resursų agentūra prie Krašto apsaugos ministerijos' with 'Biudžetinės įstaigos kodas 304740061' in Vilnius, the legal name and city of PIC 877398466 (edf_orgs.json, VILNIUS, https://gra.lrv.lt/lt/), whose website is the item's website. Weak point: no PIC on the item; the English label is shorter than the legal name. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q138088204). label='Defence Resource Agency of Lithuania'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -164994,7 +165400,28 @@
           "wikipedia_url": null,
           "website": "https://www.inta.es"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Instituto Nacional de Técnica Aeroespacial Esteban Terradas",
+          "description": "aerospace research center Madrid, Spain",
+          "aliases": [
+            "Instituto Nacional de Tecnica Aeroespacial",
+            "INTA",
+            "National Institute of Aerospace Technology",
+            "National Institute of Aeronautics"
+          ],
+          "instance_of": [
+            "research center",
+            "Public Research Organization"
+          ],
+          "country": "Spain",
+          "inception": "1942",
+          "headquarters": "Torrejón de Ardoz",
+          "official_website": "https://www.inta.es/",
+          "isin": null,
+          "employees": 1493,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/National%20Institute%20for%20Aerospace%20Technology"
+        }
       },
       "history": [
         {
@@ -165075,6 +165502,15 @@
           "old": null,
           "new": "Q1421312",
           "description": "wikidata_id set via search: label='Instituto Nacional de Técnica Aeroespacial Esteban Terradas', description='aerospace research center Madrid, Spain'. Search name used: 'Instituto Nacional De Tecnica Aeroespacial Esteban Terradas'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1421312)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1421312)"
         }
       ],
       "validation": [
@@ -165101,6 +165537,12 @@
           "description": "QID Q1421312 set by search_missing_qids.py: Wikidata item of INTA, Torrejón de Ardoz, website inta.es. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999583546, the PIC of this card in the EDF raw data (edf_orgs.json organization_name INSTITUTO NACIONAL DE TECNICA AEROESPACIAL ESTEBAN TERRADAS, TORREJON DE ARDOZ MADRID). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1421312). label='Instituto Nacional de Técnica Aeroespacial Esteban Terradas'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -171034,7 +171476,26 @@
           "wikipedia_url": null,
           "website": "https://www.kaitseministeerium.ee"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Ministry of Defence",
+          "description": "Estonian government ministry responsible for military and national defense matters",
+          "aliases": [
+            "Estonian Ministry of Defence",
+            "MoD Estonia",
+            "Ministry of Defence of Estonia"
+          ],
+          "instance_of": [
+            "defence ministry"
+          ],
+          "country": "Estonia",
+          "inception": "1918-02-24",
+          "headquarters": "Tallinn",
+          "official_website": "https://kaitseministeerium.ee/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Ministry%20of%20Defence%20%28Estonia%29"
+        }
       },
       "history": [
         {
@@ -171142,6 +171603,15 @@
           "old": null,
           "new": "Q6866745",
           "description": "wikidata_id set via search: label='Ministry of Defence', description='Estonian government ministry responsible for military and national defense matt. Search name used: 'Kaitseministeerium'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q6866745)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q6866745)"
         }
       ],
       "validation": [
@@ -171174,6 +171644,12 @@
           "description": "QID Q6866745 set by search_missing_qids.py: Wikidata item of the Estonian Ministry of Defence (Kaitseministeerium), Tallinn, website kaitseministeerium.ee. Decisive evidence: the item carries P6518 (Business Registry code, Estonia) 70004502; the Estonian e-Business Register (ariregister.rik.ee, reopened on 2026-12-12) lists 'Kaitseministeerium (70004502)' in Tallinn; the Estonian label 'Kaitseministeerium' is the legal name of PIC 905124655 (edf_orgs.json organization_name KAITSEMINISTEERIUM, Tallinn) and the item's website is the EDF website. Weak point: no PIC on the item; the registry code is tied to the PIC through the name, the city and the website. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q6866745). label='Ministry of Defence'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -173807,7 +174283,22 @@
           "wikipedia_url": null,
           "website": "https://www.kongsberg.com/discovery"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Kongsberg Discovery",
+          "description": "Norwegian state owned business",
+          "aliases": [],
+          "instance_of": [
+            "business"
+          ],
+          "country": "Norway",
+          "inception": "2022-12-15",
+          "headquarters": "Horten",
+          "official_website": "https://www.kongsberg.com/discovery/",
+          "isin": null,
+          "employees": 1100,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -173906,6 +174397,15 @@
           "old": null,
           "new": "Q136568279",
           "description": "wikidata_id set via search: label='Kongsberg Discovery', description='Norwegian state owned business'. Search name used: 'Kongsberg Discovery As'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q136568279)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q136568279)"
         }
       ],
       "validation": [
@@ -173938,6 +174438,12 @@
           "description": "QID Q136568279 set by search_missing_qids.py: Wikidata item of Kongsberg Discovery AS, the Norwegian company of the Kongsberg group, headquarters Horten. Decisive evidence: the item's website kongsberg.com/discovery is the EDF website of PIC 881012686 (edf_orgs.json organization_name KONGSBERG DISCOVERY AS, Horten); its inception date, 2022-12-15, is the foundation date the Norwegian register of legal entities gives for KONGSBERG DISCOVERY AS, organisation number 930770426, Horten. Weak point: no registry identifier on the item; Kongsberg Discovery is also the name of a business area of the Kongsberg group. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q136568279). label='Kongsberg Discovery'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -184110,7 +184616,25 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": {},
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Ministry of the Armed Forces",
+          "description": "French ministry",
+          "aliases": [
+            "MINDEF",
+            "MoD France"
+          ],
+          "instance_of": [
+            "defence ministry"
+          ],
+          "country": "France",
+          "inception": "1589",
+          "headquarters": "Hôtel de Brienne",
+          "official_website": "https://www.defense.gouv.fr",
+          "isin": null,
+          "employees": 273572,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Ministry%20of%20Armed%20Forces%20%28France%29"
+        }
       },
       "history": [
         {
@@ -184173,6 +184697,15 @@
           "old": null,
           "new": "Q75706",
           "description": "wikidata_id set via search: label='Ministry of the Armed Forces', description='French ministry'. Search name used: 'Ministere Des Armees'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q75706)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q75706)"
         }
       ],
       "validation": [
@@ -184193,6 +184726,12 @@
           "description": "QID Q75706 set by search_missing_qids.py: Wikidata item of the French Ministry of the Armed Forces (ministère des Armées), headquarters Hôtel de Brienne, Paris. Decisive evidence: the item's official name (P1448) MINISTERE DES ARMEES is the legal name of PIC 999822748 (edf_orgs.json, Paris), and its SIREN 110090016 is given by the Sirene register for MINISTERE DES ARMEES ET DES ANCIENS COMBATTANTS, Paris. Weak point: the PIC has no website and is linked to the SIREN by name and city only; a ministry is part of the State, not a separate legal person. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q75706). label='Ministry of the Armed Forces'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -184483,7 +185022,27 @@
           "wikipedia_url": null,
           "website": "https://WWW.DIFESA.IT"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Ministry of Defence of Italy",
+          "description": "Italian government ministry responsible for military and national defense matters",
+          "aliases": [
+            "MoD Italy",
+            "Ministero della Difesa",
+            "MDD"
+          ],
+          "instance_of": [
+            "ministry of Italy",
+            "defence ministry"
+          ],
+          "country": "Italy",
+          "inception": "1947-02-04",
+          "headquarters": "Palazzo Esercito",
+          "official_website": "https://www.difesa.it/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Ministry%20of%20Defence%20%28Italy%29"
+        }
       },
       "history": [
         {
@@ -184582,6 +185141,15 @@
           "old": null,
           "new": "Q1855201",
           "description": "wikidata_id set via search: label='Ministry of Defence of Italy', description='Italian government ministry responsible for military and national defense matte. Search name used: 'Ministero Della Difesa'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1855201)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1855201)"
         }
       ],
       "validation": [
@@ -184614,6 +185182,12 @@
           "description": "QID Q1855201 set by search_missing_qids.py: Wikidata item of the Italian Ministry of Defence (Ministero della Difesa), headquarters Palazzo Esercito, Rome. Decisive evidence: the item's official name (P1448) Ministero della Difesa is the legal name of PIC 960510394 (edf_orgs.json, Rome) and its website difesa.it is the EDF website of the PIC. Weak point: no registry identifier links the item to the PIC; a ministry is part of the State, not a separate legal person. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1855201). label='Ministry of Defence of Italy'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -188858,7 +189432,25 @@
           "wikipedia_url": null,
           "website": "https://www.tno.nl"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Netherlands Organisation for Applied Scientific Research",
+          "description": "Dutch organisation",
+          "aliases": [
+            "TNO"
+          ],
+          "instance_of": [
+            "research institute",
+            "organization"
+          ],
+          "country": "Netherlands",
+          "inception": "1932-01-01",
+          "headquarters": "The Hague",
+          "official_website": "https://www.tno.nl/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Netherlands%20Organisation%20for%20Applied%20Scientific%20Research"
+        }
       },
       "history": [
         {
@@ -188975,6 +189567,15 @@
           "old": null,
           "new": "Q1867222",
           "description": "wikidata_id set via search: label='Netherlands Organisation for Applied Scientific Research', description='Dutch organisation'. Search name used: 'Nederlandse Organisatie Voor Toegepast Natuurwetenschappelijk Onderzoek Tno'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1867222)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1867222)"
         }
       ],
       "validation": [
@@ -189007,6 +189608,12 @@
           "description": "QID Q1867222 set by search_missing_qids.py: Wikidata item of Netherlands Organisation for Applied Scientific Research, headquarters The Hague, website tno.nl. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999988909, the PIC of this card in the EDF data (edf_orgs.json organization_name NEDERLANDSE ORGANISATIE VOOR TOEGEPAST NATUURWETENSCHAPPELIJK ONDERZOEK TNO). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1867222). label='Netherlands Organisation for Applied Scientific Research'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -192830,7 +193437,25 @@
           "wikipedia_url": null,
           "website": "https://www.onera.fr"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Office National d'Études et de Recherches Aérospatiales",
+          "description": "French national aerospace research centre",
+          "aliases": [
+            "The French Aerospace Lab",
+            "ONERA"
+          ],
+          "instance_of": [
+            "Public Research Organization"
+          ],
+          "country": "France",
+          "inception": "1946-01-01",
+          "headquarters": "Palaiseau",
+          "official_website": "https://www.onera.fr",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/ONERA"
+        }
       },
       "history": [
         {
@@ -192911,6 +193536,15 @@
           "old": null,
           "new": "Q2007769",
           "description": "wikidata_id set via search: label=\"Office National d'Études et de Recherches Aérospatiales\", description='French national aerospace research centre'. Search name used: \"Office National D'Etudes Et De Recherches Aerospatiales\". Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q2007769)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q2007769)"
         }
       ],
       "validation": [
@@ -192937,6 +193571,12 @@
           "description": "QID Q2007769 set by search_missing_qids.py: Wikidata item of ONERA (Office national d'études et de recherches aérospatiales), headquarters Palaiseau. Decisive evidence: the item's website onera.fr is the EDF website of PIC 999994438 (edf_orgs.json organization_name OFFICE NATIONAL D'ETUDES ET DE RECHERCHES AEROSPATIALES, Palaiseau), its label is that legal name and its headquarters is Palaiseau. Weak point: no registry identifier links the item to the PIC. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q2007769). label=\"Office National d'Études et de Recherches Aérospatiales\"",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -195694,7 +196334,22 @@
           "wikipedia_url": null,
           "website": "https://www.ctm.gdynia.pl"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Ośrodek Badawczo-Rozwojowy Centrum Techniki Morskiej",
+          "description": "facility in Gdynia, Poland",
+          "aliases": [],
+          "instance_of": [
+            "facility"
+          ],
+          "country": "Poland",
+          "inception": "1982-01-01",
+          "headquarters": null,
+          "official_website": "http://www.ctm.gdynia.pl/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -195768,6 +196423,15 @@
           "old": null,
           "new": "Q30261137",
           "description": "wikidata_id set via search: label='Ośrodek Badawczo-Rozwojowy Centrum Techniki Morskiej', description='facility in Gdynia, Poland'. Search name used: 'Osrodek Badawczo-Rozwojowy Centrum Techniki Morskiej'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q30261137)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q30261137)"
         }
       ],
       "validation": [
@@ -195806,6 +196470,12 @@
           "description": "QID Q30261137 set by search_missing_qids.py: Wikidata item of Ośrodek Badawczo-Rozwojowy Centrum Techniki Morskiej, Gdynia, website ctm.gdynia.pl. Decisive evidence: the item's label is the legal name of PIC 966124366 without the legal form (edf_orgs.json organization_name OSRODEK BADAWCZO-ROZWOJOWY CENTRUM TECHNIKI MORSKIEJ SPOLKA AKCYJNA, GDYNIA), its website (P856) ctm.gdynia.pl is the PIC's website, and its ROR record (0440ajd58, reopened on 2026-12-12) gives the domain 'ctm.gdynia.pl' and Gdynia. Weak point: no PIC and no KRS number on the item, whose type is 'facility'. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q30261137). label='Ośrodek Badawczo-Rozwojowy Centrum Techniki Morskiej'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -200202,7 +200872,30 @@
           "wikipedia_url": null,
           "website": "https://www.upm.es"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Technical University of Madrid",
+          "description": "university in Spain",
+          "aliases": [
+            "UPM",
+            "Polytechnical University of Madrid",
+            "Universidad Politécnica de Madrid",
+            "Universidad Politecnica de Madrid",
+            "Polytechnic University of Madrid",
+            "upm.es"
+          ],
+          "instance_of": [
+            "public university",
+            "open-access publisher"
+          ],
+          "country": "Spain",
+          "inception": "1971",
+          "headquarters": null,
+          "official_website": "https://www.upm.es/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Technical%20University%20of%20Madrid"
+        }
       },
       "history": [
         {
@@ -200292,6 +200985,15 @@
           "old": null,
           "new": "Q25864",
           "description": "wikidata_id set via search: label='Technical University of Madrid', description='university in Spain'. Search name used: 'Universidad Politecnica De Madrid'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q25864)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q25864)"
         }
       ],
       "validation": [
@@ -200324,6 +201026,12 @@
           "description": "QID Q25864 set by search_missing_qids.py: Wikidata item of the Universidad Politécnica de Madrid, website upm.es. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999974844, the PIC of this card in the EDF raw data (edf_orgs.json organization_name UNIVERSIDAD POLITECNICA DE MADRID, Madrid). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q25864). label='Technical University of Madrid'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -200366,7 +201074,25 @@
           "wikipedia_url": null,
           "website": "https://www.polimi.it"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Polytechnic University of Milan",
+          "description": "technical university in Milan, Italy",
+          "aliases": [
+            "Polimi University"
+          ],
+          "instance_of": [
+            "university of technology",
+            "organization"
+          ],
+          "country": "Italy",
+          "inception": "1863",
+          "headquarters": "Milan",
+          "official_website": "https://www.polimi.it",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Polytechnic%20University%20of%20Milan"
+        }
       },
       "history": [
         {
@@ -200465,6 +201191,15 @@
           "old": null,
           "new": "Q392904",
           "description": "wikidata_id set via search: label='Polytechnic University of Milan', description='technical university in Milan, Italy'. Search name used: 'Politecnico Di Milano'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q392904)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q392904)"
         }
       ],
       "validation": [
@@ -200497,6 +201232,12 @@
           "description": "QID Q392904 set by search_missing_qids.py: Wikidata item of Polytechnic University of Milan (Politecnico di Milano), headquarters Milan, website polimi.it. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999879881, the PIC of this card in the EDF data (edf_orgs.json organization_name POLITECNICO DI MILANO). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q392904). label='Polytechnic University of Milan'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -218130,7 +218871,22 @@
           "wikipedia_url": null,
           "website": "https://www.cr14.ee"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": null,
+          "description": "Estonian nonprofit organisation",
+          "aliases": [],
+          "instance_of": [
+            "nonprofit organization"
+          ],
+          "country": "Estonia",
+          "inception": null,
+          "headquarters": null,
+          "official_website": null,
+          "isin": null,
+          "employees": 35,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -218229,6 +218985,15 @@
           "old": null,
           "new": "Q141263434",
           "description": "wikidata_id set via search: label='CR14', description='Estonian nonprofit organisation'. Search name used: 'Sihtasutus Cr14'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q141263434)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q141263434)"
         }
       ],
       "validation": [
@@ -218261,6 +219026,12 @@
           "description": "QID Q141263434 set by search_missing_qids.py: Wikidata item of the Estonian foundation CR14. Decisive evidence: the item carries P6518 (Business Registry code, Estonia) 90015175; the Estonian e-Business Register (ariregister.rik.ee, reopened on 2026-12-12) lists 'Sihtasutus CR14 (90015175)' in Tallinn, the legal name and city of PIC 889890320 (edf_orgs.json organization_name SIHTASUTUS CR14, TALLINN). Weak point: no PIC and no website on the item; the registry code is tied to the PIC through the name and the city. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q141263434). label=None",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -223094,7 +223865,22 @@
           "wikipedia_url": null,
           "website": "https://www.space.gr"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Space Hellas (Greece)",
+          "description": "company in Athens, Greece",
+          "aliases": [],
+          "instance_of": [
+            "business"
+          ],
+          "country": "Greece",
+          "inception": "1985-01-01",
+          "headquarters": "Athens",
+          "official_website": "http://www.space.gr/?langID=2&pageID=1",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -223229,6 +224015,15 @@
           "old": null,
           "new": "Q30285503",
           "description": "wikidata_id set via search: label='Space Hellas (Greece)', description='company in Athens, Greece'. Search name used: 'Space Hellas Ae'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q30285503)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q30285503)"
         }
       ],
       "validation": [
@@ -223273,6 +224068,12 @@
           "description": "QID Q30285503 set by search_missing_qids.py: Wikidata item of Space Hellas S.A., headquarters Athens. Decisive evidence: the item's official name (P1448), in Greek, is the legal name of PIC 999778322 as transliterated in edf_orgs.json (SPACE HELLAS ANONYMI ETAIREIA SYSTIMATA KAI YPIRESIES ...), its website space.gr is the EDF website of the PIC and its headquarters is Athens. Weak point: the item's VAT number EL094149709 was not checked in a register. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q30285503). label='Space Hellas (Greece)'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -225551,7 +226352,27 @@
           "wikipedia_url": null,
           "website": "https://www.nlr.nl"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "National Aerospace Laboratory",
+          "description": "research institute in the Netherlands",
+          "aliases": [
+            "Netherlands Aerospace Centre",
+            "NLR"
+          ],
+          "instance_of": [
+            "research institute",
+            "architectural ensemble",
+            "organization"
+          ],
+          "country": "Netherlands",
+          "inception": "1919",
+          "headquarters": "Amsterdam",
+          "official_website": "https://www.nlr.nl",
+          "isin": null,
+          "employees": 600,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Royal%20Netherlands%20Aerospace%20Centre"
+        }
       },
       "history": [
         {
@@ -225641,6 +226462,15 @@
           "old": null,
           "new": "Q2103989",
           "description": "wikidata_id set via search: label='National Aerospace Laboratory', description='research institute in the Netherlands'. Search name used: 'Stichting Koninklijk Nederlands Lucht- En Ruimtevaartcentrum'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q2103989)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q2103989)"
         }
       ],
       "validation": [
@@ -225673,6 +226503,12 @@
           "description": "QID Q2103989 set by search_missing_qids.py: Wikidata item of the Royal Netherlands Aerospace Centre (NLR), headquarters Amsterdam. Decisive evidence: the item's website nlr.nl is the EDF website of PIC 999987066 (edf_orgs.json organization_name STICHTING KONINKLIJK NEDERLANDS LUCHT - EN RUIMTEVAARTCENTRUM, Amsterdam), its official name is NLR-Nederlands Lucht- en Ruimtevaartcentrum and its headquarters is Amsterdam. Weak point: no registry identifier links the item to the PIC; the official name on the item lacks the words Stichting Koninklijk. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q2103989). label='National Aerospace Laboratory'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -230425,7 +231261,28 @@
           "wikipedia_url": null,
           "website": "https://www.vtt.fi"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "VTT Technical Research Centre of Finland",
+          "description": "Finnish state-owned research and technology organisation",
+          "aliases": [
+            "VTT Technical Research Centre of Finland Ltd",
+            "VTT Technical Research Centre of Finland"
+          ],
+          "instance_of": [
+            "nonprofit organization",
+            "research institute",
+            "state-owned enterprise",
+            "R&D organization"
+          ],
+          "country": "Finland",
+          "inception": "1942-01-16",
+          "headquarters": "Espoo",
+          "official_website": "https://www.vttresearch.com/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/VTT%20Technical%20Research%20Centre%20of%20Finland"
+        }
       },
       "history": [
         {
@@ -230524,6 +231381,15 @@
           "old": null,
           "new": "Q1791348",
           "description": "wikidata_id set via search: label='VTT Technical Research Centre of Finland', description='Finnish state-owned research and technology organisation'. Search name used: 'Teknologian Tutkimuskeskus Vtt'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1791348)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1791348)"
         }
       ],
       "validation": [
@@ -230556,6 +231422,12 @@
           "description": "QID Q1791348 set by search_missing_qids.py: Wikidata item of VTT Technical Research Centre of Finland, headquarters Espoo, website vttresearch.com, LEI 743700AEOBR65VYYRA47. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 932760440, the PIC of this card in the EDF data (edf_orgs.json organization_name TEKNOLOGIAN TUTKIMUSKESKUS VTT OY). The item carries a second PIC, 999901706, not used by this card. Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1791348). label='VTT Technical Research Centre of Finland'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -239767,7 +240639,27 @@
           "wikipedia_url": null,
           "website": "https://www.foi.se"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Swedish Defence Research Agency",
+          "description": "Swedish government agency",
+          "aliases": [
+            "Totalförsvarets forskningsinstitut",
+            "FOI"
+          ],
+          "instance_of": [
+            "research institute",
+            "organization",
+            "Swedish government agency"
+          ],
+          "country": "Sweden",
+          "inception": "2001-01-01",
+          "headquarters": "Stockholm",
+          "official_website": "https://www.foi.se",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Swedish%20Defence%20Research%20Agency"
+        }
       },
       "history": [
         {
@@ -239848,6 +240740,15 @@
           "old": null,
           "new": "Q2445509",
           "description": "wikidata_id set via search: label='Swedish Defence Research Agency', description='Swedish government agency'. Search name used: 'Totalforsvarets Forskningsinstitut'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q2445509)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q2445509)"
         }
       ],
       "validation": [
@@ -239874,6 +240775,12 @@
           "description": "QID Q2445509 set by search_missing_qids.py: Wikidata item of Swedish Defence Research Agency (Totalforsvarets forskningsinstitut, FOI), headquarters Stockholm, website foi.se. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999627875, the PIC of this card in the EDF data (edf_orgs.json organization_name TOTALFORSVARETS FORSKNINGSINSTITUT). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q2445509). label='Swedish Defence Research Agency'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -248552,7 +249459,25 @@
           "wikipedia_url": null,
           "website": "https://www.vki.ac.be"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "von Kármán Institute for Fluid Dynamics",
+          "description": "Belgian research institute for aeronautics and aerospace, environment and applied fluid dynamics, turbomachinery and propulsion",
+          "aliases": [
+            "VKI",
+            "von Kármán Institute"
+          ],
+          "instance_of": [
+            "research institute"
+          ],
+          "country": "Belgium",
+          "inception": "1956-12-20",
+          "headquarters": "Sint-Genesius-Rode",
+          "official_website": "https://www.vki.ac.be/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Von%20Karman%20Institute%20for%20Fluid%20Dynamics"
+        }
       },
       "history": [
         {
@@ -248633,6 +249558,15 @@
           "old": null,
           "new": "Q3152785",
           "description": "wikidata_id set via search: label='von Kármán Institute for Fluid Dynamics', description='Belgian research institute for aeronautics and aerospace, environment and appli. Search name used: 'Von Karman Institute For Fluid Dynamics'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q3152785)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q3152785)"
         }
       ],
       "validation": [
@@ -248659,6 +249593,12 @@
           "description": "QID Q3152785 set by search_missing_qids.py: Wikidata item of the von Karman Institute for Fluid Dynamics, Sint-Genesius-Rode, website vki.ac.be. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999698006, the PIC of this card in the EDF raw data (edf_orgs.json organization_name VON KARMAN INSTITUTE FOR FLUID DYNAMICS, Sint-Genesius-Rode). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q3152785). label='von Kármán Institute for Fluid Dynamics'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -250175,7 +251115,28 @@
           "wikipedia_url": null,
           "website": "https://www.wat.edu.pl"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Military University of Technology",
+          "description": "Polish military-civilian academic institution",
+          "aliases": [
+            "Wojskowa Akademia Techniczna",
+            "WAT"
+          ],
+          "instance_of": [
+            "university of technology",
+            "academic publisher",
+            "military university",
+            "military academy"
+          ],
+          "country": "Poland",
+          "inception": "1951",
+          "headquarters": "Warsaw",
+          "official_website": "http://www.wat.edu.pl/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Military%20University%20of%20Technology"
+        }
       },
       "history": [
         {
@@ -250256,6 +251217,15 @@
           "old": null,
           "new": "Q11837925",
           "description": "wikidata_id set via search: label='Military University of Technology', description='Polish military-civilian academic institution'. Search name used: 'Wojskowa Akademia Techniczna Im Jaroslawa Dabrowskiego'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q11837925)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q11837925)"
         }
       ],
       "validation": [
@@ -250282,6 +251252,12 @@
           "description": "QID Q11837925 set by search_missing_qids.py: Wikidata item of the Military University of Technology (Wojskowa Akademia Techniczna), Warsaw, website wat.edu.pl. Decisive evidence: the Wikidata item carries P5785 (EU Participant Identification Code) 999887835, the PIC of this card in the EDF raw data (edf_orgs.json organization_name WOJSKOWA AKADEMIA TECHNICZNA IM.JAROSLAWA DABROWSKIEGO, WARSZAWA). Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q11837925). label='Military University of Technology'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -365150,7 +366126,22 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": null,
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Defence Materiel Administration",
+          "description": "Swedish administrative authority",
+          "aliases": [],
+          "instance_of": [
+            "Swedish government agency"
+          ],
+          "country": "Sweden",
+          "inception": "1968-01-01",
+          "headquarters": "Stockholm",
+          "official_website": "https://www.fmv.se/english/",
+          "isin": null,
+          "employees": 3386,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Swedish%20Defence%20Materiel%20Administration"
+        }
       },
       "history": [
         {
@@ -365170,6 +366161,15 @@
           "old": null,
           "new": "Q5251219",
           "description": "wikidata_id set via search: label='Defence Materiel Administration', description='Swedish administrative authority'. Search name used: 'Forsvarets Materielverk'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q5251219)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q5251219)"
         }
       ],
       "validation": [
@@ -365190,6 +366190,12 @@
           "description": "QID Q5251219 set by search_missing_qids.py: Wikidata item of the Swedish Defence Materiel Administration (Försvarets materielverk, FMV), headquarters Stockholm. Decisive evidence: the item's website fmv.se is the EDF website of PIC 877287013 (edf_orgs.json organization_name FORSVARETS MATERIELVERK, Stockholm), its Swedish label is Försvarets materielverk and its headquarters is Stockholm. Weak point: no registry identifier links the item to the PIC. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q5251219). label='Defence Materiel Administration'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -366738,7 +367744,24 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": null,
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Foundation for Research and Technology – Hellas",
+          "description": "research institute",
+          "aliases": [
+            "FORTH"
+          ],
+          "instance_of": [
+            "research institute"
+          ],
+          "country": "Greece",
+          "inception": "1983",
+          "headquarters": "Heraklion",
+          "official_website": "http://www.forth.gr/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Foundation%20for%20Research%20%26%20Technology%20%E2%80%93%20Hellas"
+        }
       },
       "history": [
         {
@@ -366783,6 +367806,15 @@
           "old": null,
           "new": "Q953914",
           "description": "wikidata_id set via search: label='Foundation for Research and Technology – Hellas', description='research institute'. Search name used: 'Idryma Technologias Kai Erevnas'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q953914)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q953914)"
         }
       ],
       "validation": [
@@ -366803,6 +367835,12 @@
           "description": "QID Q953914 set by search_missing_qids.py: Wikidata item of the Foundation for Research and Technology - Hellas (FORTH), Heraklion, website forth.gr. Decisive evidence: the item's Greek label is the legal name of PIC 999995893 in Greek script (edf_orgs.json organization_name IDRYMA TECHNOLOGIAS KAI EREVNAS, IRAKLEIO), its website (P856) forth.gr is the PIC's website and its headquarters (P159) is Heraklion, the PIC's city. Weak point: no PIC and no registry number on the item; the EU Transparency Register ID on the item (402738735931-35) was not checked. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q953914). label='Foundation for Research and Technology – Hellas'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -370990,7 +372028,26 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": null,
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Ministry of Defence of Finland",
+          "description": "ministry of Finland",
+          "aliases": [
+            "Puolustusministeriö",
+            "Försvarsministeriet"
+          ],
+          "instance_of": [
+            "defence ministry",
+            "ministry of Finland"
+          ],
+          "country": "Finland",
+          "inception": "1918-06-14",
+          "headquarters": "Kaartin kasarmi",
+          "official_website": "http://www.defmin.fi/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Ministry%20of%20Defence%20%28Finland%29"
+        }
       },
       "history": [
         {
@@ -371035,6 +372092,15 @@
           "old": null,
           "new": "Q4294512",
           "description": "wikidata_id set via search: label='Ministry of Defence of Finland', description='ministry of Finland'. Search name used: 'Puolustusministerio (Plm)'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q4294512)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q4294512)"
         }
       ],
       "validation": [
@@ -371055,6 +372121,12 @@
           "description": "QID Q4294512 set by search_missing_qids.py: Wikidata item of the Ministry of Defence of Finland (puolustusministeriö), headquarters Kaartin kasarmi, Helsinki. Decisive evidence: the item's website defmin.fi is the EDF website of PIC 985980072 (edf_orgs.json organization_name PUOLUSTUSMINISTERIO (PLM), Helsinki) and its Finnish label is Suomen puolustusministeriö. Weak point: no registry identifier links the item to the PIC; a ministry is part of the State, not a separate legal person. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q4294512). label='Ministry of Defence of Finland'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -373396,7 +374468,25 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": null,
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Danish Technological Institute",
+          "description": "Research and Technology Organisation",
+          "aliases": [
+            "Teknologisk Institut"
+          ],
+          "instance_of": [
+            "university of technology",
+            "organization"
+          ],
+          "country": "Denmark",
+          "inception": "1906",
+          "headquarters": null,
+          "official_website": "http://www.teknologisk.dk/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -373441,6 +374531,15 @@
           "old": null,
           "new": "Q12338885",
           "description": "wikidata_id set via search: label='Danish Technological Institute', description='Research and Technology Organisation'. Search name used: 'Teknologisk Institut'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q12338885)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q12338885)"
         }
       ],
       "validation": [
@@ -373461,6 +374560,12 @@
           "description": "QID Q12338885 set by search_missing_qids.py: Wikidata item of the Danish Technological Institute (Teknologisk Institut), Høje-Taastrup, website teknologisk.dk. Decisive evidence: the item carries LEI (P1278) 5493007ZB90H86MT7E08; the GLEIF record (api.gleif.org, reopened on 2026-12-12) gives the legal name 'Teknologisk Institut', city Taastrup, registeredAs 56976116 (the CVR number P1059 on the item), the legal name and city of PIC 999460356 (edf_orgs.json, Taastrup, www.teknologisk.dk), whose website is the item's website. Weak point: no PIC on the item. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q12338885). label='Danish Technological Institute'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -390729,7 +391834,22 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": null,
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Chemring Nobel",
+          "description": "Norwegian rocketfuel and explosive chemicals producer",
+          "aliases": [],
+          "instance_of": [
+            "business"
+          ],
+          "country": "Norway",
+          "inception": null,
+          "headquarters": "Sætre",
+          "official_website": "http://www.chemringnobel.no/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -390749,6 +391869,15 @@
           "old": null,
           "new": "Q124830825",
           "description": "wikidata_id set via search: label='Chemring Nobel', description='Norwegian rocketfuel and explosive chemicals producer'. Search name used: 'Chemring Nobel As'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q124830825)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q124830825)"
         }
       ],
       "validation": [
@@ -390769,6 +391898,12 @@
           "description": "QID Q124830825 set by search_missing_qids.py: Wikidata item of Chemring Nobel AS, the Norwegian explosives producer owned by Chemring Group, headquarters Sætre. Decisive evidence: the item's website chemringnobel.no is the EDF website of PIC 889192502 (edf_orgs.json organization_name CHEMRING NOBEL AS, SAETRE) and the website the Norwegian register of legal entities gives for CHEMRING NOBEL AS, organisation number 991191984, Sætre; the item's headquarters is Sætre. Weak point: no registry identifier on the item; the company in the register was founded in 2007, while the item's deprecated inception is 1895. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q124830825). label='Chemring Nobel'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -395547,7 +396682,23 @@
         "ishares": null,
         "crunchbase": null,
         "infonodes": null,
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Explosia",
+          "description": "company in the Czech Republic",
+          "aliases": [],
+          "instance_of": [
+            "business",
+            "enterprise"
+          ],
+          "country": "Czech Republic",
+          "inception": "1998-07-21",
+          "headquarters": "Pardubice",
+          "official_website": "http://www.explosia.cz",
+          "isin": null,
+          "employees": 665,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Explosia%20a.s."
+        }
       },
       "history": [
         {
@@ -395576,6 +396727,15 @@
           "old": null,
           "new": "Q1443995",
           "description": "wikidata_id set via search: label='Explosia', description='company in the Czech Republic'. Search name used: 'Explosia As'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1443995)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1443995)"
         }
       ],
       "validation": [
@@ -395602,6 +396762,12 @@
           "description": "QID Q1443995 set by search_missing_qids.py: Wikidata item of Explosia a.s., the Czech explosives company, headquarters Pardubice, website explosia.cz. Decisive evidence: the item carries LEI 315700LJQ1LIMF231Q81, whose GLEIF record gives legal name Explosia a.s., Pardubice, registered as 25291581, the legal name and city of PIC 997471177 (edf_orgs.json organization_name EXPLOSIA a.s.); the item's website explosia.cz is the EDF website of the PIC. Weak point: the PIC is linked to the LEI by name and city only. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1443995). label='Explosia'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
