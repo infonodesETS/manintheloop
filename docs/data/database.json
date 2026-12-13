@@ -333,7 +333,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Acerinox SA",
+      "name": "Acerinox",
       "sector": null,
       "wikidata_id": "Q1419453",
       "sources": {
@@ -499,6 +499,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1419453)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1419453)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Acerinox SA",
+          "new_value": "Acerinox",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'ACERINOX SA' (ticker ACX, Bolsa De Madrid). Source: https://www.acerinox.com/export/sites/acerinox/es/accionistas-e-inversores/informacion-economica-financiera/informe-anual-integrado/.galleries/Informacion-Anual/Annual-Individual-Accounts-Acerinox-S.A.-2025.pdf 'Acerinox, S.A.'. Name without the legal form: the Spanish form SA is dropped, as on the other Spanish cards (name batch 3, PR #228). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -567,6 +576,12 @@
           "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'Madrid, Madrid, Spain' matches GLEIF LEI record 95980020140005582721 (ACERINOX SA, the LEI given on Wikidata and found by the ISIN ES0132105018; registration ISSUED, last updated 2026-11-10, retrieved 2026-11-30), which gives \"SANTIAGO DE COMPOSTELA 100, MADRID, ES\" as both legal and headquarters address. Wikidata 'Los Barrios' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-01)",
           "datestamp": "2026-12-01"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Acerinox SA' -> 'Acerinox'. iShares CSV PICK row 'ACERINOX SA' (ticker ACX, Bolsa De Madrid). Source: https://www.acerinox.com/export/sites/acerinox/es/accionistas-e-inversores/informacion-economica-financiera/informe-anual-integrado/.galleries/Informacion-Anual/Annual-Individual-Accounts-Acerinox-S.A.-2025.pdf 'Acerinox, S.A.'. Name without the legal form: the Spanish form SA is dropped, as on the other Spanish cards (name batch 3, PR #228). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -4358,7 +4373,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "American Battery Technology Compan",
+      "name": "American Battery Technology Company",
       "sector": null,
       "wikidata_id": "Q111914992",
       "sources": {
@@ -4534,6 +4549,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q111914992)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q111914992)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "American Battery Technology Compan",
+          "new_value": "American Battery Technology Company",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'AMERICAN BATTERY TECHNOLOGY COMPAN' (ticker ABAT, NASDAQ). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://americanbatterytechnology.com/about-us/ 'American Battery Technology Company'. Name without the legal form: the name has no legal form to drop; 'Company' is kept because it is part of the name the company uses (ABTC). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -4590,6 +4614,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q111914992). label='American Battery Technology Company'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'American Battery Technology Compan' -> 'American Battery Technology Company'. iShares CSV PICK row 'AMERICAN BATTERY TECHNOLOGY COMPAN' (ticker ABAT, NASDAQ). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://americanbatterytechnology.com/about-us/ 'American Battery Technology Company'. Name without the legal form: the name has no legal form to drop; 'Company' is kept because it is part of the name the company uses (ABTC). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -6085,7 +6115,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Aperam SA",
+      "name": "Aperam",
       "sector": null,
       "wikidata_id": "Q6479764",
       "sources": {
@@ -6248,6 +6278,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q6479764)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q6479764)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Aperam SA",
+          "new_value": "Aperam",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'APERAM SA' (ticker APAM, Euronext Amsterdam). Source: https://www.aperam.com/q2-2026-html-earnings-results/ 'Aperam S.A.'. Name without the legal form: the form SA is dropped, as on the Luxembourg cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -6304,6 +6343,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q6479764). label='Aperam'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Aperam SA' -> 'Aperam'. iShares CSV PICK row 'APERAM SA' (ticker APAM, Euronext Amsterdam). Source: https://www.aperam.com/q2-2026-html-earnings-results/ 'Aperam S.A.'. Name without the legal form: the form SA is dropped, as on the Luxembourg cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -8058,7 +8103,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Arcelormittal SA",
+      "name": "ArcelorMittal",
       "sector": null,
       "wikidata_id": "Q27893",
       "sources": {
@@ -8233,6 +8278,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q27893)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q27893)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Arcelormittal SA",
+          "new_value": "ArcelorMittal",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'ARCELORMITTAL SA' (ticker MT, Euronext Amsterdam). Source: https://corporate.arcelormittal.com/privacy-and-cookie-notice 'ArcelorMittal S.A.'. Name without the legal form: the form SA is dropped, as on the Luxembourg cards (name batch 1); the capital M as the company writes its name. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -8289,6 +8343,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q27893). label='ArcelorMittal'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Arcelormittal SA' -> 'ArcelorMittal'. iShares CSV PICK row 'ARCELORMITTAL SA' (ticker MT, Euronext Amsterdam). Source: https://corporate.arcelormittal.com/privacy-and-cookie-notice 'ArcelorMittal S.A.'. Name without the legal form: the form SA is dropped, as on the Luxembourg cards (name batch 1); the capital M as the company writes its name. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -9601,7 +9661,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Atalaya Mining Copper SA",
+      "name": "Atalaya Mining Copper",
       "sector": null,
       "wikidata_id": "Q110898402",
       "sources": {
@@ -9766,6 +9826,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q110898402)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q110898402)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Atalaya Mining Copper SA",
+          "new_value": "Atalaya Mining Copper",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'ATALAYA MINING COPPER SA' (ticker ATYM, London Stock Exchange). Source: https://polaris.brighterir.com/public/atalaya_mining_plc/news/xml_news/story/xl4odjr 'Atalaya Mining Copper, S.A.'. Name without the legal form: the Spanish form SA is dropped, as on the other Spanish cards (name batch 3, PR #228); the company is named Atalaya Mining Copper since its re-domiciliation to Spain (January 2025); the Wikidata label 'Atalaya Mining' is the earlier name. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -9816,6 +9885,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q110898402). label='Atalaya Mining'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Atalaya Mining Copper SA' -> 'Atalaya Mining Copper'. iShares CSV PICK row 'ATALAYA MINING COPPER SA' (ticker ATYM, London Stock Exchange). Source: https://polaris.brighterir.com/public/atalaya_mining_plc/news/xml_news/story/xl4odjr 'Atalaya Mining Copper, S.A.'. Name without the legal form: the Spanish form SA is dropped, as on the other Spanish cards (name batch 3, PR #228); the company is named Atalaya Mining Copper since its re-domiciliation to Spain (January 2025); the Wikidata label 'Atalaya Mining' is the earlier name. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -11662,7 +11737,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Bekaert (d) SA",
+      "name": "Bekaert",
       "sector": null,
       "wikidata_id": "Q814989",
       "sources": {
@@ -11831,6 +11906,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q814989)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q814989)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Bekaert (d) SA",
+          "new_value": "Bekaert",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'BEKAERT (D) SA' (ticker BEKB, Nyse Euronext - Euronext Brussels). Source: https://www.bekaert.com/content/dam/corporate/investors/articles-of-association/Statuten%2025.09.2026.pdf '\"NV BEKAERT SA\" Naamloze Vennootschap'; Wikidata label of Q814989 'Bekaert'. Name without the legal form: the forms NV and SA are dropped, as on the other Belgian cards (name batch 1); '(D)' in the CSV marks the share line, not the name. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -11887,6 +11971,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q814989). label='Bekaert'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Bekaert (d) SA' -> 'Bekaert'. iShares CSV PICK row 'BEKAERT (D) SA' (ticker BEKB, Nyse Euronext - Euronext Brussels). Source: https://www.bekaert.com/content/dam/corporate/investors/articles-of-association/Statuten%2025.09.2026.pdf '\"NV BEKAERT SA\" Naamloze Vennootschap'; Wikidata label of Q814989 'Bekaert'. Name without the legal form: the forms NV and SA are dropped, as on the other Belgian cards (name batch 1); '(D)' in the CSV marks the share line, not the name. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -12656,7 +12746,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Bradespar PREF SA",
+      "name": "Bradespar",
       "sector": null,
       "wikidata_id": "Q896924",
       "sources": {
@@ -12767,6 +12857,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q896924)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q896924)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Bradespar PREF SA",
+          "new_value": "Bradespar",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'BRADESPAR PREF SA' (ticker BRAP4, XBSP). Source: https://www.bradespar.com.br/ 'Bradespar S.A.'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; 'PREF' is the share class (preferred shares, BRAP4), dropped as on IN-0123 Ericsson and IN-0228 Meta Platforms. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -12811,6 +12910,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q896924). label='Bradespar'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Bradespar PREF SA' -> 'Bradespar'. iShares CSV PICK row 'BRADESPAR PREF SA' (ticker BRAP4, XBSP). Source: https://www.bradespar.com.br/ 'Bradespar S.A.'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; 'PREF' is the share class (preferred shares, BRAP4), dropped as on IN-0123 Ericsson and IN-0228 Meta Platforms. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -14652,7 +14757,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "CAP SA",
+      "name": "CAP",
       "sector": null,
       "wikidata_id": "Q2930951",
       "sources": {
@@ -14817,6 +14922,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q2930951)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2930951)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "CAP SA",
+          "new_value": "CAP",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'CAP SA' (ticker CAP, Santiago Stock Exchange). Source: https://www.cap.cl/app/uploads/2025/03/memoria_cap_s_a__2019.pdf 'CAP S.A.'. Name without the legal form: the form SA is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -14867,6 +14981,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q2930951). label='CAP S.A.'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'CAP SA' -> 'CAP'. iShares CSV PICK row 'CAP SA' (ticker CAP, Santiago Stock Exchange). Source: https://www.cap.cl/app/uploads/2025/03/memoria_cap_s_a__2019.pdf 'CAP S.A.'. Name without the legal form: the form SA is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -17826,7 +17946,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "China Metal Recycling () L",
+      "name": "China Metal Recycling (Holdings)",
       "sector": null,
       "wikidata_id": "Q5099783",
       "sources": {
@@ -17952,6 +18072,15 @@
           "from": "People's Republic of China",
           "to": "China",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "China Metal Recycling () L",
+          "new_value": "China Metal Recycling (Holdings)",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'CHINA METAL RECYCLING (HOLDINGS) L' (ticker 773, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.hkex.com.hk/News/Regulatory-Announcements/2016/1602022news?sc_lang=en 'China Metal Recycling (Holdings) Limited'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped; delisted in 2016; the CSV row is a residual position of the same company. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -17996,6 +18125,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q5099783). label='China Metal Recycling'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'China Metal Recycling () L' -> 'China Metal Recycling (Holdings)'. iShares CSV PICK row 'CHINA METAL RECYCLING (HOLDINGS) L' (ticker 773, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.hkex.com.hk/News/Regulatory-Announcements/2016/1602022news?sc_lang=en 'China Metal Recycling (Holdings) Limited'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped; delisted in 2016; the CSV row is a residual position of the same company. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -18286,7 +18421,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "China Nonferrous Mining Corporatio",
+      "name": "China Nonferrous Mining Corporation",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -18397,6 +18532,15 @@
           "value": "Hong Kong",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "China Nonferrous Mining Corporatio",
+          "new_value": "China Nonferrous Mining Corporation",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'CHINA NONFERROUS MINING CORPORATIO' (ticker 1258, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.cnmcl.net/en/about-us/company-profile/ 'China Nonferrous Mining Corporation Limited'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped; 'Corporation' is part of the name, the legal form is 'Limited'. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -18423,6 +18567,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'China Nonferrous Mining Corporatio' -> 'China Nonferrous Mining Corporation'. iShares CSV PICK row 'CHINA NONFERROUS MINING CORPORATIO' (ticker 1258, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.cnmcl.net/en/about-us/company-profile/ 'China Nonferrous Mining Corporation Limited'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped; 'Corporation' is part of the name, the legal form is 'Limited'. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -18588,7 +18738,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "China RARE Earth Resources AND TEC",
+      "name": "China Rare Earth Resources And Technology",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -18620,6 +18770,15 @@
           "old": null,
           "new": null,
           "description": "Initial import from iShares MSCI Global Metals & Mining Producers ETF (GICS 151040, ishares_metals_mining_gics151040.csv)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "China RARE Earth Resources AND TEC",
+          "new_value": "China Rare Earth Resources And Technology",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'CHINA RARE EARTH RESOURCES AND TEC' (ticker 000831, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://static.cninfo.com.cn/finalpage/enpage/000831_2.pdf 'CHINA RARE EARTH RESOURCES AND TECHNOLOGY CO., LTD.'; https://www.reuters.com/markets/companies/000831.SZ/ 'China Rare Earth Resources and Technology Co Ltd'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -18628,6 +18787,12 @@
           "description": "Roles and sector inferred from iShares ETF import only. Confirm manufacturer/investor status and enrich with Crunchbase.",
           "author": "build_database.py",
           "datestamp": "2026-04-01"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'China RARE Earth Resources AND TEC' -> 'China Rare Earth Resources And Technology'. iShares CSV PICK row 'CHINA RARE EARTH RESOURCES AND TEC' (ticker 000831, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://static.cninfo.com.cn/finalpage/enpage/000831_2.pdf 'CHINA RARE EARTH RESOURCES AND TECHNOLOGY CO., LTD.'; https://www.reuters.com/markets/companies/000831.SZ/ 'China Rare Earth Resources and Technology Co Ltd'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -18870,7 +19035,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "China Tungsten AND Hightech Materi",
+      "name": "China Tungsten And Hightech Materials",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -18981,6 +19146,15 @@
           "value": "China",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "China Tungsten AND Hightech Materi",
+          "new_value": "China Tungsten And Hightech Materials",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'CHINA TUNGSTEN AND HIGHTECH MATERI' (ticker 000657, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://static.cninfo.com.cn/finalpage/enpage/000657_2.pdf 'China Tungsten and Hightech Materials Co., Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -19007,6 +19181,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'China Tungsten AND Hightech Materi' -> 'China Tungsten And Hightech Materials'. iShares CSV PICK row 'CHINA TUNGSTEN AND HIGHTECH MATERI' (ticker 000657, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://static.cninfo.com.cn/finalpage/enpage/000657_2.pdf 'China Tungsten and Hightech Materials Co., Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -20520,7 +20700,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Cognizant Technology Solutions COR",
+      "name": "Cognizant Technology Solutions",
       "sector": null,
       "wikidata_id": "Q1107035",
       "sources": {
@@ -20703,6 +20883,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1107035)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1107035)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Cognizant Technology Solutions COR",
+          "new_value": "Cognizant Technology Solutions",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXN row 'COGNIZANT TECHNOLOGY SOLUTIONS COR' (ticker CTSH, NASDAQ). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm 'Cognizant Technology Solutions Corporation'. Name without the legal form: the legal form at the end (Inc., Corporation) is dropped, as on the other US cards (e.g. Microsoft, Intel). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -20759,6 +20948,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1107035). label='Cognizant Technology Solutions'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Cognizant Technology Solutions COR' -> 'Cognizant Technology Solutions'. iShares CSV IXN row 'COGNIZANT TECHNOLOGY SOLUTIONS COR' (ticker CTSH, NASDAQ). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm 'Cognizant Technology Solutions Corporation'. Name without the legal form: the legal form at the end (Inc., Corporation) is dropped, as on the other US cards (e.g. Microsoft, Intel). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -22047,7 +22242,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Companhia Siderurgica Nacional SA",
+      "name": "Companhia Siderurgica Nacional",
       "sector": null,
       "wikidata_id": "Q400384",
       "sources": {
@@ -22216,6 +22411,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q400384)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q400384)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Companhia Siderurgica Nacional SA",
+          "new_value": "Companhia Siderurgica Nacional",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'COMPANHIA SIDERURGICA NACIONAL SA' (ticker CSNA3, XBSP). Source: https://ri.csn.com.br/noticia/aviso-aos-acionistas-artigo-133-lei-6-404-76/ 'COMPANHIA SIDERÚRGICA NACIONAL'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -22284,6 +22488,12 @@
           "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'São Paulo, Sao Paulo, Brazil' matches GLEIF LEI record 529900K40TEND42S0T46 (Companhia Siderurgica Nacional, the LEI given on Wikidata; registration LAPSED, last updated 2026-11-12, retrieved 2026-11-30), which gives \"Av. Brigadeiro Faria Lima, 3.400 - ANDAR 19 E 20, Sao Paulo, BR\" as both legal and headquarters address. Wikidata 'Rio de Janeiro' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-01)",
           "datestamp": "2026-12-01"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Companhia Siderurgica Nacional SA' -> 'Companhia Siderurgica Nacional'. iShares CSV PICK row 'COMPANHIA SIDERURGICA NACIONAL SA' (ticker CSNA3, XBSP). Source: https://ri.csn.com.br/noticia/aviso-aos-acionistas-artigo-133-lei-6-404-76/ 'COMPANHIA SIDERÚRGICA NACIONAL'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -27505,7 +27715,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Eramet SA",
+      "name": "Eramet",
       "sector": null,
       "wikidata_id": "Q1347990",
       "sources": {
@@ -27674,6 +27884,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1347990)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1347990)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Eramet SA",
+          "new_value": "Eramet",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'ERAMET SA' (ticker ERA, Nyse Euronext - Euronext Paris). Source: https://www.eramet.com/wp-content/uploads/2026/10/2026-10-06-Eramet-CP-Nb-total-droits-de-votes-au-30.09.2026.pdf 'ERAMET SA'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -27724,6 +27943,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1347990). label='Eramet'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Eramet SA' -> 'Eramet'. iShares CSV PICK row 'ERAMET SA' (ticker ERA, Nyse Euronext - Euronext Paris). Source: https://www.eramet.com/wp-content/uploads/2026/10/2026-10-06-Eramet-CP-Nb-total-droits-de-votes-au-30.09.2026.pdf 'ERAMET SA'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -32216,7 +32441,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Gerdau PREF SA",
+      "name": "Gerdau",
       "sector": null,
       "wikidata_id": "Q1511043",
       "sources": {
@@ -32393,6 +32618,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1511043)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1511043)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Gerdau PREF SA",
+          "new_value": "Gerdau",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'GERDAU PREF SA' (ticker GGBR4, XBSP). Source: https://ri.gerdau.com/en/gerdau/registration-data/ 'Gerdau S.A.'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; 'PREF' is the share class (preferred shares, GGBR4). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -32461,6 +32695,12 @@
           "description": "Headquarters field_conflict of 2026-04-24 reviewed: Crunchbase 'São Paulo, Sao Paulo, Brazil' matches GLEIF LEI record 254900YDV6SEQQPZVG24 (Gerdau S.A., the issuer of this preferred share listing; registration ISSUED, last updated 2025-12-19, retrieved 2026-11-29), which gives \"AVENIDA DOUTORA RUTH CARDOSO, 8.501 ANDAR 8 CONJ 2 PINHEIROS, SAO PAULO, BR\" as both legal and headquarters address. Wikidata 'Porto Alegre' is not the address in that record. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-11-30)",
           "datestamp": "2026-11-30"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Gerdau PREF SA' -> 'Gerdau'. iShares CSV PICK row 'GERDAU PREF SA' (ticker GGBR4, XBSP). Source: https://ri.gerdau.com/en/gerdau/registration-data/ 'Gerdau S.A.'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; 'PREF' is the share class (preferred shares, GGBR4). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -33915,7 +34155,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Grupa KETY SA",
+      "name": "Grupa Kety",
       "sector": null,
       "wikidata_id": "Q11702600",
       "sources": {
@@ -34075,6 +34315,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q11702600)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q11702600)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Grupa KETY SA",
+          "new_value": "Grupa Kety",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'GRUPA KETY SA' (ticker KTY, Warsaw Stock Exchange/Equities/Main Market). Source: https://rejestr.io/krs/121845/grupa-kety 'GRUPA KĘTY SPÓŁKA AKCYJNA'; Wikidata label of Q11702600 'Grupa Kęty'. Name without the legal form: the Polish form SA is dropped, as on the other Polish cards (name batch 3, PR #228); 'Kety' is not an acronym (the build kept words of up to four letters in capitals); accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -34125,6 +34374,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q11702600). label='Grupa Kęty'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Grupa KETY SA' -> 'Grupa Kety'. iShares CSV PICK row 'GRUPA KETY SA' (ticker KTY, Warsaw Stock Exchange/Equities/Main Market). Source: https://rejestr.io/krs/121845/grupa-kety 'GRUPA KĘTY SPÓŁKA AKCYJNA'; Wikidata label of Q11702600 'Grupa Kęty'. Name without the legal form: the Polish form SA is dropped, as on the other Polish cards (name batch 3, PR #228); 'Kety' is not an acronym (the build kept words of up to four letters in capitals); accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -39031,7 +39286,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Inner Mongolia Xingye Silver&tin M",
+      "name": "Inner Mongolia Xingye Silver&Tin Mining",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -39126,6 +39381,15 @@
           "value": "China",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Inner Mongolia Xingye Silver&tin M",
+          "new_value": "Inner Mongolia Xingye Silver&Tin Mining",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'INNER MONGOLIA XINGYE SILVER&TIN M' (ticker 000426, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: http://www.xyyxmining.com/about.html 'Inner Mongolia Xingye Silver&Tin Mining Co., Ltd'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped; '&' written as the company writes it. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -39146,6 +39410,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Inner Mongolia Xingye Silver&tin M' -> 'Inner Mongolia Xingye Silver&Tin Mining'. iShares CSV PICK row 'INNER MONGOLIA XINGYE SILVER&TIN M' (ticker 000426, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: http://www.xyyxmining.com/about.html 'Inner Mongolia Xingye Silver&Tin Mining Co., Ltd'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped; '&' written as the company writes it. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -40489,7 +40759,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Jastrzebska Spolka Weglowa SA",
+      "name": "Jastrzebska Spolka Weglowa",
       "sector": null,
       "wikidata_id": "Q3507748",
       "sources": {
@@ -40600,6 +40870,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q3507748)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q3507748)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Jastrzebska Spolka Weglowa SA",
+          "new_value": "Jastrzebska Spolka Weglowa",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'JASTRZEBSKA SPOLKA WEGLOWA SA' (ticker JSW, Warsaw Stock Exchange/Equities/Main Market). Source: https://www.jsw.pl/en/ 'Jastrzębska Spółka Węglowa'. Name without the legal form: the Polish form SA is dropped, as on the other Polish cards (name batch 3, PR #228); accents not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -40644,6 +40923,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q3507748). label='Jastrzębska Spółka Węglowa'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Jastrzebska Spolka Weglowa SA' -> 'Jastrzebska Spolka Weglowa'. iShares CSV PICK row 'JASTRZEBSKA SPOLKA WEGLOWA SA' (ticker JSW, Warsaw Stock Exchange/Equities/Main Market). Source: https://www.jsw.pl/en/ 'Jastrzębska Spółka Węglowa'. Name without the legal form: the Polish form SA is dropped, as on the other Polish cards (name batch 3, PR #228); accents not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -41457,7 +41742,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Jiaxin Resources INV",
+      "name": "Jiaxin International Resources Investment",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -41566,6 +41851,15 @@
           "value": "Hong Kong",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Jiaxin Resources INV",
+          "new_value": "Jiaxin International Resources Investment",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'JIAXIN INTERNATIONAL RESOURCES INV' (ticker 3858, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://en.jiaxinir.com/ 'Jiaxin International Resources Investment'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -41586,6 +41880,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Jiaxin Resources INV' -> 'Jiaxin International Resources Investment'. iShares CSV PICK row 'JIAXIN INTERNATIONAL RESOURCES INV' (ticker 3858, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://en.jiaxinir.com/ 'Jiaxin International Resources Investment'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -41596,7 +41896,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Jinchuan Resou",
+      "name": "Jinchuan Group International Resources",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -41645,6 +41945,15 @@
           "old": null,
           "new": "http://en.jnmc.com",
           "description": "Official website added via web research"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Jinchuan Resou",
+          "new_value": "Jinchuan Group International Resources",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'JINCHUAN GROUP INTERNATIONAL RESOU' (ticker 2362, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://jinchuan-intl.com/en/index.aspx 'Jinchuan Group International Resources Co. Ltd'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -41659,6 +41968,12 @@
           "description": "Official website added via web research (sources.infonodes.website)",
           "author": "manual_web_enrichment",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Jinchuan Resou' -> 'Jinchuan Group International Resources'. iShares CSV PICK row 'JINCHUAN GROUP INTERNATIONAL RESOU' (ticker 2362, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://jinchuan-intl.com/en/index.aspx 'Jinchuan Group International Resources Co. Ltd'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -44214,7 +44529,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "KGHM Polska Miedz SA",
+      "name": "KGHM Polska Miedz",
       "sector": null,
       "wikidata_id": "Q1476710",
       "sources": {
@@ -44329,6 +44644,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1476710)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1476710)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "KGHM Polska Miedz SA",
+          "new_value": "KGHM Polska Miedz",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'KGHM POLSKA MIEDZ SA' (ticker KGH, Warsaw Stock Exchange/Equities/Main Market). Source: https://kghm.com/en/kghm-polska-miedz-sa-head-office 'KGHM Polska Miedź S.A.'. Name without the legal form: the Polish form SA is dropped, as on the other Polish cards (name batch 3, PR #228); accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -44373,6 +44697,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1476710). label='KGHM Polska Miedź'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'KGHM Polska Miedz SA' -> 'KGHM Polska Miedz'. iShares CSV PICK row 'KGHM POLSKA MIEDZ SA' (ticker KGH, Warsaw Stock Exchange/Equities/Main Market). Source: https://kghm.com/en/kghm-polska-miedz-sa-head-office 'KGHM Polska Miedź S.A.'. Name without the legal form: the Polish form SA is dropped, as on the other Polish cards (name batch 3, PR #228); accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -51254,7 +51584,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Metalurgica Gerdau PREF SA",
+      "name": "Metalurgica Gerdau",
       "sector": null,
       "wikidata_id": "Q3307276",
       "sources": {
@@ -51364,6 +51694,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q3307276)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q3307276)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Metalurgica Gerdau PREF SA",
+          "new_value": "Metalurgica Gerdau",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'METALURGICA GERDAU PREF SA' (ticker GOAU4, XBSP). Source: https://ri.gerdau.com/en/gerdau/ownership-structure/ 'Metalúrgica Gerdau S.A.'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; 'PREF' is the share class (preferred shares, GOAU4); accent not written; a different company from IN-0142 Gerdau. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -51408,6 +51747,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q3307276). label='Metalúrgica Gerdau'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Metalurgica Gerdau PREF SA' -> 'Metalurgica Gerdau'. iShares CSV PICK row 'METALURGICA GERDAU PREF SA' (ticker GOAU4, XBSP). Source: https://ri.gerdau.com/en/gerdau/ownership-structure/ 'Metalúrgica Gerdau S.A.'. Name without the legal form: the form SA is dropped, as on the other Brazilian cards; 'PREF' is the share class (preferred shares, GOAU4); accent not written; a different company from IN-0142 Gerdau. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -62760,7 +63105,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Orange SA",
+      "name": "Orange",
       "sector": null,
       "wikidata_id": "Q1431486",
       "sources": {
@@ -62920,6 +63265,15 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 999908981, 1 projects, €1,484,750 EU contribution"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Orange SA",
+          "new_value": "Orange",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXP row 'ORANGE SA' (ticker ORA, Nyse Euronext - Euronext Paris). Source: https://www.orange.com/fr/mentions-legales 'Orange SA Société anonyme de droit français'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -63001,6 +63355,12 @@
           "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Akasaka, Tokyo, Japan' of the profile orange-ac33 (Orange Inc., Tokyo), which was replaced on 2026-10-19 as a wrong match by the profile orange (cb_wrong_entity entry); the new Crunchbase block has no headquarters value. sources.wikidata.headquarters 'Issy-les-Moulineaux' matches GLEIF LEI record 969500MCOONR8990S771 (ORANGE, SIREN 380129866, the LEI given on Wikidata and found by the ISIN FR0000133308; registration ISSUED, last updated 2026-11-18, retrieved 2026-12-02), which gives \"111 QUAI DU PRESIDENT ROOSEVELT, ISSY-LES-MOULINEAUX, FR\" as both legal and headquarters address, and the French business register Sirene (https://recherche-entreprises.api.gouv.fr/search?q=380129866, read 2026-12-02), which gives the head office address \"111 QUAI DU PRESIDENT ROOSEVELT 92130 ISSY-LES-MOULINEAUX\". The cb_hq_mismatch_subsidiary entry of 2026-04-24, which calls the Tokyo profile a subsidiary, is not supported: the profile was another company. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Orange SA' -> 'Orange'. iShares CSV IXP row 'ORANGE SA' (ticker ORA, Nyse Euronext - Euronext Paris). Source: https://www.orange.com/fr/mentions-legales 'Orange SA Société anonyme de droit français'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -65786,7 +66146,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Publicis Groupe SA",
+      "name": "Publicis Groupe",
       "sector": null,
       "wikidata_id": "Q1537378",
       "sources": {
@@ -65958,6 +66318,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q1537378)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1537378)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Publicis Groupe SA",
+          "new_value": "Publicis Groupe",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXP row 'PUBLICIS GROUPE SA' (ticker PUB, Nyse Euronext - Euronext Paris). Source: https://www.publicisgroupe.com/sites/default/files/investors-document/2025-05/PUBLICIS%20GROUPE_Statuts_2025.05.27.pdf 'PUBLICIS GROUPE S.A.'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1); legal name; the Wikidata label is 'Publicis'. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -66014,6 +66383,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1537378). label='Publicis'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Publicis Groupe SA' -> 'Publicis Groupe'. iShares CSV IXP row 'PUBLICIS GROUPE SA' (ticker PUB, Nyse Euronext - Euronext Paris). Source: https://www.publicisgroupe.com/sites/default/files/investors-document/2025-05/PUBLICIS%20GROUPE_Statuts_2025.05.27.pdf 'PUBLICIS GROUPE S.A.'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1); legal name; the Wikidata label is 'Publicis'. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -68922,7 +69297,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Rogers Communications Non-voting I",
+      "name": "Rogers Communications",
       "sector": null,
       "wikidata_id": "Q165684",
       "sources": {
@@ -69104,6 +69479,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q165684)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q165684)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Rogers Communications Non-voting I",
+          "new_value": "Rogers Communications",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXP row 'ROGERS COMMUNICATIONS NON-VOTING I' (ticker RCI.B, Toronto Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://money.tmx.com/en/quote/RCI.B 'Rogers Communications Inc. Class B Non-voting Shares'. Name without the legal form: the form Inc. is dropped; the row is the Class B non-voting share (RCI.B). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -69160,6 +69544,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q165684). label='Rogers Communications'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Rogers Communications Non-voting I' -> 'Rogers Communications'. iShares CSV IXP row 'ROGERS COMMUNICATIONS NON-VOTING I' (ticker RCI.B, Toronto Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://money.tmx.com/en/quote/RCI.B 'Rogers Communications Inc. Class B Non-voting Shares'. Name without the legal form: the form Inc. is dropped; the row is the Class B non-voting share (RCI.B). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -70552,7 +70942,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Samsung Electronics NON Voting PRE",
+      "name": "Samsung Electronics Preferred",
       "sector": null,
       "wikidata_id": "Q20718",
       "sources": {
@@ -70674,6 +71064,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q20718)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q20718)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Samsung Electronics NON Voting PRE",
+          "new_value": "Samsung Electronics Preferred",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXN row 'SAMSUNG ELECTRONICS NON VOTING PRE' (ticker 005935, Korea Exchange (Stock Market)): the non-voting preferred shares of Samsung Electronics; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20718 'Samsung Electronics' (the same QID as IN-0312). This card is the share_class_variant of IN-0312 Samsung Electronics (common shares, 005930), kept separate by Nelson's decision of 2026-12-02, so the share class stays in the name, at the end as on the other share-class pairs (e.g. 'FOX Class A', 'Heico Class A'). Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12."
         }
       ],
       "validation": [
@@ -70737,6 +71136,12 @@
           "description": "Share class variant of Samsung Electronics Co., Ltd.: non-voting preferred shares, ticker 005935 on the Korea Exchange (iShares IXN). Sibling entity IN-0312 is the common shares (005930); same issuer and Wikidata ID Q20718, kept separate, no merge (S3 R1).",
           "author": "nelsonmau (proposed by Claude, approved 2026-11-21)",
           "datestamp": "2026-11-21"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Samsung Electronics NON Voting PRE' -> 'Samsung Electronics Preferred'. iShares CSV IXN row 'SAMSUNG ELECTRONICS NON VOTING PRE' (ticker 005935, Korea Exchange (Stock Market)): the non-voting preferred shares of Samsung Electronics; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20718 'Samsung Electronics' (the same QID as IN-0312). This card is the share_class_variant of IN-0312 Samsung Electronics (common shares, 005930), kept separate by Nelson's decision of 2026-12-02, so the share class stays in the name, at the end as on the other share-class pairs (e.g. 'FOX Class A', 'Heico Class A'). Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -73543,7 +73948,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Shandong Hongqiao Aluminum Industr",
+      "name": "Shandong Hongqiao Aluminum Industry Holding",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -73592,6 +73997,15 @@
           "old": null,
           "new": "http://en.hongqiaochina.com",
           "description": "Official website added via web research"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Shandong Hongqiao Aluminum Industr",
+          "new_value": "Shandong Hongqiao Aluminum Industry Holding",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'SHANDONG HONGQIAO ALUMINUM INDUSTR' (ticker 002379, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://static.cninfo.com.cn/finalpage/enpage/002379_2.pdf 'Shandong Hongqiao Aluminum Industry Holding Company'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -73606,6 +74020,12 @@
           "description": "Official website added via web research (sources.infonodes.website)",
           "author": "manual_web_enrichment",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Shandong Hongqiao Aluminum Industr' -> 'Shandong Hongqiao Aluminum Industry Holding'. iShares CSV PICK row 'SHANDONG HONGQIAO ALUMINUM INDUSTR' (ticker 002379, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://static.cninfo.com.cn/finalpage/enpage/002379_2.pdf 'Shandong Hongqiao Aluminum Industry Holding Company'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -73916,7 +74336,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Shopify Subordinate Voting CLA",
+      "name": "Shopify",
       "sector": null,
       "wikidata_id": "Q131884849",
       "sources": {
@@ -74093,6 +74513,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q131884849)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q131884849)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Shopify Subordinate Voting CLA",
+          "new_value": "Shopify",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXN row 'SHOPIFY SUBORDINATE VOTING INC CLA' (ticker SHOP, Toronto Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://money.tmx.com/en/quote/SHOP 'Shopify Inc. Class A Subordinate Voting Shares'. Name without the legal form: the form Inc. is dropped; the row is the Class A subordinate voting share. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -74149,6 +74578,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q131884849). label=None",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Shopify Subordinate Voting CLA' -> 'Shopify'. iShares CSV IXN row 'SHOPIFY SUBORDINATE VOTING INC CLA' (ticker SHOP, Toronto Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://money.tmx.com/en/quote/SHOP 'Shopify Inc. Class A Subordinate Voting Shares'. Name without the legal form: the form Inc. is dropped; the row is the Class A subordinate voting share. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -74159,7 +74594,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Shougang Fushan Resources LT",
+      "name": "Shougang Fushan Resources Group",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -74268,6 +74703,15 @@
           "value": "Hong Kong",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Shougang Fushan Resources LT",
+          "new_value": "Shougang Fushan Resources Group",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'SHOUGANG FUSHAN RESOURCES GROUP LT' (ticker 639, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://shougang-resources.com.hk/en/global/home.php 'Shougang Fushan Resources Group Limited'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -74288,6 +74732,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Shougang Fushan Resources LT' -> 'Shougang Fushan Resources Group'. iShares CSV PICK row 'SHOUGANG FUSHAN RESOURCES GROUP LT' (ticker 639, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://shougang-resources.com.hk/en/global/home.php 'Shougang Fushan Resources Group Limited'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -83174,7 +83624,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Telefonica Brasil ADS Representing",
+      "name": "Telefonica Brasil",
       "sector": null,
       "wikidata_id": "Q20059505",
       "sources": {
@@ -83336,6 +83786,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q20059505)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q20059505)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Telefonica Brasil ADS Representing",
+          "new_value": "Telefonica Brasil",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXP row 'TELEFONICA BRASIL ADS REPRESENTING' (ticker VIV, NYSE): American depositary shares of Telefonica Brasil; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20059505 'Telefônica Brasil'. The card is the only one of the company, so the depositary-share wording is dropped (as on IN-0123 Ericsson and IN-0228 Meta Platforms); accent not written, as in the name batches of 2026-12-10/11 and on IN-0369 Telefonica. Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12."
         }
       ],
       "validation": [
@@ -83386,6 +83845,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q20059505). label='Telefônica Brasil'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Telefonica Brasil ADS Representing' -> 'Telefonica Brasil'. iShares CSV IXP row 'TELEFONICA BRASIL ADS REPRESENTING' (ticker VIV, NYSE): American depositary shares of Telefonica Brasil; the name of the card was cut (the iShares export keeps at most 34 characters). Source: Wikidata label of Q20059505 'Telefônica Brasil'. The card is the only one of the company, so the depositary-share wording is dropped (as on IN-0123 Ericsson and IN-0228 Meta Platforms); accent not written, as in the name batches of 2026-12-10/11 and on IN-0369 Telefonica. Proposed by Claude (agents Simone and Serena); name chosen by Nelson on 2026-12-12.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -83397,7 +83862,7 @@
         "investor",
         "manufacturer"
       ],
-      "name": "Telefonica SA",
+      "name": "Telefonica",
       "sector": null,
       "wikidata_id": "Q160229",
       "sources": {
@@ -83605,6 +84070,15 @@
           },
           "new": null,
           "description": "The Crunchbase block (profile telefonica-panama, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) is not Telefónica, S.A., the company of this card (QID Q160229). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Telefónica Móviles Panamá, S.A.\", also known as Movistar Panama, \"Sub-Organization of Millicom (Tigo)\"; the group profile is telefonica (legal name Telefónica, S.A., BME:TEF.MC, Madrid). The 4 investment relationships of this card (IV-0486, IV-0058, IV-0062, IV-0266, created 2026-04-22 in commit 0049df3) come from the profile telefonica, which was on this card from 2026-04-13 to 2026-04-24 (its Top 5 Investors in crunchbase-export-matches-csv-4-13-2026.csv are the same four): they belong to the group and stay. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03."
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Telefonica SA",
+          "new_value": "Telefonica",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXP row 'TELEFONICA SA' (ticker TEF, Bolsa De Madrid). Source: https://www.telefonica.com/en/about-us/main-data/executive-team/ 'Telefónica, S.A.'. Name without the legal form: the Spanish form SA is dropped, as on the other Spanish cards (name batch 3, PR #228); accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -83686,6 +84160,12 @@
           "description": "The Crunchbase block (profile telefonica-panama, imported 2026-04-24 from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv) is not Telefónica, S.A., the company of this card (QID Q160229). Opened live on 2026-12-03 (Claude in Chrome): legal name \"Telefónica Móviles Panamá, S.A.\", also known as Movistar Panama, \"Sub-Organization of Millicom (Tigo)\"; the group profile is telefonica (legal name Telefónica, S.A., BME:TEF.MC, Madrid). The 4 investment relationships of this card (IV-0486, IV-0058, IV-0062, IV-0266, created 2026-04-22 in commit 0049df3) come from the profile telefonica, which was on this card from 2026-04-13 to 2026-04-24 (its Top 5 Investors in crunchbase-export-matches-csv-4-13-2026.csv are the same four): they belong to the group and stay. Old block kept in this history entry; correct profile not re-matched. Proposed by Claude, reviewed by an independent agent, approved by Nelson on 2026-12-03.",
           "author": "patch_clear_crunchbase.py",
           "datestamp": "2026-12-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Telefonica SA' -> 'Telefonica'. iShares CSV IXP row 'TELEFONICA SA' (ticker TEF, Bolsa De Madrid). Source: https://www.telefonica.com/en/about-us/main-data/executive-team/ 'Telefónica, S.A.'. Name without the legal form: the Spanish form SA is dropped, as on the other Spanish cards (name batch 3, PR #228); accent not written, as in the name batches of 2026-12-10/11. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -87127,7 +87607,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Tongling Nonferrous Metals L",
+      "name": "Tongling Nonferrous Metals Group",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -87238,6 +87718,15 @@
           "value": "China",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Tongling Nonferrous Metals L",
+          "new_value": "Tongling Nonferrous Metals Group",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'TONGLING NONFERROUS METALS GROUP L' (ticker 000630, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-22/d0d03926-7114-4b56-b796-c9a66798bb4f.PDF 'Tongling Nonferrous Metals Group Co.,Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -87258,6 +87747,12 @@
           "description": "sources.crunchbase imported from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24)",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Tongling Nonferrous Metals L' -> 'Tongling Nonferrous Metals Group'. iShares CSV PICK row 'TONGLING NONFERROUS METALS GROUP L' (ticker 000630, Shenzhen Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-22/d0d03926-7114-4b56-b796-c9a66798bb4f.PDF 'Tongling Nonferrous Metals Group Co.,Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -87268,7 +87763,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "TR Anadolu Metal Madencilik Isletm",
+      "name": "TR Anadolu Metal Madencilik Isletmeleri",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -87317,6 +87812,15 @@
           "old": null,
           "new": "https://tranadolumetal.com",
           "description": "Official website added via web research"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "TR Anadolu Metal Madencilik Isletm",
+          "new_value": "TR Anadolu Metal Madencilik Isletmeleri",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'TR ANADOLU METAL MADENCILIK ISLETM' (ticker TRMET.E, Istanbul Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://kap.org.tr/tr/sirket-bilgileri/ozet/1010-tr-anadolu-metal-madencilik-isletmeleri-a-s 'TR ANADOLU METAL MADENCİLİK İŞLETMELERİ'. Name without the legal form: the Turkish form A.S. is dropped, as on the other Turkish cards. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -87331,6 +87835,12 @@
           "description": "Official website added via web research (sources.infonodes.website)",
           "author": "manual_web_enrichment",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'TR Anadolu Metal Madencilik Isletm' -> 'TR Anadolu Metal Madencilik Isletmeleri'. iShares CSV PICK row 'TR ANADOLU METAL MADENCILIK ISLETM' (ticker TRMET.E, Istanbul Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://kap.org.tr/tr/sirket-bilgileri/ozet/1010-tr-anadolu-metal-madencilik-isletmeleri-a-s 'TR ANADOLU METAL MADENCİLİK İŞLETMELERİ'. Name without the legal form: the Turkish form A.S. is dropped, as on the other Turkish cards. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -91359,7 +91869,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Viohalco SA",
+      "name": "Viohalco",
       "sector": null,
       "wikidata_id": "Q2527380",
       "sources": {
@@ -91468,6 +91978,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q2527380)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2527380)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Viohalco SA",
+          "new_value": "Viohalco",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'VIOHALCO SA' (ticker VIO, Athens Exchange S.A. Cash Market). Source: https://www.viohalco.com/Files/Documents2/viohalco_press-release-2025-en.pdf 'Viohalco S.A.'. Name without the legal form: the form SA is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -91512,6 +92031,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q2527380). label='Viohalco'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Viohalco SA' -> 'Viohalco'. iShares CSV PICK row 'VIOHALCO SA' (ticker VIO, Athens Exchange S.A. Cash Market). Source: https://www.viohalco.com/Files/Documents2/viohalco_press-release-2025-en.pdf 'Viohalco S.A.'. Name without the legal form: the form SA is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -94329,7 +94854,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Western Superconducting Technologi",
+      "name": "Western Superconducting Technologies",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -94442,6 +94967,15 @@
           "value": "China",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Western Superconducting Technologi",
+          "new_value": "Western Superconducting Technologies",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'WESTERN SUPERCONDUCTING TECHNOLOGI' (ticker 688122, Shanghai Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.sse.com.cn/star/en/marketdata/snapshot/c/5520719.shtml 'Western Superconducting Technologies Co., Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -94468,6 +95002,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Western Superconducting Technologi' -> 'Western Superconducting Technologies'. iShares CSV PICK row 'WESTERN SUPERCONDUCTING TECHNOLOGI' (ticker 688122, Shanghai Stock Exchange). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.sse.com.cn/star/en/marketdata/snapshot/c/5520719.shtml 'Western Superconducting Technologies Co., Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -96179,7 +96719,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Xinjiang Xinxin Mining Industry LT",
+      "name": "Xinjiang Xinxin Mining Industry",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -96274,6 +96814,15 @@
           "value": "China",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Xinjiang Xinxin Mining Industry LT",
+          "new_value": "Xinjiang Xinxin Mining Industry",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'XINJIANG XINXIN MINING INDUSTRY LT' (ticker 3833, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042503295.pdf 'Xinjiang Xinxin Mining Industry Co., Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -96294,6 +96843,12 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Xinjiang Xinxin Mining Industry LT' -> 'Xinjiang Xinxin Mining Industry'. iShares CSV PICK row 'XINJIANG XINXIN MINING INDUSTRY LT' (ticker 3833, Hong Kong Exchanges And Clearing Ltd). The name of the card was cut (the iShares export keeps at most 34 characters, and the build drops words such as GROUP, HOLDING, INTERNATIONAL); it is written in full. Source: https://www.hkexnews.hk/listedco/listconews/sehk/2025/0425/2025042503295.pdf 'Xinjiang Xinxin Mining Industry Co., Ltd.'. Name without the legal form: the legal form at the end (Co., Ltd. or Limited) is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -346257,7 +346812,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Exosens SA",
+      "name": "Exosens",
       "sector": null,
       "wikidata_id": "Q2602577",
       "sources": {
@@ -346328,6 +346883,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q2602577)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2602577)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Exosens SA",
+          "new_value": "Exosens",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV DFND row 'EXOSENS SA' (ticker EXENS, Nyse Euronext - Euronext Paris). Source: https://www.exosens.com/system/files/2025-11/Exosens_Statuts_13_11_2025-signe.pdf 'EXOSENS Société anonyme à conseil d’administration'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -346348,6 +346912,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q2602577). label='Exosens'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Exosens SA' -> 'Exosens'. iShares CSV DFND row 'EXOSENS SA' (ticker EXENS, Nyse Euronext - Euronext Paris). Source: https://www.exosens.com/system/files/2025-11/Exosens_Statuts_13_11_2025-signe.pdf 'EXOSENS Société anonyme à conseil d’administration'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []
@@ -346763,7 +347333,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Exail Technologies SA",
+      "name": "Exail Technologies",
       "sector": null,
       "wikidata_id": "Q125849806",
       "sources": {
@@ -346830,6 +347400,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q125849806)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q125849806)"
+        },
+        {
+          "date": "2026-12-12",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Exail Technologies SA",
+          "new_value": "Exail Technologies",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV DFND row 'EXAIL TECHNOLOGIES SA' (ticker EXA, Nyse Euronext - Euronext Paris). Source: https://www.exail.com/index.php/media-file/11528/2025-sustainability-report-exail.pdf 'Exail Technologies'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -346850,6 +347429,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q125849806). label='Exail Technologies'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Exail Technologies SA' -> 'Exail Technologies'. iShares CSV DFND row 'EXAIL TECHNOLOGIES SA' (ticker EXA, Nyse Euronext - Euronext Paris). Source: https://www.exail.com/index.php/media-file/11528/2025-sustainability-report-exail.pdf 'Exail Technologies'. Name without the legal form: the form SA is dropped, as on the other French cards (name batch 1). Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-12"
         }
       ],
       "tags": []

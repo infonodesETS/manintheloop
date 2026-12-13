@@ -59,6 +59,54 @@ MANUAL_ALIASES: dict[str, str] = {
     "LEONARDO FINMECCANICA": "IN-0841",
     # "SAAB CLASS B" → DB IN-1329 "Saab" (Saab AB parent, Q219501)
     "SAAB CLASS B": "IN-1329",
+    # Cards renamed in the iShares name batch of 2026-12-12 (legal form "SA" or a name cut at 34 characters
+    # by the iShares export): key of the CSV row (normalize_name) -> card. Only IN-1394 and IN-1401 are in
+    # the DFND file; the other rows come from PICK, IXN and IXP, which have no incremental import: their
+    # aliases are here so that a row with that name never makes a new card if ticker or exchange change.
+    "ACERINOX SA": "IN-0003",  # Acerinox
+    "APERAM SA": "IN-0030",  # Aperam
+    "ARCELORMITTAL SA": "IN-0036",  # ArcelorMittal
+    "ATALAYA MINING COPPER SA": "IN-0043",  # Atalaya Mining Copper
+    "BEKAERT (D) SA": "IN-0052",  # Bekaert
+    "BRADESPAR PREF SA": "IN-0056",  # Bradespar
+    "CAP SA": "IN-0065",  # CAP
+    "COMPANHIA SIDERURGICA NACIONAL SA": "IN-0098",  # Companhia Siderurgica Nacional
+    "ERAMET SA": "IN-0121",  # Eramet
+    "GERDAU PREF SA": "IN-0142",  # Gerdau
+    "GRUPA KETY SA": "IN-0150",  # Grupa Kety
+    "JASTRZEBSKA SPOLKA WEGLOWA SA": "IN-0181",  # Jastrzebska Spolka Weglowa
+    "KGHM POLSKA MIEDZ SA": "IN-0198",  # KGHM Polska Miedz
+    "LOGITECH SA": "IN-0214",  # Logitech International
+    "METALURGICA GERDAU PREF SA": "IN-0230",  # Metalurgica Gerdau
+    "ORANGE SA": "IN-0279",  # Orange
+    "PUBLICIS GROUPE SA": "IN-0293",  # Publicis Groupe
+    "TELEFONICA SA": "IN-0369",  # Telefonica
+    "VIOHALCO SA": "IN-0407",  # Viohalco
+    "EXOSENS SA": "IN-1394",  # Exosens
+    "EXAIL TECHNOLOGIES SA": "IN-1401",  # Exail Technologies
+    "AMERICAN BATTERY TECHNOLOGY COMPAN": "IN-0022",  # American Battery Technology Company
+    "CHINA NONFERROUS MINING CORPORATIO": "IN-0081",  # China Nonferrous Mining Corporation
+    "CHINA RARE EARTH RESOURCES AND TEC": "IN-0083",  # China Rare Earth Resources and Technology
+    "CHINA TUNGSTEN AND HIGHTECH MATERI": "IN-0085",  # China Tungsten and Hightech Materials
+    "COGNIZANT TECHNOLOGY SOLUTIONS COR": "IN-0092",  # Cognizant Technology Solutions
+    "INNER MONGOLIA XINGYE SILVER&TIN M": "IN-0174",  # Inner Mongolia Xingye Silver&Tin Mining
+    "KARDEMIR KARABUK DEMIR CELIK SANAY": "IN-0194",  # Kardemir Karabuk Demir Celik Sanayi ve Ticaret
+    "ROGERS COMMUNICATIONS NON-VOTING I": "IN-0307",  # Rogers Communications
+    "SHANDONG HONGQIAO ALUMINUM INDUSTR": "IN-0327",  # Shandong Hongqiao Aluminum Industry Holding
+    "TR ANADOLU METAL MADENCILIK ISLETM": "IN-0387",  # TR Anadolu Metal Madencilik Isletmeleri
+    "USINAS SIDERURGICAS DE MINAS GERAI": "IN-0400",  # Usinas Siderurgicas de Minas Gerais
+    "WESTERN SUPERCONDUCTING TECHNOLOGI": "IN-0420",  # Western Superconducting Technologies
+    "XINJIANG XINXIN MINING INDUSTRY LT": "IN-0428",  # Xinjiang Xinxin Mining Industry
+    "CHINA METAL RECYCLING () L": "IN-0079",  # China Metal Recycling (Holdings)
+    "GUANGDONG HEC TECHNOLOGY L": "IN-0152",  # Guangdong HEC Technology Holding
+    "JIAXIN RESOURCES INV": "IN-0185",  # Jiaxin International Resources Investment
+    "JINCHUAN RESOU": "IN-0186",  # Jinchuan Group International Resources
+    "SHOPIFY SUBORDINATE VOTING CLA": "IN-0330",  # Shopify
+    "SHOUGANG FUSHAN RESOURCES LT": "IN-0331",  # Shougang Fushan Resources Group
+    "TONGLING NONFERROUS METALS L": "IN-0386",  # Tongling Nonferrous Metals Group
+    # Names chosen by Nelson on 2026-12-12 (share class kept: IN-0313 is the share_class_variant of IN-0312)
+    "SAMSUNG ELECTRONICS NON VOTING PRE": "IN-0313",  # Samsung Electronics Preferred (005935)
+    "TELEFONICA BRASIL ADS REPRESENTING": "IN-0368",  # Telefonica Brasil (ADS, NYSE VIV)
 }
 
 
