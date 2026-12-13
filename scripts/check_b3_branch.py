@@ -10,7 +10,10 @@ e verifica che il branch abbia fatto SOLO quello che deve:
      o una con una voce cb_wrong_entity nuova (patch_clear_crunchbase.py, 2026-12-04),
      o una con un QID messo (voce di history nuova wikidata_id da null a un QID, search_missing_qids.py, 2026-12-05),
      o una con una voce infonodes_field_removed / infonodes_field_set nuova (patch_clear_infonodes.py,
-     patch_set_infonodes.py, 2026-12-05);
+     patch_set_infonodes.py, 2026-12-05),
+     o una rinominata (voce di history field_corrected sul nome, patch_rename_entity.py, 2026-12-13),
+     o una con sources.wikidata scritto da enrich_wikidata.py su un QID invariato (2026-12-13),
+     o una con una voce confirmed_no_entry nuova (add_validation.py, 2026-12-13);
      le schede attese solo per relationships_removed possono cambiare solo history e validation, quelle per qid_removed
      anche wikidata_id e sources.wikidata, quelle per cb_wrong_entity anche sources.crunchbase, che deve passare da un
      blocco a null con il blocco di prima intero nel campo old di una sola voce di history nuova e l'URL del profilo
@@ -23,6 +26,13 @@ e verifica che il branch abbia fatto SOLO quello che deve:
      2e: sulle schede con un QID messo, sources.wikidata cambia solo con le voci di enrich_wikidata.py /
      patch_qid_removed.py; 2f: ogni campo di sources.infonodes cambiato ha la sua voce di history, e le voci tolte e
      messe corrispondono ai campi elencati nelle voci di validation nuove;
+     2g (2026-12-13): rinomina = catena di voci field_corrected (field name, old_value = nome di quel momento,
+     new_value = nome nuovo, author patch_rename_entity.py) che porta al nome di ora, ognuna con la sua voce confirmed
+     "Name corrected: 'vecchio' -> 'nuovo'."; 2h: arricchimento su QID invariato = sources.wikidata da null a un
+     blocco, con UNA voce di history di enrich_wikidata.py (old null, new "sources.wikidata populated (QID)") e UNA
+     voce wikidata_enriched (stesso QID e label del blocco); un blocco sostituito non e accettato qui; 2i:
+     confirmed_no_entry = una sola voce di validation nuova, nient'altro cambiato, scheda senza wikidata_id e non
+     edf_project, testo con "Decisive evidence:" e "Weak point:";
   3. per ogni entita cambiata, la history e la validation di prima sono un PREFISSO di quelle di ora (append-only);
   4. ogni scheda ritirata nuova: contenuto originale (nome, wikidata_id, sources) invariato; canonical esistente, attivo e non scheda ritirata;
   5. nessuna relazione punta a una scheda ritirata;
@@ -36,7 +46,8 @@ e verifica che il branch abbia fatto SOLO quello che deve:
   9. conteggi: entita totali uguali, attive calano del numero di schede ritirate nuove, relazioni calano del numero di tolte.
 Exit 0 se tutto ok, 1 altrimenti. Non scrive nulla.
 
-Uso (dalla radice): python3 -I scripts/check_b3_branch.py [--base origin/main]
+Uso (dalla radice): python3 -I scripts/check_b3_branch.py [--base origin/main | --base-file PERCORSO]
+    [--db PERCORSO] [--edf-orgs PERCORSO]
 """
 import argparse, json, re, subprocess, sys
 from collections import Counter, defaultdict
@@ -68,10 +79,14 @@ def own_new(e0, e1, k):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="origin/main")
+    ap.add_argument("--base-file", default=None,
+                    help="database di base letto da un file invece che da git (per le prove; 2026-12-13)")
     ap.add_argument("--db", default=DB, help="database da controllare (per le prove su copie)")
     ap.add_argument("--edf-orgs", default=EO)
     a = ap.parse_args()
-    old = git_json(a.base, DB)
+    old = json.load(open(a.base_file, encoding="utf-8")) if a.base_file else git_json(a.base, DB)
+    if a.base_file:
+        a.base = a.base_file
     new = json.load(open(a.db, encoding="utf-8"))
     errs, notes = [], []
     E0 = {e["id"]: e for e in old["entities"]}
@@ -95,12 +110,23 @@ def main():
         for h in own_new(E0[i], E1[i], "history")))
     inf_rem = sorted(i for i in E1 if i in E0 and nstat(E1[i], "infonodes_field_removed") > nstat(E0[i], "infonodes_field_removed"))
     inf_set = sorted(i for i in E1 if i in E0 and nstat(E1[i], "infonodes_field_set") > nstat(E0[i], "infonodes_field_set"))
-    expected = set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem) | set(cb_rem) | set(qid_set) | set(inf_rem) | set(inf_set)
+    # (2026-12-13) rinomina: voce di history nuova propria con field name (patch_rename_entity.py); arricchimento
+    # Wikidata su QID invariato: voce di history nuova propria con field sources.wikidata, fuori dai casi qid_set e
+    # qid_removed (che hanno il loro controllo); confirmed_no_entry: voce di validation nuova propria con quello stato
+    renamed = sorted(i for i in E1 if i in E0 and any(
+        h.get("field") == "name" for h in own_new(E0[i], E1[i], "history")))
+    wd_enr = sorted(i for i in E1 if i in E0 and i not in qid_set and i not in qid_rem and any(
+        h.get("field") == "sources.wikidata" for h in own_new(E0[i], E1[i], "history")))
+    no_entry = sorted(i for i in E1 if i in E0 and any(
+        v.get("status") == "confirmed_no_entry" for v in own_new(E0[i], E1[i], "validation")))
+    expected = (set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem) | set(cb_rem) | set(qid_set) | set(inf_rem)
+                | set(inf_set) | set(renamed) | set(wd_enr) | set(no_entry))
     changed = sorted(i for i in E1 if i in E0 and E1[i] != E0[i])
     for i in changed:
         if i not in expected:
             errs.append("%s e cambiata ma non e scheda ritirata, canonico, qid_removed, relationships_removed o cb_wrong_entity"
-                        " (ne QID messo, ne infonodes_field_removed/infonodes_field_set)" % i)
+                        " (ne QID messo, ne infonodes_field_removed/infonodes_field_set, ne rinomina,"
+                        " ne arricchimento Wikidata, ne confirmed_no_entry)" % i)
     for i in expected:
         if i in E1 and i not in changed:
             errs.append("%s e attesa cambiata ma e identica a prima" % i)
@@ -124,9 +150,15 @@ def main():
             ok_src.add("wikidata")
         if i in inf_rem or i in inf_set:
             ok_src.add("infonodes")
+        if i in renamed:
+            ok.add("name")
+        if i in wd_enr:
+            ok_src.add("wikidata")
         why = "+".join(s for s, l in (("qid_removed", qid_rem), ("relationships_removed", rel_rem),
                                       ("cb_wrong_entity", cb_rem), ("qid_set", qid_set),
-                                      ("infonodes_field_removed", inf_rem), ("infonodes_field_set", inf_set)) if i in l)
+                                      ("infonodes_field_removed", inf_rem), ("infonodes_field_set", inf_set),
+                                      ("rinomina", renamed), ("wikidata_enriched", wd_enr),
+                                      ("confirmed_no_entry", no_entry)) if i in l)
         for k in sorted(set(E0[i]) | set(E1[i])):
             if k in ok or k == "sources" or E0[i].get(k) == E1[i].get(k):
                 continue
@@ -317,6 +349,103 @@ def main():
         if hset != vset:
             errs.append("%s: campi messi nella history %s, in infonodes_field_set %s" % (i, dict(hset), dict(vset)))
 
+    # 2g (2026-12-13): rinomina con patch_rename_entity.py. Le voci di history nuove con field name, in ordine,
+    # portano dal nome di prima a quello di ora: ognuna field_corrected, author patch_rename_entity.py, old_value =
+    # nome di quel momento, new_value non vuoto e diverso; per ognuna una voce confirmed nuova dello stesso autore che
+    # comincia con "Name corrected: 'vecchio' -> 'nuovo'." (stesso ordine). Un nome cambiato senza voce: errore (2b o
+    # scheda non attesa).
+    RN = "patch_rename_entity.py"
+    for i in renamed:
+        if i in new_ret or i in winners or i not in changed:
+            continue
+        hs = [h for h in own_new(E0[i], E1[i], "history") if h.get("field") == "name"]
+        cur = E0[i].get("name")
+        for h in hs:
+            if h.get("action") != "field_corrected" or h.get("author") != RN:
+                errs.append("%s (rinomina): voce di history sul nome con action %r e author %r (attesi field_corrected, %s)"
+                            % (i, h.get("action"), h.get("author"), RN))
+            if h.get("old_value") != cur:
+                errs.append("%s (rinomina): old_value %r, ma il nome in quel momento era %r" % (i, h.get("old_value"), cur))
+            nv = h.get("new_value")
+            if not isinstance(nv, str) or not nv.strip() or nv == h.get("old_value"):
+                errs.append("%s (rinomina): new_value %r vuoto o uguale al nome di prima" % (i, nv))
+            cur = nv
+        if cur != E1[i].get("name"):
+            errs.append("%s (rinomina): nome di ora %r, ma le voci di history portano a %r" % (i, E1[i].get("name"), cur))
+        vs = [v for v in own_new(E0[i], E1[i], "validation")
+              if v.get("status") == "confirmed" and v.get("author") == RN]
+        attese = ["Name corrected: '%s' -> '%s'." % (h.get("old_value"), h.get("new_value")) for h in hs]
+        if len(vs) != len(hs) or any(not str(v.get("description") or "").startswith(t) for v, t in zip(vs, attese)):
+            errs.append("%s (rinomina): servono %d voci confirmed nuove di %s con \"Name corrected: 'vecchio' -> "
+                        "'nuovo'.\" (trovate %d)" % (i, len(hs), RN, len(vs)))
+
+    # 2h (2026-12-13): arricchimento Wikidata su una scheda con wikidata_id invariato (enrich_wikidata.py senza
+    # --force). Prima sources.wikidata era null o mancava, ora e un blocco non vuoto con retrieved_at = data della voce;
+    # una sola voce di history nuova sources.wikidata (author enrich_wikidata.py, old null, new "sources.wikidata
+    # populated (QID)") e una sola voce wikidata_enriched nuova (stesso autore, stesso QID, label del blocco). Un blocco
+    # sostituito (--force) qui non e accettato: si legge il diff.
+    EW = "enrich_wikidata.py"
+    for i in wd_enr:
+        if i in new_ret or i in winners or i not in changed:
+            continue
+        q0, q1 = E0[i].get("wikidata_id"), E1[i].get("wikidata_id")
+        b0 = (E0[i].get("sources") or {}).get("wikidata")
+        b1 = (E1[i].get("sources") or {}).get("wikidata")
+        hs = [h for h in own_new(E0[i], E1[i], "history") if h.get("field") == "sources.wikidata"]
+        vs = [v for v in own_new(E0[i], E1[i], "validation") if v.get("status") == "wikidata_enriched"]
+        if not q0 or q0 != q1:
+            errs.append("%s (wikidata_enriched): wikidata_id %r -> %r: l'arricchimento vale solo con un QID invariato" % (i, q0, q1))
+            continue
+        if b0 is not None:
+            errs.append("%s (wikidata_enriched): sources.wikidata aveva gia un blocco (retrieved_at %r): un blocco "
+                        "sostituito non e accettato, solo da null a un blocco" % (i, b0.get("retrieved_at") if isinstance(b0, dict) else b0))
+        if not isinstance(b1, dict) or not b1:
+            errs.append("%s (wikidata_enriched): sources.wikidata di ora non e un blocco" % i)
+            b1 = {}
+        if len(hs) != 1:
+            errs.append("%s (wikidata_enriched): serve una sola voce di history nuova sources.wikidata (trovate %d)" % (i, len(hs)))
+        else:
+            h = hs[0]
+            if h.get("author") != EW or h.get("old") is not None or h.get("new") != "sources.wikidata populated (%s)" % q1:
+                errs.append("%s (wikidata_enriched): voce di history sources.wikidata non e quella di %s per %s "
+                            "(author %r, old %r, new %r)" % (i, EW, q1, h.get("author"), h.get("old"), h.get("new")))
+            if b1 and b1.get("retrieved_at") != h.get("date"):
+                errs.append("%s (wikidata_enriched): retrieved_at del blocco %r diverso dalla data della voce %r"
+                            % (i, b1.get("retrieved_at"), h.get("date")))
+        if len(vs) != 1:
+            errs.append("%s (wikidata_enriched): serve una sola voce wikidata_enriched nuova (trovate %d)" % (i, len(vs)))
+        else:
+            d = str(vs[0].get("description") or "")
+            if (vs[0].get("author") != EW or not d.startswith("sources.wikidata populated from Wikidata API (%s)." % q1)
+                    or not d.endswith("label=%r" % b1.get("label"))):
+                errs.append("%s (wikidata_enriched): voce wikidata_enriched non e quella di %s per %s con la label del "
+                            "blocco: %r" % (i, EW, q1, d[:160]))
+
+    # 2i (2026-12-13): confirmed_no_entry (add_validation.py). Una sola voce di validation nuova, nessun altro cambio
+    # (history compresa), su una scheda senza wikidata_id e non edf_project; il testo ha la prova e il punto debole.
+    for i in no_entry:
+        if i in new_ret or i in winners or i not in changed:
+            continue
+        altri = [s for s, l in (("qid_removed", qid_rem), ("relationships_removed", rel_rem), ("cb_wrong_entity", cb_rem),
+                                ("qid_set", qid_set), ("infonodes_field_removed", inf_rem),
+                                ("infonodes_field_set", inf_set), ("rinomina", renamed), ("wikidata_enriched", wd_enr))
+                 if i in l]
+        if altri:
+            errs.append("%s (confirmed_no_entry): insieme ad altri cambi (%s): va in un commit a parte" % (i, "+".join(altri)))
+            continue
+        if E0[i].get("wikidata_id") or E1[i].get("wikidata_id"):
+            errs.append("%s (confirmed_no_entry): la scheda ha un wikidata_id (%r)" % (i, E1[i].get("wikidata_id") or E0[i].get("wikidata_id")))
+        if E1[i].get("type") == "edf_project":
+            errs.append("%s (confirmed_no_entry): scheda di progetto EDF" % i)
+        if E1[i].get("history", []) != E0[i].get("history", []):
+            errs.append("%s (confirmed_no_entry): history cambiata" % i)
+        nv = E1[i].get("validation", [])[len(E0[i].get("validation", [])):]
+        if len(nv) != 1:
+            errs.append("%s (confirmed_no_entry): %d voci di validation nuove, ne serve una sola" % (i, len(nv)))
+        d = str(nv[-1].get("description") or "") if nv else ""
+        if "Decisive evidence: " not in d or "Weak point: " not in d:
+            errs.append("%s (confirmed_no_entry): il testo non ha \"Decisive evidence:\" e \"Weak point:\"" % i)
+
     for i in changed:
         for k in ("history", "validation"):
             o, n = E0[i].get(k, []), E1[i].get(k, [])
@@ -429,6 +558,10 @@ def main():
         # riga solo se ci sono casi nuovi (2026-12-05): l'uscita dei casi di prima resta identica
         print("QID messi (%d): %s | infonodes_field_removed (%d): %s | infonodes_field_set (%d): %s" % (
             len(qid_set), ", ".join(qid_set), len(inf_rem), ", ".join(inf_rem), len(inf_set), ", ".join(inf_set)))
+    if renamed or wd_enr or no_entry:
+        # riga solo se ci sono casi nuovi (2026-12-13)
+        print("Rinominate (%d): %s | wikidata_enriched (%d): %s | confirmed_no_entry (%d): %s" % (
+            len(renamed), ", ".join(renamed), len(wd_enr), ", ".join(wd_enr), len(no_entry), ", ".join(no_entry)))
     print("Entita cambiate: %d (attese %d)" % (len(changed), len(expected)))
     for n in notes:
         print("Nota:", n)
