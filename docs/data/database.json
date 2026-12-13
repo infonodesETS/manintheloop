@@ -120845,7 +120845,26 @@
           "wikipedia_url": null,
           "website": "https://www.cira.it"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "Italian Aerospace Research Centre",
+          "description": "Italian aerospace research institute",
+          "aliases": [
+            "CIRA",
+            "Italian Aerospace Research Center"
+          ],
+          "instance_of": [
+            "research institute",
+            "business"
+          ],
+          "country": "Italy",
+          "inception": "1984",
+          "headquarters": "Capua",
+          "official_website": "http://www.cira.it",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Italian%20Aerospace%20Research%20Centre"
+        }
       },
       "history": [
         {
@@ -120935,6 +120954,15 @@
           "old": null,
           "new": "Q3664718",
           "description": "wikidata_id set via search: label='Italian Aerospace Research Centre', description='Italian aerospace research institute'. Search name used: 'CIRA Centro Italiano Ricerche Aerospaziali'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q3664718)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q3664718)"
         }
       ],
       "validation": [
@@ -120967,6 +120995,12 @@
           "description": "QID Q3664718 set by search_missing_qids.py: Wikidata item of CIRA (Centro Italiano Ricerche Aerospaziali), headquarters Capua. Decisive evidence: the item's website cira.it is the EDF website of PIC 999789768 (edf_orgs.json organization_name C.I.R.A. CENTRO ITALIANO RICERCHE AEROSPAZIALI SCPA, Capua), its Italian label is Centro Italiano Ricerche Aerospaziali and its headquarters is Capua. Weak point: no registry identifier links the item to the PIC. Proposed by Claude (agent Rossi), reviewed by Claude (agent Tassotti); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Rossi, reviewed by Claude agent Tassotti)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q3664718). label='Italian Aerospace Research Centre'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
@@ -245027,7 +245061,24 @@
           "wikipedia_url": null,
           "website": "https://www.unibw.de"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-13",
+          "label": "University of the Bundeswehr Munich",
+          "description": "National university of the military in Germany",
+          "aliases": [],
+          "instance_of": [
+            "national defense university",
+            "public university",
+            "higher federal authority"
+          ],
+          "country": "Germany",
+          "inception": "1973",
+          "headquarters": "Munich",
+          "official_website": "https://www.unibw.de/",
+          "isin": null,
+          "employees": 1108,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/University%20of%20the%20Bundeswehr%20Munich"
+        }
       },
       "history": [
         {
@@ -245108,6 +245159,15 @@
           "old": null,
           "new": "Q283099",
           "description": "wikidata_id set via search: label='University of the Bundeswehr Munich', description='National university of the military in Germany'. Search name used: 'Universitaet Der Bundeswehr Muenchen'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-13",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q283099)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q283099)"
         }
       ],
       "validation": [
@@ -245134,6 +245194,12 @@
           "description": "QID Q283099 set by search_missing_qids.py: Wikidata item of the Universität der Bundeswehr München, website unibw.de. Decisive evidence: the item's website (P856) unibw.de is the website of PIC 999630009 and its official name (P1448) 'Universität der Bundeswehr München' is the PIC's legal name (edf_orgs.json organization_name UNIVERSITAET DER BUNDESWEHR MUENCHEN, NEUBIBERG). Weak point: no PIC on the item; its VAT number DE811246937 was not checked in a primary source; headquarters Munich on the item, Neubiberg in the PIC data. Proposed by Claude (agent Antonioli), reviewed by Claude (agent Baresi); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "nelsonmau (applied under Nelson's autonomy rule of 2026-12-04; proposed by Claude agent Antonioli, reviewed by Claude agent Baresi)",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q283099). label='University of the Bundeswehr Munich'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-13"
         }
       ],
       "tags": []
