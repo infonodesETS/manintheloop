@@ -119,6 +119,12 @@ def main():
         h.get("field") == "sources.wikidata" for h in own_new(E0[i], E1[i], "history")))
     no_entry = sorted(i for i in E1 if i in E0 and any(
         v.get("status") == "confirmed_no_entry" for v in own_new(E0[i], E1[i], "validation")))
+    # (2026-12-13, revisione di Antonioli) rinomina, arricchimento e confirmed_no_entry valgono solo su schede attive
+    # nella base: i tre script rifiutano le schede ritirate, quindi una modifica cosi su una ritirata e fatta a mano
+    for label, ids in (("rinomina", renamed), ("arricchimento Wikidata", wd_enr), ("confirmed_no_entry", no_entry)):
+        for i in ids:
+            if retired(E0[i]):
+                errs.append("%s (%s): la scheda e ritirata nella base; gli script non toccano le schede ritirate" % (i, label))
     expected = (set(new_ret) | set(winners) | set(qid_rem) | set(rel_rem) | set(cb_rem) | set(qid_set) | set(inf_rem)
                 | set(inf_set) | set(renamed) | set(wd_enr) | set(no_entry))
     changed = sorted(i for i in E1 if i in E0 and E1[i] != E0[i])

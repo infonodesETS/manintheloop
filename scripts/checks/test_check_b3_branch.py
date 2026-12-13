@@ -147,6 +147,24 @@ class TestCheckB3Branch(unittest.TestCase):
         code, out = self.check(db=leggi(p))
         self.assertEqual(code, 0, out)
 
+    # --- schede ritirate nella base (revisione di Antonioli, 2026-12-13) ---
+    def test_rinomina_su_ritirata(self):
+        ritiro = {"date": "2026-01-01", "action": "entity_retired", "canonical": "IN-0005", "note": "test"}
+        base = copy.deepcopy(FAKE_DB)
+        ent(base, "IN-0001")["history"].append(copy.deepcopy(ritiro))
+        db = self.copia()
+        h = ent(db, "IN-0001")["history"]
+        h.insert(len(ent(FAKE_DB, "IN-0001")["history"]), copy.deepcopy(ritiro))
+        pbase = os.path.join(self.tmp.name, "base-ritirata.json")
+        pdb = os.path.join(self.tmp.name, "caso-ritirata.json")
+        scrivi(pbase, base)
+        scrivi(pdb, db)
+        p = _run(CHECK, "--base-file", pbase, "--db", pdb, "--edf-orgs", self.eo)
+        out = p.stdout + p.stderr
+        self.assertEqual(p.returncode, 1, out)
+        self.assertIn("IN-0001 (rinomina): la scheda e ritirata nella base", out)
+        self.assertNotIn("Traceback", out)
+
     # --- rinomina ---
     def test_nome_senza_voce(self):
         db = self.copia()
