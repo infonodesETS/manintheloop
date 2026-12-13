@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-13 · #279 · docs: chiusura della sessione del 2026-12-13
 - 2026-12-13 · #278 · data(ishares): IN-0060 Buenaventura e IN-0129 Ferbasa, con gli alias
 - 2026-12-13 · #277 · code: check_b3_branch.py accetta rinomine, arricchimento Wikidata e confirmed_no_entry
 - 2026-12-13 · #276 · data(wikidata): sources.wikidata su 10 schede EDF rimaste senza blocco
