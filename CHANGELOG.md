@@ -8,6 +8,15 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-13 · #278 · data(ishares): IN-0060 Buenaventura e IN-0129 Ferbasa, con gli alias
+- 2026-12-13 · #277 · code: check_b3_branch.py accetta rinomine, arricchimento Wikidata e confirmed_no_entry
+- 2026-12-13 · #276 · data(wikidata): sources.wikidata su 10 schede EDF rimaste senza blocco
+- 2026-12-13 · #275 · data(ishares): IN-0225 Mechel PREF diventa Mechel, con l'alias
+- 2026-12-13 · #274 · data(wikidata): sources.wikidata su CIRA e UniBw (decise da Nelson)
+- 2026-12-13 · #273 · data(wikidata): sources.wikidata su 35 schede EDF della #272
+- 2026-12-13 · #272 · data(qid): 42 QID e 10 confirmed_no_entry dei 100 enti EDF più finanziati
+- 2026-12-13 · #271 · data(ishares): 39 rinomine di schede iShares e 43 alias
+- 2026-12-13 · #270 · docs: chiusura della sessione del 2026-12-12 (terza)
 - 2026-12-12 · #269 · sito: cartella temporanea prova-mobile/ per provare dal telefono il prototipo mobile
 - 2026-12-12 · #267 · code: iShares abbinati per ticker e senza forma legale, così le rinomine non creano doppioni; build EDF toglie «e.V.» ed «eG»
 - 2026-12-12 · #266 · code: pipeline QID, nessuna fase ricerca più le schede confirmed_no_entry; segnale in merge_entities.py
