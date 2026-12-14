@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-13 · #283 · docs: chiusura della terza sessione del 2026-12-13
 - 2026-12-13 · #282 · docs(sec): norme SEC sui dati delle persone e confronto con i grezzi
 - 2026-12-13 · #280 · docs: chiusura della seconda sessione del 2026-12-13
 - 2026-12-13 · #279 · docs: chiusura della sessione del 2026-12-13
