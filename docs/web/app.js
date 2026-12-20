@@ -1348,7 +1348,7 @@ function ownershipBody(list, side) {
     if (!other) continue;
     const parts = [];
     if (rel.classe) parts.push(esc(rel.classe));
-    if (rel.pct != null)      parts.push(`<strong>${esc(fmtPct(rel.pct))}</strong> of capital`);
+    if (rel.pct != null)      parts.push(`<strong>${esc(fmtPct(rel.pct))}</strong> of this class`);   // «Percent of class», Item 403 di Regulation S-K
     const group = ownGroup(rel);
     const multiClass = new Set(group.map(r => r.classe)).size > 1;
     if (rel.pct_voti != null) parts.push(`<strong>${esc(fmtPct(rel.pct_voti))}</strong> of votes${multiClass ? ' (all classes)' : ''}`);

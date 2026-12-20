@@ -415,7 +415,7 @@ These carry their **own `id`** (`REL-NNNN`, four digits or more, unique) and are
 |---|---|
 | `classe` | required, non-empty string, as written in the filing (S3 R2). Part of the key |
 | `holder_type` | `fund`, `company` or `person` (S2; to be confirmed at the first import) |
-| `pct`, `pct_voti`, `shares` | number or `null`; `pct` and `pct_voti` between 0 and 100; at least one of the three is not `null`. An empty percentage in the SEC file means "below 1%", **not zero** (S4) |
+| `pct`, `pct_voti`, `shares` | number or `null`; `pct` and `pct_voti` between 0 and 100; at least one of the three is not `null`. `pct` is the share of the class in `classe` ("Percent of class", Item 403 of Regulation S-K), **not of the total capital**; `pct_voti` is the total voting share, over all classes. An empty percentage in the SEC file means "below 1%", **not zero** (S4) |
 | `filing_date`, `as_of`, `release` | `YYYY-MM-DD` or `null` |
 | `as_of_origine` | `proxy`, `testo` or `deposito`; required when `as_of` is set (S5) |
 | `current` | `true` while the row is in the latest imported release; `false` when it disappears (never delete, S5) |
