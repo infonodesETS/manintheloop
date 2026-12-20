@@ -331573,6 +331573,35 @@
           "old": null,
           "new": "sources.wikidata populated (Q762479)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q762479)"
+        },
+        {
+          "date": "2026-06-18",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0748"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0748",
+          "note": "Unita IV-0748 (Temasek) in questa entita. Motivo: Same legal entity. Decisive evidence: Temasek's own FAQ defines 'Temasek' as Temasek Holdings (Private) Limited and its wholly-owned holding companies (https://www.temasek.com.sg/en/about-us/faqs). Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "absorbed": [
+            "sources.infonodes: 1 campi diversi conservati in history (extracted_at)",
+            "relazioni: 2 spostate sul vincitore"
+          ],
+          "loser_name": "Temasek",
+          "preserved": {
+            "sources.infonodes": {
+              "extracted_at": "2026-06-18"
+            }
+          }
         }
       ],
       "validation": [
@@ -331599,6 +331628,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q762479). label='Temasek Holdings'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0748 (Temasek) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -360951,6 +360986,13 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IV-0549 (Temasek Holdings). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: Temasek's own FAQ defines 'Temasek' as Temasek Holdings (Private) Limited and its wholly-owned holding companies (https://www.temasek.com.sg/en/about-us/faqs). Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IV-0549",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -360959,6 +361001,13 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IV-0549 (Temasek Holdings). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: Temasek's own FAQ defines 'Temasek' as Temasek Holdings (Private) Limited and its wholly-owned holding companies (https://www.temasek.com.sg/en/about-us/faqs). Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IV-0549",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -454066,11 +454115,18 @@
       ]
     },
     {
-      "source": "IV-0748",
+      "source": "IV-0549",
       "target": "IN-1449",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
+      "created_at": "2026-06-18",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0748 -> IV-0549 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0228",
@@ -454479,11 +454535,18 @@
       "created_at": "2026-06-18"
     },
     {
-      "source": "IV-0748",
+      "source": "IV-0549",
       "target": "IN-1461",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
+      "created_at": "2026-06-18",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0748 -> IV-0549 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0228",
