@@ -294478,7 +294478,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -294556,6 +294556,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q16243430)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q16243430)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.balderton.com/contact/",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: the only address on the contact page is The Stables, 28 Britannia Street, London WC1X 9JF, UK. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.balderton.com/contact/"
         }
       ],
       "validation": [
@@ -294582,6 +294592,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q16243430). label='Balderton Capital'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: the only address on the contact page is The Stables, 28 Britannia Street, London WC1X 9JF, UK. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.balderton.com/contact/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -301221,7 +301241,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -301238,6 +301258,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://crescentcove.com/about/",
+          "description": "Country of the investor. The card is an investor in TEKEVER (IN-1241). Decisive evidence: \"Crescent Cove Advisors is a San Francisco–based investment firm founded in 2016\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://crescentcove.com/about/"
         }
       ],
       "validation": [
@@ -301246,6 +301276,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in TEKEVER (IN-1241). Decisive evidence: \"Crescent Cove Advisors is a San Francisco–based investment firm founded in 2016\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://crescentcove.com/about/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -302692,7 +302732,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -302769,6 +302809,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q25022254)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q25022254)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.draper.vc/contact",
+          "description": "Country of the investor. The card is an investor in ICEYE (IN-1235). Decisive evidence: the only address on the contact page is 55 E 3rd Ave, San Mateo, CA 94401. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.draper.vc/contact"
         }
       ],
       "validation": [
@@ -302795,6 +302845,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q25022254). label='Draper Associates'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in ICEYE (IN-1235). Decisive evidence: the only address on the contact page is 55 E 3rd Ave, San Mateo, CA 94401. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.draper.vc/contact",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -302815,7 +302875,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -302832,6 +302892,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://www.dtcp.capital/legal-notice",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Digital Transformation Capital Partners GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 162778. Weak point: single funds may be domiciled elsewhere. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.dtcp.capital/legal-notice"
         }
       ],
       "validation": [
@@ -302840,6 +302910,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Digital Transformation Capital Partners GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 162778. Weak point: single funds may be domiciled elsewhere. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.dtcp.capital/legal-notice",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -305400,7 +305480,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Poland",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -305417,6 +305497,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Poland",
+          "source_ref": "https://expeditionsfund.com/legal-entities",
+          "description": "Country of the investor. The card is an investor in Alpine Eagle (IN-1227) and Comand AI (IN-1232). Decisive evidence: Fund I and its general partner Expeditions sp. z o.o. are registered in Poland, and the first office listed is Warsaw. The fund's own about page gives only the Warsaw office (https://expeditionsfund.com/about). Weak point: Fund II is registered in Luxembourg; there are offices in London and Munich too. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://expeditionsfund.com/legal-entities"
         }
       ],
       "validation": [
@@ -305425,6 +305515,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Alpine Eagle (IN-1227) and Comand AI (IN-1232). Decisive evidence: Fund I and its general partner Expeditions sp. z o.o. are registered in Poland, and the first office listed is Warsaw. The fund's own about page gives only the Warsaw office (https://expeditionsfund.com/about). Weak point: Fund II is registered in Luxembourg; there are offices in London and Munich too. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://expeditionsfund.com/legal-entities",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -316906,7 +317006,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -316984,6 +317084,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q6706160)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q6706160)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.luxcapital.com/contact",
+          "description": "Country of the investor. The card is an investor in Endurosat (IN-0648) and Hadrian (IN-1456). Decisive evidence: \"Lux Capital is a venture capital firm based in New York City and Silicon Valley\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.luxcapital.com/contact"
         }
       ],
       "validation": [
@@ -317010,6 +317120,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q6706160). label='Lux Capital'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Endurosat (IN-0648) and Hadrian (IN-1456). Decisive evidence: \"Lux Capital is a venture capital firm based in New York City and Silicon Valley\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.luxcapital.com/contact",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -325234,7 +325354,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -325251,6 +325371,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://robincap.com/robinerichaak",
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230), named on the same page. Decisive evidence: \"In 2023, he founded Robin Capital, an independent, Berlin-based venture capital firm\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://robincap.com/robinerichaak"
         }
       ],
       "validation": [
@@ -325259,6 +325389,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230), named on the same page. Decisive evidence: \"In 2023, he founded Robin Capital, an independent, Berlin-based venture capital firm\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://robincap.com/robinerichaak",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -329048,7 +329188,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Austria",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -329065,6 +329205,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Austria",
+          "source_ref": "https://www.speedinvest.com/legal/imprint",
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230). Decisive evidence: \"This website is operated by Speedinvest GmbH, Nordbergstraße 1/1/71, 1090 Vienna\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.speedinvest.com/legal/imprint"
         }
       ],
       "validation": [
@@ -329073,6 +329223,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230). Decisive evidence: \"This website is operated by Speedinvest GmbH, Nordbergstraße 1/1/71, 1090 Vienna\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.speedinvest.com/legal/imprint",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -335874,7 +336034,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -335891,6 +336051,16 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0001)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://10x.group/",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239), announced on 2021-05-17 as \"also Munich-based 10x Group\". Decisive evidence: imprint \"10x GmbH Ridlerstr. 37-39 80339 München, Germany\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://10x.group/"
         }
       ],
       "validation": [
@@ -335899,6 +336069,16 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239), announced on 2021-05-17 as \"also Munich-based 10x Group\". Decisive evidence: imprint \"10x GmbH Ridlerstr. 37-39 80339 München, Germany\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://10x.group/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -338574,7 +338754,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Sweden",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -338591,6 +338771,16 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0178)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Sweden",
+          "source_ref": "https://primamateria.com/privacy-policy/",
+          "description": "Country of the investor. The card is the investor in Helsing (IN-0723). Decisive evidence: the privacy policy gives the address \"PrimaMateria AB, Berga Allé 3, 254 52 Helsingborg, Sweden\". Weak point: investments can be made through subsidiaries of PrimaMateria AB. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://primamateria.com/privacy-policy/"
         }
       ],
       "validation": [
@@ -338599,6 +338789,16 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Helsing (IN-0723). Decisive evidence: the privacy policy gives the address \"PrimaMateria AB, Berga Allé 3, 254 52 Helsingborg, Sweden\". Weak point: investments can be made through subsidiaries of PrimaMateria AB. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://primamateria.com/privacy-policy/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -339297,7 +339497,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -339314,6 +339514,16 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0211)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://www.t.capital/imprint/",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Deutsche Telekom Capital Partners Management GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 133120. Weak point: none found on the country. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.t.capital/imprint/"
         }
       ],
       "validation": [
@@ -339322,6 +339532,16 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Deutsche Telekom Capital Partners Management GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 133120. Weak point: none found on the country. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.t.capital/imprint/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -356986,7 +357206,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -357003,6 +357223,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1036184",
+          "description": "Country of the investor. The card is an investor in Saronic (IN-1464) and Shield AI (IN-1466). Decisive evidence: cover page of the adviser brochure of 2026-03-30, \"Advent International, L.P. Prudential Tower 800 Boylston Street Boston, MA 02199\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1036184"
         }
       ],
       "validation": [
@@ -357011,6 +357241,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Saronic (IN-1464) and Shield AI (IN-1466). Decisive evidence: cover page of the adviser brochure of 2026-03-30, \"Advent International, L.P. Prudential Tower 800 Boylston Street Boston, MA 02199\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1036184",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -357076,7 +357316,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -357093,6 +357333,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.av.vc/about",
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"Headquarters: 670 N. Commercial St, Suite 403, Manchester, NH 03101\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.av.vc/about"
         }
       ],
       "validation": [
@@ -357101,6 +357351,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"Headquarters: 670 N. Commercial St, Suite 403, Manchester, NH 03101\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.av.vc/about",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -358165,7 +358425,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -358182,6 +358442,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.joinef.com/privacy-policy/",
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455), which calls it its founding institutional backer. Decisive evidence: the privacy policy defines Entrepreneurs First as Entrepreneurs First Operations Limited (09064488, registered in England and Wales) and Entrepreneurs First Investment Manager LLP (OC397263), both with registered offices in London. The about page lists London first. Weak point: the contact page lists San Francisco first; no page of the firm names a head office. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.joinef.com/privacy-policy/"
         }
       ],
       "validation": [
@@ -358190,6 +358460,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455), which calls it its founding institutional backer. Decisive evidence: the privacy policy defines Entrepreneurs First as Entrepreneurs First Operations Limited (09064488, registered in England and Wales) and Entrepreneurs First Investment Manager LLP (OC397263), both with registered offices in London. The about page lists London first. Weak point: the contact page lists San Francisco first; no page of the firm names a head office. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.joinef.com/privacy-policy/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -358210,7 +358490,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -358227,6 +358507,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.epicgames.com/site/about",
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"The company is headquartered in Cary, North Carolina\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.epicgames.com/site/about"
         }
       ],
       "validation": [
@@ -358235,6 +358525,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"The company is headquartered in Cary, North Carolina\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.epicgames.com/site/about",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -359891,7 +360191,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -359908,6 +360208,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://jobs.nvidia.com/careers/job/893392538320",
+          "description": "Country of the investor. The card is an investor in PhysicsX (IN-1461). Decisive evidence: this NVIDIA job page calls NVentures \"NVIDIA's Venture Capital arm\" and places the post in Santa Clara, California; the fund's site (https://www.nventures.ai/) says the same of its nature. Weak point: the fund's site gives no address. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://jobs.nvidia.com/careers/job/893392538320"
         }
       ],
       "validation": [
@@ -359916,6 +360226,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in PhysicsX (IN-1461). Decisive evidence: this NVIDIA job page calls NVentures \"NVIDIA's Venture Capital arm\" and places the post in Santa Clara, California; the fund's site (https://www.nventures.ai/) says the same of its nature. Weak point: the fund's site gives no address. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://jobs.nvidia.com/careers/job/893392538320",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
