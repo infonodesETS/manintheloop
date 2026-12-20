@@ -13,6 +13,8 @@ Differenze rispetto a dedup_entities.py:
     al vincitore come voci attive: finiscono in 'preserved' (il vincitore non eredita lo stato di scheda ritirata);
   - (2026-12-12) le voci validation 'confirmed_no_entry' del perdente (nessun elemento Wikidata) non passano al
     vincitore se dopo l'unione ha un wikidata_id: finiscono in 'preserved' e il dry-run lo segnala (riga SEGNALE);
+  - (2026-12-20) le classificazioni manuali di sources.infonodes (investor_category, defence_tech) diverse tra le due
+    schede, o che il vincitore non puo avere, danno nel dry-run una riga «DA DECIDERE a mano»;
   - i blocchi iShares si deduplicano per (ETF, ticker, file) e non solo per ticker;
   - docs/data/edf_orgs.json viene aggiornato (db_id del perdente -> vincitore).
 
@@ -37,6 +39,7 @@ from datetime import date
 
 AUTHOR = "merge_entities.py"
 TODAY = date.today().isoformat()
+CLASSIFICAZIONI = ("investor_category", "defence_tech")   # giudizi della redazione (import_classifications.py)
 IGNORE_REL_KEYS = {"history", "created_at", "id"}
 
 
@@ -144,6 +147,7 @@ def main():
         sys.exit("ERRORE: wikidata_id diversi (%s contro %s): non sono lo stesso soggetto." % (wq, lq))
 
     absorbed, preserved, kept_rels = [], {}, []
+    da_decidere = []   # solo a video: il valore scartato resta in 'preserved'
     if not wq and lq:
         w["wikidata_id"] = lq
         absorbed.append("wikidata_id %s adottato dal perdente (il vincitore non ne aveva)" % lq)
@@ -182,11 +186,19 @@ def main():
         for k, v in l_src["infonodes"].items():
             if v is None:
                 continue
-            if wi.get(k) is None:
+            # stesse regole di validate.py: defence_tech solo su schede IN- di tipo company, investor_category solo su
+            # IV- e IN- (il ruolo investor il vincitore lo riceve dal perdente). Su un altro vincitore non si copia
+            if (k == "defence_tech" and not (a.winner.startswith("IN-") and w.get("type") == "company")) \
+                    or (k == "investor_category" and not a.winner.startswith(("IV-", "IN-"))):
+                diff[k] = v
+                da_decidere.append("sources.infonodes.%s: il perdente ha %r, ma il vincitore %s (%s) non puo avere il campo: non copiato, conservato in history" % (k, v, a.winner, w.get("type")))
+            elif wi.get(k) is None:
                 wi[k] = copy.deepcopy(v)
                 absorbed.append("sources.infonodes.%s copiato dal perdente" % k)
             elif wi[k] != v:
                 diff[k] = v
+                if k in CLASSIFICAZIONI:
+                    da_decidere.append("sources.infonodes.%s: giudizi diversi (%r sul vincitore, %r sul perdente): tenuto quello del vincitore, l'altro conservato in history" % (k, wi[k], v))
         if diff:
             preserved["sources.infonodes"] = diff
             absorbed.append("sources.infonodes: %d campi diversi conservati in history (%s)" % (len(diff), ", ".join(diff)))
@@ -344,6 +356,8 @@ def main():
     print("  history del perdente copiate sul vincitore: %d | validation: %d" % (len(w_hist_add), len(w_val_add)))
     print("  edf_orgs.json: %d PIC da riassegnare %s" % (len(eo_hits), eo_hits))
     print("  il perdente resta nel database come SCHEDA RITIRATA (canonical = %s)" % a.winner)
+    for x in da_decidere:
+        print("  DA DECIDERE a mano:", x)
     for x in segnali_unione:
         print("  SEGNALE:", x)
     if not a.apply:

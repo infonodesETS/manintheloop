@@ -51,6 +51,10 @@
 # import in una radice finta, validate.py e il raggruppamento del sito (app.js provato con node; 2026-12-12).
 # scripts/checks/test_patch_set_infonodes.py, prova di patch_set_infonodes.py: campo country (fonte, grafia, campo già
 # pieno, schede ritirate) e unicità di tax_id e website (database finto, senza rete; 2026-12-20).
+# scripts/checks/test_import_classifications.py, prova di import_classifications.py (categoria degli investitori e
+# defence tech, #290 e #291): valori, schede ritirate, righe ferme, --update, md5 del rapporto (database e fogli finti,
+# senza rete; 2026-12-20). Le unioni con giudizi diversi sono in test_merge_entities.py, i valori ammessi in
+# test_validate_struttura.py.
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -137,7 +141,7 @@ jobs:
       - name: Prova di search_missing_qids.py (schede confirmed_no_entry, senza rete)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_search_missing_qids.py
-      - name: Prova di merge_entities.py (voci confirmed_no_entry)
+      - name: Prova di merge_entities.py (voci confirmed_no_entry, classificazioni manuali)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_merge_entities.py
       - name: Prova di sparql_search_qids.py e reprocess_skipped_qids.py (schede confirmed_no_entry, senza rete)
@@ -167,3 +171,6 @@ jobs:
       - name: Prova di patch_set_infonodes.py (Paese, codice fiscale, sito)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_patch_set_infonodes.py
+      - name: Prova di import_classifications.py (categoria degli investitori, defence tech)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_classifications.py
