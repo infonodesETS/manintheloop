@@ -122273,60 +122273,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/carbon-solutions",
-          "stage": "",
-          "description": "Carbon Solutions provides market assessments, project feasibility, and project design services.",
-          "description_full": "Carbon Solutions provides low-carbon energy research and development and software. They offer carbon management services. They support integrated CO₂ capture, transport, and storage solutions. They offer market assessments, project feasibility, and project design services.",
-          "website": "https://www.carbonsolutionsllc.com",
-          "cb_rank": 80746,
-          "headquarters": "Saint Paul, Minnesota, United States",
-          "headquarters_regions": "Greater Minneapolis-Saint Paul Area, Great Lakes, Midwestern US",
-          "operating_status": "Active",
-          "founded_date": "2021-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Administrative Services",
-            "Energy",
-            "Other",
-            "Software"
-          ],
-          "industries": [
-            "Energy",
-            "Project Management",
-            "Software"
-          ],
-          "founders": [
-            "Richard Middleton"
-          ],
-          "num_funding_rounds": 3,
-          "funding_status": null,
-          "last_funding_date": "2024-02-20",
-          "last_funding_amount_usd": 1149998,
-          "last_funding_type": "Grant",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 2556299,
-          "total_funding_native": {
-            "amount": 2556299,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "US Department of Energy"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -122401,6 +122348,87 @@
           "new_value": "Carbon-Solutions Hintsteiner",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'carbon - solutions Hintsteiner GmbH' (edf_orgs.json organization_name, PIC 879801059); hyphen restored, build capitalisation kept; the raw writes 'carbon - solutions' with spaces; the company writes 'Carbon-Solutions Hintsteiner GmbH' (https://www.carbon-solutions.at/ueber-uns). Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/carbon-solutions",
+            "stage": "",
+            "description": "Carbon Solutions provides market assessments, project feasibility, and project design services.",
+            "description_full": "Carbon Solutions provides low-carbon energy research and development and software. They offer carbon management services. They support integrated CO₂ capture, transport, and storage solutions. They offer market assessments, project feasibility, and project design services.",
+            "website": "https://www.carbonsolutionsllc.com",
+            "cb_rank": 80746,
+            "headquarters": "Saint Paul, Minnesota, United States",
+            "headquarters_regions": "Greater Minneapolis-Saint Paul Area, Great Lakes, Midwestern US",
+            "operating_status": "Active",
+            "founded_date": "2021-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Administrative Services",
+              "Energy",
+              "Other",
+              "Software"
+            ],
+            "industries": [
+              "Energy",
+              "Project Management",
+              "Software"
+            ],
+            "founders": [
+              "Richard Middleton"
+            ],
+            "num_funding_rounds": 3,
+            "funding_status": null,
+            "last_funding_date": "2024-02-20",
+            "last_funding_amount_usd": 1149998,
+            "last_funding_type": "Grant",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 2556299,
+            "total_funding_native": {
+              "amount": 2556299,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "US Department of Energy"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile carbon-solutions is Carbon Solutions (Saint Paul, Minnesota, United States; carbonsolutionsllc.com), a low-carbon energy consultancy (line 287 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is carbon-solutions Hintsteiner GmbH (Austria; hintsteiner-group.com; PIC 879801059), a maker of plastic and carbon parts: a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0582",
+              "target": "IN-0553",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0582. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile carbon-solutions, line 287 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Carbon Solutions (Saint Paul, Minnesota, United States; carbonsolutionsllc.com), a low-carbon energy consultancy. This card is carbon-solutions Hintsteiner GmbH (Austria; hintsteiner-group.com; PIC 879801059), a maker of plastic and carbon parts: a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -122433,6 +122461,23 @@
           "description": "Name corrected: 'Carbon Solutions Hintsteiner' -> 'Carbon-Solutions Hintsteiner'. The EDF build dropped the hyphen of the EDF raw name 'carbon - solutions Hintsteiner GmbH' (edf_orgs.json organization_name, PIC 879801059); hyphen restored, build capitalisation kept; the raw writes 'carbon - solutions' with spaces; the company writes 'Carbon-Solutions Hintsteiner GmbH' (https://www.carbon-solutions.at/ueber-uns). Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/carbon-solutions",
+          "description": "Crunchbase profile carbon-solutions is Carbon Solutions (Saint Paul, Minnesota, United States; carbonsolutionsllc.com), a low-carbon energy consultancy (line 287 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is carbon-solutions Hintsteiner GmbH (Austria; hintsteiner-group.com; PIC 879801059), a maker of plastic and carbon parts: a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0582"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0582. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile carbon-solutions, line 287 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Carbon Solutions (Saint Paul, Minnesota, United States; carbonsolutionsllc.com), a low-carbon energy consultancy. This card is carbon-solutions Hintsteiner GmbH (Austria; hintsteiner-group.com; PIC 879801059), a maker of plastic and carbon parts: a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -436800,13 +436845,6 @@
     {
       "source": "IV-0411",
       "target": "IN-0552",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0582",
-      "target": "IN-0553",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
