@@ -320419,7 +320419,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Belgium",
+          "country": "Netherlands",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -320445,6 +320445,25 @@
           "old": null,
           "new": "Belgium",
           "description": "Country assigned from curated known-investor lookup table"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Belgium",
+          "new": null,
+          "description": "Country 'Belgium' removed because it is wrong. The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Proposed by Claude, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Netherlands",
+          "source_ref": "https://www.nif.fund/about/",
+          "description": "Country of the investor: the operating seat, as for the other funds. Decisive evidence: The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Weak point: the fund is registered in Luxembourg. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.nif.fund/about/"
         }
       ],
       "validation": [
@@ -320453,6 +320472,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "Country 'Belgium' removed because it is wrong. The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor: the operating seat, as for the other funds. Decisive evidence: The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Weak point: the fund is registered in Luxembourg. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.nif.fund/about/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
