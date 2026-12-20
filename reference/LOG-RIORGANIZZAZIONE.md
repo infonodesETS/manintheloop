@@ -1817,3 +1817,13 @@ Tutto in sola lettura (nessuna modifica a repo, GitHub o servizi). Script e risu
 - **Misura dopo la #305:** `check_site_refs.py` 149 riferimenti, 0 mancanti; `check_site_clean.py` 56 file; `validate.py` PASSED. Pagine del lab provate con Chromium a 1440 e 390 px, senza errori; non provate su telefoni veri.
 - **Aperti:** in `ROADMAP.md`, «Altre voci in lavorazione», riga «Lab», e «Investitori delle aziende della difesa».
 - **Agenti:** Ancelotti (correzioni), Albertini (Italia), Evani (Frontex ed EMSA), Costacurta (documenti), coordinatore Sacchi.
+
+### 2026-12-20, terza sessione: classificazioni, strumenti e regole (#290, #291); issue #307 (branch `code/classificazioni-strumenti`)
+
+- **Avvio:** #306 (`d1435c7`) in `main`; `misura_stato.py` coincide su tutto salvo `check_docs`, che aspettava la registrazione della #306. PR e issue lette per intero (15 voci, 56537 caratteri su 56537).
+- **#292:** la risposta di Davide (account `infonodesETS`, 13:46, confermata da Nelson) era arrivata prima della chiusura e non era registrata. Definizione di Jon, dichiarata sul sito come nostra; «investor» dove manca la categoria; «ente pubblico» per le organizzazioni pubbliche. Non dice se Numeri chiave aspetta le aziende mai valutate né se la divisione si pubblica subito.
+- **Decisione di Nelson (D1):** i campi `investor_category` e `defence_tech` stanno in `sources.infonodes`.
+- **Strumenti:** `import_classifications.py` in `scripts/`, controlli in `validate.py` e `merge_entities.py`, prova `test_import_classifications.py` nell'Action. Nessun dato cambia. Una riga con un problema ferma tutto l'import; nella bozza le altre venivano scritte lo stesso.
+- **Prova su una copia, con i fogli del 2026-12-20:** 123 investitori e 388 aziende, secondo giro identico, `validate.py` e `check_b3_branch.py` superati, indice MARLA identico. Gli investitori sono 123 e non 124 per l'unione di `IV-0748` in `IV-0549` (#305).
+- **Issue #307**, testo dell'AI modificato e pubblicato da Nelson: Davide chiede di vedere insieme investimenti Crunchbase e quote SEC. BlackRock ha 4 investimenti e 144 quote; 94 delle 110 organizzazioni con quote SEC non hanno investimenti. Cambierebbe la decisione del 2026-11-17: si aspetta Davide.
+- **Agenti**, file in `work/agenti-2026-12-20/` (non tracciata): Rijkaard (codice e documenti), Baresi (revisione: otto correzioni, tutte applicate).

@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-20 · #306 · docs: registrate #300-#305, /lab/ con tre pagine e correzioni sugli investitori
 - 2026-12-20 · #305 · dati: nove correzioni sugli investitori delle aziende della difesa, tre unioni comprese
 - 2026-12-20 · #304 · sito: lab/frontex-emsa, chi sorveglia dal cielo i mari e i confini d'Europa
 - 2026-12-20 · #303 · sito: lab/italia, a chi vanno in Italia i fondi europei per la difesa
