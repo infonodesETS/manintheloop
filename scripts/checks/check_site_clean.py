@@ -9,9 +9,7 @@ Questo controllo elenca i file di docs/ che non sono nell'elenco ammesso:
   - in docs/:          CNAME e le pagine del sito (PAGINE);
   - in docs/data/:     solo i JSON di DATI;
   - in docs/web/:      solo file .js e .css;
-  - in docs/reports/:  solo file .html;
-  - in docs/prova-mobile/: copia temporanea delle pagine e di web/ per provare la
-    versione mobile (2026-12-12, si toglie dopo la prova).
+  - in docs/reports/:  solo file .html.
 
 Ogni altra cartella o file è un errore. Per pubblicare un file nuovo si
 aggiunge qui, nella stessa PR: è una scelta da fare apposta.
@@ -39,10 +37,6 @@ def ammesso(rel):
     if len(parti) == 1:
         return parti[0] in PAGINE
     cima = parti[0]
-    if cima == "prova-mobile":            # prova temporanea della versione mobile (2026-12-12, da togliere dopo la prova)
-        if len(parti) == 2:
-            return parti[1] in PAGINE and parti[1] != "CNAME"
-        return len(parti) == 3 and parti[1] == "web" and parti[2].endswith(ESTENSIONI["web"])
     if cima == "data":
         return len(parti) == 2 and parti[1] in DATI
     if cima in ESTENSIONI:
