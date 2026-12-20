@@ -307922,7 +307922,7 @@
       ],
       "name": "Global Finance",
       "sector": null,
-      "wikidata_id": "Q4039489",
+      "wikidata_id": null,
       "sources": {
         "edf": null,
         "ishares": null,
@@ -307930,30 +307930,13 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Greece",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
           "website": null
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Global Finance",
-          "description": "trade publication",
-          "aliases": [
-            "Global Finance Magazine"
-          ],
-          "instance_of": [
-            "newspaper"
-          ],
-          "country": null,
-          "inception": "1987",
-          "headquarters": "Manhattan",
-          "official_website": "http://www.gfmag.com",
-          "isin": null,
-          "employees": null,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Global%20Finance%20%28magazine%29"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -308009,6 +307992,43 @@
           "old": null,
           "new": "sources.wikidata populated (Q4039489)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q4039489)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q4039489",
+          "new": null,
+          "description": "QID Q4039489 removed: on Wikidata it is 'Global Finance'. Why the entity had it: set on 2026-04-22 by import_investors_crunchbase.py through a Wikidata label search; Q4039489 is the New York trade publication of the same name. The entity is: Global Finance SA, the Athens private equity firm that invested in Temenos (IN-0374). A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: \"Temenos Holdings NV\" among the two investments announced on 2000-10-12 by \"Global Finance, the leading Venture Capital and Private Equity firm in Greece\" (https://www.globalfinance.gr/october-2000/255-global-finance-invests-in-new-economy). Weak point: the original Crunchbase profile was not reopened. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Global Finance",
+            "description": "trade publication",
+            "aliases": [
+              "Global Finance Magazine"
+            ],
+            "instance_of": [
+              "newspaper"
+            ],
+            "country": null,
+            "inception": "1987",
+            "headquarters": "Manhattan",
+            "official_website": "http://www.gfmag.com",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Global%20Finance%20%28magazine%29"
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Greece",
+          "source_ref": "https://www.globalfinance.gr/contact-us",
+          "description": "Country of the investor. The card is the investor in Temenos (IN-0374): the Greek firm says it invested in Temenos Holdings NV (https://www.globalfinance.gr/october-2000/255-global-finance-invests-in-new-economy). The United States, given in April 2026, came from the New York magazine of the same name (Q4039489). Decisive evidence: \"Global Finance SA 3 Kosma Aitolou Str Athens 15125 Greece\". Weak point: the value is new and does not come from the history. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.globalfinance.gr/contact-us"
         }
       ],
       "validation": [
@@ -308035,6 +308055,24 @@
           "description": "sources.wikidata populated from Wikidata API (Q4039489). label='Global Finance'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q4039489",
+          "wikidata_label": "Global Finance",
+          "description": "QID Q4039489 removed: on Wikidata it is 'Global Finance'. Why the entity had it: set on 2026-04-22 by import_investors_crunchbase.py through a Wikidata label search; Q4039489 is the New York trade publication of the same name. The entity is: Global Finance SA, the Athens private equity firm that invested in Temenos (IN-0374). A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: \"Temenos Holdings NV\" among the two investments announced on 2000-10-12 by \"Global Finance, the leading Venture Capital and Private Equity firm in Greece\" (https://www.globalfinance.gr/october-2000/255-global-finance-invests-in-new-economy). Weak point: the original Crunchbase profile was not reopened. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Temenos (IN-0374): the Greek firm says it invested in Temenos Holdings NV (https://www.globalfinance.gr/october-2000/255-global-finance-invests-in-new-economy). The United States, given in April 2026, came from the New York magazine of the same name (Q4039489). Decisive evidence: \"Global Finance SA 3 Kosma Aitolou Str Athens 15125 Greece\". Weak point: the value is new and does not come from the history. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.globalfinance.gr/contact-us",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
