@@ -246,6 +246,23 @@ html:not([data-theme="light"]) #cs-hero.compact .cs-cmp-label {
 html:not([data-theme="light"]) .cs-na-inline { opacity: 1; }
 html:not([data-theme="light"]) .badge-default,
 html:not([data-theme="light"]) .edf-proj-role.thirdParty { color: var(--grey-pale); }
+/* Note, non dati: valore mancante e riferimento SEC un passo indietro (contrasto 6,9:1 o più) */
+html:not([data-theme="light"]) :is(#cs-profile, #cs-compare) :is(.cs-na-inline, .cs-card-own .cs-portfolio-inds) { color: #c0c0c0; }
+/* Etichetta leggera, valore forte */
+:is(#cs-profile, #cs-compare) .cs-row-lbl { font-weight: 400; }
+:is(#cs-profile, #cs-compare) .cs-row-val { font-weight: 600; }
+:is(#cs-profile, #cs-compare) .cs-row-val :is(.cs-na-inline, .cs-tag, .cs-ext-link) { font-weight: 400; }
+/* Carte SEC: si vede quali nomi si aprono e dove finisce una voce */
+.cs-card-own .cs-portfolio-btn { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+html:not([data-theme="light"]) .cs-card-own .cs-portfolio-item { border-bottom-color: rgba(255,255,255,.18); }
+.cs-own-date { white-space: nowrap; }
+/* Telefono: carte più larghe, quote più compatte, nomi più facili da toccare */
+@media (max-width: 760px) {
+  #cs-profile #cs-cards { padding-left: 0; padding-right: 0; }
+  .cs-card-own .cs-elist-meta { font-size: var(--fs-xs); }
+  .cs-card-own .cs-elist-item-main { overflow: visible; }
+  .cs-card-own .cs-portfolio-btn { padding: 10px 0; margin: -10px 0; }
+}
 
 /* ── Header card ─────────────────────────────────────────────────────────── */
 .cs-hdr-card {

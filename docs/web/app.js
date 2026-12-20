@@ -1271,7 +1271,7 @@ function histCardBody(hist) {
         <span class="hist-date">${esc(e.date)}</span>
         ${e.field && e.field !== '*' ? `<span class="hist-field">${esc(e.field)}</span>` : ''}
         <span class="hist-source">${esc(e.source || '')}</span>
-        ${e.author ? `<span class="hist-source" style="opacity:.6">${esc(e.author)}</span>` : ''}
+        ${e.author ? `<span class="hist-source">${esc(e.author)}</span>` : ''}
       </div>
       <div class="hist-desc">${esc(e.description || '')}</div>
       ${(e.old != null || e.new != null) ? `<div class="hist-diff">${histDiffHtml(e.old, e.new)}</div>` : ''}
@@ -1354,7 +1354,7 @@ function ownershipBody(list, side) {
     if (rel.pct_voti != null) parts.push(`<strong>${esc(fmtPct(rel.pct_voti))}</strong> of votes${multiClass ? ' (all classes)' : ''}`);
     const joint = group.filter(r => r.classe === rel.classe && r.source !== rel.source).map(r => ENTITY_MAP[r.source]?.name || r.source);
     if (joint.length) parts.push(`joint position with ${esc(joint.join(', '))}, counted once`);
-    if (rel.as_of) parts.push(`as of ${esc(rel.as_of)}${rel.as_of_origine ? ` (${ORIGIN[rel.as_of_origine] || esc(rel.as_of_origine)})` : ''}`);
+    if (rel.as_of) parts.push(`as of <span class="cs-own-date">${esc(rel.as_of)}</span>${rel.as_of_origine ? ` (${ORIGIN[rel.as_of_origine] || esc(rel.as_of_origine)})` : ''}`);
     const name = other.id.startsWith('PER-')
       ? `<span class="cs-portfolio-name">${esc(other.name)}</span>`
       : `<button class="cs-portfolio-btn" data-id="${esc(other.id)}">${esc(other.name)}</button>`;
