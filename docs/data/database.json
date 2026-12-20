@@ -181450,65 +181450,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/masa-finance",
-          "stage": "",
-          "description": "Masa is a developer of a decentralized data marketplace where users get compensated for their data contribution.",
-          "description_full": "Masa is a decentralized data marketplace developer where users get compensated for their data contribution. It seeks to disrupt traditional centralized credit infrastructure and consists of a non-fungible credit report, composable credit primitives, smart contracts, and liquidity pools, that address the need for a scalable, interoperable, and standardized on-chain identity infrastructure for the evolving web3 ecosystem.",
-          "website": "https://masa.finance/",
-          "cb_rank": 9376,
-          "headquarters": "San Francisco, California, United States",
-          "headquarters_regions": "San Francisco Bay Area, West Coast, Western US",
-          "operating_status": "Active",
-          "founded_date": "2021-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Blockchain and Cryptocurrency",
-            "Data and Analytics",
-            "Internet Services",
-            "Other"
-          ],
-          "industries": [
-            "Blockchain",
-            "Data Management",
-            "Web3"
-          ],
-          "founders": [
-            "Brendan Playford",
-            "Calanthia Mei"
-          ],
-          "num_funding_rounds": 4,
-          "funding_status": null,
-          "last_funding_date": "2024-12-18",
-          "last_funding_amount_usd": 1000000,
-          "last_funding_type": "Venture - Series Unknown",
-          "total_equity_funding_usd": 9900000,
-          "total_funding_usd": 9900000,
-          "total_funding_native": {
-            "amount": 9900000,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "GSR",
-            "Unshackled Ventures",
-            "Four Cities Capital",
-            "Digital Currency Group",
-            "Lateral Frontiers"
-          ],
-          "num_investors": 20,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -181608,6 +181550,120 @@
           "new_value": "Masa Group",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the word 'GROUP'; EDF raw name (edf_calls.json organization_name, PIC 997718042): 'MASA GROUP'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/masa-finance",
+            "stage": "",
+            "description": "Masa is a developer of a decentralized data marketplace where users get compensated for their data contribution.",
+            "description_full": "Masa is a decentralized data marketplace developer where users get compensated for their data contribution. It seeks to disrupt traditional centralized credit infrastructure and consists of a non-fungible credit report, composable credit primitives, smart contracts, and liquidity pools, that address the need for a scalable, interoperable, and standardized on-chain identity infrastructure for the evolving web3 ecosystem.",
+            "website": "https://masa.finance/",
+            "cb_rank": 9376,
+            "headquarters": "San Francisco, California, United States",
+            "headquarters_regions": "San Francisco Bay Area, West Coast, Western US",
+            "operating_status": "Active",
+            "founded_date": "2021-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Blockchain and Cryptocurrency",
+              "Data and Analytics",
+              "Internet Services",
+              "Other"
+            ],
+            "industries": [
+              "Blockchain",
+              "Data Management",
+              "Web3"
+            ],
+            "founders": [
+              "Brendan Playford",
+              "Calanthia Mei"
+            ],
+            "num_funding_rounds": 4,
+            "funding_status": null,
+            "last_funding_date": "2024-12-18",
+            "last_funding_amount_usd": 1000000,
+            "last_funding_type": "Venture - Series Unknown",
+            "total_equity_funding_usd": 9900000,
+            "total_funding_usd": 9900000,
+            "total_funding_native": {
+              "amount": 9900000,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "GSR",
+              "Unshackled Ventures",
+              "Four Cities Capital",
+              "Digital Currency Group",
+              "Lateral Frontiers"
+            ],
+            "num_investors": 20,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile masa-finance is Masa (San Francisco, United States; masa.finance), a data marketplace founded in 2021 (line 109 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is MASA Group (Paris, France; masasim.com; PIC 997718042), a military simulation company founded in 1996: a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0249",
+              "target": "IN-0859",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0580",
+              "target": "IN-0859",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0223",
+              "target": "IN-0859",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0164",
+              "target": "IN-0859",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0344",
+              "target": "IN-0859",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "5 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0249, IV-0580, IV-0223, IV-0164, IV-0344. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile masa-finance, line 109 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Masa (San Francisco, United States; masa.finance), a data marketplace founded in 2021. This card is MASA Group (Paris, France; masasim.com; PIC 997718042), a military simulation company founded in 1996: a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -181640,6 +181696,27 @@
           "description": "Name corrected: 'Masa' -> 'Masa Group'. The EDF build dropped the word 'GROUP'; EDF raw name (edf_calls.json organization_name, PIC 997718042): 'MASA GROUP'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/masa-finance",
+          "description": "Crunchbase profile masa-finance is Masa (San Francisco, United States; masa.finance), a data marketplace founded in 2021 (line 109 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is MASA Group (Paris, France; masasim.com; PIC 997718042), a military simulation company founded in 1996: a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0249",
+            "IV-0580",
+            "IV-0223",
+            "IV-0164",
+            "IV-0344"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0249, IV-0580, IV-0223, IV-0164, IV-0344. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile masa-finance, line 109 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Masa (San Francisco, United States; masa.finance), a data marketplace founded in 2021. This card is MASA Group (Paris, France; masasim.com; PIC 997718042), a military simulation company founded in 1996: a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -437604,41 +437681,6 @@
     {
       "source": "IV-0258",
       "target": "IN-0857",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0249",
-      "target": "IN-0859",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0580",
-      "target": "IN-0859",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0223",
-      "target": "IN-0859",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0164",
-      "target": "IN-0859",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0344",
-      "target": "IN-0859",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
