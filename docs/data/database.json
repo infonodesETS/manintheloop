@@ -52533,6 +52533,32 @@
           "old": null,
           "new": "sources.wikidata populated (Q1197548)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1197548)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0232",
+              "target": "IN-0232",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0108",
+              "target": "IN-0232",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0232, IV-0108. Wrong company: the investment was in VirtenSys Ltd. (Manchester, UK), not in Micron Technology. The two names come from the Top 5 Investors of the Crunchbase profile micron-technology (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the VirtenSys press release of 2009-08-11 on a USD 16 million round says 'Participation in the series C funding round included all of the existing investors: Scottish Equity Partners (SEP), Celtic House Venture Partners (CHVP), and Gimv' (https://www.privateequityinternational.com/virtensys-raises-16-million/). A third-party list of rounds (https://www.startupranking.com/startup/micron-technology/funding-rounds) shows under Micron a Series C with the same date, the same amount and two of these investors, and its four amounts add up to the total equity funding in our Crunchbase row (USD 50,410,400). Micron announced an agreement to acquire the assets of VirtenSys on 2012-01-20 (https://www.globenewswire.com/news-release/2012/01/20/465842/12205/en/micron-announces-agreement-to-acquire-virtensys.html). Weak point: our Crunchbase export does not list the single rounds, so the match with the VirtenSys round is inferred from the third-party list. That list gives USD 6,410,400 for the Series A of October 2006, while the press reported USD 12 million for VirtenSys. Not every Gimv and Celtic House report was checked for a direct holding in Micron. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -52589,6 +52615,17 @@
           "description": "sources.wikidata populated from Wikidata API (Q1197548). label='Micron Technology'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0232",
+            "IV-0108"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0232, IV-0108. Wrong company: the investment was in VirtenSys Ltd. (Manchester, UK), not in Micron Technology. The two names come from the Top 5 Investors of the Crunchbase profile micron-technology (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the VirtenSys press release of 2009-08-11 on a USD 16 million round says 'Participation in the series C funding round included all of the existing investors: Scottish Equity Partners (SEP), Celtic House Venture Partners (CHVP), and Gimv' (https://www.privateequityinternational.com/virtensys-raises-16-million/). A third-party list of rounds (https://www.startupranking.com/startup/micron-technology/funding-rounds) shows under Micron a Series C with the same date, the same amount and two of these investors, and its four amounts add up to the total equity funding in our Crunchbase row (USD 50,410,400). Micron announced an agreement to acquire the assets of VirtenSys on 2012-01-20 (https://www.globenewswire.com/news-release/2012/01/20/465842/12205/en/micron-announces-agreement-to-acquire-virtensys.html). Weak point: our Crunchbase export does not list the single rounds, so the match with the VirtenSys round is inferred from the third-party list. That list gives USD 6,410,400 for the Series A of October 2006, while the press reported USD 12 million for VirtenSys. Not every Gimv and Celtic House report was checked for a direct holding in Micron. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -435750,21 +435787,7 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0232",
-      "target": "IN-0232",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0566",
-      "target": "IN-0232",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0108",
       "target": "IN-0232",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
