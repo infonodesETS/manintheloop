@@ -26149,72 +26149,11 @@
             "source_file": "ishares_tech_gics45.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/co-op-commerce",
-          "stage": "",
-          "description": "Disco develops an AI-driven partnership platform that makes recommendations to consumers across brands.",
-          "description_full": "Disco develops an AI-driven partnership platform that makes recommendations to consumers across brands. It operates as a network of brands that work together to learn more about their customers, increase merchandising distribution, and lower customer acquisition costs.",
-          "website": "https://www.disconetwork.com/",
-          "cb_rank": 42248,
-          "headquarters": "San Francisco, California, United States",
-          "headquarters_regions": "San Francisco Bay Area, West Coast, Western US",
-          "operating_status": "Active",
-          "founded_date": "2020-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": "Artificial Intelligence (AI)",
-          "primary_industry_url": "https://www.crunchbase.com/category/artificial-intelligence",
-          "industry_groups": [
-            "Artificial Intelligence (AI)",
-            "Commerce and Shopping",
-            "Data and Analytics",
-            "Information Technology",
-            "Sales and Marketing",
-            "Science and Engineering",
-            "Software"
-          ],
-          "industries": [
-            "Artificial Intelligence (AI)",
-            "Brand Marketing",
-            "CRM",
-            "E-Commerce"
-          ],
-          "founders": [
-            "Conner Sherline"
-          ],
-          "num_funding_rounds": 4,
-          "funding_status": "Early Stage Venture",
-          "last_funding_date": "2022-03-04",
-          "last_funding_amount_usd": 20000000,
-          "last_funding_type": "Series A",
-          "total_equity_funding_usd": 25800000,
-          "total_funding_usd": 25800000,
-          "total_funding_native": {
-            "amount": 25800000,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "Bessemer Venture Partners",
-            "Felicis",
-            "Indicator Ventures",
-            "Ground Up Ventures",
-            "RiverPark Ventures"
-          ],
-          "num_investors": 18,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
-          "country": "United States",
+          "country": "Japan",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -26257,6 +26196,142 @@
           "value": "United States",
           "source": "crunchbase_headquarters",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/co-op-commerce",
+            "stage": "",
+            "description": "Disco develops an AI-driven partnership platform that makes recommendations to consumers across brands.",
+            "description_full": "Disco develops an AI-driven partnership platform that makes recommendations to consumers across brands. It operates as a network of brands that work together to learn more about their customers, increase merchandising distribution, and lower customer acquisition costs.",
+            "website": "https://www.disconetwork.com/",
+            "cb_rank": 42248,
+            "headquarters": "San Francisco, California, United States",
+            "headquarters_regions": "San Francisco Bay Area, West Coast, Western US",
+            "operating_status": "Active",
+            "founded_date": "2020-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": "Artificial Intelligence (AI)",
+            "primary_industry_url": "https://www.crunchbase.com/category/artificial-intelligence",
+            "industry_groups": [
+              "Artificial Intelligence (AI)",
+              "Commerce and Shopping",
+              "Data and Analytics",
+              "Information Technology",
+              "Sales and Marketing",
+              "Science and Engineering",
+              "Software"
+            ],
+            "industries": [
+              "Artificial Intelligence (AI)",
+              "Brand Marketing",
+              "CRM",
+              "E-Commerce"
+            ],
+            "founders": [
+              "Conner Sherline"
+            ],
+            "num_funding_rounds": 4,
+            "funding_status": "Early Stage Venture",
+            "last_funding_date": "2022-03-04",
+            "last_funding_amount_usd": 20000000,
+            "last_funding_type": "Series A",
+            "total_equity_funding_usd": 25800000,
+            "total_funding_usd": 25800000,
+            "total_funding_native": {
+              "amount": 25800000,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "Bessemer Venture Partners",
+              "Felicis",
+              "Indicator Ventures",
+              "Ground Up Ventures",
+              "RiverPark Ventures"
+            ],
+            "num_investors": 18,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile co-op-commerce is Disco (San Francisco, United States; disconetwork.com), a commerce media network (line 226 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is DISCO Corporation (Tokyo Stock Exchange 6146, Japan; disco.co.jp): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0069",
+              "target": "IN-0113",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0213",
+              "target": "IN-0113",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0284",
+              "target": "IN-0113",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0248",
+              "target": "IN-0113",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0472",
+              "target": "IN-0113",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "5 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0069, IV-0213, IV-0284, IV-0248, IV-0472. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile co-op-commerce, line 226 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Disco (San Francisco, United States; disconetwork.com), a commerce media network. This card is DISCO Corporation (Tokyo Stock Exchange 6146, Japan; disco.co.jp): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "United States",
+          "new": null,
+          "description": "'United States' was the headquarters of the wrong Crunchbase profile co-op-commerce (Disco, San Francisco), written by patch_country_from_cb_hq.py on 2026-06-18. This card is DISCO Corporation (Tokyo Stock Exchange 6146). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Japan",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/529900X0YGDYM51H4Q86",
+          "description": "GLEIF: DISCO Corporation (registered name in Japanese), Tokyo, Japan. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://api.gleif.org/api/v1/lei-records/529900X0YGDYM51H4Q86"
         }
       ],
       "validation": [
@@ -26283,6 +26358,46 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/co-op-commerce",
+          "description": "Crunchbase profile co-op-commerce is Disco (San Francisco, United States; disconetwork.com), a commerce media network (line 226 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is DISCO Corporation (Tokyo Stock Exchange 6146, Japan; disco.co.jp): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0069",
+            "IV-0213",
+            "IV-0284",
+            "IV-0248",
+            "IV-0472"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0069, IV-0213, IV-0284, IV-0248, IV-0472. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile co-op-commerce, line 226 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Disco (San Francisco, United States; disconetwork.com), a commerce media network. This card is DISCO Corporation (Tokyo Stock Exchange 6146, Japan; disco.co.jp): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "'United States' was the headquarters of the wrong Crunchbase profile co-op-commerce (Disco, San Francisco), written by patch_country_from_cb_hq.py on 2026-06-18. This card is DISCO Corporation (Tokyo Stock Exchange 6146). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "GLEIF: DISCO Corporation (registered name in Japanese), Tokyo, Japan. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/529900X0YGDYM51H4Q86",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -433806,41 +433921,6 @@
     {
       "source": "IV-0078",
       "target": "IN-0111",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0069",
-      "target": "IN-0113",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0213",
-      "target": "IN-0113",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0284",
-      "target": "IN-0113",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0248",
-      "target": "IN-0113",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0472",
-      "target": "IN-0113",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
