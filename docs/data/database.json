@@ -254882,7 +254882,23 @@
       "wikidata_id": null,
       "sources": {
         "ishares": null,
-        "edf": null,
+        "edf": {
+          "extracted_at": "2026-12-10",
+          "pic": "888505451",
+          "eu_url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/org-details/888505451",
+          "activity_type": "Other",
+          "type_code": "PRC",
+          "sme": true,
+          "country": "Netherlands",
+          "country_code": "NL",
+          "city": "AMSTERDAM",
+          "web_link": "https://avalor.ai/",
+          "total_eu_contribution": 1522625.97,
+          "project_count": 2,
+          "call_count": 2,
+          "coordinator_count": 0,
+          "source_file": "edf_calls.json"
+        },
         "crunchbase": {
           "extracted_at": "2026-04-13",
           "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
@@ -254989,6 +255005,30 @@
           "old": "https://intelic.ai",
           "new": null,
           "description": "sources.infonodes.wikipedia_url held 'https://intelic.ai', the official website of Intelic itself (page title 'Intelic - Building A Stronger Europe'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://www.intelic.ai/'). No Wikipedia article on the company was found (search 2026-12-06)."
+        },
+        {
+          "date": "2026-12-10",
+          "source": "edf",
+          "author": "build_edf_entities.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Initial import from EDF calls data: PIC 888505451, 2 projects, €1,522,626 EU contribution",
+          "from_entity": "IN-1746"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IN-1746",
+          "note": "Unita IN-1746 (Avalor Ai) in questa entita. Motivo: Same legal entity. IN-1746 is the EDF participant AVALOR AI BV (PIC 888505451, Kraanspoor 37, 1033 SC Amsterdam); GLEIF LEI 8945006W1ER1MMKL1206 gives AVALOR AI B.V., KvK 82695806, at that address. The VAT number on IN-1236, NL862570098B01, is registered to AVALOR AI B.V. in VIES (checked 2026-12-20). The legal name is still Avalor AI B.V.; Intelic is its trade name: avalor.ai, the website of the PIC, redirects to intelic.ai, whose about page says 'Intelic was originally founded as Avalor AI in September 2021'. GLEIF reports no parent company (natural persons). Weak point: VIES gives another address (NDSM-Plein 32) and the KvK register was read only through copies. No signal in history or validation of either card. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "absorbed": [
+            "sources.edf copiato dal perdente",
+            "relazioni: 2 spostate sul vincitore"
+          ],
+          "loser_name": "Avalor Ai"
         }
       ],
       "validation": [
@@ -255024,6 +255064,12 @@
           "description": "sources.infonodes.wikipedia_url held 'https://intelic.ai', the official website of Intelic itself (page title 'Intelic - Building A Stronger Europe'), not a Wikipedia article. It came with the startup import (sources.infonodes, extracted_at 2026-03-07) and the Man in the loop profile showed it as a 'Wikipedia' link. The old value stays in this history entry. Proposed by Claude (agent Pisolo), reviewed by an independent agent (Brontolo), applied under Nelson's autonomy rule of 2026-12-04. The same site stays in sources.crunchbase.website, shown on the profile ('https://www.intelic.ai/'). No Wikipedia article on the company was found (search 2026-12-06).",
           "author": "patch_clear_infonodes.py",
           "datestamp": "2026-12-06"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IN-1746 (Avalor Ai) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -391235,6 +391281,13 @@
           "old": null,
           "new": null,
           "description": "Initial import from EDF calls data: PIC 888505451, 2 projects, €1,522,626 EU contribution"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-1236 (Intelic). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. IN-1746 is the EDF participant AVALOR AI BV (PIC 888505451, Kraanspoor 37, 1033 SC Amsterdam); GLEIF LEI 8945006W1ER1MMKL1206 gives AVALOR AI B.V., KvK 82695806, at that address. The VAT number on IN-1236, NL862570098B01, is registered to AVALOR AI B.V. in VIES (checked 2026-12-20). The legal name is still Avalor AI B.V.; Intelic is its trade name: avalor.ai, the website of the PIC, redirects to intelic.ai, whose about page says 'Intelic was originally founded as Avalor AI in September 2021'. GLEIF reports no parent company (natural persons). Weak point: VIES gives another address (NDSM-Plein 32) and the KvK register was read only through copies. No signal in history or validation of either card. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-1236",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -391243,6 +391296,13 @@
           "description": "Entity added from EDF participant data. Roles and sector need manual review. Check if this org appears in iShares ETFs or Crunchbase.",
           "author": "build_edf_entities.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-1236 (Intelic). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. IN-1746 is the EDF participant AVALOR AI BV (PIC 888505451, Kraanspoor 37, 1033 SC Amsterdam); GLEIF LEI 8945006W1ER1MMKL1206 gives AVALOR AI B.V., KvK 82695806, at that address. The VAT number on IN-1236, NL862570098B01, is registered to AVALOR AI B.V. in VIES (checked 2026-12-20). The legal name is still Avalor AI B.V.; Intelic is its trade name: avalor.ai, the website of the PIC, redirects to intelic.ai, whose about page says 'Intelic was originally founded as Avalor AI in September 2021'. GLEIF reports no parent company (natural persons). Weak point: VIES gives another address (NDSM-Plein 32) and the KvK register was read only through copies. No signal in history or validation of either card. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-1236",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -475731,12 +475791,19 @@
       "created_at": "2026-12-10"
     },
     {
-      "source": "IN-1746",
+      "source": "IN-1236",
       "target": "EDF-0149",
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 897802.33,
-      "created_at": "2026-12-10"
+      "created_at": "2026-12-10",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IN-1746 -> IN-1236 (merge)"
+        }
+      ]
     },
     {
       "source": "IN-2173",
@@ -475963,12 +476030,19 @@
       "created_at": "2026-12-10"
     },
     {
-      "source": "IN-1746",
+      "source": "IN-1236",
       "target": "EDF-0154",
       "type": "edf_participation",
       "role": "participant",
       "eu_contribution": 624823.64,
-      "created_at": "2026-12-10"
+      "created_at": "2026-12-10",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IN-1746 -> IN-1236 (merge)"
+        }
+      ]
     },
     {
       "source": "IN-1759",
