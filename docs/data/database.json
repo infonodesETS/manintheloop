@@ -161567,6 +161567,53 @@
           "call_id": "EDF-2023-DA-CYBER-CSA",
           "projects_fetched_at": "2026-12-10T06:13:06.264306+00:00",
           "description": "edf_participation IN-0753 -> EDF-0026 eu_contribution set to the raw value (1 row, PIC 999959130) (rawdata/edf_calls.json, call EDF-2023-DA-CYBER-CSA, projects fetched 2026-12-10T06:13:06.264306+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0178",
+              "target": "IN-0753",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0381",
+              "target": "IN-0753",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0513",
+              "target": "IN-0753",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0041",
+              "target": "IN-0753",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0128",
+              "target": "IN-0753",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "5 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0178, IV-0381, IV-0513, IV-0041, IV-0128. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile indra-9245, line 81 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: 'INDRA' (Bhiwandi, Maharashtra, India; indrawater.com), a maker of wastewater treatment systems. This card is Indra Sistemas, S.A. (Alcobendas/Madrid, Spain; indracompany.com): a different company. The same export had matched that profile to IN-1298 (merged into this card on 2026-11-15); the block was replaced on 2026-04-24 with the right profile 'indra', whose top investors do not include these five, but the relationships stayed. The validation note of 2026-04-24 that calls the Indian company a subsidiary of Indra cites no source: the profile names other founders (Amrit Om Nayak, Krunal Patel) and venture investors. The three legacy_db_migration relationships are not touched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -161686,6 +161733,20 @@
           "description": "3 edf_participation value(s) (EDF-0006, EDF-0021, EDF-0026) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0178",
+            "IV-0381",
+            "IV-0513",
+            "IV-0041",
+            "IV-0128"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0178, IV-0381, IV-0513, IV-0041, IV-0128. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile indra-9245, line 81 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: 'INDRA' (Bhiwandi, Maharashtra, India; indrawater.com), a maker of wastewater treatment systems. This card is Indra Sistemas, S.A. (Alcobendas/Madrid, Spain; indracompany.com): a different company. The same export had matched that profile to IN-1298 (merged into this card on 2026-11-15); the block was replaced on 2026-04-24 with the right profile 'indra', whose top investors do not include these five, but the relationships stayed. The validation note of 2026-04-24 that calls the Indian company a subsidiary of Indra cites no source: the profile names other founders (Amrit Om Nayak, Krunal Patel) and venture investors. The three legacy_db_migration relationships are not touched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -438645,41 +438706,6 @@
     {
       "source": "IV-0424",
       "target": "IN-1297",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0178",
-      "target": "IN-0753",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0381",
-      "target": "IN-0753",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0513",
-      "target": "IN-0753",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0041",
-      "target": "IN-0753",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0128",
-      "target": "IN-0753",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
