@@ -16,7 +16,7 @@ La categoria si legge solo dalla colonna del giudizio: nessun valore è dedotto 
 - Righe FERME: valore non previsto, scheda assente o di tipo sbagliato, giudizi diversi per la stessa scheda, valore
   diverso senza --update, valore che è nel database ma non più nel foglio. Con una riga ferma --apply non scrive
   niente: si corregge il foglio (o si aggiunge --update) e si rifà il dry-run. Per un giudizio tolto dal foglio non
-  basta: oggi nessuno strumento svuota il campo nel database (UPDATE_PROTOCOL.md, Manual classifications).
+  basta: prima si toglie dal database con clear_classifications.py (UPDATE_PROTOCOL.md, Manual classifications).
 Ogni campo scritto ha una voce di history e una di validation; source_ref è la riga del CSV, evidence_url il link del
 foglio, solo se è un URL http(s) (un altro testo non si scrive e il rapporto lo dice).
 
@@ -132,8 +132,8 @@ def main():
     # cella svuotata o riga tolta dopo un import, anche quando il valore era arrivato da una ritirata
     for i, e in E.items():
         if not ritirata(e) and valore_ora(e, a.campo) is not None and i not in per_scheda and i not in ferme:
-            esiti.append((i, "FERMA", "nel database %s, nel foglio il giudizio non c'è più: --update non basta e oggi "
-                          "nessuno strumento svuota il campo (UPDATE_PROTOCOL.md)" % valore_ora(e, a.campo)))
+            esiti.append((i, "FERMA", "nel database %s, nel foglio il giudizio non c'è più: --update non basta, va tolto "
+                          "prima con clear_classifications.py (UPDATE_PROTOCOL.md)" % valore_ora(e, a.campo)))
 
     scritture, f = [], "sources.infonodes." + a.campo
     for dest, voci in sorted(per_scheda.items()):

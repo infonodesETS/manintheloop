@@ -120,8 +120,9 @@ def main():
         e["validation"].append({"status": "infonodes_field_removed", "fields_removed": [a.campo],
                                 "description": motivo, "author": autore, "datestamp": oggi})
     db["_updated"] = oggi
-    with io.open(a.db, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(db, indent=2, ensure_ascii=False))
+    testo = json.dumps(db, indent=2, ensure_ascii=False).encode("utf-8")   # prima di aprire: un errore non svuota il file
+    with io.open(a.db, "wb") as fh:
+        fh.write(testo)
     print("Scritte %d schede in %s" % (len(togliere), a.db))
 
 

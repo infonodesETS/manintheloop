@@ -50,8 +50,8 @@ La tabella resta come memoria delle alternative.
 
 **Punti aperti dopo la risposta:**
 1. **Numeri chiave aspetta il lotto delle aziende mai valutate (PR 7)?** La risposta non lo dice. Finché Nelson non decide, la PR 8 resta dopo la PR 7, come nel piano.
-2. **Come si assegna `public_body` alle singole schede (PR 2)?** Il foglio di oggi non ha questa etichetta e nessuna riga la usa. Lo script accetta «Public Body» nella colonna del giudizio e non deduce la categoria da altre colonne (`IF PUBLIC, WHICH KIND?`, `type` del database). Serve un giudizio per scheda, scritto nel foglio. Da decidere anche le schede pubbliche che oggi hanno «Bank» o «Investment Fund».
-3. **Manca lo strumento che svuota i due campi: serve prima della PR 2.** `patch_clear_infonodes.py` li rifiuta e lavora su una scheda per volta. Senza, non c'è modo di tornare indietro dopo un import, e un giudizio tolto dal foglio ferma ogni import successivo (`--update` non basta). Lo stesso vale se una scheda classificata cambia tipo o perde il ruolo.
+2. **Chiuso il 2026-12-20:** `public_body` si assegna agli investitori senza categoria che rientrano nella regola di Davide (ministeri, autorità, agenzie, università pubbliche). I giudizi di Jon restano come li ha scritti, anche su banche e fondi pubblici; chi non rientra in modo chiaro resta «investor».
+3. **Chiuso il 2026-12-20: lo strumento che svuota i due campi c'è**, `scripts/clear_classifications.py` (`UPDATE_PROTOCOL.md`, *Manual classifications*). Per annullare un import il giudizio va tolto anche dal foglio, altrimenti l'import successivo lo riscrive.
 4. **La divisione degli investitori si pubblica subito?** È la nostra lettura della risposta (sezione 1). Da confermare prima della PR 5.
 
 **Dove entrerebbe il nome di Jon (D6).** In `author` e `description` di `history[]` e `validation[]` di 511 schede. La scheda di ricerca mostra entrambi i testi in «Change History» e «Validation», e le voci sono append-only: il testo si fissa prima della PR 2. Inoltre nei CSV sotto `rawdata/` (note e link suoi). Gli strumenti di `work/classificazioni/` non lo scrivono: l'autore è un argomento obbligatorio.

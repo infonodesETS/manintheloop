@@ -170,7 +170,10 @@ class TestClearClassifications(unittest.TestCase):
         self.assertEqual(prima, self.leggi())
 
     def test_cambia_solo_il_previsto(self):
-        atteso, oggi = copy.deepcopy(self.dati()), date.today().isoformat()
+        vecchio = self.dati()
+        vecchio["_updated"] = "2026-01-01"
+        self.scrivi(self.db, vecchio)
+        atteso, oggi = copy.deepcopy(vecchio), date.today().isoformat()
         e = next(x for x in atteso["entities"] if x["id"] == "IN-0001")
         e["sources"]["infonodes"][DEF] = None
         e["history"].append({"date": oggi, "source": "manual", "author": AUTORE, "field": "sources.infonodes." + DEF,
