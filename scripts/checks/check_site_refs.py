@@ -83,8 +83,7 @@ def main():
                 controlla(p, os.path.dirname(p), m.group(2))
     for p in sorted(moduli):
         testo = open(p, encoding="utf-8").read()
-        # fetch() in un modulo si risolve rispetto alla pagina che lo carica: per docs/web/ è docs/,
-        # per docs/prova-mobile/web/ (prova temporanea del 2026-12-12) è docs/prova-mobile/.
+        # fetch() in un modulo si risolve rispetto alla pagina che lo carica: per docs/web/ è docs/.
         pagina_base = os.path.dirname(os.path.dirname(p)) if os.path.basename(os.path.dirname(p)) == "web" else sito
         for m in FETCH.finditer(testo):
             controlla(p, pagina_base, m.group(2))
