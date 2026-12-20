@@ -108191,63 +108191,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/elios-ccd0",
-          "stage": "",
-          "description": "Alioth focuses on the development and application of technical products for pharmaceutical process technology.",
-          "description_full": "Elios focusing on the development and application of pharmaceutical process technology and related products. The company is dedicated to providing high-quality separation and purification solutions that comply with domestic and international regulations to pharmaceutical companies. In order to meet GMP requirements, Elios established its own production bases in Lingang, Shanghai, and Hangzhou. It has process development labs, verification labs, and filtration product R&D centers, as well as a research and development team led by membrane technology scientists to better safeguard supply chain security.",
-          "website": "https://www.aliothbio.com",
-          "cb_rank": 46963,
-          "headquarters": "Shanghai, Shanghai, China",
-          "headquarters_regions": "Asia-Pacific (APAC)",
-          "operating_status": "Active",
-          "founded_date": "2021-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Biotechnology",
-            "Health Care",
-            "Science and Engineering"
-          ],
-          "industries": [
-            "Biopharma",
-            "Biotechnology",
-            "Health Care",
-            "Medical",
-            "Pharmaceutical"
-          ],
-          "founders": [],
-          "num_funding_rounds": 4,
-          "funding_status": "Early Stage Venture",
-          "last_funding_date": "2026-01-15",
-          "last_funding_amount_usd": 14354616,
-          "last_funding_type": "Series B",
-          "total_equity_funding_usd": 54657851,
-          "total_funding_usd": 54657851,
-          "total_funding_native": {
-            "amount": 390000000,
-            "currency": "CNY"
-          },
-          "top_investors": [
-            "Legend Capital",
-            "Matrix Partners China",
-            "SDIC Unity Capital",
-            "EFung Capital",
-            "Longpan Investment"
-          ],
-          "num_investors": 12,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -108313,6 +108257,118 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 876211089, 1 projects, €336,858 EU contribution"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/elios-ccd0",
+            "stage": "",
+            "description": "Alioth focuses on the development and application of technical products for pharmaceutical process technology.",
+            "description_full": "Elios focusing on the development and application of pharmaceutical process technology and related products. The company is dedicated to providing high-quality separation and purification solutions that comply with domestic and international regulations to pharmaceutical companies. In order to meet GMP requirements, Elios established its own production bases in Lingang, Shanghai, and Hangzhou. It has process development labs, verification labs, and filtration product R&D centers, as well as a research and development team led by membrane technology scientists to better safeguard supply chain security.",
+            "website": "https://www.aliothbio.com",
+            "cb_rank": 46963,
+            "headquarters": "Shanghai, Shanghai, China",
+            "headquarters_regions": "Asia-Pacific (APAC)",
+            "operating_status": "Active",
+            "founded_date": "2021-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Biotechnology",
+              "Health Care",
+              "Science and Engineering"
+            ],
+            "industries": [
+              "Biopharma",
+              "Biotechnology",
+              "Health Care",
+              "Medical",
+              "Pharmaceutical"
+            ],
+            "founders": [],
+            "num_funding_rounds": 4,
+            "funding_status": "Early Stage Venture",
+            "last_funding_date": "2026-01-15",
+            "last_funding_amount_usd": 14354616,
+            "last_funding_type": "Series B",
+            "total_equity_funding_usd": 54657851,
+            "total_funding_usd": 54657851,
+            "total_funding_native": {
+              "amount": 390000000,
+              "currency": "CNY"
+            },
+            "top_investors": [
+              "Legend Capital",
+              "Matrix Partners China",
+              "SDIC Unity Capital",
+              "EFung Capital",
+              "Longpan Investment"
+            ],
+            "num_investors": 12,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile elios-ccd0 is Alioth/Elios (Shanghai, China; aliothbio.com), a pharmaceutical filtration company (line 233 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is Alioth Trading sp. z o.o. (Warsaw, Poland; alioth.group; PIC 876211089): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0347",
+              "target": "IN-0483",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0374",
+              "target": "IN-0483",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0494",
+              "target": "IN-0483",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0171",
+              "target": "IN-0483",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0359",
+              "target": "IN-0483",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "5 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0347, IV-0374, IV-0494, IV-0171, IV-0359. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile elios-ccd0, line 233 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Alioth/Elios (Shanghai, China; aliothbio.com), a pharmaceutical filtration company. This card is Alioth Trading sp. z o.o. (Warsaw, Poland; alioth.group; PIC 876211089): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -108339,6 +108395,27 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/elios-ccd0",
+          "description": "Crunchbase profile elios-ccd0 is Alioth/Elios (Shanghai, China; aliothbio.com), a pharmaceutical filtration company (line 233 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is Alioth Trading sp. z o.o. (Warsaw, Poland; alioth.group; PIC 876211089): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0347",
+            "IV-0374",
+            "IV-0494",
+            "IV-0171",
+            "IV-0359"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0347, IV-0374, IV-0494, IV-0171, IV-0359. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile elios-ccd0, line 233 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Alioth/Elios (Shanghai, China; aliothbio.com), a pharmaceutical filtration company. This card is Alioth Trading sp. z o.o. (Warsaw, Poland; alioth.group; PIC 876211089): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -436591,41 +436668,6 @@
     {
       "source": "IV-0016",
       "target": "IN-0481",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0347",
-      "target": "IN-0483",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0374",
-      "target": "IN-0483",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0494",
-      "target": "IN-0483",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0171",
-      "target": "IN-0483",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0359",
-      "target": "IN-0483",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
