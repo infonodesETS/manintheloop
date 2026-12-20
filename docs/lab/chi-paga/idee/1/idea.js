@@ -114,7 +114,7 @@
         dice: 'in seguito a un\'operazione da 1 miliardo di euro, ICEYE ha raggiunto una valutazione superiore ai 10 miliardi',
         breve: 'È finlandese. Ha satelliti radar usati da civili e da eserciti: in gergo, «dual use».',
         fatto: () => { const r = M.rd('ICEYE', '2026-06'), p = M.pubblici(M.per('ICEYE')).length, s = ha('ICEYE', SOLIDIUM), f = ha('ICEYE', BF); return { h: p ? 'Insieme ai privati ci sono gli Stati' : generico('ICEYE'), k: [GC], p: [
-          DB(`Su ${n('ICEYE')} finanziatori, ${num(p).replace('una', 'uno')} ${p === 1 ? 'è pubblico' : 'sono pubblici'}.${s && f ? ' Due sono dello Stato finlandese: Solidium ha comprato quote, Business Finland ha dato un contributo alla ricerca.' : ''}`, scheda('ICEYE'), f && [N.legame(BF, 'IN-1235').fonte, 'Fonte sul contributo']),
+          DB(`Su ${n('ICEYE')} finanziatori, ${num(p).replace('una', 'uno')} ${p === 1 ? 'è pubblico' : 'sono pubblici'}.${s && f ? ' Due sono dello Stato finlandese: Solidium ha comprato quote, Business Finland ha dato soprattutto prestiti, più un contributo.' : ''}`, scheda('ICEYE'), f && [N.legame(BF, 'IN-1235').fonte, 'Fonte sul prestito']),
           WEB('Del miliardo di giugno 2026, 450 milioni sono soldi nuovi per l\'azienda. Il resto è andato a chi ha venduto le proprie quote.', [r.fonte])] }; } },
       { id: 'tekever', cap: 1, da: 807.8, nome: 808.7, brevi: [[807.8, 820.45]], voce: 'Tekever', su: 'Tekever',
         dice: 'Fondata nel 2001, Tekever è sostenuta anche dal NATO Innovation Fund',
