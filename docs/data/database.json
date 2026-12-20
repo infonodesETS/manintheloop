@@ -119230,66 +119230,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/bloom-financial-group-limited",
-          "stage": "",
-          "description": "Bloom helps digital brands unlock their potential with founder-friendly capital and tools that accelerate growth.",
-          "description_full": "Bloom Financial helps digital brands unlock their potential with founder-friendly capital and tools that accelerate growth.",
-          "website": "https://www.letsbloom.com/",
-          "cb_rank": 21603,
-          "headquarters": "London, England, United Kingdom",
-          "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2019-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Financial Services",
-            "Lending and Investments",
-            "Professional Services",
-            "Software"
-          ],
-          "industries": [
-            "Banking",
-            "Business Development",
-            "Financial Services",
-            "FinTech",
-            "Funding Platform",
-            "SaaS"
-          ],
-          "founders": [
-            "James Hickson"
-          ],
-          "num_funding_rounds": 2,
-          "funding_status": "Early Stage Venture",
-          "last_funding_date": "2022-05-26",
-          "last_funding_amount_usd": 378523581,
-          "last_funding_type": "Series A",
-          "total_equity_funding_usd": 380221828,
-          "total_funding_usd": 380221828,
-          "total_funding_native": {
-            "amount": 301200000,
-            "currency": "GBP"
-          },
-          "top_investors": [
-            "Fortress Investment Group",
-            "Systema",
-            "Systema nova",
-            "Credo Capital Partners"
-          ],
-          "num_investors": 4,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -119355,6 +119296,114 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 885298922, 1 projects, €325,019 EU contribution"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/bloom-financial-group-limited",
+            "stage": "",
+            "description": "Bloom helps digital brands unlock their potential with founder-friendly capital and tools that accelerate growth.",
+            "description_full": "Bloom Financial helps digital brands unlock their potential with founder-friendly capital and tools that accelerate growth.",
+            "website": "https://www.letsbloom.com/",
+            "cb_rank": 21603,
+            "headquarters": "London, England, United Kingdom",
+            "headquarters_regions": "Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2019-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Financial Services",
+              "Lending and Investments",
+              "Professional Services",
+              "Software"
+            ],
+            "industries": [
+              "Banking",
+              "Business Development",
+              "Financial Services",
+              "FinTech",
+              "Funding Platform",
+              "SaaS"
+            ],
+            "founders": [
+              "James Hickson"
+            ],
+            "num_funding_rounds": 2,
+            "funding_status": "Early Stage Venture",
+            "last_funding_date": "2022-05-26",
+            "last_funding_amount_usd": 378523581,
+            "last_funding_type": "Series A",
+            "total_equity_funding_usd": 380221828,
+            "total_funding_usd": 380221828,
+            "total_funding_native": {
+              "amount": 301200000,
+              "currency": "GBP"
+            },
+            "top_investors": [
+              "Fortress Investment Group",
+              "Systema",
+              "Systema nova",
+              "Credo Capital Partners"
+            ],
+            "num_investors": 4,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile bloom-financial-group-limited is Bloom Financial Group (London, United Kingdom; letsbloom.com), a lender to online brands (line 168 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is Bloom (Paris, France; bloomsocialanalytics.com; PIC 885298922): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0219",
+              "target": "IN-0536",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0540",
+              "target": "IN-0536",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0541",
+              "target": "IN-0536",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0143",
+              "target": "IN-0536",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "4 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0219, IV-0540, IV-0541, IV-0143. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile bloom-financial-group-limited, line 168 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Bloom Financial Group (London, United Kingdom; letsbloom.com), a lender to online brands. This card is Bloom (Paris, France; bloomsocialanalytics.com; PIC 885298922): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -119381,6 +119430,26 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/bloom-financial-group-limited",
+          "description": "Crunchbase profile bloom-financial-group-limited is Bloom Financial Group (London, United Kingdom; letsbloom.com), a lender to online brands (line 168 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is Bloom (Paris, France; bloomsocialanalytics.com; PIC 885298922): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0219",
+            "IV-0540",
+            "IV-0541",
+            "IV-0143"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0219, IV-0540, IV-0541, IV-0143. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile bloom-financial-group-limited, line 168 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: Bloom Financial Group (London, United Kingdom; letsbloom.com), a lender to online brands. This card is Bloom (Paris, France; bloomsocialanalytics.com; PIC 885298922): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -436689,34 +436758,6 @@
     {
       "source": "IV-0272",
       "target": "IN-0530",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0219",
-      "target": "IN-0536",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0540",
-      "target": "IN-0536",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0541",
-      "target": "IN-0536",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0143",
-      "target": "IN-0536",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
