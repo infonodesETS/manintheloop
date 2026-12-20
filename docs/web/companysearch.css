@@ -194,6 +194,13 @@
   border-bottom: 1px solid var(--border);
   letter-spacing: .03em;
 }
+/* Telefono: nome intero sulla prima riga, Paese e tag sulla seconda */
+@media (max-width: 760px) {
+  .cs-ac-name { flex: 0 0 100%; white-space: normal; overflow-wrap: anywhere; }
+  .cs-ac-item { column-gap: 6px; padding: 9px 12px; }
+  #cs-hero #cs-ac { right: auto; width: calc(100vw - 40px); }   /* fino al bordo, anche sotto «Compare with» */
+  .cs-cmp-second .cs-search-wrap { min-width: 0; }              /* l'elenco del confronto non allarga la pagina */
+}
 #cs-ac::-webkit-scrollbar { width: 4px; }
 #cs-ac::-webkit-scrollbar-track { background: var(--surface-ac); }
 #cs-ac::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
