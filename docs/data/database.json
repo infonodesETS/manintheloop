@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-13",
+  "_updated": "2026-12-20",
   "entities": [
     {
       "id": "IN-0001",
@@ -255480,6 +255480,28 @@
           "old": null,
           "new": "sources.wikidata populated (Q106298593)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q106298593)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0567",
+              "target": "IN-1239",
+              "type": "investment",
+              "source_ref": "legacy_db_migration",
+              "created_at": "2026-04-22",
+              "details": {
+                "lead": true
+              }
+            }
+          ],
+          "new": null,
+          "source_ref": "legacy_db_migration",
+          "description": "1 investment relationship(s) with source_ref legacy_db_migration removed from this card, not moved to another card (full copies in old): IV-0567. The U.S. Department of Defense bought drones, not a stake. Decisive evidence: the company's statement of 2023-06-16 says that U.S. Special Operations Command awarded Quantum-Systems Inc., its US entity, USD 20 million under the pilot program to Accelerate the Procurement and Fielding of Innovative Technologies (APFIT), 'to accelerate procurement of our Vector' aircraft (https://quantum-systems.com/news/quantum-systems-inc-receives-funding-from-us-dod/). Weak point: the relationship came from the legacy database (a Crunchbase string) without a document, so its link with APFIT is inferred; the Dealroom profile of Quantum Systems lists the same USD 20 million of May 2023 as a grant from the US Department (https://app.dealroom.co/companies/quantum_systems). No equity stake was found. Proposed by Claude, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -255530,6 +255552,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q106298593). label='Quantum-Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0567"
+          ],
+          "source_ref": "legacy_db_migration",
+          "description": "investment relationships removed (full copies in history): IV-0567. The U.S. Department of Defense bought drones, not a stake. Decisive evidence: the company's statement of 2023-06-16 says that U.S. Special Operations Command awarded Quantum-Systems Inc., its US entity, USD 20 million under the pilot program to Accelerate the Procurement and Fielding of Innovative Technologies (APFIT), 'to accelerate procurement of our Vector' aircraft (https://quantum-systems.com/news/quantum-systems-inc-receives-funding-from-us-dod/). Weak point: the relationship came from the legacy database (a Crunchbase string) without a document, so its link with APFIT is inferred; the Dealroom profile of Quantum Systems lists the same USD 20 million of May 2023 as a grant from the US Department (https://app.dealroom.co/companies/quantum_systems). No equity stake was found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -438980,16 +439012,6 @@
     },
     {
       "source": "IV-0653",
-      "target": "IN-1239",
-      "type": "investment",
-      "source_ref": "legacy_db_migration",
-      "created_at": "2026-04-22",
-      "details": {
-        "lead": true
-      }
-    },
-    {
-      "source": "IV-0567",
       "target": "IN-1239",
       "type": "investment",
       "source_ref": "legacy_db_migration",
