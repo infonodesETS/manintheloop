@@ -151,6 +151,22 @@ const TRANSLATIONS = {
     'onboard.4_desc':    'Se vuoi saperne di più su di noi, sugli obiettivi del progetto o sulle terminologie usate, nella sezione "About" troverai (quasi!) tutto.',
     'onboard.cta':       'Inizia a esplorare →',
 
+    // SEARCH — scheda: quote SEC nei numeri in alto e nel grafo (issue #307)
+    'org.st_investments':     'Investimenti (Crunchbase)',
+    'org.st_investors':       'Investitori Crunchbase nei nostri dati',
+    'org.st_holdings':        'Quote detenute ≥5% (SEC)',
+    'org.st_holders':         'Azionisti ≥5% (SEC)',
+    'org.g_investments':      'Crunchbase: {n}',
+    'org.g_sec':              'SEC ≥5%: {n}',
+    'org.g_sec_top':          'SEC ≥5%: {n} di {tot}',
+    'org.g_edf':              'EDF: {n}',
+    'org.card_count':         '{s} soggetti, {r} righe',
+    'org.legend_sec':         'Quota ≥5% di una classe di azioni (SEC): la freccia va da chi la detiene alla società',
+    'org.legend_person':      'Persona (senza scheda)',
+    'org.graph_more':         'Mostra le altre {n} quote SEC',
+    'org.graph_less':         'Mostra solo le {n} quote più alte',
+    'org.graph_note':         'Clicca su un nodo per aprire la sua scheda',
+
     // Common — export buttons
     'common.print':       'Stampa',
   },
@@ -295,6 +311,22 @@ const TRANSLATIONS = {
     'onboard.4_title':   '④ Questions?',
     'onboard.4_desc':    'If you want to know more about us, the goals of the project or the terminology we use, the "About" section has (almost!) everything.',
     'onboard.cta':       'Start exploring →',
+
+    // SEARCH — scheda: quote SEC nei numeri in alto e nel grafo (issue #307)
+    'org.st_investments':     'Investments (Crunchbase)',
+    'org.st_investors':       'Crunchbase investors in our data',
+    'org.st_holdings':        'Stakes held ≥5% (SEC)',
+    'org.st_holders':         'Shareholders ≥5% (SEC)',
+    'org.g_investments':      'Crunchbase: {n}',
+    'org.g_sec':              'SEC ≥5%: {n}',
+    'org.g_sec_top':          'SEC ≥5%: {n} of {tot}',
+    'org.g_edf':              'EDF: {n}',
+    'org.card_count':         '{s} names, {r} rows',
+    'org.legend_sec':         'Stake of ≥5% of a share class (SEC): the arrow goes from the holder to the company',
+    'org.legend_person':      'Person (no page)',
+    'org.graph_more':         'Show the other {n} SEC stakes',
+    'org.graph_less':         'Show only the {n} highest stakes',
+    'org.graph_note':         'Click a node to open its page',
 
     // Common — export buttons
     'common.print':       'Print',
@@ -441,6 +473,22 @@ const TRANSLATIONS = {
     'onboard.4_desc':    'Si vous voulez en savoir plus sur nous, sur les objectifs du projet ou sur la terminologie employée, la section « À propos » contient (presque !) tout.',
     'onboard.cta':       'Commencer à explorer →',
 
+    // SEARCH — scheda: quote SEC nei numeri in alto e nel grafo (issue #307)
+    'org.st_investments':     'Investissements (Crunchbase)',
+    'org.st_investors':       'Investisseurs Crunchbase dans nos données',
+    'org.st_holdings':        'Participations détenues ≥5 % (SEC)',
+    'org.st_holders':         'Actionnaires ≥5 % (SEC)',
+    'org.g_investments':      'Crunchbase : {n}',
+    'org.g_sec':              'SEC ≥5 % : {n}',
+    'org.g_sec_top':          'SEC ≥5 % : {n} sur {tot}',
+    'org.g_edf':              'EDF : {n}',
+    'org.card_count':         '{s} entités, {r} lignes',
+    'org.legend_sec':         'Participation ≥5 % d\'une catégorie d\'actions (SEC) : la flèche va du détenteur à la société',
+    'org.legend_person':      'Personne (sans fiche)',
+    'org.graph_more':         'Afficher les {n} autres participations SEC',
+    'org.graph_less':         'Afficher seulement les {n} participations les plus élevées',
+    'org.graph_note':         'Cliquez sur un nœud pour ouvrir sa fiche',
+
     // Common — export buttons
     'common.print':       'Imprimer',
   },
@@ -585,6 +633,22 @@ const TRANSLATIONS = {
     'onboard.4_title':   '④ ¿Dudas?',
     'onboard.4_desc':    'Si quieres saber más sobre nosotros, sobre los objetivos del proyecto o sobre la terminología utilizada, en la sección "Acerca de" encontrarás (¡casi!) todo.',
     'onboard.cta':       'Empezar a explorar →',
+
+    // SEARCH — scheda: quote SEC nei numeri in alto e nel grafo (issue #307)
+    'org.st_investments':     'Inversiones (Crunchbase)',
+    'org.st_investors':       'Inversores de Crunchbase en nuestros datos',
+    'org.st_holdings':        'Participaciones ≥5 % (SEC)',
+    'org.st_holders':         'Accionistas ≥5 % (SEC)',
+    'org.g_investments':      'Crunchbase: {n}',
+    'org.g_sec':              'SEC ≥5 %: {n}',
+    'org.g_sec_top':          'SEC ≥5 %: {n} de {tot}',
+    'org.g_edf':              'EDF: {n}',
+    'org.card_count':         '{s} entidades, {r} filas',
+    'org.legend_sec':         'Participación ≥5 % de una clase de acciones (SEC): la flecha va del titular a la empresa',
+    'org.legend_person':      'Persona (sin ficha)',
+    'org.graph_more':         'Mostrar las otras {n} participaciones SEC',
+    'org.graph_less':         'Mostrar solo las {n} participaciones más altas',
+    'org.graph_note':         'Haz clic en un nodo para abrir su ficha',
 
     // Common — export buttons
     'common.print':       'Imprimir',

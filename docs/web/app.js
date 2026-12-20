@@ -233,7 +233,7 @@ function buildRegistry() {
       push(r.source, 'edf_participant', r.target);
       push(r.target, 'edf_member',      r.source);
     } else if (r.type === 'ownership') {
-      // Quote >=5% (SEC): ruoli propri, non entrano ne' nel grafo ne' nel "Portfolio" degli investimenti
+      // Quote >=5% (SEC): ruoli propri. Entrano nel grafo della scheda (issue #307), mai nel "Portfolio" degli investimenti
       push(r.source, 'holding',     r.target);
       push(r.target, 'shareholder', r.source);
     } else if (r.type === 'investment') {
@@ -461,6 +461,7 @@ function selectItem(item, replaceHistory = false) {
 function clearSelection() {
   currentItem = null;
   Graph.destroyActive();
+  destroySecGraph();
   searchEl.value = '';
   document.getElementById('cs-clear').style.display = 'none';
   document.getElementById('cs-hero').classList.remove('compact');
@@ -806,7 +807,7 @@ function renderProfile(item) {
   }
   document.getElementById('cs-links').innerHTML = links;
 
-  const stats = [];
+  const stats = [...secStats(e?.id)];
   if (cb?.total_funding_usd)   stats.push({ v: fmtFunding(cb.total_funding_usd), l: 'Total Funding', cls: '' });
   if (wd?.employees)           stats.push({ v: Number(wd.employees).toLocaleString(),  l: 'Employees', cls: '' });
   if (wd?.inception)           stats.push({ v: String(wd.inception).slice(0,4),        l: 'Founded', cls: '' });
@@ -860,10 +861,10 @@ function renderInvestorProfile(item) {
 
   const portfolio = (REL_MAP[e?.id] || []).filter(r => r.role === 'investor');
   const leads     = portfolio.filter(r => r.rel.details?.lead);
-  const stats = [
-    { v: portfolio.length, l: 'Portfolio',   cls: '' },
-    { v: leads.length,     l: 'Lead rounds', cls: '' },
-  ];
+  // Con quote SEC: due numeri separati, mai sommati. Senza: la scheda resta com'era.
+  const sec = secStats(e?.id);
+  const stats = sec.length ? [...sec] : [{ v: portfolio.length, l: 'Portfolio', cls: '' }];
+  if (!sec.length || portfolio.length) stats.push({ v: leads.length, l: 'Lead rounds', cls: '' });
   if (wd?.inception)  stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded', cls: '' });
   if (wd?.employees)  stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees', cls: '' });
   if (item.country)   stats.push({ v: item.country, l: 'Country', cls: '' });
@@ -878,8 +879,8 @@ function renderInvestorProfile(item) {
 
   const ivRels = (REL_MAP[e?.id] || []);
   const ivGraph = ivRels.filter(r => GRAPH_ROLES.has(r.role));
-  if (ivGraph.length) cards.push(makeGraphCard(e.id, ivGraph.length));
-  cards.push(...shareholderCards(ivRels));
+  if (ivGraph.length || secLinks(e?.id).length) cards.push(makeGraphCard(e.id, ivGraph.length));
+  cards.push(...shareholderCards(ivRels), ...holdingCards(ivRels));
 
   if (portfolio.length) {
     let h = `<ul class="cs-elist">`;
@@ -917,7 +918,6 @@ function renderInvestorProfile(item) {
 
   if (wd) cards.push(makeCard('wd', 'Wikidata', wdCardBody(wd)));
 
-  cards.push(...holdingCards(REL_MAP[e?.id] || []));
   const hist = e?.history;
   if (hist?.length) cards.push(makeCard('hist', 'Change History', histCardBody(hist), hist.length));
   const val = e?.validation;
@@ -935,16 +935,7 @@ function renderInvestorProfile(item) {
     });
   });
 
-  if (e?.id && ivRels.length) {
-    const canvas = container.querySelector('.ego-graph-canvas');
-    if (canvas) {
-      canvas.dataset.inited = '1';
-      Graph.initEgoGraph(canvas, e.id, ENTITY_MAP, REL_MAP, navId => {
-        const target = REGISTRY.find(r => r.dbEntity?.id === navId || r.id === navId);
-        if (target) selectItem(target);
-      });
-    }
-  }
+  wireGraph(container, e?.id);
 }
 
 // ── Single-column cards ───────────────────────────────────────────────────────
@@ -969,15 +960,25 @@ function makeGraphCard(entityId, relCount) {
     { color: '#aaffdd', label: 'Company' },
   ].map(d => `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${d.color}"></span>${d.label}</span>`).join('');
 
+  const links = secLinks(entityId);
+  const hasPerson = links.some(l => l.other.id.startsWith('PER-'));
+  const secLegend = !links.length ? '' :
+    `<span class="graph-legend-item"><span class="graph-legend-dot graph-legend-dot--sec"></span>${tx('org.legend_sec')}</span>`
+    + (hasPerson ? `<span class="graph-legend-item"><span class="graph-legend-dot graph-legend-dot--person"></span>${tx('org.legend_person')}</span>` : '');
+  const more = links.length > SEC_TOP
+    ? `<button type="button" class="graph-more-btn" aria-expanded="false">${secMoreLabel(links.length, false)}</button>` : '';
+  const count = links.length ? secGraphCount(entityId, false) : `${relCount} connections`;
+  const note = 'Click a node to navigate · scroll to zoom · drag to pan';
+
   return `<div class="cs-card cs-card-graph" id="card-graph">
     <div class="cs-card-hdr">
-      <div class="cs-card-title"><span>Network</span><span class="cs-card-count">${relCount} connections</span></div>
+      <div class="cs-card-title"><span>Network</span><span class="cs-card-count">${count}</span></div>
       <span class="cs-card-toggle">▾</span>
     </div>
     <div class="cs-card-body">
       <div class="ego-graph-canvas" data-entity="${esc(entityId)}"></div>
-      <div class="graph-legend">${legend}</div>
-      <div class="graph-note">Click a node to navigate · scroll to zoom · drag to pan</div>
+      ${more}<div class="graph-legend">${legend}${secLegend}</div>
+      <div class="graph-note">${links.length ? tx('org.graph_note') : note}</div>
     </div>
   </div>`;
 }
@@ -1366,16 +1367,235 @@ function ownershipBody(list, side) {
   return h + `</ul>`;
 }
 
-// Azionisti: subito dopo il network (issue #285). Partecipazioni: dopo le carte delle fonti, l'elenco arriva a 144 righe.
+// Nella scheda le due carte stanno subito sotto il network (issue #285 e #307).
+// Le righe sono una per classe di azioni: se i soggetti sono meno, l'intestazione dice entrambi i numeri.
+function secCardCount(list) {
+  const subjects = new Set(list.map(r => r.other?.id)).size;
+  return subjects === list.length ? list.length : tx('org.card_count', { s: subjects, r: list.length });
+}
+
 function shareholderCards(rels) {
   const sh = rels.filter(r => r.role === 'shareholder');
-  return sh.length ? [makeCard('own', 'Shareholders ≥5% (SEC)', ownershipBody(sh, 'shareholder'), sh.length)] : [];
+  return sh.length ? [makeCard('own', 'Shareholders ≥5% (SEC)', ownershipBody(sh, 'shareholder'), secCardCount(sh))] : [];
 }
 
 function holdingCards(rels) {
   const hd = rels.filter(r => r.role === 'holding');
-  return hd.length ? [makeCard('own', 'Holdings ≥5% (SEC)', ownershipBody(hd, 'holding'), hd.length)] : [];
+  return hd.length ? [makeCard('own', 'Holdings ≥5% (SEC)', ownershipBody(hd, 'holding'), secCardCount(hd))] : [];
 }
+
+// ── Quote SEC nel grafo della scheda (issue #307) ────────────────────────────
+// Solo qui: rete, mappa e Portfolio non le usano. Le schede senza quote SEC passano ancora da
+// Graph.initEgoGraph e restano come prima.
+const SEC_TOP = 20;
+
+// Testo tradotto che si aggiorna al cambio di lingua anche quando contiene numeri.
+function tx(key, vars = {}) {
+  return `<span data-tx="${esc(key)}" data-tx-vars="${esc(JSON.stringify(vars))}">${esc(window.t(key, vars))}</span>`;
+}
+document.addEventListener('mitl-lang-change', () => {
+  document.querySelectorAll('[data-tx]').forEach(el => {
+    el.textContent = window.t(el.dataset.tx, JSON.parse(el.dataset.txVars));
+  });
+});
+
+// Un legame per soggetto e direzione, anche con più classi di azioni, dal più alto al più basso.
+// Ordine: ogni riga vale `pct` (percentuale della classe) o, se manca, `pct_voti`, come in ownershipBody();
+// un soggetto con più classi vale la sua riga più alta. Le percentuali di classi diverse non si sommano:
+// hanno basi diverse. A parità decide il nome.
+// Le quote con current: false sono valori passati (reference/SCHEMA.md): restano nell'elenco, non nel grafo né nei numeri.
+function secLinks(entityId) {
+  const by = new Map();
+  for (const { rel, role, other } of (REL_MAP[entityId] || [])) {
+    if ((role !== 'holding' && role !== 'shareholder') || !other || rel.current === false) continue;
+    const key = `${role}|${other.id}`;
+    const top = rel.pct ?? rel.pct_voti ?? -1;
+    const seen = by.get(key);
+    if (!seen) by.set(key, { role, other, top });
+    else if (top > seen.top) seen.top = top;
+  }
+  return [...by.values()].sort((a, b) => (b.top - a.top) || a.other.name.localeCompare(b.other.name));
+}
+
+// Numeri in alto: investimenti (Crunchbase) e quote (SEC) separati, mai sommati.
+// Vuoto se il soggetto non ha quote SEC: in quel caso la scheda non cambia.
+function secStats(entityId) {
+  const links = secLinks(entityId);
+  if (!links.length) return [];
+  const rels = REL_MAP[entityId];
+  return [
+    ['org.st_investments', rels.filter(r => r.role === 'investor').length],
+    ['org.st_investors',   rels.filter(r => r.role === 'target').length],
+    ['org.st_holdings',    links.filter(l => l.role === 'holding').length],
+    ['org.st_holders',     links.filter(l => l.role === 'shareholder').length],
+  ].filter(([, v]) => v).map(([key, v]) => ({ v, l: tx(key), cls: '' }));
+}
+
+// Intestazione del grafo: i legami visibili, per fonte.
+function secGraphCount(entityId, open) {
+  const rels = REL_MAP[entityId] || [];
+  const tot  = secLinks(entityId).length;
+  const inv  = rels.filter(r => r.role === 'investor' || r.role === 'target').length;
+  const edf  = rels.filter(r => r.role === 'edf_participant' || r.role === 'edf_member').length;
+  const parts = [];
+  if (inv) parts.push(tx('org.g_investments', { n: inv }));
+  parts.push(open || tot <= SEC_TOP ? tx('org.g_sec', { n: tot }) : tx('org.g_sec_top', { n: SEC_TOP, tot }));
+  if (edf) parts.push(tx('org.g_edf', { n: edf }));
+  return parts.join(' · ');
+}
+
+function secMoreLabel(tot, open) {
+  return open ? tx('org.graph_less', { n: SEC_TOP }) : tx('org.graph_more', { n: tot - SEC_TOP });
+}
+
+let secCy = null;
+function destroySecGraph() {
+  if (secCy) { secCy.destroy(); secCy = null; }
+}
+
+function goToEntity(id) {
+  const target = REGISTRY.find(r => r.dbEntity?.id === id || r.id === id);
+  if (target) selectItem(target);
+}
+
+function wireGraph(container, entityId) {
+  destroySecGraph();
+  const canvas = container.querySelector('.ego-graph-canvas');
+  if (!canvas || !entityId) return;
+  canvas.dataset.inited = '1';
+  const links = secLinks(entityId);
+  if (!links.length) {
+    Graph.initEgoGraph(canvas, entityId, ENTITY_MAP, REL_MAP, goToEntity);
+    return;
+  }
+  Graph.destroyActive();
+  drawSecGraph(canvas, entityId, links.slice(0, SEC_TOP));
+
+  const btn = container.querySelector('.graph-more-btn');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    btn.innerHTML = secMoreLabel(links.length, open);
+    const card = btn.closest('.cs-card');
+    card.querySelector('.cs-card-count').innerHTML = secGraphCount(entityId, open);
+    drawSecGraph(canvas, entityId, open ? links : links.slice(0, SEC_TOP));
+    if (!open) card.scrollIntoView({ block: 'nearest' });   // il grafo aperto è alto: chiudendolo si resta sulla carta
+  });
+}
+
+function secElements(entityId, links) {
+  const { elements } = Graph.buildElements(entityId, ENTITY_MAP, REL_MAP);
+  const nodes = new Map(elements.filter(x => !x.data.source).map(n => [n.data.id, n]));
+  const edges = elements.filter(x => x.data.source);
+  for (const { role, other } of links) {
+    const known = nodes.get(other.id);
+    if (known) {
+      // già nel grafo per un'altra fonte: si vedono entrambi i legami
+      known.classes += ' sec-both';
+      edges.forEach(x => { if (x.data.source === other.id || x.data.target === other.id) x.classes = 'twin'; });
+    } else {
+      const name = other.name.length > 20 ? other.name.slice(0, 19) + '…' : other.name;
+      nodes.set(other.id, { data: { id: other.id, label: name, type: other.type },
+        classes: other.id.startsWith('PER-') ? 'sec-node sec-person' : 'sec-node' });
+    }
+    const [source, target] = role === 'holding' ? [entityId, other.id] : [other.id, entityId];
+    edges.push({ data: { id: `sec-${source}-${target}`, source, target, etype: 'sec' } });
+  }
+  return [...nodes.values(), ...edges];
+}
+
+const SEC_NODE_COLORS = { institution: '#ff99bb', fund: '#ffaa55', investor: '#ffaa55', public_fund: '#ffaa55',
+  government_agency: '#ff5555', bank: '#cc3333', edf_project: '#64a0ff', company: '#aaffdd' };   // come in graph.js
+
+function secStyle() {
+  const css = getComputedStyle(document.getElementById('cs-profile'));
+  const [sec, text, bg, inv, edf] = ['--sec-own', '--graph-label', '--graph-bg', '--graph-inv', '--graph-edf']
+    .map(v => css.getPropertyValue(v).trim());
+  return [
+    { selector: 'node', style: {
+      'background-color': n => SEC_NODE_COLORS[n.data('type')] || '#888888',
+      'label': 'data(label)', 'color': text, 'font-size': 13, 'font-family': '"Barlow Condensed", sans-serif',
+      'text-valign': 'bottom', 'text-halign': 'center', 'text-margin-y': 3, 'width': 14, 'height': 14,
+      'text-background-color': bg, 'text-background-opacity': .75 } },
+    { selector: 'node.center-node', style: { 'background-color': '#00ff41', 'width': 26, 'height': 26, 'font-weight': 'bold' } },
+    { selector: 'node.sec-node',   style: { 'background-color': sec } },
+    { selector: 'node.sec-person', style: { 'background-opacity': 0, 'border-width': 2, 'border-color': sec } },
+    { selector: 'node.sec-both',   style: { 'border-width': 3, 'border-color': sec } },
+    { selector: 'edge', style: { 'width': 1, 'line-color': '#888888', 'line-opacity': .5, 'curve-style': 'straight' } },
+    { selector: 'edge[etype = "edf"]',        style: { 'line-color': edf } },
+    { selector: 'edge[etype = "investment"]', style: { 'line-color': inv, 'line-style': 'dashed', 'line-dash-pattern': [4, 3] } },
+    { selector: 'edge[etype = "sec"]', style: { 'line-color': sec, 'curve-style': 'bezier',
+      'target-arrow-shape': 'triangle', 'target-arrow-color': sec, 'arrow-scale': .8 } },
+    { selector: 'edge.twin', style: { 'curve-style': 'bezier', 'line-opacity': .9 } },
+  ];
+}
+
+// Soggetto da solo nella colonna centrale, gli altri in colonne ai due lati, dalla quota più alta, per righe.
+// Le etichette restano a 13px senza zoom, con 5 nodi come con 150: cresce l'altezza, non si stringe il testo.
+// Colonne vicine sfalsate di mezza riga: le linee passano fra un nodo e l'altro.
+function placeSecNodes(cy, width) {
+  const others = cy.nodes().not('.center-node');
+  const n = others.length;
+  const fit  = Math.floor(width / 104) - 1;                     // 104px: etichetta di 20 caratteri; una colonna è del soggetto
+  const side = Math.min(Math.max(1, Math.floor(fit / 2)), n <= 12 ? 1 : n <= 28 ? 2 : 3);
+  const rows = Math.ceil(n / (side * 2));
+  const stepX  = width / (side * 2 + 1);
+  const stepY  = rows <= 7 ? 56 : 42;
+  const height = Math.max(216, (rows + (side > 1 ? .5 : 0)) * stepY + 16);
+  const top    = (height - (rows + (side > 1 ? .5 : 0)) * stepY) / 2;
+  others.forEach((node, i) => {
+    const c = i % (side * 2), left = c < side;
+    const fromCenter = left ? side - c : c - side + 1;
+    node.position({
+      x: stepX * ((left ? c : c + 1) + .5),
+      y: top + stepY * (Math.floor(i / (side * 2)) + (fromCenter % 2 === 0 ? .9 : .4)),
+    });
+  });
+  cy.nodes('.center-node').position({ x: width / 2, y: height / 2 });
+  return height;
+}
+
+function drawSecGraph(canvas, entityId, links) {
+  destroySecGraph();
+  if (!window.cytoscape) { canvas.innerHTML = '<div class="graph-placeholder">Cytoscape.js not loaded.</div>'; return; }
+  // Zoom e trascinamento spenti: il testo è già a misura e la pagina scorre anche con il dito sul grafo.
+  const cy = secCy = window.cytoscape({
+    container: canvas, elements: secElements(entityId, links), style: secStyle(), layout: { name: 'preset' },
+    userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
+    autoungrabify: true, autounselectify: true,
+  });
+  let width = 0;
+  const place = () => {
+    if (!canvas.clientWidth || canvas.clientWidth === width) return;   // carta chiusa, o solo l'altezza è cambiata
+    width = canvas.clientWidth;
+    canvas.style.height = placeSecNodes(cy, width) + 'px';
+    cy.resize();
+    cy.viewport({ zoom: 1, pan: { x: 0, y: 0 } });
+  };
+  place();
+  cy.on('resize', place);
+
+  // Cytoscape ferma lo scorrimento con il dito (touchmove su window): qui il gesto resta alla pagina.
+  // Non vedendo il movimento, Cytoscape prende lo scorrimento per un tocco: lo si scarta se il dito si è mosso.
+  if (!canvas.dataset.touch) {
+    canvas.dataset.touch = '1';
+    canvas.addEventListener('touchstart', () => { canvas.dataset.moved = ''; }, { passive: true, capture: true });
+    canvas.addEventListener('touchmove', e => {
+      e.stopPropagation();
+      canvas.dataset.moved = '1';
+    }, { passive: true });
+  }
+
+  // Le persone (PER-) non hanno una scheda: il nodo non porta da nessuna parte.
+  const clickable = n => n.id() !== entityId && !n.id().startsWith('PER-');
+  cy.on('tap', 'node', evt => { if (clickable(evt.target) && !canvas.dataset.moved) goToEntity(evt.target.id()); });
+  cy.on('mouseover', 'node', evt => { canvas.style.cursor = clickable(evt.target) ? 'pointer' : ''; });
+  cy.on('mouseout', 'node', () => { canvas.style.cursor = ''; });
+}
+
+// I colori del grafo vengono dal CSS: al cambio di tema si rileggono.
+new MutationObserver(() => { secCy?.style(secStyle()); })
+  .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 function renderCards(item) {
   const e   = item.dbEntity;
@@ -1385,8 +1605,8 @@ function renderCards(item) {
   const entityId = e?.id;
   const rels = entityId ? (REL_MAP[entityId] || []) : [];
   const graphRels = rels.filter(r => GRAPH_ROLES.has(r.role));
-  if (graphRels.length) cards.push(makeGraphCard(entityId, graphRels.length));
-  cards.push(...shareholderCards(rels));
+  if (graphRels.length || secLinks(entityId).length) cards.push(makeGraphCard(entityId, graphRels.length));
+  cards.push(...shareholderCards(rels), ...holdingCards(rels));
 
   // Portfolio card for dual-role IN-* entities that are also investment sources
   const portfolioRels = rels.filter(r => r.role === 'investor');
@@ -1438,7 +1658,6 @@ function renderCards(item) {
 
   if (org) cards.push(makeCard('edf', 'European Defence Fund', edfCardBody(item), `${org.project_count || 0} project${(org.project_count || 0) !== 1 ? 's' : ''}`, 'card-edf'));
 
-  cards.push(...holdingCards(REL_MAP[e?.id] || []));
   const hist = e?.history;
   if (hist?.length) cards.push(makeCard('hist', 'Change History', histCardBody(hist), hist.length));
 
@@ -1459,16 +1678,7 @@ function renderCards(item) {
     });
   });
 
-  if (entityId && rels.length) {
-    const canvas = container.querySelector('.ego-graph-canvas');
-    if (canvas) {
-      canvas.dataset.inited = '1';
-      Graph.initEgoGraph(canvas, entityId, ENTITY_MAP, REL_MAP, navId => {
-        const target = REGISTRY.find(r => r.dbEntity?.id === navId || r.id === navId);
-        if (target) selectItem(target);
-      });
-    }
-  }
+  wireGraph(container, entityId);
 }
 
 function wireCardToggles(container, entityId) {
@@ -1479,13 +1689,7 @@ function wireCardToggles(container, entityId) {
       card.classList.toggle('collapsed');
       if (wasCollapsed && card.classList.contains('cs-card-graph')) {
         const canvas = card.querySelector('.ego-graph-canvas');
-        if (canvas && !canvas.dataset.inited && entityId) {
-          canvas.dataset.inited = '1';
-          Graph.initEgoGraph(canvas, entityId, ENTITY_MAP, REL_MAP, navId => {
-            const target = REGISTRY.find(r => r.dbEntity?.id === navId || r.id === navId);
-            if (target) selectItem(target);
-          });
-        }
+        if (canvas && !canvas.dataset.inited) wireGraph(card, entityId);
       }
     });
   });
