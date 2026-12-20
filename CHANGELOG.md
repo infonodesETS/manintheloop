@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-20 · #321 · Dati: categoria su 172 investitori, 55 dei quali enti pubblici (#290, #292)
 - 2026-12-20 · #320 · Strumenti: i giudizi del foglio e gli enti pubblici entrano con un solo import (#290, #292)
 - 2026-12-20 · #319 · docs: registrate #314-#318, quote SEC nella scheda e classificazioni pronte per l'import
 - 2026-12-20 · #318 · Sito: la scheda mostra insieme investimenti Crunchbase e quote SEC (#307)
