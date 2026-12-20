@@ -256,7 +256,7 @@ Added in B1 (decisions S1, S4, S7 in `reference/S1…S7`). **Reference to the so
 
 - **Field absent: never assessed.** For an investor it means the generic "investor": no value is written. `null` means that a judgement was removed (its old value is in `history[]`). Neither is a "no".
 - `investor_category` does not change `type`, and `defence_tech` does not change `sector`. `defence_tech` is our working definition, not an official classification.
-- Who judged, the row of the sheet (`source_ref`) and the link to the evidence (`evidence_url`, when the sheet has a URL) are in the `history[]` and `validation[]` entries of the field.
+- Who judged, the row of the sheet (`source_ref`) and the link to the evidence (`evidence_url`, when the sheet has a URL) are in the `history[]` and `validation[]` entries of the field. For a public body decided by the editorial team (rule of issue #292) and absent from the sheet, `source_ref` is the row of `enti-pubblici.csv` in the same folder.
 - Retired entities: the import writes only on active ones, but the loser of a later merge keeps the fields it had. `validate.py` applies the same rules to them and does not report them.
 
 ### `sources.edf`
