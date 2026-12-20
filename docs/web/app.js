@@ -645,7 +645,8 @@ function buildProfileColHtml(item, colId) {
     ).join('');
   }
 
-  const cards = [];
+  // Nel confronto non c'è il network: gli azionisti sono la prima carta
+  const cards = shareholderCards(REL_MAP[e?.id] || []);
   if (item.kind === 'investor') {
     const portfolio = (REL_MAP[e?.id] || []).filter(r => r.role === 'investor');
     if (portfolio.length) {
@@ -694,7 +695,7 @@ function buildProfileColHtml(item, colId) {
     }
   }
 
-  cards.push(...ownershipCards(REL_MAP[e?.id] || []));
+  cards.push(...holdingCards(REL_MAP[e?.id] || []));
   const hist = e?.history;
   if (hist?.length) cards.push(makeCard('hist', 'Change History', histCardBody(hist), hist.length));
   const val = e?.validation;
@@ -878,6 +879,7 @@ function renderInvestorProfile(item) {
   const ivRels = (REL_MAP[e?.id] || []);
   const ivGraph = ivRels.filter(r => GRAPH_ROLES.has(r.role));
   if (ivGraph.length) cards.push(makeGraphCard(e.id, ivGraph.length));
+  cards.push(...shareholderCards(ivRels));
 
   if (portfolio.length) {
     let h = `<ul class="cs-elist">`;
@@ -915,7 +917,7 @@ function renderInvestorProfile(item) {
 
   if (wd) cards.push(makeCard('wd', 'Wikidata', wdCardBody(wd)));
 
-  cards.push(...ownershipCards(REL_MAP[e?.id] || []));
+  cards.push(...holdingCards(REL_MAP[e?.id] || []));
   const hist = e?.history;
   if (hist?.length) cards.push(makeCard('hist', 'Change History', histCardBody(hist), hist.length));
   const val = e?.validation;
@@ -1269,7 +1271,7 @@ function histCardBody(hist) {
         <span class="hist-date">${esc(e.date)}</span>
         ${e.field && e.field !== '*' ? `<span class="hist-field">${esc(e.field)}</span>` : ''}
         <span class="hist-source">${esc(e.source || '')}</span>
-        ${e.author ? `<span class="hist-source" style="opacity:.6">${esc(e.author)}</span>` : ''}
+        ${e.author ? `<span class="hist-source">${esc(e.author)}</span>` : ''}
       </div>
       <div class="hist-desc">${esc(e.description || '')}</div>
       ${(e.old != null || e.new != null) ? `<div class="hist-diff">${histDiffHtml(e.old, e.new)}</div>` : ''}
@@ -1352,7 +1354,7 @@ function ownershipBody(list, side) {
     if (rel.pct_voti != null) parts.push(`<strong>${esc(fmtPct(rel.pct_voti))}</strong> of votes${multiClass ? ' (all classes)' : ''}`);
     const joint = group.filter(r => r.classe === rel.classe && r.source !== rel.source).map(r => ENTITY_MAP[r.source]?.name || r.source);
     if (joint.length) parts.push(`joint position with ${esc(joint.join(', '))}, counted once`);
-    if (rel.as_of) parts.push(`as of ${esc(rel.as_of)}${rel.as_of_origine ? ` (${ORIGIN[rel.as_of_origine] || esc(rel.as_of_origine)})` : ''}`);
+    if (rel.as_of) parts.push(`as of <span class="cs-own-date">${esc(rel.as_of)}</span>${rel.as_of_origine ? ` (${ORIGIN[rel.as_of_origine] || esc(rel.as_of_origine)})` : ''}`);
     const name = other.id.startsWith('PER-')
       ? `<span class="cs-portfolio-name">${esc(other.name)}</span>`
       : `<button class="cs-portfolio-btn" data-id="${esc(other.id)}">${esc(other.name)}</button>`;
@@ -1364,13 +1366,15 @@ function ownershipBody(list, side) {
   return h + `</ul>`;
 }
 
-function ownershipCards(rels) {
-  const out = [];
+// Azionisti: subito dopo il network (issue #285). Partecipazioni: dopo le carte delle fonti, l'elenco arriva a 144 righe.
+function shareholderCards(rels) {
   const sh = rels.filter(r => r.role === 'shareholder');
+  return sh.length ? [makeCard('own', 'Shareholders ≥5% (SEC)', ownershipBody(sh, 'shareholder'), sh.length)] : [];
+}
+
+function holdingCards(rels) {
   const hd = rels.filter(r => r.role === 'holding');
-  if (sh.length) out.push(makeCard('own', 'Shareholders ≥5% (SEC)', ownershipBody(sh, 'shareholder'), sh.length));
-  if (hd.length) out.push(makeCard('own', 'Holdings ≥5% (SEC)', ownershipBody(hd, 'holding'), hd.length));
-  return out;
+  return hd.length ? [makeCard('own', 'Holdings ≥5% (SEC)', ownershipBody(hd, 'holding'), hd.length)] : [];
 }
 
 function renderCards(item) {
@@ -1382,6 +1386,7 @@ function renderCards(item) {
   const rels = entityId ? (REL_MAP[entityId] || []) : [];
   const graphRels = rels.filter(r => GRAPH_ROLES.has(r.role));
   if (graphRels.length) cards.push(makeGraphCard(entityId, graphRels.length));
+  cards.push(...shareholderCards(rels));
 
   // Portfolio card for dual-role IN-* entities that are also investment sources
   const portfolioRels = rels.filter(r => r.role === 'investor');
@@ -1433,7 +1438,7 @@ function renderCards(item) {
 
   if (org) cards.push(makeCard('edf', 'European Defence Fund', edfCardBody(item), `${org.project_count || 0} project${(org.project_count || 0) !== 1 ? 's' : ''}`, 'card-edf'));
 
-  cards.push(...ownershipCards(REL_MAP[e?.id] || []));
+  cards.push(...holdingCards(REL_MAP[e?.id] || []));
   const hist = e?.history;
   if (hist?.length) cards.push(makeCard('hist', 'Change History', histCardBody(hist), hist.length));
 

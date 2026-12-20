@@ -116,9 +116,9 @@ const CY_STYLE = [
     style: {
       'background-color': ele => nodeColor(ele.data('type')),
       'label': 'data(label)',
-      'color': 'rgba(255,255,255,0.75)',
+      'color': '#fff',
       'font-size': '8px',
-      'font-family': '"JetBrains Mono", monospace',
+      'font-family': '"Barlow Condensed", sans-serif',
       'text-valign': 'bottom',
       'text-halign': 'center',
       'text-margin-y': '3px',
@@ -174,6 +174,17 @@ const CY_STYLE = [
 
 let activeCy = null;
 
+// Etichette ad almeno LABEL_PX sullo schermo. La dimensione in CY_STYLE si moltiplica per lo zoom
+// scelto da fit(): con 12 nodi 8px diventavano circa 6. Lo zoom dell'utente continua a ingrandirle.
+const LABEL_PX = 13;
+function enlargeLabels(cy) {
+  for (let i = 0; i < 3; i++) {   // etichette più grandi allargano il riquadro e abbassano lo zoom
+    const size = Math.max(8, LABEL_PX / cy.zoom());
+    cy.nodes().style({ 'font-size': size, 'text-max-width': size * 5 });
+    cy.fit(undefined, 28);
+  }
+}
+
 export function destroyActive() {
   if (activeCy) { activeCy.destroy(); activeCy = null; }
 }
@@ -211,6 +222,7 @@ export function initEgoGraph(containerEl, entityId, entityMap, relMap, onNavigat
   });
 
   activeCy.fit(undefined, 28);
+  enlargeLabels(activeCy);
 
   if (onNavigate) {
     activeCy.on('tap', 'node', evt => {
