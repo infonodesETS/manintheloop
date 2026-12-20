@@ -22,7 +22,8 @@ righe dei fogli veri. Casi:
   - --integrazioni (enti pubblici decisi dalla redazione) ed --esclusi (righe del foglio non importate): testi, riga e
     link propri, secondo giro vuoto, file dimenticato al giro dopo, scheda sia nel foglio sia nelle integrazioni, valore
     non ammesso, scheda ritirata, assente o senza ruolo, escluso senza giudizio nel foglio, già nel database o con un
-    giudizio da altrove, ID ripetuti, reason vuoto, file altrove; l'md5 del rapporto cambia con i due file; senza le due
+    giudizio da altrove, ID ripetuti, reason vuoto, file altrove, presente ma
+    non indicato, virgola senza virgolette; l'md5 del rapporto cambia con i due file; senza le due
     opzioni il rapporto è quello di prima, riga per riga;
   - argomenti rifiutati: autore vuoto, criterio mancante, CSV dell'altro foglio, CSV fuori da classificazioni/<data>/.
 
@@ -126,6 +127,9 @@ class TestImportClassifications(unittest.TestCase):
             w.writerow(colonne)
             w.writerows([r[0], "Card %s" % r[0], *r[1:]] for r in righe)
         return [opzione, percorso]
+
+    def via(self, opzione):
+        os.remove(os.path.join(self.cartella, EXTRA[opzione][0]))
 
     def ente(self, *ids, tipo="Public Body"):
         return self.extra("--integrazioni", *[(i, tipo, LINK, "National ministry.") for i in ids])
@@ -396,6 +400,7 @@ class TestImportClassifications(unittest.TestCase):
         # al giro dopo manca il file delle integrazioni, o una sua riga
         self.ente("IV-0001")
         self.ferma("nel foglio il giudizio non c'è più", INV, foglio, *opzioni)
+        self.via("--integrazioni")
         _, out = self.dry_run(INV, foglio, *opzioni[2:])
         self.assertEqual(len(re.findall(r"FERMA IV-000[14]: .*nel foglio il giudizio non c'è più", out)), 2)
 
@@ -429,6 +434,7 @@ class TestImportClassifications(unittest.TestCase):
         foglio = self.foglio(INV, ("IV-0010", "Bank"), ("IV-0002", "Bank"))
         self.ferma("escluso, ma IV-0001 riceve un giudizio", INV, foglio, *self.escluso("IV-0010"), *self.ente("IV-0001"))
         self.metti("IV-0001", {INV: "bank"})
+        self.via("--integrazioni")
         self.ferma("escluso, ma nel database IV-0001 ha già bank", INV, foglio, *self.escluso("IV-0010"))
 
     def test_esclusi_defence_tech(self):
@@ -444,9 +450,11 @@ class TestImportClassifications(unittest.TestCase):
         self.assertEqual([x.split(":")[0] for x in intestazione], ["campo", "csv", "autore", "criterio"])
         for righe in ([], [("IV-0001", "Public Body", "", "A.")], [("IV-0001", "Public Body", "", "B.")]):
             md5.append(self.dry_run(INV, foglio, *self.extra("--integrazioni", *righe))[0])
+        self.via("--integrazioni")
         for righe in ([], [("IV-0003", "A.")], [("IV-0003", "B.")]):
             md5.append(self.dry_run(INV, foglio, *self.extra("--esclusi", *righe))[0])
         self.assertEqual(len(set(md5)), 7)
+        self.via("--esclusi")
         # una colonna che lo script non usa cambia lo stesso l'md5: il file letto è quello
         for opzione in EXTRA:
             righe = {"--integrazioni": ("IV-0001", "Public Body", "", "A."), "--esclusi": ("IV-0003", "A.")}[opzione]
@@ -455,6 +463,28 @@ class TestImportClassifications(unittest.TestCase):
             with open(opzioni[1], "a", encoding="utf-8") as f:
                 f.write("\n")
             self.assertNotEqual(prima, self.dry_run(INV, foglio, *opzioni)[0])
+            self.via(opzione)
+
+    def test_file_presente_ma_non_indicato(self):
+        foglio, prima = self.foglio(INV, ("IV-0002", "Bank"), ("IV-0003", "Bank")), self.leggi(self.db)
+        for opzione, scrivi in (("--integrazioni", self.ente), ("--esclusi", self.escluso)):
+            scrivi("IV-0003")
+            code, out = self.lancia(INV, foglio)
+            self.assertEqual(code, 1, out)
+            self.assertIn("c'è %s, ma manca %s" % (EXTRA[opzione][0], opzione), out)
+            self.via(opzione)
+        self.assertEqual(prima, self.leggi(self.db))
+
+    def test_virgola_senza_virgolette(self):
+        foglio, prima = self.foglio(INV, ("IV-0002", "Bank")), self.leggi(self.db)
+        for coda in (",Ministry, established by law.\n", "\n"):      # un campo in più, un campo in meno
+            opzioni = self.extra("--integrazioni")
+            with open(opzioni[1], "a", encoding="utf-8") as f:
+                f.write("IV-0001,Card IV-0001,Public Body," + LINK + coda)
+            code, out = self.lancia(INV, foglio, *opzioni)
+            self.assertEqual(code, 1, out)
+            self.assertIn("numero di campi è sbagliato (virgola senza virgolette?) per: IV-0001", out)
+        self.assertEqual(prima, self.leggi(self.db))
 
     def test_file_nuovi_rifiutati(self):
         foglio, prima = self.foglio(INV, ("IV-0002", "Bank")), self.leggi(self.db)

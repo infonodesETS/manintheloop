@@ -24,7 +24,8 @@ La categoria si legge solo dalla colonna del giudizio: nessun valore è dedotto 
 - --esclusi FILE (id,name,reason): righe del foglio da non importare; stanno nel rapporto con il motivo. FERMA: nel
   foglio non c'è un giudizio con quell'ID, la scheda lo riceve da un'altra riga o dalle integrazioni, o lo ha già nel
   database.
-  I due file stanno nella cartella del CSV; un ID ripetuto o un reason vuoto ferma lo script.
+  I due file stanno nella cartella del CSV. Fermano lo script: un ID ripetuto, un reason vuoto, una riga con un campo in
+  più o in meno, enti-pubblici.csv o esclusi.csv presenti nella cartella ma non indicati (solo investor_category).
 Ogni campo scritto ha una voce di history e una di validation; source_ref è la riga del CSV, evidence_url il link del
 foglio, solo se è un URL http(s) (un altro testo non si scrive e il rapporto lo dice).
 
@@ -101,7 +102,11 @@ def leggi_extra(percorso, colonne, cartella):
     mancanti = [c for c in colonne if c not in (lettore.fieldnames or [])]
     if mancanti:
         sys.exit("ERRORE: in %s mancano le colonne %s." % (nome, mancanti))
-    righe = [{k: (r[k] or "").strip() for k in colonne} for r in lettore]
+    lette = list(lettore)
+    storte = [r["id"] or "?" for r in lette if None in r or None in r.values()]
+    if storte:     # una virgola senza virgolette taglierebbe reason, che è testo pubblico
+        sys.exit("ERRORE: in %s il numero di campi è sbagliato (virgola senza virgolette?) per: %s." % (nome, ", ".join(storte)))
+    righe = [{k: r[k].strip() for k in colonne} for r in lette]
     ripetuti = [i for i, n in Counter(r["id"] for r in righe).items() if n > 1]
     if ripetuti:
         sys.exit("ERRORE: in %s ci sono ID ripetuti: %s." % (nome, ", ".join(ripetuti)))
@@ -140,6 +145,10 @@ def main():
     cartella = os.path.realpath(os.path.dirname(os.path.abspath(a.csv)))
     nome_int, md5_int, integrazioni = leggi_extra(a.integrazioni, ("id", "name", "type", "source", "reason"), cartella)
     nome_esc, md5_esc, esclusi = leggi_extra(a.esclusi, ("id", "name", "reason"), cartella)
+    if a.campo == "investor_category":     # file dimenticato: le righe escluse verrebbero scritte
+        for opzione, dato, atteso in (("--integrazioni", a.integrazioni, "enti-pubblici.csv"), ("--esclusi", a.esclusi, "esclusi.csv")):
+            if not dato and os.path.exists(os.path.join(cartella, atteso)):
+                sys.exit("ERRORE: nella cartella del CSV c'è %s, ma manca %s." % (atteso, opzione))
     with io.open(a.db, encoding="utf-8") as f:
         db = json.load(f)
     E = {e["id"]: e for e in db["entities"]}
