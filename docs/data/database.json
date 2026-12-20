@@ -340003,9 +340003,9 @@
       "roles": [
         "investor"
       ],
-      "name": "Vinci",
+      "name": "Vinci (BGK Group)",
       "sector": null,
-      "wikidata_id": "Q1475312",
+      "wikidata_id": null,
       "sources": {
         "edf": null,
         "ishares": null,
@@ -340013,33 +340013,13 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Poland",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
           "website": null
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Vinci",
-          "description": "French concessions, construction, and parking company",
-          "aliases": [
-            "Société Générale d'Enterprises",
-            "Vinci S.A.",
-            "VINCI Park"
-          ],
-          "instance_of": [
-            "organization",
-            "business"
-          ],
-          "country": "France",
-          "inception": "1899-01-01",
-          "headquarters": "Nanterre",
-          "official_website": "https://www.vinci.com/",
-          "isin": "FR0000125486",
-          "employees": 222397,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Vinci%20SA"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -340077,6 +340057,55 @@
           "old": null,
           "new": "sources.wikidata populated (Q1475312)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1475312)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q1475312",
+          "new": null,
+          "description": "QID Q1475312 removed: on Wikidata it is 'Vinci'. Why the entity had it: name match on Wikidata in the legacy database (2026-03-17), which found the French construction group of the same name. The entity is: Vinci S.A., a Polish investment company owned by the development bank Bank Gospodarstwa Krajowego (BGK). A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: ICEYE's statement of 2025-12-05 names 'Vinci (BGK Group)' from Poland among the investors (https://www.iceye.com/newsroom/press-releases/iceye-and-general-catalyst-partner-to-redefine-space-based-intelligence-in-europe), and Vinci S.A. lists ICEYE among its active investments (https://vincizasi.pl/en/). Weak point: the legacy record was only the string 'Vinci', without a document; no trace of the French group in ICEYE was found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Vinci",
+            "description": "French concessions, construction, and parking company",
+            "aliases": [
+              "Société Générale d'Enterprises",
+              "Vinci S.A.",
+              "VINCI Park"
+            ],
+            "instance_of": [
+              "organization",
+              "business"
+            ],
+            "country": "France",
+            "inception": "1899-01-01",
+            "headquarters": "Nanterre",
+            "official_website": "https://www.vinci.com/",
+            "isin": "FR0000125486",
+            "employees": 222397,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Vinci%20SA"
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Poland",
+          "source_ref": "https://vincizasi.pl/en/",
+          "description": "Country of the investor. Decisive evidence: 'Vinci S.A. is a subsidiary of Bank Gospodarstwa Krajowego (BGK)'; ICEYE lists it as an investor from Poland. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://vincizasi.pl/en/"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Vinci",
+          "new_value": "Vinci (BGK Group)",
+          "author": "patch_rename_entity.py",
+          "note": "Name used by ICEYE in its statement of 2025-12-05; it tells the Polish company from the French group, whose legal name is also Vinci S.A. Proposed by Claude, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -340103,6 +340132,30 @@
           "description": "sources.wikidata populated from Wikidata API (Q1475312). label='Vinci'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q1475312",
+          "wikidata_label": "Vinci",
+          "description": "QID Q1475312 removed: on Wikidata it is 'Vinci'. Why the entity had it: name match on Wikidata in the legacy database (2026-03-17), which found the French construction group of the same name. The entity is: Vinci S.A., a Polish investment company owned by the development bank Bank Gospodarstwa Krajowego (BGK). A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: ICEYE's statement of 2025-12-05 names 'Vinci (BGK Group)' from Poland among the investors (https://www.iceye.com/newsroom/press-releases/iceye-and-general-catalyst-partner-to-redefine-space-based-intelligence-in-europe), and Vinci S.A. lists ICEYE among its active investments (https://vincizasi.pl/en/). Weak point: the legacy record was only the string 'Vinci', without a document; no trace of the French group in ICEYE was found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. Decisive evidence: 'Vinci S.A. is a subsidiary of Bank Gospodarstwa Krajowego (BGK)'; ICEYE lists it as an investor from Poland. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://vincizasi.pl/en/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Vinci' -> 'Vinci (BGK Group)'. Name used by ICEYE in its statement of 2025-12-05; it tells the Polish company from the French group, whose legal name is also Vinci S.A. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
