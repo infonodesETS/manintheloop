@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-20 · #298 · sito: ricerca da telefono, nome sulla prima riga e tag sulla seconda
 - 2026-12-20 · #297 · sito: tolta la cartella di prova docs/prova-mobile/
 - 2026-12-20 · #296 · sito: le quote SEC sono «of this class», non «of capital»
 - 2026-12-20 · #295 · docs: piano per le classificazioni di investitori e aziende (#290, #291), in attesa della #292

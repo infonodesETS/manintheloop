@@ -29,7 +29,7 @@ Il piano operativo è in [`reference/PIANO-RIORGANIZZAZIONE.md`](reference/PIANO
 
 ## Ripartenza (aggiornata il 2026-12-20: versione mobile e scheda nuova online; piano delle classificazioni in attesa di Davide, #292; si stampa all'avvio e si riscrive a ogni fine sessione)
 
-1. **Misurare** con `python3 -I scripts/misura_stato.py`. Valori attesi dopo il merge di questo aggiornamento (`docs/chiusura-sessione-2026-12-20`) e con i branch già fusi cancellati in locale (`sito/mobile`, `sito/scheda-285`, `sito/quote-per-classe`, `sito/togli-prova-mobile`, `docs/piano-classificazioni-jon` e questo, con le loro cartelle in `.claude/worktrees/`: serve l'ok di Nelson). Resta il lavoro non fuso: `code/indice-marla-quote`, `code/vocabolario-ruoli-19`, `ci/controllo-rawdata`. Il contenuto di PR e issue si legge con `python3 -I scripts/github_aperti.py --leggi`, mai accorciato.
+1. **Misurare** con `python3 -I scripts/misura_stato.py`. Valori attesi dopo il merge di questo aggiornamento (`docs/chiusura-sessione-2026-12-20`) e con i branch già fusi cancellati in locale (`sito/mobile`, `sito/scheda-285`, `sito/quote-per-classe`, `sito/togli-prova-mobile`, `sito/suggerimenti-mobile`, `docs/piano-classificazioni-jon` e questo, con le loro cartelle in `.claude/worktrees/`: serve l'ok di Nelson). Resta il lavoro non fuso: `code/indice-marla-quote`, `code/vocabolario-ruoli-19`, `ci/controllo-rawdata`. Il contenuto di PR e issue si legge con `python3 -I scripts/github_aperti.py --leggi`, mai accorciato.
 
 ```valori-attesi
 main_uguale_origin: si
