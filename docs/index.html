@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <script>(function(){var p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('mitl-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+  // Da mobile chi arriva sulla home atterra sulla ricerca (Nelson, 2026-12-20).
+  // Stessa soglia di web/mobile.css. La mappa resta raggiungibile: dal menu del
+  // sito (referrer interno) e dai link che ne indicano una vista.
+  (function () {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    var p = new URLSearchParams(location.search);
+    if (['mode', 'country', 'entity', 'type', 'arc'].some(function (k) { return p.has(k); })) return;
+    if (document.referrer.indexOf(location.origin + '/') === 0) return;
+    // Lingua: quella dell'indirizzo, poi quella già scelta, altrimenti inglese.
+    if (!p.has('lang')) p.set('lang', localStorage.getItem('mitl-lang') || 'en');
+    location.replace('search.html?' + p + location.hash);
+  })();
+  </script>
   <title>Map — Man in the Loop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
