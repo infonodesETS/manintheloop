@@ -37971,72 +37971,11 @@
             "source_file": "ishares_metals_mining_gics151040.csv"
           }
         ],
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/igo-4f4c",
-          "stage": "",
-          "description": "The no-code copilot that turns social chats into automated sales — powered by Mylla, the first food marketplace on WhatsApp.",
-          "description_full": "igo is next-generation delivery on-demand chat technology. Helps retailers in Latam's mid-sized cities to increase their operational capacity by enabling them to connect to their social networks and receive orders in an automated way through a super chatbot. In addition to mapping the best routes for on-demand deliveries. igo was founded in 2020, at COVID-19 by Sarita Garcia, @Gustavo Lizarazo and Ruben Hincapie, to help businesses survive their new reality: using the usual platforms and optimizing deliveries improving their sales. This led them to build Mylla, a chatbot that receives, organizes and assigns requests, for businesses in intermediate cities that are underserved by the big platforms. Today igo is working to expand to 2 Latin American countries by 2022. \"Retailers have been able to multiply their sales by 3.5X in just two months of adaptation. Something that used to take them about 8 to 12 months, with igo they achieve it faster because we free them from logistical weaknesses and use the tools that they and their customers know best.  Already more than 100 stores in two cities do it with igo, which is only 2% of the market we can reach,\" said Ruben Hincapie, co-founder and CEO of igo. This new reality has accelerated the demand for delivery services not only in capital cities but also in the intermediate cities where igo is focused. The challenge is to provide businesses with more channels to receive orders, making it simpler and more habitual. Can you imagine not only being able to connect with your brand friend, but also being able to order your transport and buy in your favorite e-commerce with just one click?  So you can say: \"I want a hamburger\" or \"I need to get to work\" and in less than 15 minutes, someone will do it for you?",
-          "website": "https://igocolombia.co/",
-          "cb_rank": 45409,
-          "headquarters": "Tuluá, Valle del Cauca, Colombia",
-          "headquarters_regions": "Latin America",
-          "operating_status": "Active",
-          "founded_date": "2025-06-26",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Administrative Services",
-            "Artificial Intelligence (AI)",
-            "Commerce and Shopping",
-            "Data and Analytics",
-            "Science and Engineering",
-            "Software",
-            "Transportation"
-          ],
-          "industries": [
-            "Artificial Intelligence (AI)",
-            "Chatbot",
-            "Delivery",
-            "Last Mile Transportation",
-            "Logistics",
-            "Marketplace",
-            "SaaS",
-            "Transportation"
-          ],
-          "founders": [
-            "Ruben Hincapie"
-          ],
-          "num_funding_rounds": 2,
-          "funding_status": "Seed",
-          "last_funding_date": "2024-11-20",
-          "last_funding_amount_usd": 22558,
-          "last_funding_type": "Grant",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 22558,
-          "total_funding_native": {
-            "amount": 22558,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "Cube Ventures VC Firm"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
-          "country": null,
+          "country": "Australia",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -38078,6 +38017,105 @@
           "field": "validation",
           "value": "cb_hq_mismatch_subsidiary",
           "by": "patch_country_from_cb_hq.py"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/igo-4f4c",
+            "stage": "",
+            "description": "The no-code copilot that turns social chats into automated sales — powered by Mylla, the first food marketplace on WhatsApp.",
+            "description_full": "igo is next-generation delivery on-demand chat technology. Helps retailers in Latam's mid-sized cities to increase their operational capacity by enabling them to connect to their social networks and receive orders in an automated way through a super chatbot. In addition to mapping the best routes for on-demand deliveries. igo was founded in 2020, at COVID-19 by Sarita Garcia, @Gustavo Lizarazo and Ruben Hincapie, to help businesses survive their new reality: using the usual platforms and optimizing deliveries improving their sales. This led them to build Mylla, a chatbot that receives, organizes and assigns requests, for businesses in intermediate cities that are underserved by the big platforms. Today igo is working to expand to 2 Latin American countries by 2022. \"Retailers have been able to multiply their sales by 3.5X in just two months of adaptation. Something that used to take them about 8 to 12 months, with igo they achieve it faster because we free them from logistical weaknesses and use the tools that they and their customers know best.  Already more than 100 stores in two cities do it with igo, which is only 2% of the market we can reach,\" said Ruben Hincapie, co-founder and CEO of igo. This new reality has accelerated the demand for delivery services not only in capital cities but also in the intermediate cities where igo is focused. The challenge is to provide businesses with more channels to receive orders, making it simpler and more habitual. Can you imagine not only being able to connect with your brand friend, but also being able to order your transport and buy in your favorite e-commerce with just one click?  So you can say: \"I want a hamburger\" or \"I need to get to work\" and in less than 15 minutes, someone will do it for you?",
+            "website": "https://igocolombia.co/",
+            "cb_rank": 45409,
+            "headquarters": "Tuluá, Valle del Cauca, Colombia",
+            "headquarters_regions": "Latin America",
+            "operating_status": "Active",
+            "founded_date": "2025-06-26",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Administrative Services",
+              "Artificial Intelligence (AI)",
+              "Commerce and Shopping",
+              "Data and Analytics",
+              "Science and Engineering",
+              "Software",
+              "Transportation"
+            ],
+            "industries": [
+              "Artificial Intelligence (AI)",
+              "Chatbot",
+              "Delivery",
+              "Last Mile Transportation",
+              "Logistics",
+              "Marketplace",
+              "SaaS",
+              "Transportation"
+            ],
+            "founders": [
+              "Ruben Hincapie"
+            ],
+            "num_funding_rounds": 2,
+            "funding_status": "Seed",
+            "last_funding_date": "2024-11-20",
+            "last_funding_amount_usd": 22558,
+            "last_funding_type": "Grant",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 22558,
+            "total_funding_native": {
+              "amount": 22558,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "Cube Ventures VC Firm"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile igo-4f4c is igo (Tulua, Colombia; igocolombia.co), a chatbot for food orders (line 231 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is IGO Limited (ASX: IGO, Australia; igo.com.au), a mining company: a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0149",
+              "target": "IN-0167",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0149. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile igo-4f4c, line 231 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: igo (Tulua, Colombia; igocolombia.co), a chatbot for food orders. This card is IGO Limited (ASX: IGO, Australia; igo.com.au), a mining company: a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Australia",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/2549005DZO8VGXM5QN07",
+          "description": "GLEIF: IGO Limited, Perth, Australia. The field was empty. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://api.gleif.org/api/v1/lei-records/2549005DZO8VGXM5QN07"
         }
       ],
       "validation": [
@@ -38110,6 +38148,33 @@
           "description": "CB headquarters (CB=Tuluá Colombia) is an unrelated Colombian entity, not IGO Limited. IGO Limited HQ is West Perth Western Australia.",
           "author": "patch_country_from_cb_hq.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/igo-4f4c",
+          "description": "Crunchbase profile igo-4f4c is igo (Tulua, Colombia; igocolombia.co), a chatbot for food orders (line 231 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is IGO Limited (ASX: IGO, Australia; igo.com.au), a mining company: a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0149"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0149. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile igo-4f4c, line 231 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: igo (Tulua, Colombia; igocolombia.co), a chatbot for food orders. This card is IGO Limited (ASX: IGO, Australia; igo.com.au), a mining company: a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "GLEIF: IGO Limited, Perth, Australia. The field was empty. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://api.gleif.org/api/v1/lei-records/2549005DZO8VGXM5QN07",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -434243,13 +434308,6 @@
     {
       "source": "IV-0492",
       "target": "IN-0163",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0149",
-      "target": "IN-0167",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
