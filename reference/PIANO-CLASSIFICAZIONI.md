@@ -206,8 +206,14 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
 ### PR 4: sito, categoria nella scheda di ricerca (#290, prima parte)
 - **Dipende da:** PR 2.
 - **File:** `docs/web/app.js` (`renderInvestorProfile`, `renderProfile`, `buildProfileColHtml`, suggerimenti di `renderAc`, testo cercato `_key`), `docs/web/i18n.js` (it, en, fr, es).
-- **Risultato:** su `IV-0228` General Catalyst si legge `investor`, `venture capital`. Sulle 6 schede `IN-` il badge dice «investor: …», per non confonderlo con il tipo.
+- **Risultato:** su `IV-0228` General Catalyst si legge `investor`, `venture capital`. Sulle schede `IN-` con una categoria (7 dopo la PR 2, compresa `IN-0812`, di tipo `government_agency`) il badge dice «investor: …», per non confonderlo con il tipo.
 - **Rollback:** revert; i dati restano.
+- **Fatta il 2026-12-20 (branch `sito/categoria-investitori`, da fondere).** Cosa si vede:
+  - un badge con la categoria accanto al tipo, nell'intestazione della scheda (`renderInvestorProfile`, `renderProfile`), nel confronto tra schede (`buildProfileColHtml`) e nei suggerimenti della ricerca e della casella «Compare with» (`renderAc`, `renderAcB`, `renderSuggestions`); il tipo (`type`) resta com'è;
+  - testi in `web/i18n.js` (`org.inv_cat.*`, `org.inv_cat_prefix`): it «venture capital», «fondo d'investimento», «banca», «azienda», «ente pubblico»; en «venture capital», «investment fund», «bank», «company», «public body»; fr «capital-risque», «fonds d'investissement», «banque», «entreprise», «organisme public»; es «capital riesgo», «fondo de inversión», «banco», «empresa», «organismo público». Prefisso delle `IN-`: «investitore: », «investor: », «investisseur : », «inversor: ». Al cambio di lingua il badge si aggiorna (`tx`);
+  - campo assente, `null` o valore non ammesso: nessun badge, resta solo il tipo («investor»).
+  - **Non fatto: la ricerca per categoria** (cercare «venture capital» o «ente pubblico»). Aggiungere le categorie al testo cercato `_key` ha un effetto collaterale misurato: i suggerimenti mostrano al massimo 6 investitori in ordine alfabetico, e su 18.755 ricerche provate (pezzi dei nomi degli `IV-`; stima con una copia in Python della logica di `renderAc`, ordine alfabetico approssimato) 75 non mostrerebbero più l'investitore cercato (34 schede; per esempio «capital» non mostrerebbe più Affirma Capital e Air Street Capital); limitandola alle sole etichette intere, 7 (per esempio «bank» non mostrerebbe più China Merchants Bank). Se serve, si decide a parte come: per esempio mostrare tutti i risultati quando il testo cercato è il nome intero di una categoria, come già avviene per un Paese.
+  - Prova: `scripts/checks/test_site_search.py`, classe `InvestorCategory` (testi nelle 4 lingue, badge in tutti i punti).
 
 ### PR 5: sito, categorie nella rete (#290, seconda parte)
 - **Dipende da:** PR 2, punto aperto 4 (pubblicare subito la divisione: da confermare).
@@ -321,7 +327,7 @@ Con tutte le PR previste dalla risposta alla #292 fuse e verificate, #290, #291 
 
 ## 9. Limiti di ciò che è stato verificato
 - Provati su copia del database: import, secondo giro, riga cambiata con `--update`, conflitto con una ritirata, valore ignoto, cella svuotata, `validate.py`, `check_b3_branch.py`, indice MARLA, dry-run di un'unione con giudizi diversi.
-- Non provato: nessuna modifica al sito, nessuna pagina nel browser.
+- PR 4 provata nel browser su una copia di `docs/` (Chromium headless, 2026-12-20): `IV-0228`, `IV-0173`, `IN-0339`, `IV-0329`, `IN-0001`, confronto e suggerimenti; 1280 e 390 px, tema chiaro e scuro, it ed en con screenshot, fr ed es sul testo; nessun errore in console. Non provate ancora le PR 5-8.
 - I link del foglio non sono stati aperti uno per uno. Tassotti ha riletto 14 casi sugli estratti delle pagine, non sulle pagine intere.
 - Non sono stati cercati commenti alle celle dei fogli.
 - Le controllate sono contate per nome, non da un registro.

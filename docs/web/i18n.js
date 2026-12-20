@@ -167,6 +167,14 @@ const TRANSLATIONS = {
     'org.graph_less':         'Mostra solo le {n} quote più alte',
     'org.graph_note':         'Clicca su un nodo per aprire la sua scheda',
 
+    // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
+    'org.inv_cat_prefix':     'investitore: ',
+    'org.inv_cat.venture_capital': 'venture capital',
+    'org.inv_cat.investment_fund': 'fondo d\'investimento',
+    'org.inv_cat.bank':       'banca',
+    'org.inv_cat.company':    'azienda',
+    'org.inv_cat.public_body': 'ente pubblico',
+
     // Common — export buttons
     'common.print':       'Stampa',
   },
@@ -327,6 +335,14 @@ const TRANSLATIONS = {
     'org.graph_more':         'Show the other {n} SEC stakes',
     'org.graph_less':         'Show only the {n} highest stakes',
     'org.graph_note':         'Click a node to open its page',
+
+    // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
+    'org.inv_cat_prefix':     'investor: ',
+    'org.inv_cat.venture_capital': 'venture capital',
+    'org.inv_cat.investment_fund': 'investment fund',
+    'org.inv_cat.bank':       'bank',
+    'org.inv_cat.company':    'company',
+    'org.inv_cat.public_body': 'public body',
 
     // Common — export buttons
     'common.print':       'Print',
@@ -489,6 +505,14 @@ const TRANSLATIONS = {
     'org.graph_less':         'Afficher seulement les {n} participations les plus élevées',
     'org.graph_note':         'Cliquez sur un nœud pour ouvrir sa fiche',
 
+    // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
+    'org.inv_cat_prefix':     'investisseur : ',
+    'org.inv_cat.venture_capital': 'capital-risque',
+    'org.inv_cat.investment_fund': 'fonds d\'investissement',
+    'org.inv_cat.bank':       'banque',
+    'org.inv_cat.company':    'entreprise',
+    'org.inv_cat.public_body': 'organisme public',
+
     // Common — export buttons
     'common.print':       'Imprimer',
   },
@@ -649,6 +673,14 @@ const TRANSLATIONS = {
     'org.graph_more':         'Mostrar las otras {n} participaciones SEC',
     'org.graph_less':         'Mostrar solo las {n} participaciones más altas',
     'org.graph_note':         'Haz clic en un nodo para abrir su ficha',
+
+    // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
+    'org.inv_cat_prefix':     'inversor: ',
+    'org.inv_cat.venture_capital': 'capital riesgo',
+    'org.inv_cat.investment_fund': 'fondo de inversión',
+    'org.inv_cat.bank':       'banco',
+    'org.inv_cat.company':    'empresa',
+    'org.inv_cat.public_body': 'organismo público',
 
     // Common — export buttons
     'common.print':       'Imprimir',
