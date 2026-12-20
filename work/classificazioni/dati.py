@@ -1,7 +1,7 @@
 """Percorsi e letture comuni degli script di misura. Sola lettura.
 La radice del repo è la prima cartella sopra questa che contiene docs/data/database.json; i CSV sono quelli della data
 più recente sotto rawdata/classificazioni/ (o della cartella in CLASSIFICAZIONI)."""
-import csv, io, json, os
+import csv, io, json, os, sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -41,4 +41,7 @@ def canonica(e):
 
 
 if __name__ == "__main__":      # per gli script .js
-    print(json.dumps({"radice": RADICE, "investitori": foglio("investitori"), "aziende": foglio("aziende")}))
+    fogli = {n: foglio(n) for n in ("investitori", "aziende") if os.path.exists(os.path.join(cartella_csv(), n + ".csv"))}
+    for n in {"investitori", "aziende"} - set(fogli):      # aziende.csv entra nel repo solo con la PR 3
+        print("ATTENZIONE: manca %s.csv in %s" % (n, cartella_csv()), file=sys.stderr)
+    print(json.dumps({"radice": RADICE, **fogli}))
