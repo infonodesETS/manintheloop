@@ -9,7 +9,8 @@ Questo controllo elenca i file di docs/ che non sono nell'elenco ammesso:
   - in docs/:          CNAME e le pagine del sito (PAGINE);
   - in docs/data/:     solo i JSON di DATI;
   - in docs/web/:      solo file .js e .css;
-  - in docs/reports/:  solo file .html.
+  - in docs/reports/:  solo file .html;
+  - in docs/lab/:      solo file .html, .js e .css (esperimenti, niente audio né dati).
 
 Ogni altra cartella o file è un errore. Per pubblicare un file nuovo si
 aggiunge qui, nella stessa PR: è una scelta da fare apposta.
@@ -27,7 +28,7 @@ PAGINE = {"CNAME", "index.html", "search.html", "networks.html", "key-figures.ht
 DATI = {"database.json", "edf_orgs.json", "edf_calls.json", "mitl-index.json", "glossary.json",
         "glossary_terms.json", "about_why.json", "publications.json", "last_update.json",
         "defence_criteria.json"}
-ESTENSIONI = {"web": (".js", ".css"), "reports": (".html",)}
+ESTENSIONI = {"web": (".js", ".css"), "reports": (".html",), "lab": (".html", ".js", ".css")}
 
 
 def ammesso(rel):

@@ -1,0 +1,56 @@
+.idea-5 h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px}
+.idea-5 h3{font-size:22px;line-height:1.2;margin:0 0 10px}.idea-5 h4{font-size:18px;margin:0 0 10px}
+.idea-5 p{margin:0 0 10px}.idea-5 small{font-size:14px;color:var(--tenue)}
+.idea-5 h3:focus,.idea-5 .risposta:focus{outline:none}
+.idea-5 h3,.idea-5 .risposta,.idea-5 .comandi{scroll-margin-top:calc(var(--alto,0px) + 20px)}
+.idea-5 .nv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.idea-5 .guida{font-size:20px;max-width:640px}
+.idea-5 .avviso{font-size:15px;color:var(--tenue);border-left:3px solid var(--privato);padding:2px 0 2px 12px;max-width:640px;margin-bottom:24px}.idea-5 .avviso b{color:var(--privato)}
+.idea-5 button{cursor:pointer;color:var(--testo);background:var(--pannello2);border:1px solid var(--bordo);border-radius:10px;padding:10px 16px;min-height:44px}
+.idea-5 button:hover{border-color:var(--accento)}
+.idea-5 .riquadri{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.idea-5 .riquadri li>*{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;min-height:76px;padding:10px 14px;border:2px dashed var(--bordo);border-radius:12px;text-align:left;background:none;line-height:1.2;overflow-wrap:anywhere}
+.idea-5 .riquadri .pieno>*{border-style:solid;background:var(--pannello)}.idea-5 .riquadri .ora>*{border-color:var(--accento)}.idea-5 .riquadri li:not(.pieno) b{color:var(--tenue);font-weight:400}.idea-5 .riquadri .ora b{color:var(--accento)!important}
+.idea-5 .domanda{font-size:28px;margin-bottom:4px}.idea-5 .domanda small{display:block;font-weight:400;margin-bottom:4px}
+.idea-5 .cosa{color:var(--tenue);margin-bottom:16px}
+.idea-5 .carte{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.idea-5 .carta{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:18px;background:var(--pannello);border-radius:14px;line-height:1.35}
+.idea-5 .carta b{font-size:21px}.idea-5 .carta span{margin-top:8px;font-size:17px}.idea-5 .carta:hover{background:var(--pannello2)}.idea-5 .carta[aria-pressed=true]{border-color:var(--accento)}
+.idea-5 .contesto{margin-top:20px;font-size:15px;color:var(--tenue)}
+.idea-5 .pannello{background:var(--pannello);border:1px solid var(--bordo);border-radius:14px;padding:20px;margin:0 0 18px;min-width:0}
+.idea-5 .griglia-comandi{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
+.idea-5 .griglia-comandi>div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}.idea-5 .griglia-comandi>div:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}.idea-5 .griglia-comandi small{grid-column:1/-1}
+.idea-5.finito .guida{display:none}.idea-5 .differenza:empty{display:none}
+.idea-5 .comandi button{text-align:left;padding:8px 12px;font-size:16px;line-height:1.2;color:var(--tenue);background:none}
+.idea-5 .comandi button[aria-pressed=true]{background:var(--accento);border-color:var(--accento);color:#04130a;font-weight:700}
+.idea-5 .titolone{font-size:clamp(25px,3.4vw,36px);margin:26px 0 6px}.idea-5 .titolone em{font-style:normal;color:var(--accento)}
+.idea-5 .spiega{color:var(--tenue);font-size:16px;margin-bottom:16px}
+.idea-5 .due{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.idea-5 .barre,.idea-5 .nature,.idea-5 .nomi,.idea-5 .sfida ul{list-style:none;margin:0;padding:0}
+.idea-5 .barre li{display:grid;grid-template-columns:130px 1fr 28px;gap:10px;align-items:center;font-size:16px;line-height:1.15;padding:4px 0}
+.idea-5 .barre i{display:block;height:16px}.idea-5 .barre u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c);transition:width .3s}.idea-5 .barre b{text-align:right}
+.idea-5 .usa{--c:var(--usa)}.idea-5 .europa{--c:var(--europa)}.idea-5 .altro{--c:var(--testo)}.idea-5 .piu{--c:var(--tenue)}
+.idea-5 .legenda{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--tenue);margin:12px 0 0}.idea-5 .legenda span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+.idea-5 .nature li{display:flex;gap:14px;align-items:center;padding:8px 0}.idea-5 .nature li+li{border-top:1px solid var(--bordo)}.idea-5 .nature b{font-size:32px;line-height:1;min-width:42px;text-align:right}.idea-5 .nature strong,.idea-5 .nature small{display:block;line-height:1.25}
+.idea-5 .n-pubblico{--k:var(--pubblico)}.idea-5 .n-privato{--k:var(--privato)}.idea-5 .n-azienda{--k:var(--altro)}.idea-5 .n-non{--k:var(--tenue)}.idea-5 .nature b{color:var(--k)}
+.idea-5 .limite{font-size:16px;color:var(--tenue)}.idea-5 .limite b{color:var(--testo)}
+.idea-5 .differenza.piena{background:var(--pannello2);border-left:4px solid var(--accento);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 18px}
+.idea-5 .azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.idea-5 .sfida{border-color:var(--accento);margin-bottom:32px}.idea-5 .conto{font-size:26px;color:var(--usa)}.idea-5 .sfida ul{margin-bottom:12px}.idea-5 .sfida li{padding:3px 0}.idea-5 .sfida li small{display:inline-block;min-width:120px}
+.idea-5 .chiave{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--tenue)}.idea-5 .chiave span:before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--tenue);vertical-align:middle;margin-right:8px}.idea-5 .chiave .dalWeb:before{border-top:3px dashed var(--privato)}
+.idea-5 .schede{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-bottom:28px}
+.idea-5 .scheda{background:var(--pannello);border:1px solid var(--bordo);border-radius:14px;padding:20px;min-width:0;font-size:16px}
+.idea-5 .scheda h4{font-size:24px;margin:0}.idea-5 .scheda header p{color:var(--tenue)}.idea-5 .scheda header b{color:var(--testo)}
+.idea-5 .web{border:1px dashed var(--privato);border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 12px}.idea-5 .web p{margin:8px 0 0}
+.idea-5 .nomi{margin-bottom:12px}.idea-5 .nomi li{border-top:1px solid var(--bordo)}
+.idea-5 summary{cursor:pointer;padding:4px 0}.idea-5 .altri{margin:-6px 0 12px}.idea-5 .altri>summary{color:var(--accento);font-size:15px}.idea-5 .nomi summary{display:block;padding:9px 24px 9px 0;position:relative;line-height:1.3}.idea-5 .nomi summary::-webkit-details-marker{display:none}
+.idea-5 .nomi summary:after{content:"+";position:absolute;right:4px;top:8px;font-size:20px;color:var(--tenue)}.idea-5 .nomi details[open] summary:after{content:"−"}
+.idea-5 .chi{display:block;font-weight:600}.idea-5 .dati{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--tenue)}
+.idea-5 .p:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:6px}.idea-5 .p sup{font-size:11px;color:var(--privato);margin-left:3px;line-height:0}
+.idea-5 .n{color:var(--k)}.idea-5 .segno{color:var(--testo);border-bottom:1px dotted var(--tenue)}
+.idea-5 .nomi p{font-size:15px;color:var(--tenue);margin:0 0 8px}
+.idea-5 .cliente,.idea-5 .edf{font-size:15px;color:var(--tenue)}.idea-5 .cliente b,.idea-5 .edf b{color:var(--testo)}
+.idea-5 .piccolo{font-size:14px;color:var(--tenue)}.idea-5 .pannello>p:last-child{margin-bottom:0}.idea-5 .fine{margin-top:24px}
+.idea-5 a{overflow-wrap:anywhere}
+@media(max-width:1000px){.idea-5 .griglia-comandi{grid-template-columns:minmax(0,1fr);gap:10px}.idea-5 .griglia-comandi>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}}
+@media(max-width:800px){.idea-5 .due,.idea-5 .schede{grid-template-columns:minmax(0,1fr)}.idea-5 .due{gap:0}}
+@media(max-width:560px){.idea-5 .guida{font-size:18px}.idea-5 .avviso{margin-bottom:16px}.idea-5 .riquadri{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:20px}.idea-5 .riquadri li>*{min-height:54px;padding:6px 10px}.idea-5 .domanda{font-size:24px}.idea-5 .carte{grid-template-columns:minmax(0,1fr);gap:10px}.idea-5 .carta{padding:12px 14px}.idea-5 .carta span{margin-top:2px;font-size:16px}.idea-5 .pannello,.idea-5 .scheda{padding:14px}.idea-5 .comandi button{font-size:15px;padding:6px 10px}.idea-5 .barre li{grid-template-columns:104px 1fr 24px}.idea-5 .sfida li small{display:block}}
