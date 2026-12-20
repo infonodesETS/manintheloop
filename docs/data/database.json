@@ -163530,54 +163530,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/ino",
-          "stage": "",
-          "description": "INO specialize in developing solutions designed to make businesses more competitive, no matter what their size or area of activity.",
-          "description_full": null,
-          "website": "http://www.ino.ca/en/",
-          "cb_rank": 114381,
-          "headquarters": "Hamilton, Ontario, Canada",
-          "headquarters_regions": "Great Lakes",
-          "operating_status": "Active",
-          "founded_date": "1988-01-01",
-          "company_type": "Non-profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Other",
-            "Social Impact"
-          ],
-          "industries": [
-            "Non Profit"
-          ],
-          "founders": [],
-          "num_funding_rounds": 1,
-          "funding_status": null,
-          "last_funding_date": "2025-06-26",
-          "last_funding_amount_usd": 965000,
-          "last_funding_type": "Grant",
-          "total_equity_funding_usd": null,
-          "total_funding_usd": 965000,
-          "total_funding_native": {
-            "amount": 965000,
-            "currency": "USD"
-          },
-          "top_investors": [
-            "FABrIC."
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -163643,6 +163596,81 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 936762078, 1 projects, €101,139 EU contribution"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/ino",
+            "stage": "",
+            "description": "INO specialize in developing solutions designed to make businesses more competitive, no matter what their size or area of activity.",
+            "description_full": null,
+            "website": "http://www.ino.ca/en/",
+            "cb_rank": 114381,
+            "headquarters": "Hamilton, Ontario, Canada",
+            "headquarters_regions": "Great Lakes",
+            "operating_status": "Active",
+            "founded_date": "1988-01-01",
+            "company_type": "Non-profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Other",
+              "Social Impact"
+            ],
+            "industries": [
+              "Non Profit"
+            ],
+            "founders": [],
+            "num_funding_rounds": 1,
+            "funding_status": null,
+            "last_funding_date": "2025-06-26",
+            "last_funding_amount_usd": 965000,
+            "last_funding_type": "Grant",
+            "total_equity_funding_usd": null,
+            "total_funding_usd": 965000,
+            "total_funding_native": {
+              "amount": 965000,
+              "currency": "USD"
+            },
+            "top_investors": [
+              "FABrIC."
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile ino is INO, the Canadian optics institute (ino.ca) (line 315 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is INO GmbH (Attnang-Puchheim, Austria; PIC 936762078; the EDF data give inocon.at as its website): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0210",
+              "target": "IN-0760",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0210. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile ino, line 315 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: INO, the Canadian optics institute (ino.ca). This card is INO GmbH (Attnang-Puchheim, Austria; PIC 936762078; the EDF data give inocon.at as its website): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -163669,6 +163697,23 @@
           "description": "Entity migrated from refactoring/ legacy DB (investments.json v1 → refactoring/data/database.json). Match basis: name identity between legacy DB and new DB entity pool (startup name match, no universal ID available at migration time).",
           "author": "audit_quality.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/ino",
+          "description": "Crunchbase profile ino is INO, the Canadian optics institute (ino.ca) (line 315 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is INO GmbH (Attnang-Puchheim, Austria; PIC 936762078; the EDF data give inocon.at as its website): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0210"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0210. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile ino, line 315 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: INO, the Canadian optics institute (ino.ca). This card is INO GmbH (Attnang-Puchheim, Austria; PIC 936762078; the EDF data give inocon.at as its website): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -437419,13 +437464,6 @@
     {
       "source": "IV-0182",
       "target": "IN-0757",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0210",
-      "target": "IN-0760",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
