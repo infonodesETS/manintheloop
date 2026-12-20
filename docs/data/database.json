@@ -80608,6 +80608,25 @@
           "old": null,
           "new": "sources.wikidata populated (Q3511885)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q3511885)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0385",
+              "target": "IN-0354",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0385. Wrong company: the stake was in T-Mobile Czech Republic a.s., not in T-Mobile US. The name of Mid Europa Partners comes from the Top 5 Investors of the Crunchbase profile t-mobile (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the statement of 2006-11-24 says 'Mid Europa Partners, Lehman Brothers and Al Bateen announced today that they have acquired 100% of Radiokomunikace a.s. (\"CRa\") and 39.2% of T-Mobile Czech Republic a.s.' (https://www.lightreading.com/network-technology/trio-buy-into-czech-players); Private Equity International put the deal at EUR 1.2 billion (https://www.privateequityinternational.com/consortium-sets-central-and-eastern-europe-e1-2bn-record/), the same amount as the only equity funding in our Crunchbase row (EUR 1,200,000,000, Private Equity). The Form 20-F of Deutsche Telekom for 2006 lists T-Mobile USA, Inc. as 100.00% held and T-Mobile Czech Republic a.s. as 60.77% held at 2006-12-31 (https://www.sec.gov/Archives/edgar/data/946770/000119312507044408/d20f.htm). Weak point: our Crunchbase export does not give the date of the round; a third-party list (startupranking.com) gives 2006-11-24 with the same two investors. The link of IV-0348 Lehman Brothers Venture Partners, from the same round, is not changed here: the sources name Lehman Brothers, not that unit. T-Mobile US, Inc. was MetroPCS Communications, Inc. until 2013-04-30; the early shareholders of MetroPCS were not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -80664,6 +80683,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q3511885). label='T-Mobile US'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0385"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0385. Wrong company: the stake was in T-Mobile Czech Republic a.s., not in T-Mobile US. The name of Mid Europa Partners comes from the Top 5 Investors of the Crunchbase profile t-mobile (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the statement of 2006-11-24 says 'Mid Europa Partners, Lehman Brothers and Al Bateen announced today that they have acquired 100% of Radiokomunikace a.s. (\"CRa\") and 39.2% of T-Mobile Czech Republic a.s.' (https://www.lightreading.com/network-technology/trio-buy-into-czech-players); Private Equity International put the deal at EUR 1.2 billion (https://www.privateequityinternational.com/consortium-sets-central-and-eastern-europe-e1-2bn-record/), the same amount as the only equity funding in our Crunchbase row (EUR 1,200,000,000, Private Equity). The Form 20-F of Deutsche Telekom for 2006 lists T-Mobile USA, Inc. as 100.00% held and T-Mobile Czech Republic a.s. as 60.77% held at 2006-12-31 (https://www.sec.gov/Archives/edgar/data/946770/000119312507044408/d20f.htm). Weak point: our Crunchbase export does not give the date of the round; a third-party list (startupranking.com) gives 2006-11-24 with the same two investors. The link of IV-0348 Lehman Brothers Venture Partners, from the same round, is not changed here: the sources name Lehman Brothers, not that unit. T-Mobile US, Inc. was MetroPCS Communications, Inc. until 2013-04-30; the early shareholders of MetroPCS were not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -436763,13 +436792,6 @@
           "description": "Entity reference redirected: IV-0595 -> IN-0409 (merge)"
         }
       ]
-    },
-    {
-      "source": "IV-0385",
-      "target": "IN-0354",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
     },
     {
       "source": "IV-0348",
