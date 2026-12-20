@@ -20,6 +20,9 @@ Checks:
      relationship type, with their types; an unknown key, a missing required key or a wrong type is an error.
      `history` and `validation` entries only need to be objects with a date. Warnings (not errors): the same
      country written in two ways in one field (retired entities are skipped, 2026-12-12), entity names with line breaks or extra spaces.
+     Manual classifications in `sources.infonodes` (2026-12-20, issues #290 and #291): allowed values of
+     `investor_category` (only on IV- and IN- entities with role investor) and `defence_tech` (only on IN- entities of type company).
+     Same rule on retired entities: a merge leaves the loser as it was, so a retired entity may carry the two fields.
  12. A wikidata_id removed from an entity (history `null_wikidata_id`, history field wikidata_id
      old=QID new=null, validation `qid_removed` / `qid_nulled_duplicate`) must not come back on an
      active entity (retired entities are skipped). Known cases from before B3 are listed in
@@ -121,7 +124,8 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
                         eu_contribution=(N, Z), overall_budget=(N, Z)),
     "infonodes": dict({k: (S, Z) for k in ("country", "extracted_at", "main_focus", "sector", "tax_id", "website",
                                            "wikipedia_url")},
-                      headquarters=(S,)),   # only IN-1249 (AMD), set by hand: see reference/SCHEMA.md
+                      headquarters=(S,),   # only IN-1249 (AMD), set by hand: see reference/SCHEMA.md
+                      investor_category=(S, Z), defence_tech=(S, Z)),   # import_classifications.py; values below
     "ishares": {k: (S, N, Z) for k in ("extracted_at", "etf_name", "etf_ticker", "gics_code", "gics_sector",
                                        "stock_ticker", "stock_sector", "weight_pct", "location", "exchange",
                                        "currency", "source_file")},   # keys of each element of the list
@@ -130,6 +134,9 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
                                           "official_website", "wikipedia_url")},
                      aliases=(L,), employees=(N, Z), retrieved_at=(S,), instance_of=(L,)),
 }
+# manual classifications in sources.infonodes: absent = never assessed, null = removed (see reference/SCHEMA.md)
+CLASSIFICATIONS = {"investor_category": {"venture_capital", "investment_fund", "bank", "company", "public_body"},
+                   "defence_tech": {"yes", "no", "unclear"}}
 REL_COMMON = {"source": (S,), "target": (S,), "type": (S,)}   # required on every relationship
 REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new types are checked in [11]
     "edf_participation": ({"created_at": (S,), "role": (S,), "eu_contribution": (N,)}, {"history": (L,)}),
@@ -169,6 +176,24 @@ def check_keys(where: str, obj: dict, allowed: dict, required=()) -> list[str]:
     return out
 
 
+def check_classifications(e: dict) -> list[str]:
+    """Values of the manual classifications of one entity and the entities that can carry them (retired ones included)."""
+    inf = e["sources"].get("infonodes") if isinstance(e.get("sources"), dict) else None
+    out = []
+    for k, values in CLASSIFICATIONS.items() if isinstance(inf, dict) else []:
+        v = inf.get(k)
+        if v is None:
+            continue
+        where = f"{e.get('id')} sources.infonodes.{k}"
+        if isinstance(v, str) and v not in values:   # another type is reported by check_keys
+            out.append(f"{where}: '{v}' is not one of {sorted(values)}")
+        if k == "investor_category" and not (str(e.get("id")).startswith(("IV-", "IN-")) and "investor" in (e.get("roles") or [])):
+            out.append(f"{where}: only on IV- and IN- entities with role investor")
+        if k == "defence_tech" and not (str(e.get("id")).startswith("IN-") and e.get("type") == "company"):
+            out.append(f"{where}: only on IN- entities of type company")
+    return out
+
+
 def check_structure(db: dict) -> tuple[list[str], list[str]]:
     """Check 13: returns (errors, warnings)."""
     errs = check_keys("file", db, TOP_KEYS, TOP_KEYS)
@@ -190,6 +215,7 @@ def check_structure(db: dict) -> tuple[list[str], list[str]]:
                 errs += check_keys(f"{eid} sources.{b}", blk, SOURCE_BLOCKS[b])
             elif blk is not None:
                 errs.append(f"{eid} sources.{b}: {type_of(blk)}, expected {'list' if b == 'ishares' else 'object'} or null")
+        errs += check_classifications(e)
         for f, date_keys in (("history", ("date", "datestamp")), ("validation", ("datestamp", "date"))):
             for j, h in enumerate(e.get(f) or []) if isinstance(e.get(f), list) else []:
                 if not isinstance(h, dict) or not any(isinstance(h.get(k), str) for k in date_keys):

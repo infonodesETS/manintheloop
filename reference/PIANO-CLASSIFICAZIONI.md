@@ -1,9 +1,24 @@
 # Piano: classificazioni manuali di investitori e aziende (issue #290 e #291)
 
-> **Stato (2026-12-20): in attesa della risposta di Davide nella [#292](https://github.com/infonodesETS/manintheloop/issues/292).** Nessuna PR di questo piano parte prima della risposta e dell'ok di Nelson. Le decisioni D1-D7 (sezione 2) sono aperte: i consigli sono pareri, non scelte fatte.
+> **Stato (2026-12-20): PR 1 scritta (strumenti e regole, nessun dato).** Davide ha risposto nella [#292](https://github.com/infonodesETS/manintheloop/issues/292) (testo nella sezione 1): definizione di defence tech e categoria per gli enti pubblici sono decise. Nelson ha chiuso D1. Restano aperte D4-D7 e i quattro punti in fondo alla sezione 2: ogni PR aspetta quelli che la riguardano.
 > Scritto da Rossi, rivisto da Tassotti (agenti). Tutti i numeri sono del 2026-12-20, su `main` a `c5c4d0a`: prima di lavorare si rimisurano (sezione 4).
 
 ## 1. Cosa sblocca ogni risposta alla #292
+
+Risposta di Davide ([commento del 2026-12-20](https://github.com/infonodesETS/manintheloop/issues/292#issuecomment-7886949208), account `infonodesETS`; Nelson conferma che è sua). Le sue parole, senza le citazioni della issue:
+
+> Utilizziamo questa definizione di Defence Tech, segnalando sul sito che è una nostra definizione operativa che abbiamo deciso di darci: […]
+>
+> Per gli investitori, dove non c'è una categoria esplicita, manteniamo la voce generica "investor".
+>
+> Per organizzazioni pubbliche (ministeri, autorità, università pubbliche, etc) utilizziamo "ente pubblico"
+
+Al posto di […] è ricopiata la definizione di Jon della #291. Davide non usa le lettere della issue. Come la leggiamo:
+- **Definizione:** quella di Jon, cioè (a). Non dice se Numeri chiave aspetta le aziende non ancora valutate.
+- **(e):** sì, con il nome «ente pubblico». `public_body` è il nome scelto da noi per il database.
+- **(d):** non risponde in modo esplicito. Pubblicare subito la divisione è una nostra lettura, ricavata dalla voce generica «investor»: va confermata prima della PR 5.
+
+La tabella resta come memoria delle alternative.
 
 | Risposta | Cosa si fa | Cosa cade o cambia |
 |---|---|---|
@@ -15,19 +30,31 @@
 | **(e)** sì | valore in più nella PR 1 (nome da decidere, per esempio `public_body`) e righe da riclassificare | nella rete va deciso il rapporto con «Gov Agencies», che è già una voce a parte (17 schede) |
 | **(e)** no | restano quattro categorie | gli enti pubblici senza categoria stanno tra i «non classificati» |
 
-## 2. Decisioni aperte
+## 2. Decisioni
 
 | | Domanda | Chi | Parere | Serve per |
 |---|---|---|---|---|
-| **D1** | Dove vivono i campi | Nelson | `sources.infonodes` (sezione 5) | PR 1 |
-| **D2** | Quale definizione usa il sito: #292 (a), (b), (c) | Davide, Nelson | Rossi e Tassotti: (a), solo dopo il lotto. Sono due perimetri legittimi: chi lavora per la difesa (149) e chi fa difesa con AI propria (43). (c) non è stata confrontata dagli agenti | PR 3, 6, 7, 8 |
-| **D3** | Divisione subito o dopo: #292 (d); categoria per gli enti pubblici: #292 (e) | Davide, Nelson | subito con «non classificati»; sì alla categoria (Tassotti), perché la colonna «IF PUBLIC, WHICH KIND?» mostra che era prevista | PR 1, 5 |
+| **D1** | Dove vivono i campi | Nelson | **Chiusa il 2026-12-20 (Nelson):** `sources.infonodes` (sezione 5) | PR 1 |
+| **D2** | Quale definizione usa il sito: #292 (a), (b), (c) | Davide, Nelson | **Definizione chiusa il 2026-12-20 (Davide, #292):** quella di Jon, dichiarata sul sito come nostra definizione operativa. I tempi no: punto aperto 1. Parere di prima, di Rossi e Tassotti: (a), solo dopo il lotto. Sono due perimetri legittimi: chi lavora per la difesa (149) e chi fa difesa con AI propria (43). (c) non è stata confrontata dagli agenti | PR 3, 6, 7, 8 |
+| **D3** | Divisione subito o dopo: #292 (d); categoria per gli enti pubblici: #292 (e) | Davide, Nelson | **(e) chiusa il 2026-12-20 (Davide, #292):** sì, «ente pubblico», nel database `public_body`; chi non ha una categoria esplicita resta nella voce generica «investor». **(d) da confermare:** Davide non l'ha detto in modo esplicito, punto aperto 4. Parere di prima: subito con «non classificati»; sì alla categoria (Tassotti), perché la colonna «IF PUBLIC, WHICH KIND?» mostra che era prevista | PR 1, 5 |
 | **D4** | Le 43 aziende guardate senza sì né no si scrivono `unclear`? | Nelson | sì: la #291 le definisce già («unclear or it is a company linked to another»); va confermato solo il modo di scriverle | PR 3 |
 | **D5** | In quali pagine va il filtro | Nelson | ricerca e rete subito, mappa dopo. Da mobile la home porterà alla ricerca | PR 6 |
 | **D6** | Il nome di Jon può comparire nei dati pubblici? | Jon, Nelson | chiederlo a Jon; in alternativa «Infonodes editorial review» | PR 1, 2, 3 |
 | **D7** | I NO da rileggere si pubblicano subito o dopo la rilettura? | Nelson | dopo: sono tre schede | PR 3 |
 
-**Dove entrerebbe il nome di Jon (D6).** In `author` e `description` di `history[]` e `validation[]` di 512 schede. La scheda di ricerca mostra entrambi i testi in «Change History» e «Validation», e le voci sono append-only: il testo si fissa prima della PR 2. Inoltre nei CSV sotto `rawdata/` (note e link suoi). Gli strumenti di `work/classificazioni/` non lo scrivono: l'autore è un argomento obbligatorio.
+**Cosa ne ricaviamo per le PR (2026-12-20):**
+- **PR 4 e 5:** un investitore senza categoria si mostra come «investor», non come «non classificato». Nel database il campo è assente e non si scrive nessun valore. La PR 5 aspetta il punto aperto 4.
+- **PR 4 e 5:** c'è una categoria in più, «ente pubblico» (`public_body`): ministeri, autorità, università pubbliche e simili. Nella rete resta da fissare il rapporto con «Gov Agencies», che è già una voce a parte.
+- **PR 6 e 8:** accanto a «defence tech» il sito dice che è la nostra definizione operativa. Le viste con due nomi della risposta (c) cadono.
+- **PR 8:** `defence_criteria.json` non serve più e si toglie, come previsto per (a).
+
+**Punti aperti dopo la risposta:**
+1. **Numeri chiave aspetta il lotto delle aziende mai valutate (PR 7)?** La risposta non lo dice. Finché Nelson non decide, la PR 8 resta dopo la PR 7, come nel piano.
+2. **Come si assegna `public_body` alle singole schede (PR 2)?** Il foglio di oggi non ha questa etichetta e nessuna riga la usa. Lo script accetta «Public Body» nella colonna del giudizio e non deduce la categoria da altre colonne (`IF PUBLIC, WHICH KIND?`, `type` del database). Serve un giudizio per scheda, scritto nel foglio. Da decidere anche le schede pubbliche che oggi hanno «Bank» o «Investment Fund».
+3. **Manca lo strumento che svuota i due campi: serve prima della PR 2.** `patch_clear_infonodes.py` li rifiuta e lavora su una scheda per volta. Senza, non c'è modo di tornare indietro dopo un import, e un giudizio tolto dal foglio ferma ogni import successivo (`--update` non basta). Lo stesso vale se una scheda classificata cambia tipo o perde il ruolo.
+4. **La divisione degli investitori si pubblica subito?** È la nostra lettura della risposta (sezione 1). Da confermare prima della PR 5.
+
+**Dove entrerebbe il nome di Jon (D6).** In `author` e `description` di `history[]` e `validation[]` di 511 schede. La scheda di ricerca mostra entrambi i testi in «Change History» e «Validation», e le voci sono append-only: il testo si fissa prima della PR 2. Inoltre nei CSV sotto `rawdata/` (note e link suoi). Gli strumenti di `work/classificazioni/` non lo scrivono: l'autore è un argomento obbligatorio.
 
 **Da chiedere a Jon, oltre a D6:**
 1. Ha usato la definizione scritta nella #291? Il commento è successivo all'ultima modifica del foglio delle aziende (2026-12-16). La risposta entra nella descrizione di ogni voce (PR 3).
@@ -35,6 +62,8 @@
 3. Le righe da rileggere (sezione 3), il lotto di 55 righe e una data.
 
 ## 3. Situazione al 2026-12-20
+
+**Rimisura su `main` a `d1435c7` (2026-12-20, per la PR 1), stessi fogli.** Gli investitori attivi con giudizio sono **123** (117 `IV-`, 6 `IN-`), non 124: `IV-0748` Temasek è stata unita a `IV-0549` Temasek Holdings (commit `866d272`) e le due righe avevano lo stesso giudizio. Le righe con giudizio su schede ritirate sono 8, non 7. Le aziende sono invariate (388). Nella rete cambiano Francia (88, 69 senza categoria), Stati Uniti (285, 212 senza categoria) e tutti i Paesi (697, 582 senza categoria). In Italia gli investitori sono invariati (27); le società sono 16, non 14. Numeri chiave è invariato: 355 partecipate, 149 con la regola di oggi, 43 `yes`, lotto di 55 righe. Le tabelle qui sotto restano quelle misurate a `c5c4d0a`; i valori attesi delle sezioni 4 e 7 sono aggiornati.
 
 ### Fogli
 I link sono nelle issue. Investitori modificato il 2026-10-14, aziende il 2026-12-16.
@@ -107,10 +136,10 @@ I fogli possono cambiare. Strumenti in `work/classificazioni/` (servono Python 3
    ```
    I due script `.js` eseguono il codice vero delle pagine: se `key-figures.html` o `networks.html` sono cambiate e danno errore, si aggiornano i segnaposto.
 5. **Provare** l'import su una copia: `bash work/classificazioni/prova_import.sh <cartella fuori dal repo>`.
-   Atteso: 124 e 388 schede scritte, secondo giro con file identico, `VALIDATION PASSED`, `CONTROLLO B3 SUPERATO`, indice MARLA identico.
+   Atteso: 123 e 388 schede scritte, secondo giro con file identico, `VALIDATION PASSED`, `CONTROLLO B3 SUPERATO`, indice MARLA identico.
 6. Se i numeri sono diversi, si aggiornano la sezione 3 e i valori attesi della sezione 7 nella stessa PR, con la nuova data.
 
-## 5. Schema proposto (D1)
+## 5. Schema (D1, chiusa il 2026-12-20)
 
 | Alternativa | A favore | Contro |
 |---|---|---|
@@ -119,9 +148,10 @@ I fogli possono cambiare. Strumenti in `work/classificazioni/` (servono Python 3
 | Liste `include` / `exclude` di `defence_criteria.json` | già previste da `ROADMAP.md` | nessun posto per «non chiaro», fonte e storia; non copre gli investitori |
 | Riscrivere `type` | nessun campo nuovo | perde la differenza tra Venture Capital e Investment Fund; cambia colori e «Top 5 investitori pubblici» |
 
-- `investor_category`: `venture_capital`, `investment_fund`, `bank`, `company`, più l'eventuale valore di #292 (e). Solo su schede con ruolo `investor`. `type` non cambia.
-- `defence_tech`: `yes`, `no`, `unclear`. Solo su schede `IN-` di tipo `company`. Se la risposta è (b), il nome va cambiato prima di scrivere dati.
-- **Campo assente = mai valutata.** `unclear` è il NULL della #291: in JSON `null` non si distinguerebbe da «mai valutata».
+- `investor_category`: `venture_capital`, `investment_fund`, `bank`, `company`, `public_body` (#292 (e)). Solo su schede con ruolo `investor`. `type` non cambia.
+- `defence_tech`: `yes`, `no`, `unclear`. Solo su schede `IN-` di tipo `company`.
+- **Campo assente = mai valutata**; per un investitore è la voce generica «investor». `null` = giudizio tolto. `unclear` è il NULL della #291: in JSON `null` non si distinguerebbe da «mai valutata».
+- **Schede ritirate:** l'import scrive solo sulle schede attive. Se però due schede già classificate vengono unite dopo, `merge_entities.py` lascia il perdente com'era: la ritirata tiene il campo, e `validate.py` lo accetta con le stesse regole delle attive.
 - **Provenienza:** `source_ref` è la riga del CSV (`classificazioni/<data>/aziende.csv#IN-0461`); `evidence_url` è il link del foglio, solo se è un URL valido; la descrizione, in inglese, cita il testo originale della cella e, per `defence_tech`, il criterio confermato da Jon.
 
 ## 6. Sequenza delle PR
@@ -129,18 +159,22 @@ I fogli possono cambiare. Strumenti in `work/classificazioni/` (servono Python 3
 Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo la fusione dei branch `sito/mobile` e `sito/scheda-285`, se sono ancora aperti.
 
 ### PR 1: strumenti e regole (nessun dato)
-- **Dipende da:** risposta alla #292, D1, (e).
+- **Dipende da:** definizione ed (e) nella #292, D1: arrivate il 2026-12-20.
 - **File:**
   - `scripts/import_classifications.py`: spostare la bozza da `work/classificazioni/` e rivederla;
   - `scripts/validate.py`: i due campi in `SOURCE_BLOCKS["infonodes"]` e un controllo su valori ammessi, ruolo, prefisso e tipo della scheda;
   - `scripts/merge_entities.py`: nel blocco che unisce `infonodes`, riga «DA DECIDERE a mano» quando uno dei due campi è diverso. Oggi tiene il valore del vincitore con una riga generica;
   - prove: `scripts/checks/test_import_classifications.py` (nuova), casi in `test_validate_struttura.py` e `test_merge_entities.py`, passo in `.github/workflows/check-pr.yml`;
   - `reference/SCHEMA.md`, `UPDATE_PROTOCOL.md` (`infonodes_field_set` vale anche per un giudizio della redazione), `SCRIPTS.md`.
+- **Come è fatta (2026-12-20):** con una riga ferma `--apply` non scrive niente, nemmeno le righe buone. Il rapporto contiene i testi pubblici di ogni scheda. Se due righe danno lo stesso giudizio alla stessa scheda, la prova e `source_ref` vengono dalla prima riga con un link valido; l'altra riga, con il suo link, sta nella descrizione. Se il vincitore di un'unione non può avere un campo del perdente, il campo non si copia e il dry-run lo dice.
 - **Casi della prova nuova:** ogni valore; ritirata senza conflitto e con conflitto; valore ignoto; cella svuotata dopo un import; valore cambiato senza e con `--update`; md5 del rapporto sbagliato; secondo giro vuoto; nessuna scrittura senza `--apply`.
-- **Rollback:** revert, solo finché i campi non sono nel database. Senza i due campi `validate.py` dà 512 errori sul database importato.
+- **Rollback:** revert, solo finché i campi non sono nel database. Senza i due campi `validate.py` dà 511 errori sul database importato.
 
 ### PR 2: dati, categoria degli investitori
-- **Dipende da:** PR 1, D6.
+- **Dipende da:** PR 1, D6, punto aperto 2 (come si assegna `public_body`).
+- **Da fare prima dell'import:**
+  - lo strumento che svuota i due campi (punto aperto 3), in una PR a parte;
+  - correggere nel foglio i 3 link che non sono URL: `IV-0177`, `IV-0604`, `IV-0700`. Dopo non basta: se cambia solo il link, la scheda risulta «uguale» e non si scrive niente.
 - **Passi:** sezione 4; commit di `rawdata/classificazioni/<data>/investitori.csv`; poi
   ```
   python3 scripts/import_classifications.py --campo investor_category --csv rawdata/classificazioni/<data>/investitori.csv \
@@ -148,11 +182,11 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
   ```
   Un revisore legge il rapporto e comunica il suo md5. Lo stesso comando con `--apply --rapporto-md5 <md5>` scrive solo se il rapporto non è cambiato.
   Infine `python3 scripts/validate.py` e, dopo `git fetch`, `python3 -I scripts/check_b3_branch.py`.
-- **Effetto pubblico immediato:** valore, autore e descrizione compaiono nella cronologia di 124 schede.
-- **Rollback:** revert solo subito dopo il merge e senza altre PR di dati in mezzo. Dopo, si svuota il campo con una voce di `history[]` (`infonodes_field_removed`): le voci non si cancellano.
+- **Effetto pubblico immediato:** valore, autore e descrizione compaiono nella cronologia di 123 schede.
+- **Rollback:** revert solo subito dopo il merge e senza altre PR di dati in mezzo. Dopo, si svuota il campo con una voce di `history[]` (`infonodes_field_removed`): le voci non si cancellano. Serve lo strumento del punto aperto 3.
 
 ### PR 3: dati, defence tech
-- **Dipende da:** PR 1, D2, D4, D6, D7, criterio confermato da Jon.
+- **Dipende da:** PR 1, D4, D6, D7, criterio confermato da Jon, strumento del punto aperto 3 (definizione di D2 chiusa).
 - **Passi:** come la PR 2, con `--campo defence_tech`, `aziende.csv` e `--criterio "<frase in inglese>"`.
   Se D7 rimanda i NO da rileggere, non si tocca il CSV: si aggiunge allo script un'opzione che salta gli ID indicati e li elenca nel rapporto.
 - **Attenzione:** 227 pagine pubbliche mostreranno `no` nella cronologia. Finché non c'è la PR 8, Numeri chiave conta 62 di queste aziende nel perimetro «defence tech».
@@ -166,18 +200,18 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
 - **Rollback:** revert; i dati restano.
 
 ### PR 5: sito, categorie nella rete (#290, seconda parte)
-- **Dipende da:** PR 2, risposte (d) ed (e).
+- **Dipende da:** PR 2, punto aperto 4 (pubblicare subito la divisione: da confermare).
 - **File:** `docs/networks.html` (`buildElements`, `updateStats`, `updateFocusStats`, legenda, pannello di dettaglio), `docs/web/i18n.js`.
-- **Risultato:** «Investor / Fund» resta come totale, con le categorie sotto e «non classificati» per ultimo. `updateFocusStats` oggi non conta il tipo `bank`, `buildElements` sì: si allinea qui.
+- **Risultato:** «Investor / Fund» resta come totale, con le categorie sotto, «ente pubblico» compresa, e per ultima la voce generica «investor» per chi non ne ha una. `updateFocusStats` oggi non conta il tipo `bank`, `buildElements` sì: si allinea qui.
 - **Rollback:** revert. Con la PR 5 fusa e verificata si chiude la #290.
 
 ### PR 6: sito, defence tech nelle schede e filtro (#291)
-- **Dipende da:** PR 3, D2, D5.
+- **Dipende da:** PR 3, D5.
 - **File:** `docs/web/app.js`, `docs/search.html`, `docs/networks.html`, `docs/web/i18n.js`; `docs/index.html` in una PR successiva.
 - **Risultato:**
   - scheda: badge solo con `yes`, e una riga con il valore scritto per esteso («sì», «no», «non chiaro o controllata di un'altra società», «non valutata»), la definizione e il link alla prova;
   - filtro sui soli `yes` nelle pagine di D5, con il parametro nell'URL e `pushState` (`reference/CONVENZIONI-SITO.md`);
-  - nota in Numeri chiave: la pagina usa ancora un criterio diverso. Con la risposta (c) bastano i due nomi.
+  - nota in Numeri chiave: la pagina usa ancora un criterio diverso, finché non c'è la PR 8.
 - **Rollback:** revert. La #291 si chiude quando il filtro è nelle pagine decise.
 
 ### PR 7: dati, lotto di 55 righe
@@ -186,9 +220,9 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
 - **Rollback:** come la PR 2.
 
 ### PR 8: sito, Numeri chiave
-- **Dipende da:** PR 7, D2 con risposta (a) o (c). Conviene una issue propria: cambia classifiche pubblicate.
+- **Dipende da:** PR 3; se anche dalla PR 7 è il punto aperto 1. Conviene una issue propria: cambia classifiche pubblicate.
 - **File:** `docs/key-figures.html` (`isDefenceTech`, selettore, testi), `docs/web/i18n.js` (`kf.scope_*`, `kf.caveat_scope` nelle 4 lingue). Il selettore passa da `replaceState` a `pushState`.
-- **Con (a):** il perimetro sono i `yes`; si tolgono `docs/data/defence_criteria.json`, la sua riga in `scripts/checks/check_site_clean.py` e il suo uso in `scripts/export_labelling_sheets.py`. **Con (c):** la regola di oggi resta con il nome largo e si aggiunge la vista dei `yes`.
+- **Con (a):** il perimetro sono i `yes`; si tolgono `docs/data/defence_criteria.json`, la sua riga in `scripts/checks/check_site_clean.py` e il suo uso in `scripts/export_labelling_sheets.py`. Il testo dice che è la nostra definizione operativa.
 - **Rollback:** revert: torna la regola di oggi.
 
 **MARLA:** l'indice non cambia con nessuna di queste PR (provato su copia) e non si rigenera qui. Portare le classificazioni nel chatbot è una decisione a parte (#241).
@@ -212,23 +246,23 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
 
 | PR | Controllo | Comando o passo | Atteso | Chiuso se |
 |---|---|---|---|---|
-| 1 | Import su copia | `bash work/classificazioni/prova_import.sh <cartella>` | 124 e 388 schede; secondo giro identico; validate e B3 superati; indice identico | tutto come atteso e `git status` pulito |
+| 1 | Import su copia | `bash work/classificazioni/prova_import.sh <cartella>` | 123 e 388 schede; secondo giro identico; validate e B3 superati; indice identico | tutto come atteso e `git status` pulito |
 | 1 | Conflitti yes/no nelle unioni | su una copia importata: `python3 -I scripts/merge_entities.py IN-0347 IN-0488 --why test --db <copia> --edf-orgs <copia>` | il dry-run stampa «DA DECIDERE» per `defence_tech` | la riga c'è e la prova in CI la copre |
 | 1 | Casi d'errore | `python3 -B -I scripts/checks/test_import_classifications.py` | tutti i casi della sezione 6 | passa, e fallisce se si toglie un controllo dallo script |
 | 2, 3, 7 | Secondo giro | stesso comando dell'import, senza `--apply` | «valori da scrivere: {}», nessuna riga FERMA | zero modifiche |
 | 2, 3, 7 | Solo le modifiche previste | prima del merge: `python3 -I scripts/check_b3_branch.py` | superato; schede cambiate = schede scritte nel rapporto | nessuna scheda o relazione in più |
-| 2 | Conteggi dal database | `node work/classificazioni/misura_rete.js --da-db` | 118 `IV-` e 6 `IN-`; tabella della rete come in sezione 3 | uguali a quelli dal CSV |
+| 2 | Conteggi dal database | `node work/classificazioni/misura_rete.js --da-db` | 117 `IV-` e 6 `IN-`, più le schede con `public_body`; rete come nella rimisura della sezione 3 | uguali a quelli dal CSV |
 | 3 | Conteggi dal database | `node work/classificazioni/misura_defence.js --da-db` | 118 yes, 227 no, 43 unclear | uguali a quelli dal CSV |
-| 2, 3 | Schede ritirate | comando R, sotto | nessuna ritirata con i due campi; valore presente sulle 8 schede attive elencate in sezione 3 | 0 ritirate, 8 su 8 |
+| 2, 3 | Schede ritirate | comando R, sotto | nessuna ritirata con i due campi, salvo i perdenti di unioni fatte dopo un import; valore presente sulle 8 schede attive elencate in sezione 3 | 0 ritirate, 8 su 8 |
 | 2, 3, 7 | Campione contro il foglio vivo | comando C, sotto; poi confronto a vista con il foglio riaperto | 20 su 20: valore, testo originale nella descrizione, riga in `source_ref` | una sola differenza riapre la PR |
 | 4 | Esempio della #290 | `search.html?lang=en&organization=IV-0228` | `investor`, `venture capital`, `IV-0228` | anche nel confronto tra schede e nei suggerimenti |
-| 4 | Ritirata passata all'attiva; scheda senza categoria | `IN-0339`; `IV-0173` | badge «investor: investment fund»; nessuna categoria | come atteso |
-| 5 | Esempio della #290 | `networks.html?edf=0&inv=1&lang=en&country=Italy` | 14 società; 27 investitori = 1 + 4 + 1 + 0 + 21 | la somma delle categorie dà il totale in Italia, Francia, Stati Uniti e «tutti» |
+| 4 | Ritirata passata all'attiva; scheda senza categoria | `IN-0339`; `IV-0329` (vuota nel foglio del 2026-12-20: se riceve una categoria si cambia esempio) | badge «investor: investment fund»; solo «investor» | come atteso |
+| 5 | Esempio della #290 | `networks.html?edf=0&inv=1&lang=en&country=Italy` | 16 società; 27 investitori = 1 + 4 + 1 + 0 + 21, da rimisurare se uno dei 27 diventa `public_body` | la somma delle categorie, con la voce generica «investor», dà il totale in Italia, Francia, Stati Uniti e «tutti» |
 | 5 | Conteggio sul nodo scelto | clic su una società finanziata da una scheda di tipo `bank` | l'investitore è contato | prima e dopo il clic stesso criterio |
 | 6 | Quattro stati | `IN-1318` (yes), un NO, un `unclear` e `IN-1235` (non valutata, finché non c'è la PR 7) | badge solo sul primo; quattro testi diversi | nessuno legge «no» dove manca il giudizio |
 | 6 | Filtro | pagine di D5: attivare, ricaricare, tasto Indietro, condividere l'URL; ripetere da mobile | restano solo `yes` (118 in tutto, 51 con progetti EDF); Indietro lo toglie | funziona in ogni pagina decisa |
 | 7 | Lotto completo | `node work/classificazioni/misura_defence.js --da-db --lotto <file>` | righe 1 e 3 del lotto a zero; restano solo quelle lasciate `unclear` da Jon | ogni riga ha un esito |
-| 8 | Perimetro | `key-figures.html?mode=investment&scope=defence&lang=it` contro `misura_defence.js --da-db`, regola R2 | con (a): 43 più i nuovi yes del lotto, su 355; con (c): anche 149 nella vista larga | pagina e script danno gli stessi numeri e le stesse cinque classifiche |
+| 8 | Perimetro | `key-figures.html?mode=investment&scope=defence&lang=it` contro `misura_defence.js --da-db`, regola R2 | 43, più i nuovi yes del lotto se la PR 7 viene prima, su 355 | pagina e script danno gli stessi numeri e le stesse cinque classifiche |
 | 8 | Testo e file tolti | leggere il testo nelle 4 lingue; `python3 scripts/checks/check_site_refs.py` | descrive la regola in uso; nessun richiamo a file assenti | come atteso |
 
 Comando R (schede ritirate con i campi: atteso `[]`; poi i valori sulle 8 schede attive):
@@ -270,8 +304,8 @@ Con tutte le PR previste dalla risposta alla #292 fuse e verificate, #290, #291 
 | Rischio | Contromisura |
 |---|---|
 | NO letto come «non lavora per la difesa» | definizione accanto al valore; badge solo con `yes` |
-| Sito incoerente tra PR 3 e PR 8 | nota in Numeri chiave (PR 6); con la risposta (c) lo risolvono i due nomi |
-| Testo sbagliato in 512 cronologie | testo deciso prima (D6, criterio), letto nel dry-run da un revisore |
+| Sito incoerente tra PR 3 e PR 8 | nota in Numeri chiave (PR 6) |
+| Testo sbagliato in 511 cronologie | testo deciso prima (D6, criterio), letto nel dry-run da un revisore |
 | Foglio cambiato durante il lavoro | CSV con data e md5; sezione 4 prima di ogni PR di dati |
 | Altra PR di dati in corso | una alla volta; se `main` cambia si rilancia l'import |
 

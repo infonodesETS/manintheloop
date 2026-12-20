@@ -6,7 +6,8 @@ Lancia validate.py sul database del repo, che deve passare, e su copie
 modificate in una cartella temporanea, una modifica per copia: ognuna deve
 fallire con il messaggio atteso. I casi di AVVISI invece devono passare e
 mostrare (o non mostrare) un avviso: per ora quello dei paesi scritti in due
-forme, che esclude le schede ritirate (decisione di Nelson, 2026-12-12). Il database del repo non viene toccato.
+forme, che esclude le schede ritirate (decisione di Nelson, 2026-12-12), e le classificazioni manuali ammesse,
+anche su una scheda ritirata (2026-12-20). Il database del repo non viene toccato.
 
 Quando si aggiunge una chiave nelle tabelle di validate.py (TOP_KEYS,
 ENTITY_KEYS, SOURCE_BLOCKS, REL_KEYS) questa prova continua a passare; se un
@@ -59,6 +60,15 @@ def relazione(db, tipo):
     return next(r for r in db["relationships"] if r["type"] == tipo)
 
 
+def classifica(db, campo, valore, prefisso="IN-", tipo="company", ruolo="manufacturer", ritirata=False, nuovo_tipo=None):
+    """Scrive una classificazione manuale sulla prima scheda senza, con quel prefisso, tipo e ruolo, attiva o ritirata."""
+    e = next(e for e in db["entities"] if e["id"].startswith(prefisso) and e["type"] == tipo and e["roles"] == [ruolo]
+             and any(h.get("action") == "entity_retired" for h in e["history"]) == ritirata
+             and campo not in (e["sources"].get("infonodes") or {}))
+    e["sources"]["infonodes"] = dict(e["sources"].get("infonodes") or {}, **{campo: valore})
+    e["type"] = nuovo_tipo or tipo
+
+
 # (nome, modifica della copia, testo che deve comparire nell'output di validate.py)
 CASI = [
     ("chiave sconosciuta in testa al file",
@@ -92,7 +102,37 @@ CASI = [
     ("instance_of null",
      lambda db: con_wikidata(db)["sources"]["wikidata"].update(instance_of=None),
      "sources.wikidata.instance_of: null, expected list"),
+    ("defence_tech con un valore non ammesso",
+     lambda db: classifica(db, "defence_tech", "maybe"), "sources.infonodes.defence_tech: 'maybe' is not one of"),
+    ("investor_category con un valore non ammesso",
+     lambda db: classifica(db, "investor_category", "Bank", "IV-", "fund", "investor"),
+     "sources.infonodes.investor_category: 'Bank' is not one of"),
+    ("defence_tech che non è un testo",
+     lambda db: classifica(db, "defence_tech", True), "sources.infonodes.defence_tech: boolean, expected string or null"),
+    ("investor_category su una scheda senza ruolo investor",
+     lambda db: classifica(db, "investor_category", "bank"),
+     "sources.infonodes.investor_category: only on IV- and IN- entities with role investor"),
+    ("investor_category su una persona con ruolo investor",
+     lambda db: classifica(db, "investor_category", "company", "PER-", "person", "investor"),
+     "sources.infonodes.investor_category: only on IV- and IN- entities with role investor"),
+    ("defence_tech su una scheda IV-, anche se di tipo company",
+     lambda db: classifica(db, "defence_tech", "yes", "IV-", "fund", "investor", nuovo_tipo="company"),
+     "sources.infonodes.defence_tech: only on IN- entities of type company"),
+    ("defence_tech su una scheda IN- che non è una società",
+     lambda db: classifica(db, "defence_tech", "no", tipo="institution"),
+     "sources.infonodes.defence_tech: only on IN- entities of type company"),
+    ("defence_tech con un valore non ammesso su una ritirata",
+     lambda db: classifica(db, "defence_tech", "maybe", ritirata=True), "'maybe' is not one of"),
 ]
+
+
+def classificazioni_ammesse(db):
+    for v in ("venture_capital", "investment_fund", "bank", "company", "public_body", None):
+        classifica(db, "investor_category", v, "IV-", "fund", "investor")
+    for v in ("yes", "no", "unclear", None):
+        classifica(db, "defence_tech", v)
+    classifica(db, "defence_tech", "no", ritirata=True)   # la lascia così un'unione: nessun errore
+
 
 # avvisi (non bloccanti): validate.py deve passare (exit 0) e il testo deve comparire o no
 # (nome, modifica della copia, testo, deve comparire)
@@ -102,6 +142,8 @@ AVVISI = [
     ("paese in due forme su una scheda attiva: avviso",
      lambda db: paese(db, "USA", attiva=True),
      "sources.infonodes.country: the same country in 2 forms: 'USA' (", True),
+    ("classificazioni manuali ammesse, null e scheda ritirata compresi: passa",
+     classificazioni_ammesse, "VALIDATION PASSED", True),
 ]
 
 

@@ -247,6 +247,18 @@ Added in B1 (decisions S1, S4, S7 in `reference/S1…S7`). **Reference to the so
 
 `headquarters` (string) is only in `IN-1249` (AMD): the headquarters set by hand on 2026-04-23 by `patch_hq_conflicts.py` after a conflict with Crunchbase, which then gave Cologne; checked against the 10-K on 2026-12-02 and kept.
 
+**Manual classifications** (2026-12-20, issues #290, #291 and #292): two optional fields with the judgement of the editorial team, written by `scripts/import_classifications.py` from the sheets and checked by `validate.py` (check 13).
+
+| Field | Values | Only on |
+|---|---|---|
+| `investor_category` | `venture_capital`, `investment_fund`, `bank`, `company`, `public_body` (ministries, authorities, public universities and similar) | `IV-` and `IN-` entities with role `investor` (not persons) |
+| `defence_tech` | `yes`, `no`, `unclear` (looked at, without a yes or a no) | `IN-` entities of type `company` |
+
+- **Field absent: never assessed.** For an investor it means the generic "investor": no value is written. `null` means that a judgement was removed (its old value is in `history[]`). Neither is a "no".
+- `investor_category` does not change `type`, and `defence_tech` does not change `sector`. `defence_tech` is our working definition, not an official classification.
+- Who judged, the row of the sheet (`source_ref`) and the link to the evidence (`evidence_url`, when the sheet has a URL) are in the `history[]` and `validation[]` entries of the field.
+- Retired entities: the import writes only on active ones, but the loser of a later merge keeps the fields it had. `validate.py` applies the same rules to them and does not report them.
+
 ### `sources.edf`
 
 Companies and other organisations that took part in a European Defence Fund (EDF) project, built by `scripts/build_edf_entities.py` from `edf_calls.json` (EU Funding & Tenders portal). `null` for entities with no EDF participation. Keys and types as checked by `validate.py` (check 13, 2026-12-06):

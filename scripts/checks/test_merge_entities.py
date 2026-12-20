@@ -11,7 +11,12 @@ Checked:
     retired loser; the other validation entries of the loser are copied as before; the result passes validate.py;
   - the same when the winner has no QID and adopts the loser's QID ("adottato dal perdente");
   - no QID on either card: the entry is copied with from_entity, as before, and no `SEGNALE:` line is printed;
-  - winner with `confirmed_no_entry` that receives the loser's QID: `SEGNALE:` line; the winner's entry stays.
+  - winner with `confirmed_no_entry` that receives the loser's QID: `SEGNALE:` line; the winner's entry stays;
+  - manual classifications in sources.infonodes (2026-12-20): `defence_tech` or `investor_category` different on the two
+    cards: `DA DECIDERE a mano` line, the winner's value stays and the loser's is kept in `preserved`; a value only on
+    the loser, or the same on both: no line; `defence_tech` on a loser merged into a card that cannot have it (not `IN-`,
+    or not a company), or `investor_category` on a loser merged into a `PER-` card: line, not copied, kept in `preserved`. Every result passes validate.py, also with the retired
+    loser that still carries the field.
 The real docs/data/database.json and docs/data/edf_orgs.json are never written (md5 checked before and after).
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_merge_entities.py
@@ -138,6 +143,59 @@ class TestMergeNoEntry(unittest.TestCase):
         self.assertEqual(w["wikidata_id"], "Q42")
         self.assertIn(NO_ENTRY, w["validation"])  # append-only: the winner's own entry stays
         self.validate()
+
+    # manual classifications (2026-12-20)
+    def merge(self, winner_inf, loser_inf, winner_id="IN-0001", **winner_fields):
+        """Dry-run and --apply; returns the DA DECIDERE lines, the winner, the loser and `preserved`."""
+        w, l = card("IN-0001"), card("IN-0002")
+        w.update(winner_fields, id=winner_id)
+        w["sources"]["infonodes"], l["sources"]["infonodes"] = winner_inf, loser_inf
+        if any("investor_category" in (x or {}) for x in (winner_inf, loser_inf)):
+            w["roles"], l["roles"] = ["investor"], ["investor"]
+        self.write_db(w, l)
+        cmd = [sys.executable, "-B", "-I", SCRIPT, winner_id, "IN-0002", "--why", WHY, "--db", self.db, "--edf-orgs", self.eo]
+        out = []
+        for extra in ([], ["--history-letta", "--apply"]):
+            p = subprocess.run(cmd + extra, capture_output=True, text=True, cwd=self.tmp.name)
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            out.append([x for x in p.stdout.splitlines() if "DA DECIDERE a mano: sources.infonodes." in x])
+        self.assertEqual(out[0], out[1])
+        with open(self.db, encoding="utf-8") as f:
+            ents = {e["id"]: e for e in json.load(f)["entities"]}
+        self.validate()
+        dec = [h for h in ents[winner_id]["history"] if h.get("action") == "dedup_decision"][-1]
+        self.assertEqual(ents["IN-0002"]["sources"]["infonodes"], loser_inf)   # the retired loser keeps its value
+        return out[0], ents[winner_id], dec.get("preserved", {})
+
+    def test_different_judgements(self):
+        for field, a, b in (("defence_tech", "yes", "no"), ("investor_category", "bank", "public_body")):
+            lines, w, preserved = self.merge({field: a}, {field: b})
+            self.assertEqual(len(lines), 1, lines)
+            self.assertIn("sources.infonodes.%s: giudizi diversi ('%s' sul vincitore, '%s' sul perdente)" % (field, a, b), lines[0])
+            self.assertEqual(w["sources"]["infonodes"][field], a)
+            self.assertEqual(preserved["sources.infonodes"], {field: b})
+
+    def test_no_line_when_nothing_to_decide(self):
+        for winner_inf in (None, {"defence_tech": "no"}):
+            lines, w, preserved = self.merge(winner_inf, {"defence_tech": "no"})
+            self.assertEqual((lines, w["sources"]["infonodes"], preserved), ([], {"defence_tech": "no"}, {}))
+        # the other fields keep the generic line only
+        self.assertEqual(self.merge({"country": "Italy"}, {"country": "France"})[0], [])
+
+    def test_winner_cannot_have_defence_tech(self):
+        for k in ({"winner_id": "IV-0001", "type": "company", "roles": ["investor"]}, {"type": "institution"}):
+            lines, w, preserved = self.merge(None, {"defence_tech": "yes", "country": "Italy"}, **k)
+            self.assertEqual(len(lines), 1, lines)
+            self.assertIn("non puo avere il campo", lines[0])
+            self.assertEqual(w["sources"]["infonodes"], {"country": "Italy"})
+            self.assertEqual(preserved["sources.infonodes"], {"defence_tech": "yes"})
+
+    def test_person_cannot_have_investor_category(self):
+        lines, w, preserved = self.merge(None, {"investor_category": "bank"}, winner_id="PER-0001", type="person")
+        self.assertEqual(len(lines), 1, lines)
+        self.assertIn("non puo avere il campo", lines[0])
+        self.assertNotIn("investor_category", w["sources"]["infonodes"])
+        self.assertEqual(preserved["sources.infonodes"], {"investor_category": "bank"})
 
 
 if __name__ == "__main__":
