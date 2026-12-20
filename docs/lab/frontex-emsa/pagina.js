@@ -27,7 +27,7 @@
       const miei = A.contratti.filter(c => haVinto(c, k)).sort((a, b) => b.tetto - a.tetto);
       const ids = f.id ? [f.id] : f.gruppo ? f.gruppo.ids : [], m = fondi(ids);
       ids.filter(ritirata).forEach(i => console.warn('Scheda assente o ritirata: ' + i + ' (' + f.nome + ')'));
-      V[k] = { k, f, miei, ids, m, tipo: miei[0].cosa, stato: m.euro > 0 ? (f.id ? 'si' : 'gruppo') : 'no' };
+      V[k] = { k, f, miei, ids, m, tipo: miei[0].cosa, anche: Object.keys(TIPI).filter(t => t !== miei[0].cosa && miei.some(c => c.cosa === t)), stato: m.euro > 0 ? (f.id ? 'si' : 'gruppo') : 'no' };
     });
     const tutti = Object.values(V).sort((a, b) => breve(a.k).localeCompare(breve(b.k), 'it'));
 
@@ -83,7 +83,7 @@
       $('parete').innerHTML = Object.entries(TIPI).map(([t, titolo]) => {
         const x = r.filter(v => v.tipo === t); if (!x.length) return '';
         return `<h3>${titolo}<small>${num(x.length)}</small></h3><div class="caselle">${x.map(v => { const su = st.azienda === v.k;
-          return `<button type="button" class="c ${v.stato}" data-azienda="${v.k}" aria-expanded="${su}" ${su ? 'aria-controls="dettaglio"' : ''} aria-label="${esc(v.f.nome)}. ${STATI[v.stato]}">${esc(breve(v.k))}</button>${su ? dettaglio(v) : ''}`; }).join('')}</div>`;
+          return `<button type="button" class="c ${v.stato}" data-azienda="${v.k}" aria-expanded="${su}" ${su ? 'aria-controls="dettaglio"' : ''} aria-label="${esc(v.f.nome)}. ${STATI[v.stato]}${v.anche.length ? '. Anche ' + v.anche.join(' e ') : ''}"><span>${esc(breve(v.k))}${v.anche.length ? `<small>anche ${v.anche.join(' e ')}</small>` : ''}</span></button>${su ? dettaglio(v) : ''}`; }).join('')}</div>`;
       }).join('');
       elencoContratti();
     }
@@ -132,7 +132,7 @@
       <li><b>«Non ne abbiamo trovati»</b> vuol dire che nel nostro database non ci sono contributi del Fondo europeo per la difesa a quell'azienda o al gruppo che conosciamo. Può lavorare per la difesa in altri modi.</li>
       <li><b>I gruppi cambiano.</b> Alcune aziende hanno cambiato proprietario dopo aver vinto: dove lo sappiamo, c'è la data.</li>
       <li><b>Le due agenzie e il Fondo.</b> Frontex aiuta i Paesi dell'Unione europea e dell'area Schengen a gestire le frontiere esterne. EMSA si occupa di sicurezza in mare e inquinamento delle navi. Il Fondo europeo per la difesa finanzia ricerca e sviluppo militare.${fonte({ titolo: 'Frontex', url: 'https://www.frontex.europa.eu/about-frontex/who-we-are/tasks-mission/' })}${fonte({ titolo: 'Unione europea, scheda di EMSA', url: 'https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-maritime-safety-agency-emsa_en' })}${fonte({ titolo: 'Commissione europea', url: 'https://defence-industry-space.ec.europa.eu/eu-defence-industry/european-defence-fund-edf-official-webpage-european-commission_en' })}</li>
-      <li><b>Le aziende sono divise</b> per quello che vendono nel loro contratto con il tetto più alto.</li>
+      <li><b>Le aziende sono divise</b> per quello che vendono nel loro contratto con il tetto più alto. Se hanno vinto anche altro, è scritto nella casella.</li>
       <li><b>Fonti.</b> Appalti: elaborazione su avvisi <a href="https://ted.europa.eu/">TED</a>, la gazzetta europea degli appalti. Fondi per la difesa: database di <a href="https://mitl.infonodes.org/">Man in the Loop</a>, letto dal vivo. Le frasi con la scritta «Dal web» vengono dalla fonte indicata. Avvisi e siti letti il ${data(A.lettoIl)}.</li></ul>`;
     $('intro').textContent = `Due agenzie dell'Unione europea pagano aziende private ed enti per farlo, con aerei, droni e satelliti. Ne abbiamo contati ${num(tutti.length)}.`;
     $('stato').textContent = 'Database aggiornato il ' + data(db.aggiornato);
