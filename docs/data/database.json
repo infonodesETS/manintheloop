@@ -286320,6 +286320,53 @@
           "old": null,
           "new": "sources.wikidata populated (Q1136226)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1136226)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0138",
+              "target": "IN-1341",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0358",
+              "target": "IN-1341",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0317",
+              "target": "IN-1341",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0331",
+              "target": "IN-1341",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0255",
+              "target": "IN-1341",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "5 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0138, IV-0358, IV-0317, IV-0331, IV-0255. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile united-aircraft-68e4, line 173 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: 'United Aircraft' (Shenzhen, China; uatair.com), a drone manufacturer. This card is the Russian United Aircraft Corporation (Moscow; INN 7708619320): a different company. The block was removed on 2026-04-24 (two cb_wrong_entity entries), but the relationships stayed. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -286407,6 +286454,20 @@
           "description": "Headquarters conflict reviewed 2026-12-02: stale. The field_conflict entry of 2026-04-24 quotes the Crunchbase value 'Shenzhen, Guangdong, China' of the profile united-aircraft-68e4, which was removed on 2026-04-24 as a wrong match (two cb_wrong_entity entries of that day). The card has no Crunchbase block now. sources.wikidata.headquarters 'Moscow' matches the Russian Unified State Register of Legal Entities (EGRUL, https://egrul.nalog.ru, extract of 2026-12-02), which for the public joint-stock company ОБЪЕДИНЕННАЯ АВИАСТРОИТЕЛЬНАЯ КОРПОРАЦИЯ (INN 7708619320, the tax ID on the card; OGRN 1067759884598) gives the legal address \"125424, Г.МОСКВА, ВН.ТЕР.Г. МУНИЦИПАЛЬНЫЙ ОКРУГ ПОКРОВСКОЕ-СТРЕШНЕВО, Ш. ВОЛОКОЛАМСКОЕ, Д. 75А\", recorded on 2026-05-15. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0138",
+            "IV-0358",
+            "IV-0317",
+            "IV-0331",
+            "IV-0255"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0138, IV-0358, IV-0317, IV-0331, IV-0255. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile united-aircraft-68e4, line 173 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: 'United Aircraft' (Shenzhen, China; uatair.com), a drone manufacturer. This card is the Russian United Aircraft Corporation (Moscow; INN 7708619320): a different company. The block was removed on 2026-04-24 (two cb_wrong_entity entries), but the relationships stayed. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -438993,41 +439054,6 @@
     {
       "source": "IV-0424",
       "target": "IN-1340",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0138",
-      "target": "IN-1341",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0358",
-      "target": "IN-1341",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0317",
-      "target": "IN-1341",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0331",
-      "target": "IN-1341",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0255",
-      "target": "IN-1341",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
