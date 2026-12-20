@@ -177208,6 +177208,7 @@
       "id": "IN-0841",
       "type": "company",
       "roles": [
+        "investor",
         "manufacturer"
       ],
       "name": "Leonardo",
@@ -177485,6 +177486,36 @@
           "new_value": "Leonardo",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'LEONARDO - SOCIETA PER  AZIONI' (edf_orgs.json organization_name, PIC 998627417); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-04-22",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0349"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0349",
+          "note": "Unita IV-0349 (Leonardo Company) in questa entita. Motivo: Same legal entity. Decisive evidence: the only investment of the card is Hensoldt, and Leonardo S.p.A. announced on 2022-01-03 the purchase of 25.1% of Hensoldt (https://www.leonardo.com/en/press-release-detail/-/detail/03-01-2022-leonardo-completes-the-acquisition-of-hensoldt). Weak point: the stake has changed since; Hensoldt's 2025 annual report, read only as a search extract, gives 22.8%. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "absorbed": [
+            "sources.infonodes: 1 campi diversi conservati in history (extracted_at)",
+            "roles -> ['investor', 'manufacturer']",
+            "relazioni: 1 spostate sul vincitore"
+          ],
+          "loser_name": "Leonardo Company",
+          "preserved": {
+            "sources.infonodes": {
+              "extracted_at": "2026-04-22"
+            }
+          }
         }
       ],
       "validation": [
@@ -177541,6 +177572,12 @@
           "description": "Name corrected: 'Leonardo Societa Per Azioni' -> 'Leonardo'. EDF raw name 'LEONARDO - SOCIETA PER  AZIONI' (edf_orgs.json organization_name, PIC 998627417); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-11"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0349 (Leonardo Company) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -316122,6 +316159,13 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-0841 (Leonardo). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: the only investment of the card is Hensoldt, and Leonardo S.p.A. announced on 2022-01-03 the purchase of 25.1% of Hensoldt (https://www.leonardo.com/en/press-release-detail/-/detail/03-01-2022-leonardo-completes-the-acquisition-of-hensoldt). Weak point: the stake has changed since; Hensoldt's 2025 annual report, read only as a search extract, gives 22.8%. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0841",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -316130,6 +316174,13 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-0841 (Leonardo). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: the only investment of the card is Hensoldt, and Leonardo S.p.A. announced on 2022-01-03 the purchase of 25.1% of Hensoldt (https://www.leonardo.com/en/press-release-detail/-/detail/03-01-2022-leonardo-completes-the-acquisition-of-hensoldt). Weak point: the stake has changed since; Hensoldt's 2025 annual report, read only as a search extract, gives 22.8%. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0841",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -438520,11 +438571,18 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0349",
+      "source": "IN-0841",
       "target": "IN-1289",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
+      "created_at": "2026-04-22",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0349 -> IN-0841 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0582",
