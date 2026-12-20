@@ -291205,7 +291205,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -291282,6 +291282,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q112683459)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q112683459)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://reports.adviserinfo.sec.gov/reports/ADV/315482/PDF/315482.pdf",
+          "description": "Country of the investor. The card is the investor in Electronic Arts (IN-0117), whose announcement of 2026-08-04 names Affinity Partners as a buyer. Decisive evidence: \"City: SUNNY ISLES BEACH State: Florida Country: United States\". Weak point: the form is filed by A Fin Management LLC, the management company of Affinity Partners; the link between the two names comes from its SEC brochure (2024). The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://reports.adviserinfo.sec.gov/reports/ADV/315482/PDF/315482.pdf"
         }
       ],
       "validation": [
@@ -291308,6 +291318,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q112683459). label='Affinity Partners'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Electronic Arts (IN-0117), whose announcement of 2026-08-04 names Affinity Partners as a buyer. Decisive evidence: \"City: SUNNY ISLES BEACH State: Florida Country: United States\". Weak point: the form is filed by A Fin Management LLC, the management company of Affinity Partners; the link between the two names comes from its SEC brochure (2024). The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://reports.adviserinfo.sec.gov/reports/ADV/315482/PDF/315482.pdf",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -295074,7 +295094,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -295154,6 +295174,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q590271)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q590271)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.ib.barclays/disclosures.html",
+          "description": "Country of the investor. The card is the Barclays business linked to Telefonica (IN-0369). Decisive evidence: \"Barclays Bank PLC. Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority. Registered in England. Registered No: 1026167. Registered Office: 1 Churchill Place, London E14 5HP.\". Weak point: Barclays Investment Bank is a division; the country is that of Barclays Bank PLC, named on its website. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.ib.barclays/disclosures.html"
         }
       ],
       "validation": [
@@ -295180,6 +295210,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q590271). label='Barclays Investment Bank'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the Barclays business linked to Telefonica (IN-0369). Decisive evidence: \"Barclays Bank PLC. Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority. Registered in England. Registered No: 1026167. Registered Office: 1 Churchill Place, London E14 5HP.\". Weak point: Barclays Investment Bank is a division; the country is that of Barclays Bank PLC, named on its website. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.ib.barclays/disclosures.html",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -296459,7 +296499,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "India",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -296538,6 +296578,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q93924)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q93924)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "India",
+          "source_ref": "https://www.bharti.com/contact.html",
+          "description": "Country of the investor. The card is the Indian group linked to Eutelsat (IN-0669). GLEIF also gives India for Bharti Enterprises Limited (LEI 33580071B6ZI4OOERK46). Decisive evidence: \"Nelson Mandela Road, Vasant Kunj, Phase II New Delhi - 110070\". Weak point: the Eutelsat stake is held by a group company, Bharti Space Limited, registered in the United Kingdom (no. 13228343); the country here is that of the parent group. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.bharti.com/contact.html"
         }
       ],
       "validation": [
@@ -296564,6 +296614,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q93924). label='Bharti Enterprises'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the Indian group linked to Eutelsat (IN-0669). GLEIF also gives India for Bharti Enterprises Limited (LEI 33580071B6ZI4OOERK46). Decisive evidence: \"Nelson Mandela Road, Vasant Kunj, Phase II New Delhi - 110070\". Weak point: the Eutelsat stake is held by a group company, Bharti Space Limited, registered in the United Kingdom (no. 13228343); the country here is that of the parent group. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.bharti.com/contact.html",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -301380,7 +301440,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -301457,6 +301517,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q5184650)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5184650)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.crestview.com/contact",
+          "description": "Country of the investor. The card is the private equity firm linked to Charter Communications (IN-0076). Decisive evidence: \"590 Madison Avenue 42nd Floor New York, NY 10022\". Weak point: some of its funds are registered in the Cayman Islands (GLEIF), with headquarters in New York. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.crestview.com/contact"
         }
       ],
       "validation": [
@@ -301483,6 +301553,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q5184650). label='Crestview Partners'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the private equity firm linked to Charter Communications (IN-0076). Decisive evidence: \"590 Madison Avenue 42nd Floor New York, NY 10022\". Weak point: some of its funds are registered in the Cayman Islands (GLEIF), with headquarters in New York. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.crestview.com/contact",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -307243,7 +307323,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -307320,6 +307400,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q5531717)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q5531717)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.generalatlantic.com/brochure/",
+          "description": "Country of the investor. The card is the investor in CrowdStrike (IN-0103), listed among the investments on its own website. Decisive evidence: \"Park Avenue Plaza 55 East 52nd Street, 33rd Floor New York, NY 10055\". Weak point: the brochure is dated 2024-10-11 and is filed by the management company, General Atlantic Service Company, L.P. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.generalatlantic.com/brochure/"
         }
       ],
       "validation": [
@@ -307346,6 +307436,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q5531717). label='General Atlantic'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in CrowdStrike (IN-0103), listed among the investments on its own website. Decisive evidence: \"Park Avenue Plaza 55 East 52nd Street, 33rd Floor New York, NY 10055\". Weak point: the brochure is dated 2024-10-11 and is filed by the management company, General Atlantic Service Company, L.P. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.generalatlantic.com/brochure/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -309586,7 +309686,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -309664,6 +309764,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q16994799)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q16994799)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.harbourvest.com/us/en/about-harbourvest/our-locations",
+          "description": "Country of the investor. The card is the private markets firm linked to CDW (IN-0069) and Exxelia (IN-1279). GLEIF also gives Boston for HarbourVest Partners, LLC (LEI 5493001MCDH7I6NIXC24). Decisive evidence: \"HarbourVest Partners, LLC One Lincoln Street Suite 1700 Boston, MA 02111-2641\". Weak point: the page lists offices by region and does not say which one is the head office. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.harbourvest.com/us/en/about-harbourvest/our-locations"
         }
       ],
       "validation": [
@@ -309690,6 +309800,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q16994799). label='HarbourVest Partners'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the private markets firm linked to CDW (IN-0069) and Exxelia (IN-1279). GLEIF also gives Boston for HarbourVest Partners, LLC (LEI 5493001MCDH7I6NIXC24). Decisive evidence: \"HarbourVest Partners, LLC One Lincoln Street Suite 1700 Boston, MA 02111-2641\". Weak point: the page lists offices by region and does not say which one is the head office. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.harbourvest.com/us/en/about-harbourvest/our-locations",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -310625,7 +310745,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "India",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -310704,6 +310824,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q23010717)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q23010717)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "India",
+          "source_ref": "https://www.icicipruamc.com/blob/investor-relations/IR_Documents/Business_Responsibility_and_Sustainability_Report_FY2026.pdf",
+          "description": "Country of the investor. The card is the Indian mutual fund linked to Vedanta (IN-0404). GLEIF also gives India for ICICI Prudential Mutual Fund (LEI 335800AMYJCXE3KCAC26). Decisive evidence: \"1201-1212, Narain Manzil, 23, Barakhamba Road, Connaught Place, New Delhi, Delhi NCR, India, 110001.\". Weak point: the report is by the asset management company of the fund, not by the fund itself. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.icicipruamc.com/blob/investor-relations/IR_Documents/Business_Responsibility_and_Sustainability_Report_FY2026.pdf"
         }
       ],
       "validation": [
@@ -310730,6 +310860,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q23010717). label='ICICI Prudential Mutual Fund'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the Indian mutual fund linked to Vedanta (IN-0404). GLEIF also gives India for ICICI Prudential Mutual Fund (LEI 335800AMYJCXE3KCAC26). Decisive evidence: \"1201-1212, Narain Manzil, 23, Barakhamba Road, Connaught Place, New Delhi, Delhi NCR, India, 110001.\". Weak point: the report is by the asset management company of the fund, not by the fund itself. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.icicipruamc.com/blob/investor-relations/IR_Documents/Business_Responsibility_and_Sustainability_Report_FY2026.pdf",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -310750,7 +310890,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -310828,6 +310968,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q19903333)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q19903333)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://iconventures.com/privacy-policy/",
+          "description": "Country of the investor. The card is the investor in Palo Alto Networks (IN-0283); the firm was called Jafco Ventures until 2015. Decisive evidence: \"505 Hamilton Avenue, Suite 310 Palo Alto, CA 94301\". Weak point: none found for the present seat. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://iconventures.com/privacy-policy/"
         }
       ],
       "validation": [
@@ -310854,6 +311004,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q19903333). label='Icon Ventures'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Palo Alto Networks (IN-0283); the firm was called Jafco Ventures until 2015. Decisive evidence: \"505 Hamilton Avenue, Suite 310 Palo Alto, CA 94301\". Weak point: none found for the present seat. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://iconventures.com/privacy-policy/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -314245,7 +314405,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -314323,6 +314483,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q6108507)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q6108507)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.jmi.com/contact/",
+          "description": "Country of the investor. The card is the investor in ServiceNow (IN-0325), listed in the portfolio on its own website. Decisive evidence: \"2100 Pennsylvania Avenue NW Suite 400S Washington, D.C. 20037\". Weak point: the page names no head office; its three offices are all in the United States. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.jmi.com/contact/"
         }
       ],
       "validation": [
@@ -314349,6 +314519,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q6108507). label='JMI Equity'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in ServiceNow (IN-0325), listed in the portfolio on its own website. Decisive evidence: \"2100 Pennsylvania Avenue NW Suite 400S Washington, D.C. 20037\". Weak point: the page names no head office; its three offices are all in the United States. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.jmi.com/contact/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -322147,7 +322327,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -322225,6 +322405,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q2008551)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q2008551)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.oaktreecapital.com/contact-us",
+          "description": "Country of the investor. The card is the asset manager linked to Charter Communications (IN-0076). Decisive evidence: \"Los Angeles – Global Headquarters 333 South Grand Ave., 28th Floor Los Angeles, CA 90071\". Weak point: none found. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.oaktreecapital.com/contact-us"
         }
       ],
       "validation": [
@@ -322251,6 +322441,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q2008551). label='Oaktree Capital Management'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the asset manager linked to Charter Communications (IN-0076). Decisive evidence: \"Los Angeles – Global Headquarters 333 South Grand Ave., 28th Floor Los Angeles, CA 90071\". Weak point: none found. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.oaktreecapital.com/contact-us",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -322945,7 +323145,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "France",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -323025,6 +323225,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q3366090)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q3366090)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "France",
+          "source_ref": "https://partechpartners.com/legal",
+          "description": "Country of the investor. The card is the investor in Upmem (IN-1189), listed on its own website. GLEIF also gives France for Partech Partners (LEI 969500P83CX0PYBQ2A74). Decisive evidence: \"Registered office: 7-11 Boulevard Haussmann, 75009, PARIS\". Weak point: it also has offices in other countries, San Francisco included. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://partechpartners.com/legal"
         }
       ],
       "validation": [
@@ -323051,6 +323261,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q3366090). label='Partech'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Upmem (IN-1189), listed on its own website. GLEIF also gives France for Partech Partners (LEI 969500P83CX0PYBQ2A74). Decisive evidence: \"Registered office: 7-11 Boulevard Haussmann, 75009, PARIS\". Weak point: it also has offices in other countries, San Francisco included. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://partechpartners.com/legal",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -323650,7 +323870,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -323729,6 +323949,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q7209132)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q7209132)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&filenum=021-561568",
+          "description": "Country of the investor. The card is the venture capital firm linked to Akamai Technologies (IN-0011), formerly Polaris Venture Partners. Decisive evidence: \"Business Address ONE MARINA PARK DRIVE, 8TH FLOOR BOSTON MA 02210 855-787-3500 Polaris Partners XI, L.P.\". Weak point: the address is that of one of its funds, Polaris Partners XI, L.P.; the contact page of the website could not be opened. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&filenum=021-561568"
         }
       ],
       "validation": [
@@ -323755,6 +323985,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q7209132). label='Polaris Partners'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the venture capital firm linked to Akamai Technologies (IN-0011), formerly Polaris Venture Partners. Decisive evidence: \"Business Address ONE MARINA PARK DRIVE, 8TH FLOOR BOSTON MA 02210 855-787-3500 Polaris Partners XI, L.P.\". Weak point: the address is that of one of its funds, Polaris Partners XI, L.P.; the contact page of the website could not be opened. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&filenum=021-561568",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -327723,7 +327963,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "South Africa",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -327804,6 +328044,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q17079933)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q17079933)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "South Africa",
+          "source_ref": "https://www.sekunjalo.com/contact/",
+          "description": "Country of the investor. The card is the South African investment holding of the Wikidata element it carries (Q17079933, same website). Decisive evidence: \"V & A Waterfront, Cape Town, 8002\". Weak point: the card has no relationships today; those removed earlier concerned South African companies of the group (history of IN-0059, IN-0911 and IN-1329). The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.sekunjalo.com/contact/"
         }
       ],
       "validation": [
@@ -327830,6 +328080,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q17079933). label='Sekunjalo Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the South African investment holding of the Wikidata element it carries (Q17079933, same website). Decisive evidence: \"V & A Waterfront, Cape Town, 8002\". Weak point: the card has no relationships today; those removed earlier concerned South African companies of the group (history of IN-0059, IN-0911 and IN-1329). The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.sekunjalo.com/contact/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -329985,7 +330245,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -330064,6 +330324,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q24204266)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q24204266)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1796022/000162828026038446/R1.htm",
+          "description": "Country of the investor. The card is the private markets firm StepStone Group Inc., named among the investors of KoBold Metals (IN-1302). Decisive evidence: \"277 Park Avenue, 45th Floor\", \"New York\" (cover page of its SEC filing). Weak point: it has a namesake, the German job-board group The Stepstone Group, which is a different company. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.sec.gov/Archives/edgar/data/1796022/000162828026038446/R1.htm"
         }
       ],
       "validation": [
@@ -330090,6 +330360,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q24204266). label='StepStone Group'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the private markets firm StepStone Group Inc., named among the investors of KoBold Metals (IN-1302). Decisive evidence: \"277 Park Avenue, 45th Floor\", \"New York\" (cover page of its SEC filing). Weak point: it has a namesake, the German job-board group The Stepstone Group, which is a different company. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1796022/000162828026038446/R1.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -330532,7 +330812,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -330610,6 +330890,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q7637846)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q7637846)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.summitpartners.com/contact",
+          "description": "Country of the investor. The card is the investor in Arista Networks (IN-0037), listed on its own website. GLEIF also gives Boston for Summit Partners, L.P. (LEI 549300NL2ICSIWVHJ621). Decisive evidence: \"Summit Partners 222 Berkeley Street, 18th floor Boston, MA 02116 United States\". Weak point: the page also lists London and Luxembourg and does not say which one is the head office. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.summitpartners.com/contact"
         }
       ],
       "validation": [
@@ -330636,6 +330926,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q7637846). label='Summit Partners'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Arista Networks (IN-0037), listed on its own website. GLEIF also gives Boston for Summit Partners, L.P. (LEI 549300NL2ICSIWVHJ621). Decisive evidence: \"Summit Partners 222 Berkeley Street, 18th floor Boston, MA 02116 United States\". Weak point: the page also lists London and Luxembourg and does not say which one is the head office. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.summitpartners.com/contact",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -340315,7 +340615,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -340384,6 +340684,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q7920201)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q7920201)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.venrock.com/contact/",
+          "description": "Country of the investor. The card is the investor in Apple (IN-0032), listed on its own website. Decisive evidence: \"3340 Hillview Avenue, Palo Alto, California 94304\". Weak point: none found for the country; Wikidata still gives Menlo Park. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20. Source: https://www.venrock.com/contact/"
         }
       ],
       "validation": [
@@ -340410,6 +340720,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q7920201). label='Venrock'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Apple (IN-0032), listed on its own website. Decisive evidence: \"3340 Hillview Avenue, Palo Alto, California 94304\". Weak point: none found for the country; Wikidata still gives Menlo Park. The same value was on this card from 2026-04-22/23 (sources.wikidata.country, patch_iv_countries_p159.py) and was lost on 2026-05-07, when enrich_wikidata.py rewrote that block (commit 2e61f12; the history entry of that day does not show it). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.venrock.com/contact/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
