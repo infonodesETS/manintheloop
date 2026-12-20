@@ -52533,6 +52533,32 @@
           "old": null,
           "new": "sources.wikidata populated (Q1197548)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1197548)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0232",
+              "target": "IN-0232",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0108",
+              "target": "IN-0232",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "2 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0232, IV-0108. Wrong company: the investment was in VirtenSys Ltd. (Manchester, UK), not in Micron Technology. The two names come from the Top 5 Investors of the Crunchbase profile micron-technology (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the VirtenSys press release of 2009-08-11 on a USD 16 million round says 'Participation in the series C funding round included all of the existing investors: Scottish Equity Partners (SEP), Celtic House Venture Partners (CHVP), and Gimv' (https://www.privateequityinternational.com/virtensys-raises-16-million/). A third-party list of rounds (https://www.startupranking.com/startup/micron-technology/funding-rounds) shows under Micron a Series C with the same date, the same amount and two of these investors, and its four amounts add up to the total equity funding in our Crunchbase row (USD 50,410,400). Micron announced an agreement to acquire the assets of VirtenSys on 2012-01-20 (https://www.globenewswire.com/news-release/2012/01/20/465842/12205/en/micron-announces-agreement-to-acquire-virtensys.html). Weak point: our Crunchbase export does not list the single rounds, so the match with the VirtenSys round is inferred from the third-party list. That list gives USD 6,410,400 for the Series A of October 2006, while the press reported USD 12 million for VirtenSys. Not every Gimv and Celtic House report was checked for a direct holding in Micron. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -52589,6 +52615,17 @@
           "description": "sources.wikidata populated from Wikidata API (Q1197548). label='Micron Technology'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0232",
+            "IV-0108"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0232, IV-0108. Wrong company: the investment was in VirtenSys Ltd. (Manchester, UK), not in Micron Technology. The two names come from the Top 5 Investors of the Crunchbase profile micron-technology (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the VirtenSys press release of 2009-08-11 on a USD 16 million round says 'Participation in the series C funding round included all of the existing investors: Scottish Equity Partners (SEP), Celtic House Venture Partners (CHVP), and Gimv' (https://www.privateequityinternational.com/virtensys-raises-16-million/). A third-party list of rounds (https://www.startupranking.com/startup/micron-technology/funding-rounds) shows under Micron a Series C with the same date, the same amount and two of these investors, and its four amounts add up to the total equity funding in our Crunchbase row (USD 50,410,400). Micron announced an agreement to acquire the assets of VirtenSys on 2012-01-20 (https://www.globenewswire.com/news-release/2012/01/20/465842/12205/en/micron-announces-agreement-to-acquire-virtensys.html). Weak point: our Crunchbase export does not list the single rounds, so the match with the VirtenSys round is inferred from the third-party list. That list gives USD 6,410,400 for the Series A of October 2006, while the press reported USD 12 million for VirtenSys. Not every Gimv and Celtic House report was checked for a direct holding in Micron. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -80608,6 +80645,25 @@
           "old": null,
           "new": "sources.wikidata populated (Q3511885)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q3511885)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0385",
+              "target": "IN-0354",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0385. Wrong company: the stake was in T-Mobile Czech Republic a.s., not in T-Mobile US. The name of Mid Europa Partners comes from the Top 5 Investors of the Crunchbase profile t-mobile (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the statement of 2006-11-24 says 'Mid Europa Partners, Lehman Brothers and Al Bateen announced today that they have acquired 100% of Radiokomunikace a.s. (\"CRa\") and 39.2% of T-Mobile Czech Republic a.s.' (https://www.lightreading.com/network-technology/trio-buy-into-czech-players); Private Equity International put the deal at EUR 1.2 billion (https://www.privateequityinternational.com/consortium-sets-central-and-eastern-europe-e1-2bn-record/), the same amount as the only equity funding in our Crunchbase row (EUR 1,200,000,000, Private Equity). The Form 20-F of Deutsche Telekom for 2006 lists T-Mobile USA, Inc. as 100.00% held and T-Mobile Czech Republic a.s. as 60.77% held at 2006-12-31 (https://www.sec.gov/Archives/edgar/data/946770/000119312507044408/d20f.htm). Weak point: our Crunchbase export does not give the date of the round; a third-party list (startupranking.com) gives 2006-11-24 with the same two investors. The link of IV-0348 Lehman Brothers Venture Partners, from the same round, is not changed here: the sources name Lehman Brothers, not that unit. T-Mobile US, Inc. was MetroPCS Communications, Inc. until 2013-04-30; the early shareholders of MetroPCS were not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -80664,6 +80720,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q3511885). label='T-Mobile US'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0385"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0385. Wrong company: the stake was in T-Mobile Czech Republic a.s., not in T-Mobile US. The name of Mid Europa Partners comes from the Top 5 Investors of the Crunchbase profile t-mobile (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: the statement of 2006-11-24 says 'Mid Europa Partners, Lehman Brothers and Al Bateen announced today that they have acquired 100% of Radiokomunikace a.s. (\"CRa\") and 39.2% of T-Mobile Czech Republic a.s.' (https://www.lightreading.com/network-technology/trio-buy-into-czech-players); Private Equity International put the deal at EUR 1.2 billion (https://www.privateequityinternational.com/consortium-sets-central-and-eastern-europe-e1-2bn-record/), the same amount as the only equity funding in our Crunchbase row (EUR 1,200,000,000, Private Equity). The Form 20-F of Deutsche Telekom for 2006 lists T-Mobile USA, Inc. as 100.00% held and T-Mobile Czech Republic a.s. as 60.77% held at 2006-12-31 (https://www.sec.gov/Archives/edgar/data/946770/000119312507044408/d20f.htm). Weak point: our Crunchbase export does not give the date of the round; a third-party list (startupranking.com) gives 2006-11-24 with the same two investors. The link of IV-0348 Lehman Brothers Venture Partners, from the same round, is not changed here: the sources name Lehman Brothers, not that unit. T-Mobile US, Inc. was MetroPCS Communications, Inc. until 2013-04-30; the early shareholders of MetroPCS were not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -83052,6 +83118,25 @@
           "old": null,
           "new": "sources.wikidata populated (Q309865)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q309865)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0459",
+              "target": "IN-0364",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0459. Wrong company: Quaestus invested in the Croatian operator Tele2 Croatia, not in its listed Swedish parent Tele2 AB. The name comes from the Top 5 Investors of the Crunchbase profile tele2 (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: Lider Media, 2007-10-04: 'Tele2 AB has increased its ownership stake in Croatian Tele2 to 93 percent' while 'the Croatian private equity fund Quaestus has reduced its stake in Tele2 from 49 to 7 percent' (https://en.lider.media/2007/10/04/swedish-tele2-ab-increases-stake-in-croatian-tele2-to-93-percent/). Tele2 AB, interim report January-December 2009: 'In June 2009, Tele2 acquired the remaining 7 percent of the shares in Tele2 Croatia for SEK 100 million' (https://www.tele2.com/files/Main/3372/9340014/interim-report-january-december-2009.pdf). Weak point: the Tele2 report does not name the seller; the Croatian press does (https://www.tportal.hr/biznis/clanak/skegro-izisao-iz-vlasnistva-hrvatskog-tele2-20090624). The press names the fund Quaestus Private Equity Kapital as the holder, while this investor card is its management company Quaestus Private Equity d.o.o. The Croatian company register was not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -83108,6 +83193,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q309865). label='Tele2'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0459"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0459. Wrong company: Quaestus invested in the Croatian operator Tele2 Croatia, not in its listed Swedish parent Tele2 AB. The name comes from the Top 5 Investors of the Crunchbase profile tele2 (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: Lider Media, 2007-10-04: 'Tele2 AB has increased its ownership stake in Croatian Tele2 to 93 percent' while 'the Croatian private equity fund Quaestus has reduced its stake in Tele2 from 49 to 7 percent' (https://en.lider.media/2007/10/04/swedish-tele2-ab-increases-stake-in-croatian-tele2-to-93-percent/). Tele2 AB, interim report January-December 2009: 'In June 2009, Tele2 acquired the remaining 7 percent of the shares in Tele2 Croatia for SEK 100 million' (https://www.tele2.com/files/Main/3372/9340014/interim-report-january-december-2009.pdf). Weak point: the Tele2 report does not name the seller; the Croatian press does (https://www.tportal.hr/biznis/clanak/skegro-izisao-iz-vlasnistva-hrvatskog-tele2-20090624). The press names the fund Quaestus Private Equity Kapital as the holder, while this investor card is its management company Quaestus Private Equity d.o.o. The Croatian company register was not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -435721,21 +435816,7 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0232",
-      "target": "IN-0232",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0566",
-      "target": "IN-0232",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0108",
       "target": "IN-0232",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
@@ -436765,13 +436846,6 @@
       ]
     },
     {
-      "source": "IV-0385",
-      "target": "IN-0354",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0348",
       "target": "IN-0354",
       "type": "investment",
@@ -436857,13 +436931,6 @@
     },
     {
       "source": "IV-0195",
-      "target": "IN-0364",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0459",
       "target": "IN-0364",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
