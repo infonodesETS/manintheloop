@@ -8,6 +8,11 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-20 · #318 · Sito: la scheda mostra insieme investimenti Crunchbase e quote SEC (#307)
+- 2026-12-20 · #317 · Strumenti: un import delle classificazioni ora si può annullare (#290, #291)
+- 2026-12-20 · #316 · Dati: tolto l'investimento di Lehman Brothers in T-Mobile US, era nella società ceca
+- 2026-12-20 · #315 · Dati: tolti 4 investimenti attribuiti alla società sbagliata (T-Mobile US, Micron, Tele2)
+- 2026-12-20 · #314 · docs: registrate #308-#313, report EDF e aperti sugli investitori
 - 2026-12-20 · #313 · report: nuovi progetti EDF, partecipanti e azionisti (#288)
 - 2026-12-20 · #312 · dati: Paese di 18 investitori
 - 2026-12-20 · #311 · dati: Avalor AI unita in Intelic, sono la stessa società
