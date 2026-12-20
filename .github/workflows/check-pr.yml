@@ -55,6 +55,8 @@
 # defence tech, #290 e #291): valori, schede ritirate, righe ferme, --update, md5 del rapporto (database e fogli finti,
 # senza rete; 2026-12-20). Le unioni con giudizi diversi sono in test_merge_entities.py, i valori ammessi in
 # test_validate_struttura.py.
+# scripts/checks/test_clear_classifications.py, prova di clear_classifications.py, che toglie quei due campi: righe ferme,
+# history e validation, giro import, svuotamento, import (database e fogli finti, senza rete; 2026-12-20).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -174,3 +176,6 @@ jobs:
       - name: Prova di import_classifications.py (categoria degli investitori, defence tech)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_import_classifications.py
+      - name: Prova di clear_classifications.py (classificazioni tolte)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_clear_classifications.py
