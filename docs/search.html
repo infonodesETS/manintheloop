@@ -438,7 +438,20 @@
   <!-- Statistiche di visita (Umami): anonime, senza cookie, nessun dato personale.
        Stesso conteggio del sito www.infonodes.org: nel pannello Umami si separano
        i siti con il filtro "Hostname". data-domains: non conta le prove in locale. -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="d87b84d4-ec29-4d0b-891d-b011d04c34d1" data-domains="mitl.infonodes.org"></script>
+  <script>
+  // Da mobile la home rimanda qui (index.html): la prima visita registrata
+  // riprende il sito di provenienza, che altrimenti risulterebbe la home.
+  function mitlReferrer(type, payload) {
+    try {
+      var r = sessionStorage.getItem('mitl-referrer');
+      if (r !== null) { sessionStorage.removeItem('mitl-referrer'); payload.referrer = r; }
+    } catch (e) {}
+    return payload;
+  }
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-before-send="mitlReferrer" data-website-id="d87b84d4-ec29-4d0b-891d-b011d04c34d1" data-domains="mitl.infonodes.org"></script>
+  <link rel="stylesheet" href="web/mobile.css">
+  <script src="web/mobile.js" defer></script>
 </head>
 <body>
 

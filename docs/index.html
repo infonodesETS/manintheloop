@@ -4,6 +4,25 @@
   <meta charset="UTF-8">
   <script>(function(){var p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('mitl-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+  // Da mobile chi arriva sulla home atterra sulla ricerca (Nelson, 2026-12-20).
+  // Stessa soglia di web/mobile.css. La mappa resta raggiungibile: dal menu del
+  // sito (referrer interno) e dai link che ne indicano una vista.
+  (function () {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    // Solo all'arrivo: ricarica e Indietro restano sulla mappa.
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type !== 'navigate') return;
+    var p = new URLSearchParams(location.search);
+    if (['mode', 'country', 'entity', 'type', 'arc'].some(function (k) { return p.has(k); })) return;
+    if (document.referrer.indexOf(location.origin + '/') === 0) return;
+    // Lingua: quella dell'indirizzo, poi quella già scelta, altrimenti inglese.
+    if (!p.has('lang')) p.set('lang', localStorage.getItem('mitl-lang') || 'en');
+    // Il sito di provenienza passa alle statistiche (mitlReferrer in search.html).
+    try { sessionStorage.setItem('mitl-referrer', document.referrer); } catch (e) {}
+    location.replace('search.html?' + p + location.hash);
+  })();
+  </script>
   <title>Map — Man in the Loop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +177,8 @@
        Stesso conteggio del sito www.infonodes.org: nel pannello Umami si separano
        i siti con il filtro "Hostname". data-domains: non conta le prove in locale. -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="d87b84d4-ec29-4d0b-891d-b011d04c34d1" data-domains="mitl.infonodes.org"></script>
+  <link rel="stylesheet" href="web/mobile.css">
+  <script src="web/mobile.js" defer></script>
 </head>
 <body class="legend-hidden">
 
