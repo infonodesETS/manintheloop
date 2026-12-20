@@ -211,6 +211,42 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ── Leggibilità della scheda (issue #285) ───────────────────────────────────
+   I token di base.css valgono per tutto il sito: qui cambiano solo dentro la
+   scheda, il confronto e la riga di comandi sopra la scheda aperta.
+   Dimensioni: minimo 17px (1rem = 18px). Barlow Condensed ha l'occhio più
+   piccolo di Arial (x = .51em contro .54em): 17px si leggono come 16px. */
+#cs-profile,
+#cs-compare,
+#cs-hero.compact .cs-hero-foot,
+#cs-hero.compact .cs-cmp-label,
+#cs-hero.compact #cs-cmp-btn {
+  --fs-xs:   .95rem;
+  --fs-sm:   .95rem;
+  --fs-base: 1rem;
+  --fs-body: 1.05rem;
+}
+/* Questi in search.html valgono .82 di --fs-body: scenderebbero sotto il minimo */
+:is(#cs-profile, #cs-compare) :is(.badge, .src-flag, .cs-lead-badge, .graph-legend, .graph-note) { font-size: var(--fs-xs); }
+/* Carte SEC: la quota conta più del riferimento al documento */
+.cs-card-own .cs-elist-meta { font-size: var(--fs-base); }
+.cs-card-own .cs-portfolio-inds { font-size: var(--fs-xs); }
+/* Tema scuro: niente grigi su nero. La gerarchia è data da peso e dimensione. */
+html:not([data-theme="light"]) #cs-profile,
+html:not([data-theme="light"]) #cs-compare,
+html:not([data-theme="light"]) #cs-hero.compact .cs-hero-foot,
+html:not([data-theme="light"]) #cs-hero.compact .cs-cmp-label {
+  --text-primary:   #ffffff;
+  --text-secondary: var(--grey-pale);
+  --text-muted:     var(--grey-pale);
+  --text-faint:     var(--grey-pale);
+  --dim:            var(--grey-pale);
+  --grey-light:     var(--grey-pale);
+}
+html:not([data-theme="light"]) .cs-na-inline { opacity: 1; }
+html:not([data-theme="light"]) .badge-default,
+html:not([data-theme="light"]) .edf-proj-role.thirdParty { color: var(--grey-pale); }
+
 /* ── Header card ─────────────────────────────────────────────────────────── */
 .cs-hdr-card {
   background: var(--surface);
@@ -460,7 +496,7 @@ button.cs-tag-investor.cs-tag-investor--linked:hover {
   padding: 8px 0;
   border-bottom: 1px solid rgba(65,67,69,.22);
   font-size: var(--fs-base);
-  color: rgba(255,255,255,.78);
+  color: var(--text-secondary);
 }
 .cs-elist li:last-child { border-bottom: none; }
 
@@ -471,6 +507,8 @@ button.cs-tag-investor.cs-tag-investor--linked:hover {
   display: block;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* Persone nelle carte SEC: stesso peso dei nomi cliccabili */
+.cs-portfolio-name { font-size: var(--fs-body); font-weight: var(--fw-bold); color: var(--text-primary); }
 .cs-elist-meta {
   font-family: var(--font);
   font-size: var(--fs-xs);
