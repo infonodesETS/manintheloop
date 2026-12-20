@@ -10,11 +10,16 @@
   // sito (referrer interno) e dai link che ne indicano una vista.
   (function () {
     if (!window.matchMedia('(max-width: 760px)').matches) return;
+    // Solo all'arrivo: ricarica e Indietro restano sulla mappa.
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type !== 'navigate') return;
     var p = new URLSearchParams(location.search);
     if (['mode', 'country', 'entity', 'type', 'arc'].some(function (k) { return p.has(k); })) return;
     if (document.referrer.indexOf(location.origin + '/') === 0) return;
     // Lingua: quella dell'indirizzo, poi quella già scelta, altrimenti inglese.
     if (!p.has('lang')) p.set('lang', localStorage.getItem('mitl-lang') || 'en');
+    // Il sito di provenienza passa alle statistiche (mitlReferrer in search.html).
+    try { sessionStorage.setItem('mitl-referrer', document.referrer); } catch (e) {}
     location.replace('search.html?' + p + location.hash);
   })();
   </script>
