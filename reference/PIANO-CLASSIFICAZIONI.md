@@ -67,6 +67,10 @@ La tabella resta come memoria delle alternative.
 
 **Rimisura su `main` a `7ea4937` (2026-12-20, per la PR 2), foglio investitori riscaricato: invariato.** I giudizi del foglio restano 123; due righe sono escluse dall'import per decisione di Nelson, `IV-0604` e `IV-0700` (entrambe «Investment Fund»), quindi dal foglio entrano **121** schede (115 `IV-`, 6 `IN-`): 46 venture capital, 33 investment fund, 29 bank, 13 company. A queste si aggiungono gli enti pubblici di `enti-pubblici.csv`. Rete, prima degli enti pubblici e con le due escluse ancora contate: Italia 26 (20 senza categoria), Francia 76 (57), Stati Uniti 275 (202), tutti i Paesi 653 (539). I totali sono scesi perché nel frattempo sono stati tolti legami d'investimento sbagliati; le società in Italia sono 15.
 
+**Import della PR 2 (2026-12-20).** Nel foglio sono stati corretti tre link: `IV-0177` (tolto « ??»), `IV-0322` (Wikipedia inglese al posto della catalana) e `IV-0500` (mancava); md5 `1fe77a3e6d83746dbb47e630a5a74234`, nessun'altra riga cambiata. Le righe escluse sono sei: oltre a `IV-0604` e `IV-0700`, anche `IV-0136` Connect Maryland e `IV-0185` Enova, perché il link del foglio parla di un altro soggetto, e `IV-0481` SACE e `IV-0097` Canaccord Genuity, perché la pagina collegata smentisce «Investment Fund». Schede scritte: **172**, cioè 117 dal foglio (46 venture capital, 31 investment fund, 29 bank, 11 company) e 55 enti pubblici; 165 `IV-` e 7 `IN-`. In `investitori.csv` la colonna `notes` è vuota: conteneva due appunti di lavoro. Rete dal database, investitori e senza categoria: Italia 26 (20), Francia 76 (51), Stati Uniti 275 (176), tutti i Paesi 653 (497). Enti pubblici nella rete: Italia 1, Francia 6, Stati Uniti 28, tutti i Paesi 48.
+
+**Enti lasciati «investor»** (non rientrano in modo chiaro nella regola della #292, decisione di Nelson): `IV-0745` SPRIN-D, `IV-0294` Innovation Norway, `IV-0033` Argonne National Laboratory.
+
 ### Fogli
 I link sono nelle issue. Investitori modificato il 2026-10-14, aziende il 2026-12-16.
 
@@ -177,7 +181,7 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
 - **Dipende da:** PR 1, D6 e punto aperto 2 (chiusi), elenco definitivo degli enti pubblici.
 - **Un solo import** per i giudizi del foglio e per gli enti pubblici: due import separati si fermerebbero a vicenda, perché ogni giudizio del database deve stare nei file che si passano allo script.
 - **Da fare prima dell'import:**
-  - correggere nel foglio il link di `IV-0177`, che non è un URL (gli altri due sono di righe escluse). Dopo non basta: se cambia solo il link, la scheda risulta «uguale» e non si scrive niente.
+  - correggere nel foglio i link che non sono URL (fatto il 2026-12-20 per `IV-0177`) e controllare che ogni link parli dell'investitore della scheda. Dopo non basta: se cambia solo il link, la scheda risulta «uguale» e non si scrive niente.
 - **Passi:** sezione 4; commit di `investitori.csv`, `enti-pubblici.csv` ed `esclusi.csv` in `rawdata/classificazioni/<data>/`; poi
   ```
   python3 scripts/import_classifications.py --campo investor_category --csv rawdata/classificazioni/<data>/investitori.csv \
@@ -255,13 +259,13 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
 | 1 | Casi d'errore | `python3 -B -I scripts/checks/test_import_classifications.py` | tutti i casi della sezione 6 | passa, e fallisce se si toglie un controllo dallo script |
 | 2, 3, 7 | Secondo giro | stesso comando dell'import, senza `--apply` | «valori da scrivere: {}», nessuna riga FERMA | zero modifiche |
 | 2, 3, 7 | Solo le modifiche previste | prima del merge: `python3 -I scripts/check_b3_branch.py` | superato; schede cambiate = schede scritte nel rapporto | nessuna scheda o relazione in più |
-| 2 | Conteggi dal database | `node work/classificazioni/misura_rete.js --da-db` | 115 `IV-` e 6 `IN-`, più le schede con `public_body`; totali della rete come nella rimisura della sezione 3 | uguali ai CSV: foglio senza le righe escluse, più `enti-pubblici.csv` (senza `--da-db` lo script conta solo il foglio, escluse comprese) |
+| 2 | Conteggi dal database | `node work/classificazioni/misura_rete.js --da-db` | 172 schede: 165 `IV-` e 7 `IN-`; totali della rete come in «Import della PR 2» (sezione 3) | uguali ai CSV: foglio senza le righe escluse, più `enti-pubblici.csv` (senza `--da-db` lo script conta solo il foglio, escluse comprese) |
 | 3 | Conteggi dal database | `node work/classificazioni/misura_defence.js --da-db` | 118 yes, 227 no, 43 unclear | uguali a quelli dal CSV |
 | 2, 3 | Schede ritirate | comando R, sotto | nessuna ritirata con i due campi, salvo i perdenti di unioni fatte dopo un import; valore presente sulle 8 schede attive elencate in sezione 3 | 0 ritirate, 8 su 8 |
 | 2, 3, 7 | Campione contro il foglio vivo | comando C, sotto; poi confronto a vista con il foglio riaperto | 20 su 20: valore, testo originale nella descrizione, riga in `source_ref` | una sola differenza riapre la PR |
 | 4 | Esempio della #290 | `search.html?lang=en&organization=IV-0228` | `investor`, `venture capital`, `IV-0228` | anche nel confronto tra schede e nei suggerimenti |
 | 4 | Ritirata passata all'attiva; scheda senza categoria | `IN-0339`; `IV-0329` (vuota nel foglio del 2026-12-20: se riceve una categoria si cambia esempio) | badge «investor: investment fund»; solo «investor» | come atteso |
-| 5 | Esempio della #290 | `networks.html?edf=0&inv=1&lang=en&country=Italy` | 15 società; 26 investitori = 1 + 4 + 1 + 0 + 20 prima degli enti pubblici; chi diventa `public_body` si toglie dai 20 | la somma delle categorie, con la voce generica «investor», dà il totale in Italia, Francia, Stati Uniti e «tutti» |
+| 5 | Esempio della #290 | `networks.html?edf=0&inv=1&lang=en&country=Italy` | 15 società; 26 investitori = 1 venture capital + 3 investment fund + 1 bank + 0 company + 1 ente pubblico + 20 «investor» | la somma delle categorie, con la voce generica «investor», dà il totale in Italia, Francia, Stati Uniti e «tutti» |
 | 5 | Conteggio sul nodo scelto | clic su una società finanziata da una scheda di tipo `bank` | l'investitore è contato | prima e dopo il clic stesso criterio |
 | 6 | Quattro stati | `IN-1318` (yes), un NO, un `unclear` e `IN-1235` (non valutata, finché non c'è la PR 7) | badge solo sul primo; quattro testi diversi | nessuno legge «no» dove manca il giudizio |
 | 6 | Filtro | pagine di D5: attivare, ricaricare, tasto Indietro, condividere l'URL; ripetere da mobile | restano solo `yes` (118 in tutto, 51 con progetti EDF); Indietro lo toglie | funziona in ogni pagina decisa |
