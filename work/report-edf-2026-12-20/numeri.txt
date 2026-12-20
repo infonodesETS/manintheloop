@@ -1,0 +1,364 @@
+
+## Base
+
+database.json di oggi: _updated 2026-12-20 md5 6057fb2a2c6b8809115c1e849591b91f
+schede create dall'import 691 | ancora presenti 691 | ritirate 1
+creata dall'import e poi unita: IN-1746 Avalor Ai -> ['IN-1236', 'IN-1236']
+schede di partecipanti create dall'import: 519 Counter({'company': 420, 'institution': 95, 'government_agency': 4})
+schede create dopo l'import 0
+
+## 1. Progetti nuovi
+
+progetti: prima 129 oggi 301 nuovi 172
+grezzi usati prima dell'import: estratti il 2026-10-19, progetti 127, dei nuovi ce ne sono 0
+grezzi in git dal 2026-03-22: estratti il 2026-03-15, progetti 78, dei nuovi ce ne sono 0
+estratti a fine marzo: estratti il 2026-03-28, progetti 78, dei nuovi ce ne sono 0
+dal 2026-04-15: estratti il 2026-04-15, progetti 76, dei nuovi ce ne sono 0
+dal 2026-06-03: estratti il 2026-06-03, progetti 79, dei nuovi ce ne sono 0
+2026-06-17: estratti il 2026-06-17, progetti 82, dei nuovi ce ne sono 0
+dei nuovi, call gia' elencata nei grezzi di prima: 172 | di queste senza progetti: 170
+inizio non successivo al 2026-10-19: 157 | successivo: 15
+inizio entro il 2026-12-20: 171
+senza importo UE: 0 | a zero: 0 | senza costo totale: 0
+senza importo UE fra tutti i 301 : [('EDF-0051', 'European Strategic alliance for research, development and innovation on medical countermeasures against CBRN threats')]
+contributo UE nuovi 2.369,4 M | tutti 5.183,5 M | quota 45,7% | costo totale nuovi 2.608,4
+| Bando | Progetti nuovi | Conclusi | In corso | Non ancora iniziati | Contributo UE (M€) | Progetti già nel database |
+|---|---|---|---|---|---|---|
+| 2021 | 56 | 38 | 18 | 0 | 975,6 | 0 |
+| 2022 | 11 | 1 | 10 | 0 | 68,0 | 25 |
+| 2023 | 30 | 1 | 29 | 0 | 182,1 | 28 |
+| 2024 | 41 | 0 | 41 | 0 | 264,3 | 19 |
+| 2025 | 16 | 0 | 3 | 13 | 507,7 | 39 |
+| ASAP 2023 | 18 | 1 | 17 | 0 | 371,7 | 13 |
+| Totale | 172 | 41 | 118 | 13 | 2.369,4 | 124 |
+
+gli altri progetti gia' presenti: {'EDIRPA 2024': 5}
+bandi 2025: 16 | altri: 156 | contributo altri 1.861,6
+Forthcoming 13 | con inizio entro il 2026-12-10 (data dell'estrazione): 12
+tipo: Counter({'EDF Lump Sum Grants': 118, 'EDF Research Actions': 28, 'EDF Development Actions': 26})
+| Progetto | Bando | Stato | Contributo UE (M€) | Coordinatore |
+|---|---|---|---|---|
+| FAMOUS2 (`EDF-0265`) | 2021 | Ongoing | 94,8 | [Patria Land](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0954&organizationName=Patria+Land) |
+| EPIIC (`EDF-0247`) | 2021 | Ended | 75,0 | [Thales Avs France](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1135&organizationName=Thales+Avs+France) |
+| EICACS (`EDF-0246`) | 2021 | Ongoing | 74,8 | [Dassault Aviation](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1276&organizationName=Dassault+Aviation) |
+| SPIDER2 (`EDF-0137`) | 2025 | Ongoing | 65,1 | [Airbus Defence And Space SAS](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0466&organizationName=Airbus+Defence+And+Space+SAS) |
+| E-DOMINION (`EDF-0133`) | 2025 | Forthcoming | 53,8 | [Navantia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0901&organizationName=Navantia) |
+| COUNTERACT (`EDF-0269`) | 2021 | Ongoing | 49,1 | [Commissariat A L Energie Atomique Et Aux Energies Alternatives](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0573&organizationName=Commissariat+A+L+Energie+Atomique+Et+Aux+Energies+Alternatives) |
+| EICACS 2 (`EDF-0130`) | 2025 | Forthcoming | 49,0 | [Dassault Aviation](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1276&organizationName=Dassault+Aviation) |
+| NEUMANN (`EDF-0263`) | 2021 | Ongoing | 48,9 | [Ge Avio](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0702&organizationName=Ge+Avio) |
+| AETHER (`EDF-0131`) | 2025 | Forthcoming | 47,7 | [Ge Avio](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0702&organizationName=Ge+Avio) |
+| IPCP (`EDF-0220`) | ASAP 2023 | Ongoing | 47,0 | [Rheinmetall Waffe Munition](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0992&organizationName=Rheinmetall+Waffe+Munition) |
+
+primi 10: 605,3 25,5%
+| 2025 | Inizio | Stato | M |
+|---|---|---|---|
+| SPIDER2 EDF-0137 | 2026-11-25 | Ongoing | 65,1 |
+| E-DOMINION EDF-0133 | 2026-12-01 | Forthcoming | 53,8 |
+| EICACS 2 EDF-0130 | 2026-12-01 | Forthcoming | 49,0 |
+| AETHER EDF-0131 | 2026-12-01 | Forthcoming | 47,7 |
+| LATACC2 EDF-0132 | 2026-12-01 | Forthcoming | 44,0 |
+| ANEMOS EDF-0140 | 2026-11-01 | Ongoing | 39,0 |
+| ACHILE 2 EDF-0134 | 2027-02-01 | Forthcoming | 35,0 |
+| SHIMBAD EDF-0135 | 2026-11-01 | Forthcoming | 29,4 |
+| SHIELD EDF-0138 | 2026-12-01 | Forthcoming | 25,0 |
+| EURECA EDF-0143 | 2026-12-01 | Forthcoming | 25,0 |
+| SHARP EDF-0141 | 2026-11-01 | Forthcoming | 25,0 |
+| TRIDENT EDF-0142 | 2026-12-01 | Forthcoming | 20,0 |
+| SWORD EDF-0145 | 2026-12-01 | Forthcoming | 19,9 |
+| EVOLVE EDF-0144 | 2026-10-01 | Ongoing | 15,0 |
+| TALON EDF-0136 | 2026-12-01 | Forthcoming | 9,8 |
+| GEDIRIS EDF-0139 | 2026-11-01 | Forthcoming | 5,0 |
+
+progetti nuovi con somma delle quote diversa dal contributo di oltre 1 euro: 0
+
+## 2. Partecipanti
+
+relazioni nuove 2049 | verso progetti nuovi 2030 | verso progetti gia' presenti 19
+relazioni nuove a importo zero: 23 | di queste in EDF-0051: 6
+righe 'Terminated' nei grezzi dei progetti nuovi: 26 su 2032
+schede nuove 518 Counter({'company': 419, 'institution': 95, 'government_agency': 4}) | PMI dichiarate fra le societa' 138
+schede nuove che stanno solo in progetti gia' presenti: 13 Counter({'company': 9, 'institution': 3, 'government_agency': 1}) ['IN-1734', 'IN-1837', 'IN-1889', 'IN-1908', 'IN-1936', 'IN-1939', 'IN-1966', 'IN-1977', 'IN-2009', 'IN-2028', 'IN-2070', 'IN-2103', 'IN-2194']
+partecipanti distinti dei progetti nuovi: 997 | nuovi 505 | gia' presenti 492 Counter({'company': 350, 'institution': 135, 'government_agency': 6, 'investor': 1})
+relazioni dei progetti nuovi con solo righe Terminated: 25 | coppie con piu' righe: [('Nokia Networks France', 'EDF-0249', ['Terminated', 'Active']), ('Institut National De La Sante Et De La Recherche Medicale', 'EDF-0269', ['Active', 'Active'])]
+schede nuove uscite da tutti i loro progetti: 15 Counter({'company': 15}) 0,9 M | a quota zero 8 [('IN-1743', 'Atos It Solutions And Services', 0.0), ('IN-1753', 'Beyond Gravity Germany', 0.0), ('IN-1884', 'Guardtime Ou', 66989.69), ('IN-1894', 'Hitachi Rail Gts Deutschland', 0.0), ('IN-1949', 'Lambda-X', 0.0), ('IN-1975', 'Marinetraffic Operations Ae', 0.0), ('IN-2018', 'Navasto', 352001.86), ('IN-2031', 'Nokia Solutions And Networks', 0.0), ('IN-2045', 'Optimus 3D Sl', 93425.13), ('IN-2108', 'Sencio', 284324.53), ('IN-2116', 'Sighup', 66604.65), ('IN-2134', 'Steyr Motors Betriebs', 2431.83), ('IN-2144', 'Systems Development & Support', 0.0), ('IN-2171', 'Txt E-Solutions', 0.0), ('IN-2214', 'Zelinda Ireland', 35375.6)]
+  uscita da una parte: IN-1754 Bhe Bonn Hungary Elektronikai Kft 1 progetti su 2 0,02 M su 0,19 9,5%
+  uscita da una parte: IN-1907 Indra Factoria Tecnologica Sl 4 progetti su 7 3,50 M su 6,67 52,5%
+quota zero: [('IN-1734', 'Universiteit Antwerpen', 'institution', 'RESILIENCE'), ('IN-1743', 'Atos It Solutions And Services', 'company', 'uscita'), ('IN-1753', 'Beyond Gravity Germany', 'company', 'uscita'), ('IN-1894', 'Hitachi Rail Gts Deutschland', 'company', 'uscita'), ('IN-1939', 'Klinikum Der Ludwig-Maximilians-Universitat Munchen', 'government_agency', 'RESILIENCE'), ('IN-1949', 'Lambda-X', 'company', 'uscita'), ('IN-1966', 'Ludwig-Maximilians-Universitaet Muenchen', 'institution', 'RESILIENCE'), ('IN-1975', 'Marinetraffic Operations Ae', 'company', 'uscita'), ('IN-1977', 'MB Pharma Group Sro', 'company', 'RESILIENCE'), ('IN-2031', 'Nokia Solutions And Networks', 'company', 'uscita'), ('IN-2057', 'Pirochim Victoria', 'government_agency', {'associatedPartner'}), ('IN-2070', 'Project Pharmaceutics', 'company', 'RESILIENCE'), ('IN-2144', 'Systems Development & Support', 'company', 'uscita'), ('IN-2171', 'Txt E-Solutions', 'company', 'uscita'), ('IN-2194', 'Usil Therapeutics', 'company', 'RESILIENCE')]
+RESILIENCE: EDF Framework Partnerships None None
+quota nei progetti nuovi, societa' nuove: 582,0 M, 24,6%
+quota nei progetti nuovi, istituzioni ed enti nuovi: 70,2 M, 3,0%
+quota nei progetti nuovi, gia' presenti: 1.717,1 M, 72,5%
+quota di tutte le partecipazioni: societa' nuove 591,8 | istituzioni ed enti nuovi 70,4 | quota zero 11 4
+differenza con total_eu_contribution della scheda oltre 1 euro: 0
+paesi societa' 27 | istituzioni 23 | insieme 27
+| Paese | Società nuove | Quota UE (M€) | Istituzioni ed enti nuovi | Quota UE (M€) |
+|---|---|---|---|---|
+| France | 64 | 135,9 | 11 | 5,0 |
+| Germany | 48 | 85,5 | 10 | 6,4 |
+| Italy | 48 | 41,7 | 16 | 13,5 |
+| Spain | 44 | 39,7 | 14 | 12,4 |
+| Netherlands | 25 | 15,1 | 1 | 0,4 |
+| Greece | 24 | 48,1 | 6 | 3,9 |
+| Belgium | 21 | 11,9 | 2 | 2,0 |
+| Finland | 16 | 31,6 | 3 | 1,7 |
+| Poland | 15 | 9,4 | 6 | 5,1 |
+| Austria | 15 | 8,1 | 3 | 4,1 |
+| Sweden | 13 | 27,8 | 1 | 1,3 |
+| Norway | 10 | 74,0 | 0 | 0,0 |
+| Portugal | 10 | 4,7 | 5 | 4,5 |
+| Denmark | 9 | 5,6 | 1 | 0,5 |
+| Czechia | 7 | 11,8 | 2 | 0,7 |
+| Hungary | 7 | 4,7 | 1 | 0,3 |
+| Cyprus | 6 | 6,4 | 1 | 0,7 |
+| Luxembourg | 5 | 5,1 | 0 | 0,0 |
+| Slovakia | 5 | 4,4 | 1 | 0,3 |
+| Romania | 5 | 2,4 | 5 | 3,5 |
+| Croatia | 4 | 4,7 | 0 | 0,0 |
+| Estonia | 4 | 4,0 | 0 | 0,0 |
+| Lithuania | 4 | 3,1 | 2 | 1,3 |
+| Slovenia | 4 | 2,6 | 1 | 0,2 |
+| Latvia | 3 | 2,0 | 1 | 0,8 |
+| Ireland | 2 | 1,2 | 1 | 0,4 |
+| Bulgaria | 1 | 0,2 | 5 | 1,2 |
+
+primi quattro paesi ['France', 'Germany', 'Italy', 'Spain'] 204 48,7%
+societa' nuove per numero di progetti [(1, 337), (2, 61), (3, 16), (4, 3), (5, 1), (7, 1)] | in piu' di uno 82
+istituzioni per numero di progetti [(1, 77), (2, 15), (3, 5), (5, 1), (7, 1)] | in piu' di uno 22
+| Società | Progetti | Quota UE (M€) |
+|---|---|---|
+| [Indra Factoria Tecnologica Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1907&organizationName=Indra+Factoria+Tecnologica+Sl) | 7 | 6,7 |
+| [Exus Software Epe](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1838&organizationName=Exus+Software+Epe) | 5 | 2,5 |
+| [Nex Vision](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2024&organizationName=Nex+Vision) | 4 | 5,4 |
+| [Cellock](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1762&organizationName=Cellock) | 4 | 3,2 |
+| [Ergon Research](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1817&organizationName=Ergon+Research) | 4 | 2,4 |
+
+con 3 progetti: 16 ['Chemring Nobel As', 'Gkn Aerospace Sweden', 'Ubitech Epe', 'Netcompany', 'Epic Blue', 'Nfm Technology As', 'Sener Tafs', 'Astrial', 'Ianus Technologies', 'Gahn Logistica Gestion Y Consultoria', 'Numalis', 'General Electric Deutschland Holding', 'Circuits Integrated Hellas Ae', 'Defence Research Institute', 'Ska Polska Sp Zoo', 'E-Phors']
+| Istituzione | Progetti | Quota |
+|---|---|---|
+| [Silicon Austria Labs](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2117&organizationName=Silicon+Austria+Labs) | 1 | 3,6 |
+| [Centro Tecnologico Das Industrias Textil E Do Vestuario De Portugal Citeve](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1766&organizationName=Centro+Tecnologico+Das+Industrias+Textil+E+Do+Vestuario+De+Portugal+Citeve) | 1 | 2,5 |
+| [Universitat Politecnica De Valencia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2190&organizationName=Universitat+Politecnica+De+Valencia) | 5 | 2,4 |
+| [Institutul National De Cercetare-Dezvoltare Turbomotoare Comoti](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1920&organizationName=Institutul+National+De+Cercetare-Dezvoltare+Turbomotoare+Comoti) | 3 | 2,1 |
+| [Istituto Nazionale Di Ricerca Metrologica](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1931&organizationName=Istituto+Nazionale+Di+Ricerca+Metrologica) | 1 | 2,0 |
+| [Interuniversitair Micro-Electronica Centrum](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1927&organizationName=Interuniversitair+Micro-Electronica+Centrum) | 1 | 2,0 |
+
+coordinatori dei progetti nuovi: societa' nuove 52 | istituzioni nuove 4 | gia' presenti 116
+| Già presente | Progetti nuovi | Quota nei progetti nuovi (M€) |
+|---|---|---|
+| [Leonardo](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0841&organizationName=Leonardo) | 29 | 110,2 |
+| [Indra Sistemas](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0753&organizationName=Indra+Sistemas) | 26 | 71,2 |
+| [Saab](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1329&organizationName=Saab) | 15 | 60,5 |
+| [Rheinmetall Waffe Munition](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0992&organizationName=Rheinmetall+Waffe+Munition) | 3 | 57,4 |
+| [Thales Six Gts France](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1148&organizationName=Thales+Six+Gts+France) | 18 | 38,2 |
+| [Airbus Defence And Space GmbH](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0464&organizationName=Airbus+Defence+And+Space+GmbH) | 12 | 35,4 |
+| [Rheinmetall Electronics](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0982&organizationName=Rheinmetall+Electronics) | 12 | 31,0 |
+| [Fraunhofer Gesellschaft Zur Forderung Der Angewandten Forschung](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0695&organizationName=Fraunhofer+Gesellschaft+Zur+Forderung+Der+Angewandten+Forschung) | 31 | 30,6 |
+| [Knds Ammo Italy](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0819&organizationName=Knds+Ammo+Italy) | 2 | 24,8 |
+| [Dassault Aviation](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1276&organizationName=Dassault+Aviation) | 3 | 23,8 |
+
+
+## 3. Azionisti e investitori
+
+relazioni diverse da edf_participation che toccano le schede nuove: {}
+societa' 419 | azionisti o investitori 0 | Crunchbase 0 | infonodes 0 | iShares 0 | SEC 0 | QID 21 | blocco Wikidata 19
+istituzioni ed enti 99 | azionisti o investitori 0 | Crunchbase 0 | infonodes 0 | iShares 0 | SEC 0 | QID 91 | blocco Wikidata 83
+date dei blocchi Crunchbase nel database: {'2026-04-13': 615, '2026-04-24': 213, '2026-11-16': 1, '2026-10-19': 1, 'None': 10, '2026-06-18': 23}
+campi del blocco Wikidata: ['aliases', 'country', 'description', 'employees', 'headquarters', 'inception', 'instance_of', 'isin', 'label', 'official_website', 'retrieved_at', 'wikipedia_url']
+confronto, societa' gia' presenti e non ritirate: 1398 | con azionisti o investitori 426 | con Crunchbase 852
+societa' gia' presenti nei progetti nuovi: 350 | con azionisti o investitori 56 | con Crunchbase 176 | con almeno una delle due 176
+  fonti: Counter({'Crunchbase': 126, 'vecchio database': 13})
+| Società con QID | QID | Cosa dice del gruppo la nota | Quota |
+|---|---|---|---|
+| [Eurenco France](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1825&organizationName=Eurenco+France) | Q126876521 | not the Eurenco group item | 68,7 |
+| [Chemring Nobel As](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1768&organizationName=Chemring+Nobel+As) | Q124830825 | owned by Chemring Group | 66,7 |
+| [Alzchem Trostberg](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1731&organizationName=Alzchem+Trostberg) | Q131884808 | listed Alzchem Group AG | 34,4 |
+| [Gkn Aerospace Sweden](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1874&organizationName=Gkn+Aerospace+Sweden) | Q10501811 |  | 13,4 |
+| [Explosia As](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1836&organizationName=Explosia+As) | Q1443995 |  | 10,0 |
+| [Safran Helicopter Engines](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2099&organizationName=Safran+Helicopter+Engines) | Q1849871 | with Safran Q1886126 as parent organisation | 6,3 |
+| [Nobelsport](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2030&organizationName=Nobelsport) | Q131264169 |  | 6,2 |
+| [Fiocchi Munizioni](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1847&organizationName=Fiocchi+Munizioni) | Q3745781 | parent organisation on the item: Czechoslovak Group | 3,7 |
+| [Latitude](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1952&organizationName=Latitude) | Q106599373 |  | 3,3 |
+| [Menta](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1982&organizationName=Menta) | Q131898684 |  | 2,5 |
+| [Fdc](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1842&organizationName=Fdc) | Q30254540 |  | 2,5 |
+| [Rohde & Schwarz](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2091&organizationName=Rohde+%26+Schwarz) | Q571907 | is the parent of the Rohde & Schwarz group | 1,9 |
+| [Magellium](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1972&organizationName=Magellium) | Q30262413 |  | 1,6 |
+| [Eas Batteries](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1802&organizationName=Eas+Batteries) | Q121328960 |  | 1,6 |
+| [Knds Cbrn](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1940&organizationName=Knds+Cbrn) | Q131671222 | company of the KNDS group | 1,6 |
+| [Acorde Technologies](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1705&organizationName=Acorde+Technologies) | Q30284440 |  | 1,3 |
+| [Planetek Italia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2058&organizationName=Planetek+Italia) | Q30284978 |  | 1,3 |
+| [E 4 Computer Engineering](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1799&organizationName=E+4+Computer+Engineering) | Q108305897 |  | 1,3 |
+| [Tracasa Instrumental Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2167&organizationName=Tracasa+Instrumental+Sl) | Q97178602 | public company of the Government of Navarre | 1,2 |
+| [E&Q Engineering Solutions And Innovation Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1801&organizationName=E%26Q+Engineering+Solutions+And+Innovation+Sl) | Q135095559 |  | 1,2 |
+| [Trabajos Catastrales Sau](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2166&organizationName=Trabajos+Catastrales+Sau) | Q30292292 | public company of Navarre | 1,1 |
+
+note che indicano un proprietario: 7 115,1 M 19,5% | note che nominano un gruppo e basta: 2 | instance_of statale: [('IN-2167', ['state-owned enterprise'])]
+collegamenti deboli 4 True
+societa' nuove collegate a una scheda gia' presente: 53 144,7 M | Counter({'nome': 27, 'nome e sito': 18, 'nota': 4, 'sito': 4}) | con la scheda collegata che ha azionisti o investitori: 21 su 15 schede | con Crunchbase sulla collegata 38
+| Nuova | Collegata | Indizio | Azionisti o investitori della collegata | Fonte |
+|---|---|---|---|---|
+| [Airbus Defence And Space Romania](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1723&organizationName=Airbus+Defence+And+Space+Romania) | [Airbus](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0461&organizationName=Airbus) | nome e sito | UK Space Agency | Crunchbase |
+| [Airbus Netherlands](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1724&organizationName=Airbus+Netherlands) | [Airbus](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0461&organizationName=Airbus) | nome | UK Space Agency | Crunchbase |
+| [Chemring Nobel As](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1768&organizationName=Chemring+Nobel+As) | [Chemring Group](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1262&organizationName=Chemring+Group) | nota | European Commission; Government of Norway | Crunchbase |
+| [Extoll At](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1837&organizationName=Extoll+At) | [Extoll](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0675&organizationName=Extoll) | nome | HTGF (High-Tech Gruenderfonds) | Crunchbase |
+| [Ge Aerospace Poland Sp Zoo](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1861&organizationName=Ge+Aerospace+Poland+Sp+Zoo) | [GE Aerospace](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1359&organizationName=GE+Aerospace) | nome | The Vanguard Group (8,4%); BlackRock (7,9%); Fidelity Management & Research (6,4%) | SEC |
+| [General Electric Deutschland Holding](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1863&organizationName=General+Electric+Deutschland+Holding) | [GE Aerospace](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1359&organizationName=GE+Aerospace) | sito | The Vanguard Group (8,4%); BlackRock (7,9%); Fidelity Management & Research (6,4%) | SEC |
+| [Hensoldt Nexeya France](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1890&organizationName=Hensoldt+Nexeya+France) | [Hensoldt](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1289&organizationName=Hensoldt) | nome | Idinvest Partners; Leonardo | Crunchbase |
+| [Indra Factoria Tecnologica Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1907&organizationName=Indra+Factoria+Tecnologica+Sl) | [Indra Sistemas](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0753&organizationName=Indra+Sistemas) | nome | European Investment Bank; JP Morgan Chase; Third Point | vecchio database |
+| [Indra Sistemas Aereos Autonomos Slu](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1908&organizationName=Indra+Sistemas+Aereos+Autonomos+Slu) | [Indra Sistemas](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0753&organizationName=Indra+Sistemas) | nome | European Investment Bank; JP Morgan Chase; Third Point | vecchio database |
+| [Nokia Solutions And Networks](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2031&organizationName=Nokia+Solutions+And+Networks) | [Nokia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0263&organizationName=Nokia) | nome | European Investment Bank; Nvidia; Nordic Investment Bank; National Telecommunications and Information Administration | Crunchbase |
+| [Northrop Grumman Italia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2033&organizationName=Northrop+Grumman+Italia) | [Northrop Grumman](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1317&organizationName=Northrop+Grumman) | nome | U.S. Department of Defense; NASA; State Street (9,8%); The Vanguard Group (9,3%); Capital International Investors (8,7%); BlackRock (7,5%) | Crunchbase, SEC |
+| [Ohb Austria](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2038&organizationName=Ohb+Austria) | [Ohb System](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0935&organizationName=Ohb+System) | nome | Kohlberg Kravis Roberts & Co. | Crunchbase |
+| [Planetek Italia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2058&organizationName=Planetek+Italia) | [Planetek Hellas Epe](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0963&organizationName=Planetek+Hellas+Epe) | nome | EISMEA | Crunchbase |
+| [Saab Barracuda](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2093&organizationName=Saab+Barracuda) | [Saab](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1329&organizationName=Saab) | nome e sito | Nordic Investment Bank; Canada's Ocean Supercluster; Vinnova | Crunchbase |
+| [Saab Deutschland](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2094&organizationName=Saab+Deutschland) | [Saab](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1329&organizationName=Saab) | nome e sito | Nordic Investment Bank; Canada's Ocean Supercluster; Vinnova | Crunchbase |
+| [Safran Helicopter Engines](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2099&organizationName=Safran+Helicopter+Engines) | [Safran](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1330&organizationName=Safran) | nota | BlackRock | Crunchbase |
+| [Safran Aerosystems](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2097&organizationName=Safran+Aerosystems) | [Safran](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1330&organizationName=Safran) | nome | BlackRock | Crunchbase |
+| [Safran Ceramics](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2098&organizationName=Safran+Ceramics) | [Safran](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1330&organizationName=Safran) | nome | BlackRock | Crunchbase |
+| [Tekever Space Sistemas Espaciais Lda](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2156&organizationName=Tekever+Space+Sistemas+Espaciais+Lda) | [TEKEVER](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1241&organizationName=TEKEVER) | nome | Baillie Gifford; Iberis Capital; National Security Strategic Investment Fund; NATO Innovation Fund; Crescent Cove Advisors; Ventura Capital | Crunchbase, vecchio database |
+| [Telefonica Innovacion Digital Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2157&organizationName=Telefonica+Innovacion+Digital+Sl) | [Telefonica](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0369&organizationName=Telefonica) | nome e sito | Saudi Telecom Company; Barclays Investment Bank; BBVA Ventures; Ia Caixa Foundation | Crunchbase |
+| [Thales Deutschland](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2163&organizationName=Thales+Deutschland) | [Thales](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1132&organizationName=Thales) | nome | European Investment Bank | vecchio database |
+
+legami investment presenti subito dopo l'import e oggi tolti: 45 | {'CAR IN-0068': 5, 'Disco IN-0113': 5, 'Alioth Trading Sp Zoo IN-0483': 5, 'Masa Group IN-0859': 5, 'Indra Sistemas IN-0753': 5, 'United Aircraft IN-1341': 5, 'Bloom IN-0536': 4, 'Offroad Apps IN-0931': 3, 'Philips IN-0958': 3, 'IGO IN-0167': 1, 'Carbon-Solutions Hintsteiner IN-0553': 1, 'Ino IN-0760': 1, 'On-Air Consulting & Solutions IN-0937': 1, 'Quantum Systems IN-1239': 1}
+Indra Sistemas, tolti: ['Aureolis Ventures', 'Climate Angels', 'Emerald Technology Ventures', 'Mela Ventures', 'Society for Innovation and Entrepreneurship'] | restano: European Investment Bank; JP Morgan Chase; Third Point
+partecipanti dei progetti nuovi che hanno perso investitori: ['Indra Sistemas', 'Masa Group', 'On-Air Consulting & Solutions']
+| Scheda già presente | Società nuove collegate | Azionisti o investitori registrati | Fonte |
+|---|---|---|---|
+| [Chemring Group](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1262&organizationName=Chemring+Group) | [Chemring Nobel As](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1768&organizationName=Chemring+Nobel+As) (nota) | European Commission; Government of Norway | Crunchbase |
+| [Indra Sistemas](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0753&organizationName=Indra+Sistemas) | [Indra Factoria Tecnologica Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1907&organizationName=Indra+Factoria+Tecnologica+Sl) (nome); [Indra Sistemas Aereos Autonomos Slu](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1908&organizationName=Indra+Sistemas+Aereos+Autonomos+Slu) (nome) | European Investment Bank; JP Morgan Chase; Third Point | vecchio database |
+| [Safran](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1330&organizationName=Safran) | [Safran Helicopter Engines](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2099&organizationName=Safran+Helicopter+Engines) (nota); [Safran Aerosystems](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2097&organizationName=Safran+Aerosystems) (nome); [Safran Ceramics](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2098&organizationName=Safran+Ceramics) (nome) | BlackRock | Crunchbase |
+| [Northrop Grumman](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1317&organizationName=Northrop+Grumman) | [Northrop Grumman Italia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2033&organizationName=Northrop+Grumman+Italia) (nome) | U.S. Department of Defense; NASA; State Street (9,8%); The Vanguard Group (9,3%); Capital International Investors (8,7%); BlackRock (7,5%) | Crunchbase, SEC |
+| [Saab](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1329&organizationName=Saab) | [Saab Barracuda](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2093&organizationName=Saab+Barracuda) (nome e sito); [Saab Deutschland](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2094&organizationName=Saab+Deutschland) (nome e sito) | Nordic Investment Bank; Canada's Ocean Supercluster; Vinnova | Crunchbase |
+| [Planetek Hellas Epe](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0963&organizationName=Planetek+Hellas+Epe) | [Planetek Italia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2058&organizationName=Planetek+Italia) (nome) | EISMEA | Crunchbase |
+| [GE Aerospace](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1359&organizationName=GE+Aerospace) | [Ge Aerospace Poland Sp Zoo](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1861&organizationName=Ge+Aerospace+Poland+Sp+Zoo) (nome); [General Electric Deutschland Holding](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1863&organizationName=General+Electric+Deutschland+Holding) (sito) | The Vanguard Group (8,4%); BlackRock (7,9%); Fidelity Management & Research (6,4%) | SEC |
+| [Hensoldt](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1289&organizationName=Hensoldt) | [Hensoldt Nexeya France](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1890&organizationName=Hensoldt+Nexeya+France) (nome) | Idinvest Partners; Leonardo | Crunchbase |
+| [Airbus](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0461&organizationName=Airbus) | [Airbus Defence And Space Romania](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1723&organizationName=Airbus+Defence+And+Space+Romania) (nome e sito); [Airbus Netherlands](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1724&organizationName=Airbus+Netherlands) (nome) | UK Space Agency | Crunchbase |
+| [Thales](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1132&organizationName=Thales) | [Thales Deutschland](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2163&organizationName=Thales+Deutschland) (nome) | European Investment Bank | vecchio database |
+| [Telefonica](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0369&organizationName=Telefonica) | [Telefonica Innovacion Digital Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2157&organizationName=Telefonica+Innovacion+Digital+Sl) (nome e sito) | Saudi Telecom Company; Barclays Investment Bank; BBVA Ventures; Ia Caixa Foundation | Crunchbase |
+| [Ohb System](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0935&organizationName=Ohb+System) | [Ohb Austria](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2038&organizationName=Ohb+Austria) (nome) | Kohlberg Kravis Roberts & Co. | Crunchbase |
+| [TEKEVER](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1241&organizationName=TEKEVER) | [Tekever Space Sistemas Espaciais Lda](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2156&organizationName=Tekever+Space+Sistemas+Espaciais+Lda) (nome) | Baillie Gifford; Iberis Capital; National Security Strategic Investment Fund; NATO Innovation Fund; Crescent Cove Advisors; Ventura Capital | Crunchbase, vecchio database |
+| [Extoll](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0675&organizationName=Extoll) | [Extoll At](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1837&organizationName=Extoll+At) (nome) | HTGF (High-Tech Gruenderfonds) | Crunchbase |
+| [Nokia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-0263&organizationName=Nokia) | [Nokia Solutions And Networks](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2031&organizationName=Nokia+Solutions+And+Networks) (nome) | European Investment Bank; Nvidia; Nordic Investment Bank; National Telecommunications and Information Administration | Crunchbase |
+
+collegate per indizio, con azionisti: Counter({'nome': 14, 'nome e sito': 4, 'nota': 2, 'sito': 1})
+
+profili distinti negli export Crunchbase: 964
+  candidato IN-1723 Airbus Defence And Space Romania | BUCHAREST => airbus-group | Leiden, Zuid-Holland, The Netherlands | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-1723 Airbus Defence And Space Romania | BUCHAREST => airbus-defence-and-space | Toulouse, Midi-Pyrenees, France | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1723 Airbus Defence And Space Romania | BUCHAREST => airbus-defense-space | Houston, Texas, United States | sito | certezza altra societa' o gruppo
+  candidato IN-1724 Airbus Netherlands | Leiden => airbus-group | Leiden, Zuid-Holland, The Netherlands | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1748 Avio Polska Sp Zoo | Bielsko-Biala => avio-aero | Rivalta Di Torino, Piemonte, Italy | sito | certezza altra societa' o gruppo
+  candidato IN-1753 Beyond Gravity Germany | COSWIG => beyond-gravity | Bern, Bern, Switzerland | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-1769 Chilas | ENSCHEDE => cilas-6883 | Orléans, Centre, France | nome simile | certezza altra societa' o gruppo
+  candidato IN-1831 Exail | Saint Germain En Laye => exail | Saint-germain-en-laye, Ile-de-France, France | nome | certezza alta
+  candidato IN-1837 Extoll At | Villach => extoll | Mannheim, Baden-Wurttemberg, Germany | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1870 Ubitech Epe | ATHINA => ubitech-ecb1 | Jintan, Jiangsu, China | nome | certezza altra societa' o gruppo
+  candidato IN-1870 Ubitech Epe | ATHINA => ubitech-5705 | Athens, Attiki, Greece | nome+sito | certezza media-alta
+  candidato IN-1873 Gkn Aerospace Investment Casting | HALLSTAHAMMAR => gkn-aerospace | Shirley, Surrey, United Kingdom | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1874 Gkn Aerospace Sweden | Trollhaettan => gkn-aerospace | Shirley, Surrey, United Kingdom | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-1881 Gradel Lw | ELLANGE => gradel | Ellange, Grevenmacher, Luxembourg | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1883 Granges Powder Metallurgy | VELBERT => granges-ab | Stockholm, Stockholms Lan, Sweden | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-1887 Height Technologies | GELDERMALSEN => keysight-technologies | Santa Rosa, California, United States | nome simile | certezza altra societa' o gruppo
+  candidato IN-1890 Hensoldt Nexeya France | Toulouse => hensoldt | Taufkirchen, Bayern, Germany | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1894 Hitachi Rail Gts Deutschland | Ditzingen => thales-cloud-protection-licensing-solutions | Austin, Texas, United States | sito | certezza altra societa' o gruppo
+  candidato IN-1894 Hitachi Rail Gts Deutschland | Ditzingen => thales-group | Paris, Ile-de-France, France | sito | certezza altra societa' o gruppo
+  candidato IN-1907 Indra Factoria Tecnologica Sl | Alcobendas => indra | Madrid, Madrid, Spain | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1907 Indra Factoria Tecnologica Sl | Alcobendas => indra-9245 | Bhiwandi, Maharashtra, India | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1908 Indra Sistemas Aereos Autonomos Slu | Alcobendas => indra | Madrid, Madrid, Spain | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1908 Indra Sistemas Aereos Autonomos Slu | Alcobendas => indra-9245 | Bhiwandi, Maharashtra, India | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1934 John Cockerill Hydrogen Belgium | Seraing => john-cockerill-hydrogen | Seraing, Liege, Belgium | nome parziale+sito | certezza media
+  candidato IN-1934 John Cockerill Hydrogen Belgium | Seraing => cmi-cockerill-maintenance-engineering | Seraing, Liege, Belgium | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-1935 John Cockerill Renewables | Seraing => john-cockerill-hydrogen | Seraing, Liege, Belgium | sito | certezza altra societa' o gruppo
+  candidato IN-1935 John Cockerill Renewables | Seraing => cmi-cockerill-maintenance-engineering | Seraing, Liege, Belgium | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-1940 Knds Cbrn | Versailles => knds | Amsterdam, Noord-Holland, The Netherlands | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-1941 Knds France Training | Versailles => knds | Amsterdam, Noord-Holland, The Netherlands | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1942 Knds Optronics | VERSAILLES CEDEX => knds | Amsterdam, Noord-Holland, The Netherlands | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1945 Kongsberg Defence Communication As | Asker => kongsberg-gruppen | Kongsberg, Buskerud, Norway | nome parziale | certezza altra societa' o gruppo
+  candidato IN-1949 Lambda-X | Nivelles => lambda-x | Nivelles, Brabant Wallon, Belgium | nome+sito | certezza media-alta
+  candidato IN-1977 MB Pharma Group Sro | Prague => mb-pharma | Prague, Hlavni mesto Praha, Czech Republic | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2002 Msm Export Sro | DUBNICA NAD VAHOM => msm-group-f2cb | Dubnica, Trencin, Slovakia (Slovak Republic) | sito | certezza altra societa' o gruppo
+  candidato IN-2003 Mtu Aero Engines Polska Sp Zoo | Jasionka => mtu-aero-engines-gmbh | München, Bayern, Germany | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2013 Nammo Vihtavuori | VIHTAVUORI => nammo | Raufoss, Oppland, Norway | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2031 Nokia Solutions And Networks | Espoo => nokia | Espoo, Southern Finland, Finland | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2033 Northrop Grumman Italia | POMEZIA => northrop-grumman | Falls Church, Virginia, United States | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2075 Qubitech Ike | CHALANDRI => ubitech-ecb1 | Jintan, Jiangsu, China | nome simile | certezza altra societa' o gruppo
+  candidato IN-2075 Qubitech Ike | CHALANDRI => ubitech-5705 | Athens, Attiki, Greece | sito+nome simile | certezza altra societa' o gruppo
+  candidato IN-2093 Saab Barracuda | GAMLEBY => saab | Stockholm, Stockholms Lan, Sweden | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2093 Saab Barracuda | GAMLEBY => saab-sensis-corporation | East Syracuse, New York, United States | sito | certezza altra societa' o gruppo
+  candidato IN-2093 Saab Barracuda | GAMLEBY => saab-maritime-traffic-management-business | Stockholm, Stockholms Lan, Sweden | sito | certezza altra societa' o gruppo
+  candidato IN-2094 Saab Deutschland | BERLIN => saab | Stockholm, Stockholms Lan, Sweden | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2094 Saab Deutschland | BERLIN => saab-sensis-corporation | East Syracuse, New York, United States | sito | certezza altra societa' o gruppo
+  candidato IN-2094 Saab Deutschland | BERLIN => saab-maritime-traffic-management-business | Stockholm, Stockholms Lan, Sweden | sito | certezza altra societa' o gruppo
+  candidato IN-2097 Safran Aerosystems | Plaisir => safran | Pantin, Ile-de-France, France | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2098 Safran Ceramics | Le Haillan => safran | Pantin, Ile-de-France, France | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2099 Safran Helicopter Engines | Bordes => safran | Pantin, Ile-de-France, France | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2128 Space Inventor As | AALBORG . => space-cb1f | Agía Paraskeví, Ioannina, Greece | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2129 Space Norway As | Oslo => space-cb1f | Agía Paraskeví, Ioannina, Greece | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2130 Space Technologies For Innovation | GUIDONIA MONTECELIO => space-cb1f | Agía Paraskeví, Ioannina, Greece | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2143 Synergie Cad Group | CARROS => synergie-cad-46c9 | Toulouse, Midi-Pyrenees, France | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2156 Tekever Space Sistemas Espaciais Lda | Caldas Da Rainha => tekever | Lisboa, Lisboa, Portugal | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2157 Telefonica Innovacion Digital Sl | MADRID => telefonica | Madrid, Madrid, Spain | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2157 Telefonica Innovacion Digital Sl | MADRID => telefonica-ingenieria-de-seguridad | Humanes De Madrid, Madrid, Spain | sito | certezza altra societa' o gruppo
+  candidato IN-2157 Telefonica Innovacion Digital Sl | MADRID => telefonica-panama | Madrid, Madrid, Spain | sito | certezza altra societa' o gruppo
+  candidato IN-2161 Thales Alenia Space Belgium | Mont Sur Marchienne => thales-cloud-protection-licensing-solutions | Austin, Texas, United States | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2161 Thales Alenia Space Belgium | Mont Sur Marchienne => thales-alenia-space | Toulouse, Midi-Pyrenees, France | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2162 Thales Alenia Space Espana | TRES CANTOS => thales-cloud-protection-licensing-solutions | Austin, Texas, United States | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2162 Thales Alenia Space Espana | TRES CANTOS => thales-alenia-space | Toulouse, Midi-Pyrenees, France | nome parziale+sito | certezza altra societa' o gruppo
+  candidato IN-2163 Thales Deutschland | Ditzingen => thales-cloud-protection-licensing-solutions | Austin, Texas, United States | nome parziale | certezza altra societa' o gruppo
+  candidato IN-2171 Txt E-Solutions | Cologno Monzese => txt-e-solutions | Barcelona, Catalonia, Spain | nome+sito | certezza media
+societa' con almeno un candidato 46 | accettati 5
+| Società nuova | Sede del profilo | Certezza | Investitori | Scheda attuale | File | Sito profilo/EDF | Fondata |
+|---|---|---|---|---|---|---|---|
+| [Exail](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1831&organizationName=Exail) | Saint-germain-en-laye, Ile-de-France, France | alta | [] | [('IN-0672', 'Exail Robotics'), ('IN-0673', 'Exail Robotics Belgium')] | ['companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv'] | ('https://www.exail.com', 'www.ixblue.com') | 1998-01-01 |
+| [Lambda-X](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1949&organizationName=Lambda-X) | Nivelles, Brabant Wallon, Belgium | media-alta | [] | [('IN-0835', 'Lambda-X High Tech')] | ['companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv'] | ('http://www.lambda-x.com', 'www.lambda-x.com') | 1996-06-16 |
+| [Ubitech Epe](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1870&organizationName=Ubitech+Epe) | Athens, Attiki, Greece | media-alta | [] | [('IN-1163', 'Ubitech')] | ['companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv'] | ('https://www.ubitech.eu/', 'www.ubitech.eu') | 2005-01-01 |
+| [John Cockerill Hydrogen Belgium](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1934&organizationName=John+Cockerill+Hydrogen+Belgium) | Seraing, Liege, Belgium | media | ['SLB, SFPIM, WE International, Rely Solutions, Fluxys Group'] | [] | ['crunchbase-export-matches-csv-4-13-2026.csv'] | ('https://hydrogen.johncockerill.com/en/', 'https://h2.johncockerill.com/fr/') | 1817-01-01 |
+| [Txt E-Solutions](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2171&organizationName=Txt+E-Solutions) | Barcelona, Catalonia, Spain | media | [] | [] | ['companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv'] | ('https://lp.txtgroup.com', 'www.txtgroup.com') | 2000-01-01 |
+
+Intelic: {'pic': '888505451', 'project_count': 2, 'total_eu_contribution': 1522625.97} NL862570098B01 https://www.crunchbase.com/organization/avalor-ai | nome nel portale: {('AVALOR AI BV', 'KRAANSPOOR 37')}
+airbus-defense-space [('companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv', 'Airbus Defence & Space', 'Houston, Texas, United States', 'UK Space Agency')]
+airbus-group [('crunchbase-export-matches-csv-4-13-2026.csv', 'Airbus', 'Leiden, Zuid-Holland, The Netherlands', ''), ('companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv', 'Airbus', 'Leiden, Zuid-Holland, The Netherlands', ''), ('database-man-in-the-loop-aziende-siti-web-csv-3-6-2026.csv (solo in git)', 'Airbus', 'Leiden, Zuid-Holland, The Netherlands', '')]
+| Società al primo progetto EDF | Quota UE (M€) | Investitori nel database | Fonte | Profilo Crunchbase |
+|---|---|---|---|---|
+| [Origin Robotics](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1238&organizationName=Origin+Robotics) | 2,29 | Change Ventures; European Union; Silicon Roundabout Ventures | Crunchbase | sì |
+| [Intelic](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1236&organizationName=Intelic) | 1,52 | Keen Venture Partners | Crunchbase | sì |
+| [ARX Robotics](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1230&organizationName=ARX+Robotics) | 1,11 | Speedinvest; HV Capital; Robin Capital; Omnes Capital; Project A Ventures; NATO Innovation Fund | Crunchbase, vecchio database | sì |
+| [ICEYE](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1235&organizationName=ICEYE) | 0,83 | Bpifrance; General Catalyst; BlackRock; Lifeline Ventures; Draper Associates; Seraphim Space; Business Finland; DNX Ventures; Solidium; True Ventures; Vinci (BGK Group) | Crunchbase, vecchio database | sì |
+| [Expert.ai](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1454&organizationName=Expert.ai) | 0,65 | Invesco; Indaco Venture Partners; Atlante Ventures | Crunchbase | sì |
+| [Alta Ares](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1228&organizationName=Alta+Ares) | 0,49 | Bpifrance; Kima Ventures; Starburst Accelerator; Apeiron Venture Capital; Better Angle; Expansion Ventures | Crunchbase, vecchio database | sì |
+| [Starburst Accelerator](https://mitl.infonodes.org/search.html?lang=en&organization=IV-0525&organizationName=Starburst+Accelerator) | 0,15 |  |  | no |
+
+
+## 4. Da dove partire
+
+soglia 3000000.0 -> 21 societa', 312,9 M, 52,9% | con un indizio sul gruppo 11 236,1 39,9% | senza 10 76,8 13,0%
+| Con indizio | Paese | Quota UE (M€) | Progetti | PMI | Indizio |
+|---|---|---|---|---|---|
+| [Eurenco France](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1825&organizationName=Eurenco+France) | France | 68,7 | 2 | no | not the Eurenco group item |
+| [Chemring Nobel As](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1768&organizationName=Chemring+Nobel+As) | Norway | 66,7 | 3 | no | owned by Chemring Group |
+| [Alzchem Trostberg](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1731&organizationName=Alzchem+Trostberg) | Germany | 34,4 | 1 | no | listed Alzchem Group AG |
+| [Nammo Vihtavuori](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2013&organizationName=Nammo+Vihtavuori) | Finland | 16,1 | 2 | no | Nammo |
+| [Gkn Aerospace Sweden](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1874&organizationName=Gkn+Aerospace+Sweden) | Sweden | 13,4 | 3 | no | Gkn Fokker Aerospace |
+| [Nitrochemie Aschau](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2029&organizationName=Nitrochemie+Aschau) | Germany | 9,6 | 1 | no | Rheinmetall AG |
+| [Eurenco Bofors](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1824&organizationName=Eurenco+Bofors) | Sweden | 7,3 | 2 | no | Eurenco |
+| [Indra Factoria Tecnologica Sl](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1907&organizationName=Indra+Factoria+Tecnologica+Sl) | Spain | 6,7 | 7 | no | Indra Sistemas |
+| [Safran Helicopter Engines](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2099&organizationName=Safran+Helicopter+Engines) | France | 6,3 | 2 | no | with Safran Q1886126 as parent organisation |
+| [Fiocchi Munizioni](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1847&organizationName=Fiocchi+Munizioni) | Italy | 3,7 | 1 | no | parent organisation on the item: Czechoslovak Group |
+| [Thales Alenia Space Espana](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2162&organizationName=Thales+Alenia+Space+Espana) | Spain | 3,1 | 2 | no | Thales Alenia Space France |
+
+| Senza indizio | Paese | Quota UE (M€) | Progetti | PMI | Indizio |
+|---|---|---|---|---|---|
+| [Hellenic Ammunition Ae](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1810&organizationName=Hellenic+Ammunition+Ae) | Greece | 32,4 | 2 | sì |  |
+| [Explosia As](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1836&organizationName=Explosia+As) | Czechia | 10,0 | 1 | no |  |
+| [Jykia](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1936&organizationName=Jykia) | Finland | 6,6 | 1 | sì |  |
+| [Nobelsport](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2030&organizationName=Nobelsport) | France | 6,2 | 1 | no |  |
+| [Nex Vision](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2024&organizationName=Nex+Vision) | France | 5,4 | 4 | sì |  |
+| [Tao Trans Atmospheric Operations](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2148&organizationName=Tao+Trans+Atmospheric+Operations) | Germany | 3,5 | 1 | no |  |
+| [Latitude](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1952&organizationName=Latitude) | France | 3,3 | 1 | no |  |
+| [Cellock](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1762&organizationName=Cellock) | Cyprus | 3,2 | 4 | sì |  |
+| [Rh Marine Netherlands](https://mitl.infonodes.org/search.html?lang=en&organization=IN-2086&organizationName=Rh+Marine+Netherlands) | Netherlands | 3,1 | 2 | no |  |
+| [Aeromechs](https://mitl.infonodes.org/search.html?lang=en&organization=IN-1714&organizationName=Aeromechs) | Italy | 3,1 | 2 | sì |  |
+
+codici di registro gia' nelle note: {'IN-1836': '315700LJQ1LIMF231Q81', 'IN-2030': '428770820', 'IN-1952': '850181918', 'IN-1874': '54930018HU7FOO60Y607', 'IN-1825': '449207414', 'IN-1940': '439570417', 'IN-1768': '991191984'}
+paesi della tabella dei registri: 13 societa' 353 84,2% quota 533,5 90,2% {'France': 64, 'Germany': 48, 'Italy': 48, 'Spain': 44, 'Netherlands': 25, 'Greece': 24, 'Belgium': 21, 'Finland': 16, 'Poland': 15, 'Austria': 15, 'Sweden': 13, 'Norway': 10, 'Portugal': 10}
+sito web dichiarato sulla scheda EDF: 386 su 419
+CSV: progetti 172 righe; partecipanti 1010 righe
