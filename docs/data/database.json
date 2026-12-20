@@ -142893,6 +142893,7 @@
       "id": "IN-0660",
       "type": "company",
       "roles": [
+        "investor",
         "manufacturer"
       ],
       "name": "Esg Elektroniksystem Und Logistik",
@@ -143115,6 +143116,36 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 906778311, 8 projects, €12,379,755 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "migration",
+          "author": "migrate_old_db_investors.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Migrated from legacy DB (old id: IV-0082)",
+          "from_entity": "IV-0626"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0626",
+          "note": "Unita IV-0626 (ESG) in questa entita. Motivo: Same legal entity, almost certain. Decisive evidence: the only investment of the card is Quantum Systems, and Multiples names the early investor in full as the German company ESG Elektroniksystem- und Logistik (https://multiples.vc/private-comps/quantum-systems); the former CEO of ESG GmbH writes that it gave Quantum Systems its first institutional funding (LinkedIn, search extract). Weak point: no statement by either company was found; whether ESG, owned by Hensoldt since 2024-04-02, still holds the stake is unknown. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "absorbed": [
+            "sources.infonodes: 1 campi diversi conservati in history (extracted_at)",
+            "roles -> ['investor', 'manufacturer']",
+            "relazioni: 1 spostate sul vincitore"
+          ],
+          "loser_name": "ESG",
+          "preserved": {
+            "sources.infonodes": {
+              "extracted_at": "2026-04-22"
+            }
+          }
         }
       ],
       "validation": [
@@ -143171,6 +143202,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q874743). label='Elektroniksystem- und Logistik-GmbH'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0626 (ESG) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -337455,6 +337492,13 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0082)"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-0660 (Esg Elektroniksystem Und Logistik). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity, almost certain. Decisive evidence: the only investment of the card is Quantum Systems, and Multiples names the early investor in full as the German company ESG Elektroniksystem- und Logistik (https://multiples.vc/private-comps/quantum-systems); the former CEO of ESG GmbH writes that it gave Quantum Systems its first institutional funding (LinkedIn, search extract). Weak point: no statement by either company was found; whether ESG, owned by Hensoldt since 2024-04-02, still holds the stake is unknown. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0660",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -337463,6 +337507,13 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-0660 (Esg Elektroniksystem Und Logistik). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity, almost certain. Decisive evidence: the only investment of the card is Quantum Systems, and Multiples names the early investor in full as the German company ESG Elektroniksystem- und Logistik (https://multiples.vc/private-comps/quantum-systems); the former CEO of ESG GmbH writes that it gave Quantum Systems its first institutional funding (LinkedIn, search extract). Weak point: no statement by either company was found; whether ESG, owned by Hensoldt since 2024-04-02, still holds the stake is unknown. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0660",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -439593,14 +439644,21 @@
       }
     },
     {
-      "source": "IV-0626",
+      "source": "IN-0660",
       "target": "IN-1239",
       "type": "investment",
       "source_ref": "legacy_db_migration",
       "created_at": "2026-04-22",
       "details": {
         "lead": true
-      }
+      },
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0626 -> IN-0660 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0636",
