@@ -8,6 +8,12 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-20 · #297 · sito: tolta la cartella di prova docs/prova-mobile/
+- 2026-12-20 · #296 · sito: le quote SEC sono «of this class», non «of capital»
+- 2026-12-20 · #295 · docs: piano per le classificazioni di investitori e aziende (#290, #291), in attesa della #292
+- 2026-12-20 · #294 · sito: scheda più leggibile, azionisti subito dopo il network (#285)
+- 2026-12-20 · #293 · sito: versione mobile, con atterraggio sulla ricerca
+- 2026-12-14 · #284 · docs: chiusura della sessione del 2026-12-14
 - 2026-12-13 · #283 · docs: chiusura della terza sessione del 2026-12-13
 - 2026-12-13 · #282 · docs(sec): norme SEC sui dati delle persone e confronto con i grezzi
 - 2026-12-13 · #280 · docs: chiusura della seconda sessione del 2026-12-13
