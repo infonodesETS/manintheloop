@@ -199978,58 +199978,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-24",
-          "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
-          "profile_url": "https://www.crunchbase.com/organization/philips-respironics",
-          "stage": "",
-          "description": "Philips Respironics develops, manufactures, and distributes products for sleep and respiratory markets.",
-          "description_full": null,
-          "website": "https://www.usa.philips.com/healthcare/resources/landing/experience-catalog/respironics",
-          "cb_rank": 311297,
-          "headquarters": "Philips, Florida, United States",
-          "headquarters_regions": "East Coast, Southern US",
-          "operating_status": "Active",
-          "founded_date": "1976-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Biotechnology",
-            "Health Care",
-            "Manufacturing",
-            "Science and Engineering",
-            "Software"
-          ],
-          "industries": [
-            "Biopharma",
-            "Developer Platform",
-            "Health Care",
-            "Manufacturing",
-            "Medical"
-          ],
-          "founders": [
-            "Gerald E. McGinnis"
-          ],
-          "num_funding_rounds": null,
-          "funding_status": "M&A",
-          "last_funding_date": null,
-          "last_funding_amount_usd": null,
-          "last_funding_type": null,
-          "total_equity_funding_usd": null,
-          "total_funding_usd": null,
-          "total_funding_native": null,
-          "top_investors": [],
-          "num_investors": null,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -200104,6 +200053,99 @@
           "old": null,
           "new": null,
           "description": "EDF participant data added: PIC 936940752, 1 projects, €493,488 EU contribution"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-24",
+            "source_file": "companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv",
+            "profile_url": "https://www.crunchbase.com/organization/philips-respironics",
+            "stage": "",
+            "description": "Philips Respironics develops, manufactures, and distributes products for sleep and respiratory markets.",
+            "description_full": null,
+            "website": "https://www.usa.philips.com/healthcare/resources/landing/experience-catalog/respironics",
+            "cb_rank": 311297,
+            "headquarters": "Philips, Florida, United States",
+            "headquarters_regions": "East Coast, Southern US",
+            "operating_status": "Active",
+            "founded_date": "1976-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Biotechnology",
+              "Health Care",
+              "Manufacturing",
+              "Science and Engineering",
+              "Software"
+            ],
+            "industries": [
+              "Biopharma",
+              "Developer Platform",
+              "Health Care",
+              "Manufacturing",
+              "Medical"
+            ],
+            "founders": [
+              "Gerald E. McGinnis"
+            ],
+            "num_funding_rounds": null,
+            "funding_status": "M&A",
+            "last_funding_date": null,
+            "last_funding_amount_usd": null,
+            "last_funding_type": null,
+            "total_equity_funding_usd": null,
+            "total_funding_usd": null,
+            "total_funding_native": null,
+            "top_investors": [],
+            "num_investors": null,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile philips-respironics is Philips Respironics (sleep and respiratory products, United States), another company of the Philips group. This card is PHILIPS GMBH (Hamburg, Germany; HRB 74560; PIC 936940752), the EDF participant. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0074",
+              "target": "IN-0958",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0204",
+              "target": "IN-0958",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            },
+            {
+              "source": "IV-0295",
+              "target": "IN-0958",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "3 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0074, IV-0204, IV-0295. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile koninklijke-philips, line 74 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: the parent company Koninklijke Philips N.V. (Amsterdam, Netherlands). This card is PHILIPS GMBH (Hamburg, Germany; HRB 74560; PIC 936940752), a subsidiary. EXOR holds its stake in Koninklijke Philips N.V. (exor.com/pages/companies/philips), the Gates Foundation funded Philips North America LLC (grant INV-030576), the Innovative Health Initiative funds consortia. The parent has no card in the database: the EXOR stake is a true fact and can be added there if the card is created. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -200136,6 +200178,25 @@
           "description": "sources.crunchbase updated from companies-no-cb-2026-04-24-csv-4-24-2026-matches.csv (2026-04-24). Changed: profile_url, description, description_full, website, cb_rank, headquarters, headquarters_regions, founded_date, industry_groups, industries, founders, num_funding_rounds, funding_status, last_funding_date, last_funding_type, total_equity_funding_usd, total_funding_usd, total_funding_native, top_investors, num_investors",
           "author": "import_crunchbase_csv.py",
           "datestamp": "2026-04-24"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/philips-respironics",
+          "description": "Crunchbase profile philips-respironics is Philips Respironics (sleep and respiratory products, United States), another company of the Philips group. This card is PHILIPS GMBH (Hamburg, Germany; HRB 74560; PIC 936940752), the EDF participant. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0074",
+            "IV-0204",
+            "IV-0295"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0074, IV-0204, IV-0295. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile koninklijke-philips, line 74 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: the parent company Koninklijke Philips N.V. (Amsterdam, Netherlands). This card is PHILIPS GMBH (Hamburg, Germany; HRB 74560; PIC 936940752), a subsidiary. EXOR holds its stake in Koninklijke Philips N.V. (exor.com/pages/companies/philips), the Gates Foundation funded Philips North America LLC (grant INV-030576), the Innovative Health Initiative funds consortia. The parent has no card in the database: the EXOR stake is a true fact and can be added there if the card is created. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -437997,27 +438058,6 @@
     {
       "source": "IV-0211",
       "target": "IN-0957",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0074",
-      "target": "IN-0958",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0204",
-      "target": "IN-0958",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0295",
-      "target": "IN-0958",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
