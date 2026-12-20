@@ -196101,68 +196101,7 @@
           "source_file": "edf_calls.json"
         },
         "ishares": null,
-        "crunchbase": {
-          "extracted_at": "2026-04-13",
-          "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
-          "profile_url": "https://www.crunchbase.com/organization/on-air-all-things-live",
-          "stage": "",
-          "description": "On Air is a premium streaming service for on-stage entertainment",
-          "description_full": "ON AIR is a premium streaming service for on-stage entertainment. We are a provider of end-to-end managed streaming service for live and pre-recorded shows, including event management, production, distribution and global delivery, marketing and ticket sales.",
-          "website": "https://www.onair.events",
-          "cb_rank": 96509,
-          "headquarters": "Baarn, Utrecht, The Netherlands",
-          "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
-          "operating_status": "Active",
-          "founded_date": "2020-01-01",
-          "company_type": "For Profit",
-          "investment_stage": null,
-          "investor_type": "",
-          "primary_industry": null,
-          "primary_industry_url": null,
-          "industry_groups": [
-            "Content and Publishing",
-            "Events",
-            "Media and Entertainment",
-            "Music and Audio",
-            "Video"
-          ],
-          "industries": [
-            "Concerts",
-            "Digital Entertainment",
-            "Digital Media",
-            "Events",
-            "Film Production",
-            "Media and Entertainment",
-            "Music",
-            "Video",
-            "Video Editing",
-            "Video Streaming"
-          ],
-          "founders": [
-            "Jakub Krampl"
-          ],
-          "num_funding_rounds": 1,
-          "funding_status": "Seed",
-          "last_funding_date": "2020-01-01",
-          "last_funding_amount_usd": 5609481,
-          "last_funding_type": "Seed",
-          "total_equity_funding_usd": 5609481,
-          "total_funding_usd": 5609481,
-          "total_funding_native": {
-            "amount": 5000000,
-            "currency": "EUR"
-          },
-          "top_investors": [
-            "Jakub Krampl"
-          ],
-          "num_investors": 1,
-          "revenue_range": null,
-          "patents_granted": null,
-          "domain": null,
-          "acquired_by": null,
-          "acquired_by_url": null,
-          "board": []
-        },
+        "crunchbase": null,
         "infonodes": {
           "extracted_at": "2026-04-12",
           "sector": null,
@@ -196262,6 +196201,95 @@
           "new_value": "On-Air Consulting & Solutions",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the '&'; EDF raw name (edf_calls.json organization_name, PIC 934617214): 'ON-AIR CONSULTING & SOLUTIONS SRL'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_crunchbase.py",
+          "field": "sources.crunchbase",
+          "old": {
+            "extracted_at": "2026-04-13",
+            "source_file": "crunchbase-export-matches-csv-4-13-2026.csv",
+            "profile_url": "https://www.crunchbase.com/organization/on-air-all-things-live",
+            "stage": "",
+            "description": "On Air is a premium streaming service for on-stage entertainment",
+            "description_full": "ON AIR is a premium streaming service for on-stage entertainment. We are a provider of end-to-end managed streaming service for live and pre-recorded shows, including event management, production, distribution and global delivery, marketing and ticket sales.",
+            "website": "https://www.onair.events",
+            "cb_rank": 96509,
+            "headquarters": "Baarn, Utrecht, The Netherlands",
+            "headquarters_regions": "European Union (EU), Europe, Middle East, and Africa (EMEA)",
+            "operating_status": "Active",
+            "founded_date": "2020-01-01",
+            "company_type": "For Profit",
+            "investment_stage": null,
+            "investor_type": "",
+            "primary_industry": null,
+            "primary_industry_url": null,
+            "industry_groups": [
+              "Content and Publishing",
+              "Events",
+              "Media and Entertainment",
+              "Music and Audio",
+              "Video"
+            ],
+            "industries": [
+              "Concerts",
+              "Digital Entertainment",
+              "Digital Media",
+              "Events",
+              "Film Production",
+              "Media and Entertainment",
+              "Music",
+              "Video",
+              "Video Editing",
+              "Video Streaming"
+            ],
+            "founders": [
+              "Jakub Krampl"
+            ],
+            "num_funding_rounds": 1,
+            "funding_status": "Seed",
+            "last_funding_date": "2020-01-01",
+            "last_funding_amount_usd": 5609481,
+            "last_funding_type": "Seed",
+            "total_equity_funding_usd": 5609481,
+            "total_funding_usd": 5609481,
+            "total_funding_native": {
+              "amount": 5000000,
+              "currency": "EUR"
+            },
+            "top_investors": [
+              "Jakub Krampl"
+            ],
+            "num_investors": 1,
+            "revenue_range": null,
+            "patents_granted": null,
+            "domain": null,
+            "acquired_by": null,
+            "acquired_by_url": null,
+            "board": []
+          },
+          "new": null,
+          "description": "Crunchbase profile on-air-all-things-live is On Air (Baarn, Netherlands; onair.events), a concert streaming service (line 304 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is ON-AIR Consulting & Solutions (Rome, Italy; onaircs.com; PIC 934617214): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0313",
+              "target": "IN-0937",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0313. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile on-air-all-things-live, line 304 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: On Air (Baarn, Netherlands; onair.events), a concert streaming service. This card is ON-AIR Consulting & Solutions (Rome, Italy; onaircs.com; PIC 934617214): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -196294,6 +196322,23 @@
           "description": "Name corrected: 'On Air Consulting Solutions' -> 'On-Air Consulting & Solutions'. The EDF build dropped the '&'; EDF raw name (edf_calls.json organization_name, PIC 934617214): 'ON-AIR CONSULTING & SOLUTIONS SRL'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "cb_wrong_entity",
+          "cb_url_removed": "https://www.crunchbase.com/organization/on-air-all-things-live",
+          "description": "Crunchbase profile on-air-all-things-live is On Air (Baarn, Netherlands; onair.events), a concert streaming service (line 304 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv). This card is ON-AIR Consulting & Solutions (Rome, Italy; onaircs.com; PIC 934617214): a different company matched by name. The right profile was not searched. Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_crunchbase.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0313"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0313. Relationships created on 2026-04-22 (commit 0049df3) from the top investors of the Crunchbase profile on-air-all-things-live, line 304 of work/crunchbase/crunchbase-export-matches-csv-4-13-2026.csv: On Air (Baarn, Netherlands; onair.events), a concert streaming service. This card is ON-AIR Consulting & Solutions (Rome, Italy; onaircs.com; PIC 934617214): a different company. The wrong block is removed from this card in the same lot (cb_wrong_entity). Proposed by Claude, checked by an independent review, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -437868,13 +437913,6 @@
     {
       "source": "IV-0166",
       "target": "IN-0936",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0313",
-      "target": "IN-0937",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
       "created_at": "2026-04-22"
