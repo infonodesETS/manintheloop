@@ -49,6 +49,8 @@
 # e il controllo di `note` in validate.py (senza rete; 2026-12-12).
 # scripts/checks/test_import_sec_gruppi.py, gruppi `riga_documento` delle quote SEC fra due release (D3, D4, D6):
 # import in una radice finta, validate.py e il raggruppamento del sito (app.js provato con node; 2026-12-12).
+# scripts/checks/test_patch_set_infonodes.py, prova di patch_set_infonodes.py: campo country (fonte, grafia, campo già
+# pieno, schede ritirate) e unicità di tax_id e website (database finto, senza rete; 2026-12-20).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -162,3 +164,6 @@ jobs:
       - name: Prova dell'abbinamento iShares (schede rinominate) e dei nomi EDF
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_ishares_abbinamento.py
+      - name: Prova di patch_set_infonodes.py (Paese, codice fiscale, sito)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_patch_set_infonodes.py

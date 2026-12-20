@@ -8,6 +8,8 @@ wikipedia_url). Per website il valore e la fonte devono essere URL http(s) (la f
 sito, per esempio la pagina contatti o legal). Il campo deve essere vuoto (null o assente): se ha gia un valore, prima lo si
 svuota con patch_clear_infonodes.py (che conserva il vecchio valore nella history). Rifiuta se un'altra scheda
 ATTIVA ha gia lo stesso valore (segno di duplicato o di scheda di gruppo: da guardare a mano, non da forzare).
+country (dal 2026-12-20): la fonte deve essere un URL http(s); il valore deve essere un nome di Paese gia usato dalle
+schede attive, non una forma corretta da patch_normalize_infonodes_country.py; il controllo di unicita non vale.
 
 Scrive: history (append-only) {field: "sources.infonodes.<campo>", old: null, new: valore, source_ref, ...} e una sola
 validation `infonodes_field_set` con la fonte. Non tocca altri campi, altre entita, relazioni.
@@ -28,8 +30,9 @@ from urllib.parse import urlsplit
 
 AUTHOR = "patch_set_infonodes.py"
 TODAY = date.today().isoformat()
-ALLOWED = {"tax_id", "website"}
+ALLOWED = {"tax_id", "website", "country"}
 URL_FIELDS = {"website"}  # valore e fonte: URL http(s)
+COUNTRY_VARIANTS = {"USA", "Russian Federation", "The Netherlands", "Czech Republic"}  # patch_normalize_infonodes_country.py
 
 
 def is_http_url(s):
@@ -87,6 +90,14 @@ def main():
     others = [x["id"] for x in db["entities"] if x["id"] != a.entity and not retired(x)
               and (((x.get("sources") or {}).get("infonodes") or {}).get(a.field) or "") != ""
               and norm(((x.get("sources") or {}).get("infonodes") or {}).get(a.field)) == norm(value)]
+    if a.field == "country":  # un Paese e di molte schede: al posto dell'unicita si controllano fonte e grafia
+        if not is_http_url(a.source.strip()):
+            sys.exit("ERRORE: per country --source deve essere un URL http(s) da riaprire (ricevuto %r)." % a.source)
+        used = {((x.get("sources") or {}).get(b) or {}).get("country") for x in db["entities"] if not retired(x)
+                for b in ("infonodes", "edf")}
+        if value in COUNTRY_VARIANTS or value not in used:
+            sys.exit("ERRORE: %r non e un nome di Paese gia usato dalle schede attive: controllare la grafia." % value)
+        others = []
     if others:
         sys.exit("ERRORE: lo stesso %s e gia su schede attive %s: guardare a mano (duplicato o gruppo), non forzare." % (a.field, others))
 
