@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-13",
+  "_updated": "2026-12-20",
   "entities": [
     {
       "id": "IN-0001",
@@ -142893,6 +142893,7 @@
       "id": "IN-0660",
       "type": "company",
       "roles": [
+        "investor",
         "manufacturer"
       ],
       "name": "Esg Elektroniksystem Und Logistik",
@@ -143115,6 +143116,36 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 906778311, 8 projects, €12,379,755 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "migration",
+          "author": "migrate_old_db_investors.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Migrated from legacy DB (old id: IV-0082)",
+          "from_entity": "IV-0626"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0626",
+          "note": "Unita IV-0626 (ESG) in questa entita. Motivo: Same legal entity, almost certain. Decisive evidence: the only investment of the card is Quantum Systems, and Multiples names the early investor in full as the German company ESG Elektroniksystem- und Logistik (https://multiples.vc/private-comps/quantum-systems); the former CEO of ESG GmbH writes that it gave Quantum Systems its first institutional funding (LinkedIn, search extract). Weak point: no statement by either company was found; whether ESG, owned by Hensoldt since 2024-04-02, still holds the stake is unknown. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "absorbed": [
+            "sources.infonodes: 1 campi diversi conservati in history (extracted_at)",
+            "roles -> ['investor', 'manufacturer']",
+            "relazioni: 1 spostate sul vincitore"
+          ],
+          "loser_name": "ESG",
+          "preserved": {
+            "sources.infonodes": {
+              "extracted_at": "2026-04-22"
+            }
+          }
         }
       ],
       "validation": [
@@ -143171,6 +143202,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q874743). label='Elektroniksystem- und Logistik-GmbH'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0626 (ESG) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -177208,6 +177245,7 @@
       "id": "IN-0841",
       "type": "company",
       "roles": [
+        "investor",
         "manufacturer"
       ],
       "name": "Leonardo",
@@ -177485,6 +177523,36 @@
           "new_value": "Leonardo",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'LEONARDO - SOCIETA PER  AZIONI' (edf_orgs.json organization_name, PIC 998627417); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-04-22",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0349"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0349",
+          "note": "Unita IV-0349 (Leonardo Company) in questa entita. Motivo: Same legal entity. Decisive evidence: the only investment of the card is Hensoldt, and Leonardo S.p.A. announced on 2022-01-03 the purchase of 25.1% of Hensoldt (https://www.leonardo.com/en/press-release-detail/-/detail/03-01-2022-leonardo-completes-the-acquisition-of-hensoldt). Weak point: the stake has changed since; Hensoldt's 2025 annual report, read only as a search extract, gives 22.8%. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "absorbed": [
+            "sources.infonodes: 1 campi diversi conservati in history (extracted_at)",
+            "roles -> ['investor', 'manufacturer']",
+            "relazioni: 1 spostate sul vincitore"
+          ],
+          "loser_name": "Leonardo Company",
+          "preserved": {
+            "sources.infonodes": {
+              "extracted_at": "2026-04-22"
+            }
+          }
         }
       ],
       "validation": [
@@ -177541,6 +177609,12 @@
           "description": "Name corrected: 'Leonardo Societa Per Azioni' -> 'Leonardo'. EDF raw name 'LEONARDO - SOCIETA PER  AZIONI' (edf_orgs.json organization_name, PIC 998627417); SOCIETA PER AZIONI is the SpA legal form written in full; Italian legal form dropped, as on 165 of the 168 active Italian cards (the build drops SPA and SRL). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-11"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0349 (Leonardo Company) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -255480,6 +255554,28 @@
           "old": null,
           "new": "sources.wikidata populated (Q106298593)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q106298593)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0567",
+              "target": "IN-1239",
+              "type": "investment",
+              "source_ref": "legacy_db_migration",
+              "created_at": "2026-04-22",
+              "details": {
+                "lead": true
+              }
+            }
+          ],
+          "new": null,
+          "source_ref": "legacy_db_migration",
+          "description": "1 investment relationship(s) with source_ref legacy_db_migration removed from this card, not moved to another card (full copies in old): IV-0567. The U.S. Department of Defense bought drones, not a stake. Decisive evidence: the company's statement of 2023-06-16 says that U.S. Special Operations Command awarded Quantum-Systems Inc., its US entity, USD 20 million under the pilot program to Accelerate the Procurement and Fielding of Innovative Technologies (APFIT), 'to accelerate procurement of our Vector' aircraft (https://quantum-systems.com/news/quantum-systems-inc-receives-funding-from-us-dod/). Weak point: the relationship came from the legacy database (a Crunchbase string) without a document, so its link with APFIT is inferred; the Dealroom profile of Quantum Systems lists the same USD 20 million of May 2023 as a grant from the US Department (https://app.dealroom.co/companies/quantum_systems). No equity stake was found. Proposed by Claude, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -255530,6 +255626,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q106298593). label='Quantum-Systems'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0567"
+          ],
+          "source_ref": "legacy_db_migration",
+          "description": "investment relationships removed (full copies in history): IV-0567. The U.S. Department of Defense bought drones, not a stake. Decisive evidence: the company's statement of 2023-06-16 says that U.S. Special Operations Command awarded Quantum-Systems Inc., its US entity, USD 20 million under the pilot program to Accelerate the Procurement and Fielding of Innovative Technologies (APFIT), 'to accelerate procurement of our Vector' aircraft (https://quantum-systems.com/news/quantum-systems-inc-receives-funding-from-us-dod/). Weak point: the relationship came from the legacy database (a Crunchbase string) without a document, so its link with APFIT is inferred; the Dealroom profile of Quantum Systems lists the same USD 20 million of May 2023 as a grant from the US Department (https://app.dealroom.co/companies/quantum_systems). No equity stake was found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -294446,7 +294552,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -294524,6 +294630,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q16243430)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q16243430)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.balderton.com/contact/",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: the only address on the contact page is The Stables, 28 Britannia Street, London WC1X 9JF, UK. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.balderton.com/contact/"
         }
       ],
       "validation": [
@@ -294550,6 +294666,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q16243430). label='Balderton Capital'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: the only address on the contact page is The Stables, 28 Britannia Street, London WC1X 9JF, UK. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.balderton.com/contact/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -301189,7 +301315,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -301206,6 +301332,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://crescentcove.com/about/",
+          "description": "Country of the investor. The card is an investor in TEKEVER (IN-1241). Decisive evidence: \"Crescent Cove Advisors is a San Francisco–based investment firm founded in 2016\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://crescentcove.com/about/"
         }
       ],
       "validation": [
@@ -301214,6 +301350,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in TEKEVER (IN-1241). Decisive evidence: \"Crescent Cove Advisors is a San Francisco–based investment firm founded in 2016\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://crescentcove.com/about/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -302660,7 +302806,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -302737,6 +302883,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q25022254)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q25022254)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.draper.vc/contact",
+          "description": "Country of the investor. The card is an investor in ICEYE (IN-1235). Decisive evidence: the only address on the contact page is 55 E 3rd Ave, San Mateo, CA 94401. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.draper.vc/contact"
         }
       ],
       "validation": [
@@ -302763,6 +302919,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q25022254). label='Draper Associates'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in ICEYE (IN-1235). Decisive evidence: the only address on the contact page is 55 E 3rd Ave, San Mateo, CA 94401. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.draper.vc/contact",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -302783,7 +302949,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -302800,6 +302966,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://www.dtcp.capital/legal-notice",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Digital Transformation Capital Partners GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 162778. Weak point: single funds may be domiciled elsewhere. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.dtcp.capital/legal-notice"
         }
       ],
       "validation": [
@@ -302808,6 +302984,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Digital Transformation Capital Partners GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 162778. Weak point: single funds may be domiciled elsewhere. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.dtcp.capital/legal-notice",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -305368,7 +305554,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Poland",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -305385,6 +305571,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Poland",
+          "source_ref": "https://expeditionsfund.com/legal-entities",
+          "description": "Country of the investor. The card is an investor in Alpine Eagle (IN-1227) and Comand AI (IN-1232). Decisive evidence: Fund I and its general partner Expeditions sp. z o.o. are registered in Poland, and the first office listed is Warsaw. The fund's own about page gives only the Warsaw office (https://expeditionsfund.com/about). Weak point: Fund II is registered in Luxembourg; there are offices in London and Munich too. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://expeditionsfund.com/legal-entities"
         }
       ],
       "validation": [
@@ -305393,6 +305589,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Alpine Eagle (IN-1227) and Comand AI (IN-1232). Decisive evidence: Fund I and its general partner Expeditions sp. z o.o. are registered in Poland, and the first office listed is Warsaw. The fund's own about page gives only the Warsaw office (https://expeditionsfund.com/about). Weak point: Fund II is registered in Luxembourg; there are offices in London and Munich too. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://expeditionsfund.com/legal-entities",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -310327,7 +310533,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Spain",
+          "country": "Portugal",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -310353,6 +310559,25 @@
           "old": null,
           "new": "Spain",
           "description": "Country curated: Iberis Capital — Madrid Spain VC"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Spain",
+          "new": null,
+          "description": "Country 'Spain' removed because it is wrong. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Source: https://iberiscapital.com/ Proposed by Claude, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Portugal",
+          "source_ref": "https://iberiscapital.com/",
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://iberiscapital.com/"
         }
       ],
       "validation": [
@@ -310361,6 +310586,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "Country 'Spain' removed because it is wrong. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Source: https://iberiscapital.com/ Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://iberiscapital.com/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -315952,6 +316196,13 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-0841 (Leonardo). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: the only investment of the card is Hensoldt, and Leonardo S.p.A. announced on 2022-01-03 the purchase of 25.1% of Hensoldt (https://www.leonardo.com/en/press-release-detail/-/detail/03-01-2022-leonardo-completes-the-acquisition-of-hensoldt). Weak point: the stake has changed since; Hensoldt's 2025 annual report, read only as a search extract, gives 22.8%. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0841",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -315960,6 +316211,13 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-0841 (Leonardo). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: the only investment of the card is Hensoldt, and Leonardo S.p.A. announced on 2022-01-03 the purchase of 25.1% of Hensoldt (https://www.leonardo.com/en/press-release-detail/-/detail/03-01-2022-leonardo-completes-the-acquisition-of-hensoldt). Weak point: the stake has changed since; Hensoldt's 2025 annual report, read only as a search extract, gives 22.8%. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0841",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -316836,7 +317094,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -316914,6 +317172,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q6706160)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q6706160)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.luxcapital.com/contact",
+          "description": "Country of the investor. The card is an investor in Endurosat (IN-0648) and Hadrian (IN-1456). Decisive evidence: \"Lux Capital is a venture capital firm based in New York City and Silicon Valley\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.luxcapital.com/contact"
         }
       ],
       "validation": [
@@ -316940,6 +317208,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q6706160). label='Lux Capital'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Endurosat (IN-0648) and Hadrian (IN-1456). Decisive evidence: \"Lux Capital is a venture capital firm based in New York City and Silicon Valley\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.luxcapital.com/contact",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -319913,7 +320191,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Australia",
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -319939,6 +320217,25 @@
           "old": null,
           "new": "Australia",
           "description": "Country curated: National Security Strategic Investment Fund — Canberra Australia"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Australia",
+          "new": null,
+          "description": "Country 'Australia' removed because it is wrong. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Source: https://www.nssif.gov.uk/about-us/your-questions-answered Proposed by Claude, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.nssif.gov.uk/about-us/your-questions-answered",
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.nssif.gov.uk/about-us/your-questions-answered"
         }
       ],
       "validation": [
@@ -319947,6 +320244,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "Country 'Australia' removed because it is wrong. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Source: https://www.nssif.gov.uk/about-us/your-questions-answered Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.nssif.gov.uk/about-us/your-questions-answered",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -320191,7 +320507,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Belgium",
+          "country": "Netherlands",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -320217,6 +320533,25 @@
           "old": null,
           "new": "Belgium",
           "description": "Country assigned from curated known-investor lookup table"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Belgium",
+          "new": null,
+          "description": "Country 'Belgium' removed because it is wrong. The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Proposed by Claude, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Netherlands",
+          "source_ref": "https://www.nif.fund/about/",
+          "description": "Country of the investor: the operating seat, as for the other funds. Decisive evidence: The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Weak point: the fund is registered in Luxembourg. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.nif.fund/about/"
         }
       ],
       "validation": [
@@ -320225,6 +320560,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "Country 'Belgium' removed because it is wrong. The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor: the operating seat, as for the other funds. Decisive evidence: The fund's site says 'Headquarters Amsterdam' and 'Domiciliation Luxembourg' (https://www.nif.fund/about/). Weak point: the fund is registered in Luxembourg. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.nif.fund/about/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -325126,7 +325480,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -325143,6 +325497,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://robincap.com/robinerichaak",
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230), named on the same page. Decisive evidence: \"In 2023, he founded Robin Capital, an independent, Berlin-based venture capital firm\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://robincap.com/robinerichaak"
         }
       ],
       "validation": [
@@ -325151,6 +325515,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230), named on the same page. Decisive evidence: \"In 2023, he founded Robin Capital, an independent, Berlin-based venture capital firm\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://robincap.com/robinerichaak",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -328940,7 +329314,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Austria",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -328957,6 +329331,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Austria",
+          "source_ref": "https://www.speedinvest.com/legal/imprint",
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230). Decisive evidence: \"This website is operated by Speedinvest GmbH, Nordbergstraße 1/1/71, 1090 Vienna\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.speedinvest.com/legal/imprint"
         }
       ],
       "validation": [
@@ -328965,6 +329349,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in ARX Robotics (IN-1230). Decisive evidence: \"This website is operated by Speedinvest GmbH, Nordbergstraße 1/1/71, 1090 Vienna\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.speedinvest.com/legal/imprint",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -331267,6 +331661,35 @@
           "old": null,
           "new": "sources.wikidata populated (Q762479)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q762479)"
+        },
+        {
+          "date": "2026-06-18",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0748"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0748",
+          "note": "Unita IV-0748 (Temasek) in questa entita. Motivo: Same legal entity. Decisive evidence: Temasek's own FAQ defines 'Temasek' as Temasek Holdings (Private) Limited and its wholly-owned holding companies (https://www.temasek.com.sg/en/about-us/faqs). Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "absorbed": [
+            "sources.infonodes: 1 campi diversi conservati in history (extracted_at)",
+            "relazioni: 2 spostate sul vincitore"
+          ],
+          "loser_name": "Temasek",
+          "preserved": {
+            "sources.infonodes": {
+              "extracted_at": "2026-06-18"
+            }
+          }
         }
       ],
       "validation": [
@@ -331293,6 +331716,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q762479). label='Temasek Holdings'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0748 (Temasek) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -335766,7 +336195,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -335783,6 +336212,16 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0001)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://10x.group/",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239), announced on 2021-05-17 as \"also Munich-based 10x Group\". Decisive evidence: imprint \"10x GmbH Ridlerstr. 37-39 80339 München, Germany\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://10x.group/"
         }
       ],
       "validation": [
@@ -335791,6 +336230,16 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239), announced on 2021-05-17 as \"also Munich-based 10x Group\". Decisive evidence: imprint \"10x GmbH Ridlerstr. 37-39 80339 München, Germany\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://10x.group/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -337043,6 +337492,13 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0082)"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IN-0660 (Esg Elektroniksystem Und Logistik). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity, almost certain. Decisive evidence: the only investment of the card is Quantum Systems, and Multiples names the early investor in full as the German company ESG Elektroniksystem- und Logistik (https://multiples.vc/private-comps/quantum-systems); the former CEO of ESG GmbH writes that it gave Quantum Systems its first institutional funding (LinkedIn, search extract). Weak point: no statement by either company was found; whether ESG, owned by Hensoldt since 2024-04-02, still holds the stake is unknown. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0660",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -337051,6 +337507,13 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IN-0660 (Esg Elektroniksystem Und Logistik). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity, almost certain. Decisive evidence: the only investment of the card is Quantum Systems, and Multiples names the early investor in full as the German company ESG Elektroniksystem- und Logistik (https://multiples.vc/private-comps/quantum-systems); the former CEO of ESG GmbH writes that it gave Quantum Systems its first institutional funding (LinkedIn, search extract). Weak point: no statement by either company was found; whether ESG, owned by Hensoldt since 2024-04-02, still holds the stake is unknown. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IN-0660",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -338466,7 +338929,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Sweden",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -338483,6 +338946,16 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0178)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Sweden",
+          "source_ref": "https://primamateria.com/privacy-policy/",
+          "description": "Country of the investor. The card is the investor in Helsing (IN-0723). Decisive evidence: the privacy policy gives the address \"PrimaMateria AB, Berga Allé 3, 254 52 Helsingborg, Sweden\". Weak point: investments can be made through subsidiaries of PrimaMateria AB. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://primamateria.com/privacy-policy/"
         }
       ],
       "validation": [
@@ -338491,6 +338964,16 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in Helsing (IN-0723). Decisive evidence: the privacy policy gives the address \"PrimaMateria AB, Berga Allé 3, 254 52 Helsingborg, Sweden\". Weak point: investments can be made through subsidiaries of PrimaMateria AB. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://primamateria.com/privacy-policy/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -339189,7 +339672,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Germany",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -339206,6 +339689,16 @@
           "old": null,
           "new": null,
           "description": "Migrated from legacy DB (old id: IV-0211)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Germany",
+          "source_ref": "https://www.t.capital/imprint/",
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Deutsche Telekom Capital Partners Management GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 133120. Weak point: none found on the country. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.t.capital/imprint/"
         }
       ],
       "validation": [
@@ -339214,6 +339707,16 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Quantum Systems (IN-1239). Decisive evidence: \"Deutsche Telekom Capital Partners Management GmbH Am Sandtorpark 2 20457 Hamburg Germany\", HRB 133120. Weak point: none found on the country. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.t.capital/imprint/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -339927,7 +340430,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "United States",
+          "country": null,
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -339953,6 +340456,15 @@
           "old": null,
           "new": "United States",
           "description": "Country curated: Ventura Capital — USA"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "United States",
+          "new": null,
+          "description": "Country 'United States' removed because it is wrong, and left empty. Decisive evidence: the contact page (https://ventura.ae/contact/) gives only London and Dubai. Weak point: the same page says that 'Ventura Capital' is Ventura Capital GP Limited, a Cayman Islands company; PitchBook says London, Crunchbase Dubai, so no single country is proven. Proposed by Claude, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -339961,6 +340473,15 @@
           "description": "Migrated from legacy refactoring DB. Review country/HQ data.",
           "author": "migrate_old_db_investors.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "Country 'United States' removed because it is wrong, and left empty. Decisive evidence: the contact page (https://ventura.ae/contact/) gives only London and Dubai. Weak point: the same page says that 'Ventura Capital' is Ventura Capital GP Limited, a Cayman Islands company; PitchBook says London, Crunchbase Dubai, so no single country is proven. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -339971,9 +340492,9 @@
       "roles": [
         "investor"
       ],
-      "name": "Vinci",
+      "name": "Vinci (BGK Group)",
       "sector": null,
-      "wikidata_id": "Q1475312",
+      "wikidata_id": null,
       "sources": {
         "edf": null,
         "ishares": null,
@@ -339981,33 +340502,13 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "Poland",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
           "website": null
         },
-        "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Vinci",
-          "description": "French concessions, construction, and parking company",
-          "aliases": [
-            "Société Générale d'Enterprises",
-            "Vinci S.A.",
-            "VINCI Park"
-          ],
-          "instance_of": [
-            "organization",
-            "business"
-          ],
-          "country": "France",
-          "inception": "1899-01-01",
-          "headquarters": "Nanterre",
-          "official_website": "https://www.vinci.com/",
-          "isin": "FR0000125486",
-          "employees": 222397,
-          "wikipedia_url": "https://en.wikipedia.org/wiki/Vinci%20SA"
-        }
+        "wikidata": null
       },
       "history": [
         {
@@ -340045,6 +340546,55 @@
           "old": null,
           "new": "sources.wikidata populated (Q1475312)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1475312)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_qid_removed.py",
+          "field": "wikidata_id",
+          "old": "Q1475312",
+          "new": null,
+          "description": "QID Q1475312 removed: on Wikidata it is 'Vinci'. Why the entity had it: name match on Wikidata in the legacy database (2026-03-17), which found the French construction group of the same name. The entity is: Vinci S.A., a Polish investment company owned by the development bank Bank Gospodarstwa Krajowego (BGK). A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: ICEYE's statement of 2025-12-05 names 'Vinci (BGK Group)' from Poland among the investors (https://www.iceye.com/newsroom/press-releases/iceye-and-general-catalyst-partner-to-redefine-space-based-intelligence-in-europe), and Vinci S.A. lists ICEYE among its active investments (https://vincizasi.pl/en/). Weak point: the legacy record was only the string 'Vinci', without a document; no trace of the French group in ICEYE was found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "old_sources_wikidata": {
+            "retrieved_at": "2026-06-03",
+            "label": "Vinci",
+            "description": "French concessions, construction, and parking company",
+            "aliases": [
+              "Société Générale d'Enterprises",
+              "Vinci S.A.",
+              "VINCI Park"
+            ],
+            "instance_of": [
+              "organization",
+              "business"
+            ],
+            "country": "France",
+            "inception": "1899-01-01",
+            "headquarters": "Nanterre",
+            "official_website": "https://www.vinci.com/",
+            "isin": "FR0000125486",
+            "employees": 222397,
+            "wikipedia_url": "https://en.wikipedia.org/wiki/Vinci%20SA"
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Poland",
+          "source_ref": "https://vincizasi.pl/en/",
+          "description": "Country of the investor. Decisive evidence: 'Vinci S.A. is a subsidiary of Bank Gospodarstwa Krajowego (BGK)'; ICEYE lists it as an investor from Poland. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://vincizasi.pl/en/"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Vinci",
+          "new_value": "Vinci (BGK Group)",
+          "author": "patch_rename_entity.py",
+          "note": "Name used by ICEYE in its statement of 2025-12-05; it tells the Polish company from the French group, whose legal name is also Vinci S.A. Proposed by Claude, approved by Nelson on 2026-12-20."
         }
       ],
       "validation": [
@@ -340071,6 +340621,30 @@
           "description": "sources.wikidata populated from Wikidata API (Q1475312). label='Vinci'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "qid_removed",
+          "wikidata_id_removed": "Q1475312",
+          "wikidata_label": "Vinci",
+          "description": "QID Q1475312 removed: on Wikidata it is 'Vinci'. Why the entity had it: name match on Wikidata in the legacy database (2026-03-17), which found the French construction group of the same name. The entity is: Vinci S.A., a Polish investment company owned by the development bank Bank Gospodarstwa Krajowego (BGK). A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: ICEYE's statement of 2025-12-05 names 'Vinci (BGK Group)' from Poland among the investors (https://www.iceye.com/newsroom/press-releases/iceye-and-general-catalyst-partner-to-redefine-space-based-intelligence-in-europe), and Vinci S.A. lists ICEYE among its active investments (https://vincizasi.pl/en/). Weak point: the legacy record was only the string 'Vinci', without a document; no trace of the French group in ICEYE was found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_qid_removed.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. Decisive evidence: 'Vinci S.A. is a subsidiary of Bank Gospodarstwa Krajowego (BGK)'; ICEYE lists it as an investor from Poland. Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://vincizasi.pl/en/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Vinci' -> 'Vinci (BGK Group)'. Name used by ICEYE in its statement of 2025-12-05; it tells the Polish company from the French group, whose legal name is also Vinci S.A. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -356825,7 +357399,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -356842,6 +357416,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1036184",
+          "description": "Country of the investor. The card is an investor in Saronic (IN-1464) and Shield AI (IN-1466). Decisive evidence: cover page of the adviser brochure of 2026-03-30, \"Advent International, L.P. Prudential Tower 800 Boylston Street Boston, MA 02199\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1036184"
         }
       ],
       "validation": [
@@ -356850,6 +357434,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Saronic (IN-1464) and Shield AI (IN-1466). Decisive evidence: cover page of the adviser brochure of 2026-03-30, \"Advent International, L.P. Prudential Tower 800 Boylston Street Boston, MA 02199\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1036184",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -356915,7 +357509,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -356932,6 +357526,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.av.vc/about",
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"Headquarters: 670 N. Commercial St, Suite 403, Manchester, NH 03101\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.av.vc/about"
         }
       ],
       "validation": [
@@ -356940,6 +357544,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"Headquarters: 670 N. Commercial St, Suite 403, Manchester, NH 03101\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.av.vc/about",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -358004,7 +358618,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -358021,6 +358635,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.joinef.com/privacy-policy/",
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455), which calls it its founding institutional backer. Decisive evidence: the privacy policy defines Entrepreneurs First as Entrepreneurs First Operations Limited (09064488, registered in England and Wales) and Entrepreneurs First Investment Manager LLP (OC397263), both with registered offices in London. The about page lists London first. Weak point: the contact page lists San Francisco first; no page of the firm names a head office. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.joinef.com/privacy-policy/"
         }
       ],
       "validation": [
@@ -358029,6 +358653,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455), which calls it its founding institutional backer. Decisive evidence: the privacy policy defines Entrepreneurs First as Entrepreneurs First Operations Limited (09064488, registered in England and Wales) and Entrepreneurs First Investment Manager LLP (OC397263), both with registered offices in London. The about page lists London first. Weak point: the contact page lists San Francisco first; no page of the firm names a head office. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.joinef.com/privacy-policy/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -358049,7 +358683,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -358066,6 +358700,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.epicgames.com/site/about",
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"The company is headquartered in Cary, North Carolina\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.epicgames.com/site/about"
         }
       ],
       "validation": [
@@ -358074,6 +358718,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in Hadean (IN-1455). Decisive evidence: \"The company is headquartered in Cary, North Carolina\". Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.epicgames.com/site/about",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -359730,7 +360384,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -359747,6 +360401,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://jobs.nvidia.com/careers/job/893392538320",
+          "description": "Country of the investor. The card is an investor in PhysicsX (IN-1461). Decisive evidence: this NVIDIA job page calls NVentures \"NVIDIA's Venture Capital arm\" and places the post in Santa Clara, California; the fund's site (https://www.nventures.ai/) says the same of its nature. Weak point: the fund's site gives no address. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://jobs.nvidia.com/careers/job/893392538320"
         }
       ],
       "validation": [
@@ -359755,6 +360419,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is an investor in PhysicsX (IN-1461). Decisive evidence: this NVIDIA job page calls NVentures \"NVIDIA's Venture Capital arm\" and places the post in Santa Clara, California; the fund's site (https://www.nventures.ai/) says the same of its nature. Weak point: the fund's site gives no address. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://jobs.nvidia.com/careers/job/893392538320",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -360414,6 +361088,13 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IV-0549 (Temasek Holdings). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: Temasek's own FAQ defines 'Temasek' as Temasek Holdings (Private) Limited and its wholly-owned holding companies (https://www.temasek.com.sg/en/about-us/faqs). Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IV-0549",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -360422,6 +361103,13 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IV-0549 (Temasek Holdings). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same legal entity. Decisive evidence: Temasek's own FAQ defines 'Temasek' as Temasek Holdings (Private) Limited and its wholly-owned holding companies (https://www.temasek.com.sg/en/about-us/faqs). Weak point: none found. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "canonical": "IV-0549",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -437934,11 +438622,18 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0349",
+      "source": "IN-0841",
       "target": "IN-1289",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
+      "created_at": "2026-04-22",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0349 -> IN-0841 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0582",
@@ -438949,14 +439644,21 @@
       }
     },
     {
-      "source": "IV-0626",
+      "source": "IN-0660",
       "target": "IN-1239",
       "type": "investment",
       "source_ref": "legacy_db_migration",
       "created_at": "2026-04-22",
       "details": {
         "lead": true
-      }
+      },
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0626 -> IN-0660 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0636",
@@ -438980,16 +439682,6 @@
     },
     {
       "source": "IV-0653",
-      "target": "IN-1239",
-      "type": "investment",
-      "source_ref": "legacy_db_migration",
-      "created_at": "2026-04-22",
-      "details": {
-        "lead": true
-      }
-    },
-    {
-      "source": "IV-0567",
       "target": "IN-1239",
       "type": "investment",
       "source_ref": "legacy_db_migration",
@@ -453539,11 +454231,18 @@
       ]
     },
     {
-      "source": "IV-0748",
+      "source": "IV-0549",
       "target": "IN-1449",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
+      "created_at": "2026-06-18",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0748 -> IV-0549 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0228",
@@ -453952,11 +454651,18 @@
       "created_at": "2026-06-18"
     },
     {
-      "source": "IV-0748",
+      "source": "IV-0549",
       "target": "IN-1461",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
+      "created_at": "2026-06-18",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0748 -> IV-0549 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0228",

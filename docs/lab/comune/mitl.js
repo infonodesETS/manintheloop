@@ -2,7 +2,7 @@
    URL_DB parte dalla pagina, quindi vale per ogni docs/lab/<nome>/index.html. */
 (function () {
   const URL_DB = '../../data/database.json';
-  const NOMI = { 'IN-0723': 'Helsing', 'IN-0876': 'Milrem Robotics', 'IN-1241': 'Tekever', 'IN-1318': 'Palantir', 'IV-0078': 'Blackstone', 'IV-0354': 'Lightspeed', 'IV-0195': 'Banca europea per gli investimenti', 'IV-0567': 'Dipartimento della Difesa USA', 'IV-0672': 'Advent', 'IV-0738': 'Plural' };
+  const NOMI = { 'IN-0660': 'ESG', 'IN-0723': 'Helsing', 'IN-0876': 'Milrem Robotics', 'IN-1241': 'Tekever', 'IN-1318': 'Palantir', 'IV-0078': 'Blackstone', 'IV-0354': 'Lightspeed', 'IV-0195': 'Banca europea per gli investimenti', 'IV-0567': 'Dipartimento della Difesa USA', 'IV-0672': 'Advent', 'IV-0738': 'Plural' };
   const PAESI = { USA: 'United States', UK: 'United Kingdom' };
   const idee = [];
   function indicizza(D, live) {

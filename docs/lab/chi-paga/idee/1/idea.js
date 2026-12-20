@@ -4,7 +4,7 @@
   const esc = MITL.esc, N = window.MITL_NOTE;
   const AUDIO = null /* online senza audio: serve il permesso degli autori */, EPISODIO = 'https://open.spotify.com/episode/7dBJNa2woALB855dga6tU7';
   const INIZIO = 39.4, FINE = 1098.4; // prima e dopo c'è la pubblicità
-  const NIF = 'IV-0405', CDP = 'IV-0105', LS = 'IV-0354', LUX = 'IV-0363', GC = 'IV-0228', PM = 'IV-0642', AIRBUS = 'IN-0461', HENS = 'IN-1289', BEI = 'IV-0195', NSSIF = 'IV-0401', SOLIDIUM = 'IV-0649', BF = 'IV-0092', BBB = 'IV-0688', TENCENT = 'IN-0375', EPIC = 'IV-0699', TEMASEK = 'IV-0748', NVIDIA = 'IN-0271', SIEMENS = 'IV-0744';
+  const NIF = 'IV-0405', CDP = 'IV-0105', LS = 'IV-0354', LUX = 'IV-0363', GC = 'IV-0228', PM = 'IV-0642', AIRBUS = 'IN-0461', HENS = 'IN-1289', BEI = 'IV-0195', NSSIF = 'IV-0401', SOLIDIUM = 'IV-0649', BF = 'IV-0092', BBB = 'IV-0688', TENCENT = 'IN-0375', EPIC = 'IV-0699', TEMASEK = 'IV-0549', NVIDIA = 'IN-0271', SIEMENS = 'IV-0744';
   const F = {
     edf: 'https://defence-industry-space.ec.europa.eu/eu-defence-industry/european-defence-fund-edf-official-webpage-european-commission_en',
     edge: 'https://www.defensenews.com/global/europe/2026/09/29/estonia-blames-russia-in-arson-attack-on-military-robotics-firm-milrem/'

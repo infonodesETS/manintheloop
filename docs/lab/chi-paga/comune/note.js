@@ -1,6 +1,6 @@
 /* Decisioni comuni alle cinque idee (20/12/2026). Va caricato dopo mitl.js e verificati.js.
    Principio: in pagina si mostra il valore corretto, con una nota visibile e il link alla fonte. Il database non si tocca.
-   Le correzioni portano il valore che il database aveva il 13/12/2026 (valoreDb): se nel database cambia, vince il database. */
+   Le correzioni portano il valore che il database aveva il 20/12/2026 (valoreDb): se nel database cambia, vince il database. */
 (function () {
   const U = {
     qsBanche: 'https://www.eib.org/en/press/all/2026-057-quantum-systems-secures-new-european-financing-package-to-scale-the-future-of-unmanned-technologies',
@@ -40,16 +40,15 @@
       'IV-0665': pub('Fondo del gruppo BGK, la banca pubblica polacca di sviluppo (vedi legami)', U.bgk),
       'IV-0401': pub('Fondo del governo britannico', U.nssif),
       'IV-0688': pub('Banca di sviluppo del governo britannico', 'https://www.british-business-bank.co.uk/about/who-we-are/corporate-structure'),
-      'IV-0748': pub('Società di investimento del governo di Singapore', U.temasek),
-      'IV-0567': pub('Ministero: qui come cliente, non come investitore (vedi legami)', U.apfit),
+      'IV-0549': pub('Società di investimento del governo di Singapore', U.temasek),
       'IV-0140': pub('Società pubblica canadese che investe i contributi per le pensioni', 'https://www.cppinvestments.com/faqs/'),
       'IV-0105': pub('Società di Cassa Depositi e Prestiti (70%) e Invitalia (30%)', 'https://www.cdpventurecapital.it/it/chi_siamo.page'),
       'IV-0457': pub('Fondo sovrano del Qatar', 'https://www.qia.qa/en/Careers/Pages/default.aspx'),
       // grandi imprese e loro bracci di investimento
       'IV-0641': az('Holding tedesca di partecipazioni', 'https://www.porsche-se.com/en/media/press-releases/detail/porsche-se-acquires-stake-in-quantum-systems'),
       'IV-0653': az('Braccio di investimento di Deutsche Telekom', U.tcapital),
-      'IV-0626': az('Azienda tedesca di elettronica per la difesa', U.esg),
-      'IV-0349': az('Gruppo quotato; il ministero dell\'Economia italiano ha il 30,2%', 'https://www.leonardo.com/en/investors/stock-info/shareholders-base'),
+      'IN-0660': az('Azienda tedesca di elettronica per la difesa', U.esg),
+      'IN-0841': az('Gruppo quotato; il ministero dell\'Economia italiano ha il 30,2%', 'https://www.leonardo.com/en/investors/stock-info/shareholders-base'),
       'IV-0734': az('Braccio di investimento di Nvidia', U.nventures),
       'IN-0375': az(), 'IV-0699': az(), 'IN-0271': az(), 'IV-0744': az(),
       'IN-0461': az(), 'IN-0263': az(), 'IN-1329': az(), 'IN-1289': az(),
@@ -82,41 +81,17 @@
 
     /* 'più Paesi' non e' un Paese: si mostra a parte e non si conta tra i Paesi. */
     paesi: {
-      'IV-0405': diverso('più Paesi', 'Belgium', 'Fondo di oltre venti Paesi della NATO, con sede nei Paesi Bassi', U.nif),
+      'IV-0405': diverso('più Paesi', 'Netherlands', 'Fondo di oltre venti Paesi della NATO, con sede nei Paesi Bassi', U.nif),
       'IV-0195': diverso('più Paesi', 'Luxembourg', 'Ha sede in Lussemburgo, ma appartiene ai 27 Stati dell\'Unione europea', U.bei),
-      'IV-0401': diverso('Regno Unito', 'Australia', 'È un fondo del governo britannico', U.nssif),
-      'IV-0268': diverso('Portogallo', 'Spain', 'Ha sede a Lisbona', 'https://iberiscapital.com/'),
-      'IV-0664': diverso('Regno Unito', 'United States', 'Ha sede a Londra e un ufficio negli Emirati', 'https://pitchbook.com/profiles/investor/222269-59'),
-      'IV-0665': diverso('Polonia', 'France', 'In ICEYE ha investito Vinci del gruppo polacco BGK, non il gruppo francese delle costruzioni', U.iceyeE),
-      'IV-0642': manca('Svezia', 'https://primamateria.com/privacy-policy/'),
-      'IV-0053': manca('Regno Unito', 'https://www.balderton.com/contact/'),
-      'IV-0168': manca('Germania', 'https://www.dtcp.capital/legal-notice'),
-      'IV-0611': manca('Germania', 'https://www.suasnews.com/2021/05/quantum-systems-raises-growth-funding-from-10x-group/'),
-      'IV-0626': manca('Germania', U.esg),
-      'IV-0653': manca('Germania', 'https://www.t.capital/imprint/'),
-      'IV-0167': manca('Stati Uniti', 'https://www.draper.vc/contact'),
       'IV-0622': manca('Stati Uniti', 'https://pitchbook.com/profiles/investor/54079-75'),
-      'IV-0144': manca('Stati Uniti', 'https://crescentcove.com/about/'),
-      'IV-0519': manca('Austria', 'https://www.speedinvest.com/legal/imprint'),
-      'IV-0473': manca('Germania', 'https://robincap.com/robinerichaak'),
-      'IV-0205': manca('Polonia', 'https://expeditionsfund.com/about'),
-      'IV-0506': manca('Polonia', 'https://www.cbinsights.com/investor/shape-vc'),
-      'IV-0674': manca('Stati Uniti', 'https://www.av.vc/about'),
-      'IV-0698': manca('Regno Unito', 'https://www.joinef.com/contact/'),
-      'IV-0699': manca('Stati Uniti', 'https://www.epicgames.com/site/about'),
-      'IV-0363': manca('Stati Uniti', 'https://www.luxcapital.com/contact'),
-      'IV-0672': manca('Stati Uniti', 'https://www.adventinternational.com/contact-us/'),
-      'IV-0748': manca('Singapore', U.temasek),
-      'IV-0734': manca('Stati Uniti', 'https://pitchbook.com/profiles/investor/530775-73'),
-      'IV-0349': manca('Italia', 'https://www.leonardo.com/en/investors/stock-info/shareholders-base')
+      'IV-0506': manca('Polonia', 'https://www.cbinsights.com/investor/shape-vc')
     },
 
     /* uso 'escludi': non si conta tra i finanziatori e non entra negli incroci; si mostra a parte con la nota.
        uso 'nota': si conta, ma la nota sta accanto al nome. forma: acquisto, prestito, contributo, quota, incerta.
        anche: seconda forma, se lo stesso finanziatore ha pagato in due modi. */
     legami: [
-      { da: 'IV-0567', a: 'IN-1239', uso: 'escludi', forma: 'acquisto', nota: 'Il ministero della Difesa statunitense ha finanziato nel 2023 l\'acquisto dei droni dell\'azienda (programma APFIT). È un cliente: non risulta che abbia comprato quote.', fonte: U.apfit },
-      { da: 'IV-0665', a: 'IN-1235', uso: 'nota', forma: 'quota', mostraCome: 'Vinci (gruppo BGK)', nota: 'Nel database è collegato il gruppo francese delle costruzioni. Il comunicato di ICEYE indica invece Vinci del gruppo BGK, la banca pubblica polacca di sviluppo.', fonte: U.iceyeE },
+      { da: 'IV-0665', a: 'IN-1235', uso: 'nota', forma: 'quota', mostraCome: 'Vinci (gruppo BGK)', nota: 'È la società di investimento del gruppo BGK, la banca pubblica polacca di sviluppo. Non c\'entra il gruppo francese delle costruzioni, che ha lo stesso nome.', fonte: U.iceyeE },
       { da: 'IV-0195', a: 'IN-1239', uso: 'nota', forma: 'prestito', nota: 'Prestiti, non quote: fino a 10 milioni di euro nel 2021 e 70 milioni nel febbraio 2026.', fonte: U.qsBanche },
       { da: 'IV-0632', a: 'IN-1239', uso: 'nota', forma: 'prestito', anche: 'quota', nota: 'Ha fatto due cose: ha partecipato al prestito da 150 milioni di euro del febbraio 2026 e, con la controllata KfW Capital, ha comprato quote.', fonte: U.qsBanche },
       { da: 'IV-0162', a: 'IN-1239', uso: 'nota', forma: 'prestito', nota: 'Ha partecipato al prestito da 150 milioni di euro del febbraio 2026, con la BEI, Commerzbank e KfW. Non abbiamo trovato quote.', fonte: U.qsBanche },
@@ -147,7 +122,7 @@
     nomi: {
       'General Atlantic': 'IV-0227', 'Solidium': 'IV-0649', 'Lifeline Ventures': 'IV-0352', 'Nokia': 'IN-0263',
       'Qatar Investment Authority': 'IV-0457', 'TCV': 'IV-0545', 'Blackstone': 'IV-0078', 'Airbus': 'IN-0461',
-      'Temasek': 'IV-0748', 'NVIDIA': 'IN-0271', 'Siemens': 'IV-0744', 'Speedinvest': 'IV-0519', 'Advent': 'IV-0672', 'Lightspeed': 'IV-0354', 'Iconiq': 'IV-0271',
+      'Temasek': 'IV-0549', 'NVIDIA': 'IN-0271', 'Siemens': 'IV-0744', 'Speedinvest': 'IV-0519', 'Advent': 'IV-0672', 'Lightspeed': 'IV-0354', 'Iconiq': 'IV-0271',
       'JPMorganChase': 'IV-0324', 'CPP Investments': 'IV-0140', 'General Catalyst': 'IV-0228', 'Plural': 'IV-0738',
       'StepStone': 'IV-0529', 'NATO Innovation Fund': 'IV-0405', '10x Group': 'IV-0611', 'Project A': 'IV-0452',
       'Expeditions Fund': 'IV-0205', 'Expeditions': 'IV-0205', 'Baillie Gifford': 'IV-0051', 'Crescent Cove': 'IV-0144',
