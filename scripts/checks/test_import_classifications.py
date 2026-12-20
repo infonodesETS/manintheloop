@@ -19,6 +19,11 @@ righe dei fogli veri. Casi:
   - secondo giro vuoto, file identico; niente scritto senza --apply; md5 assente o sbagliato;
   - il rapporto contiene i testi pubblici, il suo md5 cambia con la cella, il link, l'autore e il criterio, e --apply
     non lo riscrive; link che non è un URL: non scritto e segnalato;
+  - --integrazioni (enti pubblici decisi dalla redazione) ed --esclusi (righe del foglio non importate): testi, riga e
+    link propri, secondo giro vuoto, file dimenticato al giro dopo, scheda sia nel foglio sia nelle integrazioni, valore
+    non ammesso, scheda ritirata, assente o senza ruolo, escluso senza giudizio nel foglio, già nel database o con un
+    giudizio da altrove, ID ripetuti, reason vuoto, file altrove; l'md5 del rapporto cambia con i due file; senza le due
+    opzioni il rapporto è quello di prima, riga per riga;
   - argomenti rifiutati: autore vuoto, criterio mancante, CSV dell'altro foglio, CSV fuori da classificazioni/<data>/.
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_import_classifications.py
@@ -35,6 +40,8 @@ FOGLI = {INV: ("investitori.csv", ["id", "name", "type", "public_kind", "source"
          DEF: ("aziende.csv", ["id", "name", "defence_tech", "colonna_M"])}
 LINK = "https://example.org/about"
 CRITERIO = "Test criterion."
+EXTRA = {"--integrazioni": ("enti-pubblici.csv", ["id", "name", "type", "source", "reason"]),
+         "--esclusi": ("esclusi.csv", ["id", "name", "reason"])}
 
 
 def scheda(eid, tipo="investor", ruoli=("investor",), infonodes=None, canonica=False):
@@ -109,6 +116,22 @@ class TestImportClassifications(unittest.TestCase):
                 link, pubblico = (list(resto) + ["", ""])[:2]
                 w.writerow([eid, "Card %s" % eid, v] + ([pubblico] if campo == INV else []) + [link])
         return percorso
+
+    def extra(self, opzione, *righe, cartella=None):
+        """Scrive il file di --integrazioni o --esclusi e dà l'opzione con il percorso. Le righe sono senza name."""
+        nome, colonne = EXTRA[opzione]
+        percorso = os.path.join(cartella or self.cartella, nome)
+        with open(percorso, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(colonne)
+            w.writerows([r[0], "Card %s" % r[0], *r[1:]] for r in righe)
+        return [opzione, percorso]
+
+    def ente(self, *ids, tipo="Public Body"):
+        return self.extra("--integrazioni", *[(i, tipo, LINK, "National ministry.") for i in ids])
+
+    def escluso(self, *ids):
+        return self.extra("--esclusi", *[(i, "To be checked.") for i in ids])
 
     def lancia(self, campo, percorso, *opzioni, autore="Test reviewer", criterio=CRITERIO):
         p = subprocess.run([sys.executable, "-B", "-I", IMPORT, "--campo", campo, "--csv", percorso, "--author", autore,
@@ -338,6 +361,123 @@ class TestImportClassifications(unittest.TestCase):
         self.applica(INV, foglio)
         for i, *_ in righe:
             self.assertNotIn("evidence_url", self.schede()[i]["history"][0])
+
+    # --integrazioni ed --esclusi: IV-0002 è la riga buona del foglio
+    def test_integrazioni_ed_esclusi(self):
+        foglio = self.foglio(INV, ("IV-0002", "Bank", LINK), ("IV-0001", ""), ("IV-0003", "Investment Fund"))
+        opzioni = self.extra("--integrazioni", ("IV-0001", "Public Body", LINK + "/1", "National ministry."),
+                             ("IV-0004", "Public Body", "a note", "Public university.")) + self.escluso("IV-0003")
+        _, out = self.dry_run(INV, foglio, *opzioni)
+        self.assertIn("schede dal foglio 1, dalle integrazioni 2; righe escluse 1", out)
+        letto = self.leggi(self.rapporto)
+        self.assertIn("IV-0003\tescluso\tCard IV-0003, nel foglio 'Investment Fund': To be checked.", letto)
+        self.assertIn("NON SCRITTO, riga IV-0004, non è un URL: 'a note'", letto)
+        self.applica(INV, foglio, *opzioni)
+        dopo = self.schede()
+        self.assertEqual({i: e["sources"]["infonodes"][INV] for i, e in dopo.items() if (e["sources"]["infonodes"] or {}).get(INV)},
+                         {"IV-0001": "public_body", "IV-0002": "bank", "IV-0004": "public_body"})
+        self.assertEqual(dopo["IV-0003"], next(e for e in FAKE_DB["entities"] if e["id"] == "IV-0003"))
+        for i, motivo, link in (("IV-0001", "National ministry.", LINK + "/1"), ("IV-0004", "Public university.", None)):
+            h, v = dopo[i]["history"][0], dopo[i]["validation"][0]
+            self.assertEqual(h["description"], "Manual classification as a public body, editorial decision under the rule of "
+                             "issue #292; not taken from the sheet of issue #290. Reason: " + motivo)
+            self.assertIn("(issue #292)", v["description"])
+            for x in (h, v):
+                self.assertEqual((x["source_ref"], x.get("evidence_url")),
+                                 ("classificazioni/2026-01-02/enti-pubblici.csv#" + i, link))
+        h, v = dopo["IV-0002"]["history"][0], dopo["IV-0002"]["validation"][0]   # la riga del foglio resta com'era
+        self.assertEqual(h["description"], "Manual classification, issue #290; value in the sheet: 'Bank'. " + CRITERIO)
+        self.assertEqual(h["source_ref"], "classificazioni/2026-01-02/investitori.csv#IV-0002")
+        self.assertIn("(issue #290)", v["description"])
+        self.controlli()
+        prima = self.leggi(self.db)
+        self.assertIn("Niente da scrivere.", self.applica(INV, foglio, *opzioni))
+        self.assertEqual(prima, self.leggi(self.db))
+        # al giro dopo manca il file delle integrazioni, o una sua riga
+        self.ente("IV-0001")
+        self.ferma("nel foglio il giudizio non c'è più", INV, foglio, *opzioni)
+        _, out = self.dry_run(INV, foglio, *opzioni[2:])
+        self.assertEqual(len(re.findall(r"FERMA IV-000[14]: .*nel foglio il giudizio non c'è più", out)), 2)
+
+    def test_foglio_e_integrazioni(self):
+        for riga in (("IV-0001", "Bank"), ("IV-0001", "Public Body"), ("IV-0010", "Bank")):   # IV-0010 ritirata -> IV-0001
+            self.ferma("giudizio sia nel foglio (%s=" % riga[0], INV, self.foglio(INV, riga, ("IV-0002", "Bank")),
+                       *self.ente("IV-0001"))
+
+    def test_integrazioni_ferme(self):
+        foglio = self.foglio(INV, ("IV-0002", "Bank"))
+        for valore in ("Bank", "public_body", ""):
+            self.ferma("valore non ammesso %r" % valore, INV, foglio, *self.ente("IV-0001", tipo=valore))
+        for i, atteso in (("IV-9999", "scheda assente"), ("IV-0012", "scheda assente"),
+                          ("IV-0010", "scheda ritirata, va indicata la canonica IV-0001"),
+                          ("IN-0001", "IN-0001 non è una scheda IV- o IN- con ruolo investor")):
+            self.ferma("integrazioni: " + atteso, INV, foglio, *self.ente(i))
+
+    def test_integrazione_diversa_dal_database(self):
+        self.metti("IV-0001", {INV: "bank"})
+        foglio = self.foglio(INV, ("IV-0002", "Bank"))
+        self.ferma("serve --update", INV, foglio, *self.ente("IV-0001"))
+        self.applica(INV, foglio, "--update", *self.ente("IV-0001"))
+        self.assertEqual(self.schede()["IV-0001"]["sources"]["infonodes"], {INV: "public_body"})
+
+    def test_esclusi_fermi(self):
+        senza = "escluso, ma nel foglio non c'è un giudizio"
+        foglio = self.foglio(INV, ("IV-0001", "Bank"), ("IV-0002", "Bank"), ("IV-0003", ""), ("IV-0010", "Bank"))
+        for i in ("IV-0003", "IV-0004"):   # cella vuota, riga assente
+            self.ferma(senza, INV, foglio, *self.escluso(i))
+        self.ferma("escluso, ma IV-0001 riceve un giudizio da un'altra riga", INV, foglio, *self.escluso("IV-0010"))
+        foglio = self.foglio(INV, ("IV-0010", "Bank"), ("IV-0002", "Bank"))
+        self.ferma("escluso, ma IV-0001 riceve un giudizio", INV, foglio, *self.escluso("IV-0010"), *self.ente("IV-0001"))
+        self.metti("IV-0001", {INV: "bank"})
+        self.ferma("escluso, ma nel database IV-0001 ha già bank", INV, foglio, *self.escluso("IV-0010"))
+
+    def test_esclusi_defence_tech(self):
+        foglio = self.foglio(DEF, ("IN-0001", "NO"), ("IN-0002", "YES"), ("IN-0003", "Maybe"))
+        self.applica(DEF, foglio, *self.escluso("IN-0001", "IN-0003"))
+        dopo = self.schede()
+        self.assertEqual([dopo["IN-000%d" % n]["sources"]["infonodes"].get(DEF) for n in (1, 2, 3)], [None, "yes", None])
+
+    def test_md5_cambia_con_i_file_nuovi(self):
+        foglio = self.foglio(INV, ("IV-0002", "Bank"), ("IV-0003", "Bank"))
+        md5 = [self.dry_run(INV, foglio)[0]]
+        intestazione = self.leggi(self.rapporto).split("\n\n")[0].split("\n")
+        self.assertEqual([x.split(":")[0] for x in intestazione], ["campo", "csv", "autore", "criterio"])
+        for righe in ([], [("IV-0001", "Public Body", "", "A.")], [("IV-0001", "Public Body", "", "B.")]):
+            md5.append(self.dry_run(INV, foglio, *self.extra("--integrazioni", *righe))[0])
+        for righe in ([], [("IV-0003", "A.")], [("IV-0003", "B.")]):
+            md5.append(self.dry_run(INV, foglio, *self.extra("--esclusi", *righe))[0])
+        self.assertEqual(len(set(md5)), 7)
+        # una colonna che lo script non usa cambia lo stesso l'md5: il file letto è quello
+        for opzione in EXTRA:
+            righe = {"--integrazioni": ("IV-0001", "Public Body", "", "A."), "--esclusi": ("IV-0003", "A.")}[opzione]
+            opzioni = self.extra(opzione, righe)
+            prima = self.dry_run(INV, foglio, *opzioni)[0]
+            with open(opzioni[1], "a", encoding="utf-8") as f:
+                f.write("\n")
+            self.assertNotEqual(prima, self.dry_run(INV, foglio, *opzioni)[0])
+
+    def test_file_nuovi_rifiutati(self):
+        foglio, prima = self.foglio(INV, ("IV-0002", "Bank")), self.leggi(self.db)
+        ente, escluso = ("IV-0001", "Public Body", LINK, "Ministry."), ("IV-0002", "To be checked.")
+        for atteso, righe in (("ID ripetuti: IV-0001", [ente, ente]), ("manca reason per: IV-0001", [(*ente[:3], " ")])):
+            code, out = self.lancia(INV, foglio, *self.extra("--integrazioni", *righe))
+            self.assertEqual(code, 1, out)
+            self.assertIn(atteso, out)
+        for atteso, righe in (("ID ripetuti: IV-0002", [escluso, escluso]), ("manca reason per: IV-0002", [("IV-0002", "")])):
+            code, out = self.lancia(INV, foglio, *self.extra("--esclusi", *righe))
+            self.assertEqual(code, 1, out)
+            self.assertIn(atteso, out)
+        for opzione, riga in (("--integrazioni", ente), ("--esclusi", escluso)):
+            code, out = self.lancia(INV, foglio, *self.extra(opzione, riga, cartella=self.tmp.name))
+            self.assertEqual(code, 1, out)
+            self.assertIn("nella stessa cartella del CSV", out)
+            code, out = self.lancia(INV, foglio, opzione, foglio)
+            self.assertEqual(code, 1, out)
+            self.assertIn("mancano le colonne ['reason']", out)
+        code, out = self.lancia(DEF, self.foglio(DEF, ("IN-0001", "YES")), *self.extra("--integrazioni", ente))
+        self.assertEqual(code, 2, out)
+        self.assertIn("--integrazioni vale solo per investor_category", out)
+        self.assertEqual(prima, self.leggi(self.db))
 
     # argomenti
     def test_argomenti_rifiutati(self):
