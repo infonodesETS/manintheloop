@@ -89,6 +89,9 @@ _LEGAL_SUFFIXES = [
     r"\bGMBH\b", r"\bKG\b",
     r"\bSARL\b", r"\bSAS\b", r"\bSNC\b",
     r"\bBV\b", r"\bSRL\b",
+    # German eingetragener Verein / eingetragene Genossenschaft, only at the end of the name (2026-12-12):
+    # "FORSCHUNGSVERBUND BERLIN EV" -> "Forschungsverbund Berlin", as the cards were renamed in 2026-12.
+    r"\bE\.?\s?V\.?\s*$", r"\bE\.?\s?G\.?\s*$",
 ]
 # Stripped for matching only: kept in the display name of a new entity
 # ("Universidad De Oviedo", not "De Oviedo"; fix of 2026-12-10).

@@ -8,6 +8,28 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-13 · #283 · docs: chiusura della terza sessione del 2026-12-13
+- 2026-12-13 · #282 · docs(sec): norme SEC sui dati delle persone e confronto con i grezzi
+- 2026-12-13 · #280 · docs: chiusura della seconda sessione del 2026-12-13
+- 2026-12-13 · #279 · docs: chiusura della sessione del 2026-12-13
+- 2026-12-13 · #278 · data(ishares): IN-0060 Buenaventura e IN-0129 Ferbasa, con gli alias
+- 2026-12-13 · #277 · code: check_b3_branch.py accetta rinomine, arricchimento Wikidata e confirmed_no_entry
+- 2026-12-13 · #276 · data(wikidata): sources.wikidata su 10 schede EDF rimaste senza blocco
+- 2026-12-13 · #275 · data(ishares): IN-0225 Mechel PREF diventa Mechel, con l'alias
+- 2026-12-13 · #274 · data(wikidata): sources.wikidata su CIRA e UniBw (decise da Nelson)
+- 2026-12-13 · #273 · data(wikidata): sources.wikidata su 35 schede EDF della #272
+- 2026-12-13 · #272 · data(qid): 42 QID e 10 confirmed_no_entry dei 100 enti EDF più finanziati
+- 2026-12-13 · #271 · data(ishares): 39 rinomine di schede iShares e 43 alias
+- 2026-12-13 · #270 · docs: chiusura della sessione del 2026-12-12 (terza)
+- 2026-12-12 · #269 · sito: cartella temporanea prova-mobile/ per provare dal telefono il prototipo mobile
+- 2026-12-12 · #267 · code: iShares abbinati per ticker e senza forma legale, così le rinomine non creano doppioni; build EDF toglie «e.V.» ed «eG»
+- 2026-12-12 · #266 · code: pipeline QID, nessuna fase ricerca più le schede confirmed_no_entry; segnale in merge_entities.py
+- 2026-12-12 · #265 · code: add_validation.py, stato confirmed_no_entry
+- 2026-12-12 · #264 · code: una sola regola per leggere gli importi nei tre script EDF
+- 2026-12-12 · #268 · code: quote SEC, gruppi riga_documento senza release (punto (a) della #114), quote uscite fuori dalle correnti, conteggi del report per release
+- 2026-12-12 · #263 · code: campo note sulle relazioni ownership (#157); guardia di --database-reale e prova dell'import SEC
+- 2026-12-12 · #262 · docs: licenza del progetto (O7, F6.2), codice MIT, dati e testi del sito CC BY 4.0
+- 2026-12-12 · #261 · docs: chiusura della seconda sessione del 2026-12-12
 - 2026-12-12 · #260 · dati: importi dei progetti EDF come numeri (301 schede, 602 campi) e patch_edf_amounts.py
 - 2026-12-12 · #259 · code: controllo [13], instance_of solo lista; l'avviso dei paesi esclude le schede ritirate
 - 2026-12-12 · #200 · F5.7: controllo della struttura del JSON in validate.py, con prova (Andrea)
