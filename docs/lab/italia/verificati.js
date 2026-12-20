@@ -30,10 +30,10 @@ window.MITL_ITALIA = (function () {
     ] },
     { nome: 'Indra', membri: [
       ['IN-0753', 'Indra Sistemas', 'indra'], ['IN-0752', 'Indra Espacio', 'indra'], ['IN-1907', 'Indra Factoría Tecnológica', 'indra'], ['IN-1908', 'Indra Sistemas Aéreos Autónomos', 'indra'],
-      ['IN-0617', 'Deimos Engineering and Systems', 'indra'], ['IN-1420', 'Deimos Space', 'indra'], ['IN-0570', 'Clue Technologies', 'indra'], ['IN-0569', 'Clue Aerospace', 'indra'], ['IN-0496', 'Antexia Technologies', 'indra'], ['IN-0731', 'Hisdesat', 'indra', 'da dicembre 2025']
+      ['IN-0617', 'Deimos Engineering and Systems', 'indra'], ['IN-1420', 'Deimos Space', 'indra'], ['IN-0570', 'Clue Technologies', 'indra'], ['IN-0569', 'Clue Aerospace', 'indra'], ['IN-0496', 'Antexia Technologies', 'indra'], ['IN-0731', 'Hisdesat', 'indra', 'da dicembre 2025'], ['IN-0751', 'Indra Avitech', 'indra']
     ] },
     { nome: 'Airbus', membri: [
-      ['IN-0464', 'Airbus Defence and Space GmbH', 'airbus'], ['IN-0469', 'Airbus Helicopters Deutschland', 'airbus'], ['IN-0473', 'Airbus Operations GmbH', 'airbus'], ['IN-1912', 'INFODAS', 'airbus'],
+      ['IN-0464', 'Airbus Defence and Space GmbH', 'airbus'], ['IN-0469', 'Airbus Helicopters Deutschland', 'airbus'], ['IN-0473', 'Airbus Operations GmbH', 'airbus'], ['IN-1912', 'INFODAS', 'airbus'], ['IN-0805', 'Jena-Optronik', 'airbus'],
       ['IN-0466', 'Airbus Defence and Space SAS', 'airbus'], ['IN-0468', 'Airbus Helicopters', 'airbus'], ['IN-0463', 'Airbus CyberSecurity', 'airbus'], ['IN-0472', 'Airbus Operations SAS', 'airbus'], ['IN-0461', 'Airbus SAS', 'airbus'], ['IN-0462', 'Airbus Atlantic', 'airbus'], ['IN-2159', 'Testia', 'airbus'],
       ['IN-0465', 'Airbus Defence and Space SA', 'airbus'], ['IN-0470', 'Airbus Helicopters España', 'airbus'], ['IN-0474', 'Airbus Operations SL', 'airbus'], ['IN-0471', 'Airbus Italia', 'airbus']
     ] },
