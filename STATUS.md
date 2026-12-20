@@ -27,19 +27,19 @@ Il piano operativo è in [`reference/PIANO-RIORGANIZZAZIONE.md`](reference/PIANO
 
 **A fine sessione** l'AI esegue la checklist del piano, §0.5 (una PR di chiusura al giorno, regola di Nelson del 2026-12-11), e riscrive la «Ripartenza» qui sotto: prima il blocco `valori-attesi` (le chiavi sono quelle stampate da `misura_stato.py`), poi in prosa le PR da fondere in ordine, i lavori in corso, ciò che aspetta altri. Gli aperti sui dati (decisioni di Nelson, casi, difetti degli strumenti) non stanno qui ma nella sezione «Manutenzione dei dati» di `ROADMAP.md`. Il riepilogo del piano non si salva. Qui non si scrivono conteggi del database né SHA che scadono, salvo i valori attesi. Messaggio di commit per questo file: `docs(refactoringDB): update STATUS.md`. **Il piano deve essere sempre aggiornato** (regola di Nelson, 2026-11-16).
 
-## Ripartenza (aggiornata il 2026-12-20: versione mobile e scheda nuova online; piano delle classificazioni in attesa di Davide, #292; si stampa all'avvio e si riscrive a ogni fine sessione)
+## Ripartenza (aggiornata il 2026-12-20: versione mobile, scheda nuova e `/lab/` online con tre pagine; nove correzioni sugli investitori nel database; piano delle classificazioni in attesa di Davide, #292; si stampa all'avvio e si riscrive a ogni fine sessione)
 
-1. **Misurare** con `python3 -I scripts/misura_stato.py`. Valori attesi dopo il merge di questo aggiornamento (`docs/chiusura-sessione-2026-12-20`), con il suo branch cancellato in locale. I branch già fusi del 2026-12-20 sono stati cancellati in locale e su GitHub. Resta il lavoro non fuso: `code/indice-marla-quote`, `code/vocabolario-ruoli-19`, `ci/controllo-rawdata`. Il contenuto di PR e issue si legge con `python3 -I scripts/github_aperti.py --leggi`, mai accorciato.
+1. **Misurare** con `python3 -I scripts/misura_stato.py`. Valori attesi dopo il merge di questo aggiornamento (`docs/registra-300-301`), con i branch di lavoro del 2026-12-20 tolti in locale (`docs/registra-300-301`, `sito/lab`, `sito/lab-business-finland`, `sito/lab-italia`, `sito/lab-frontex-emsa`, `dati/correzioni-lab`): sono già in `main` e, con `docs/chiusura-sessione-2026-12-20-b`, possono essere ancora su GitHub. Si cancellano con l'ok di Nelson. Resta il lavoro non fuso: `code/indice-marla-quote`, `code/vocabolario-ruoli-19`, `ci/controllo-rawdata`. Il contenuto di PR e issue si legge con `python3 -I scripts/github_aperti.py --leggi`, mai accorciato.
 
 ```valori-attesi
 main_uguale_origin: si
 validate: PASSED
 entita: 3425
-relazioni: 5991
+relazioni: 5990
 qid_condivisi: 8
-site_refs: 120
+site_refs: 149
 site_refs_mancanti: 0
-site_clean_file: 31
+site_clean_file: 56
 indice_avvisi: 6
 segreti_percorsi: ok
 sync_site_data: ok
@@ -54,7 +54,8 @@ branch_locali: archivio/locale-2026-11-10, ci/controllo-rawdata, code/indice-mar
 5. **In attesa di altri:** (a) **Andrea**: la release SEC ripubblicata, con solo ciò che serve all'import più `warnings.csv` (accettata nella #281 il 14 dicembre); poi una release piccola con CSCO, MSFT e PANW; primo controllo trimestrale dei depositi a metà febbraio (#21); #138 e la Release 2 (B6), con la colonna `nota` (#157) e la domanda sulla regola dei gruppi di quote nel testo della #268; la modifica della release 2026-11-21 dopo l'import (commit `22d6962`, regola S4) da dirgli; (b) **Davide**: #292, #281 (se info.nodes ha un legale per la domanda sul GDPR), #241, #78, CSV iShares (F5.5, F6.4), `WORKFLOW.md`; nella #285, chiusa, può dire se vuole bianche anche le due note in grigio chiaro.
 6. **Chiamata a tre** con Andrea e Davide, proposta da Nelson nella mail del 2026-12-13: data non registrata qui, da chiedere a Nelson.
 7. **Decisioni per Nelson** (elenco in `ROADMAP.md`, «Decisioni aperte di Nelson», «Residui del 2026-12-13» e «Dati personali»): righe QID non concordi (Airbus DS, Thales Alenia Space France, Ericsson AB e altre), 4 nomi iShares (Logitech, Kardemir, Usiminas, HEC), schede iShares con la classe nel nome; dopo il parere legale (Davide, #281) le release vecchie in `main`, l'avviso sui dati personali e il bilanciamento scritto, da fare prima che la Release 2 vada nel sito; KGHM International e P31 di Jindal.
-8. **Contesto e blocchi:** si misura il contesto prima di avviare agenti e non si inizia un gruppo oltre 600.000 token. Blocchi dei filtri di sicurezza: nessuno. **Claude in Chrome su GitHub:** prima di scrivere si verifica con JavaScript che la casella esista e sia vuota; titolo e testo si scrivono con `form_input`, che non passa dalle scorciatoie di tastiera; dopo ogni azione si controlla con l'API. **API di GitHub:** 60 richieste l'ora; per aspettare un merge si usa `git fetch`, che non le consuma.
+8. **Lab (`/lab/`):** online con «Chi paga i droni?», la pagina sull'Italia e quella su Frontex ed EMSA, senza link dal sito e senza audio. Restano la prova con una persona che non conosce il tema e su un telefono vero, e il permesso degli autori di CRASH per l'audio dell'idea 1 (`ROADMAP.md`, «Altre voci in lavorazione»). Le voci sui dati nate da lì sono in `ROADMAP.md`, «Investitori delle aziende della difesa».
+9. **Contesto e blocchi:** si misura il contesto prima di avviare agenti e non si inizia un gruppo oltre 600.000 token. Blocchi dei filtri di sicurezza: nessuno. **Claude in Chrome su GitHub:** prima di scrivere si verifica con JavaScript che la casella esista e sia vuota; titolo e testo si scrivono con `form_input`, che non passa dalle scorciatoie di tastiera; dopo ogni azione si controlla con l'API. **API di GitHub:** 60 richieste l'ora; per aspettare un merge si usa `git fetch`, che non le consuma.
 
 ## Regole che valgono sempre
 

@@ -8,6 +8,13 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-20 · #305 · dati: nove correzioni sugli investitori delle aziende della difesa, tre unioni comprese
+- 2026-12-20 · #304 · sito: lab/frontex-emsa, chi sorveglia dal cielo i mari e i confini d'Europa
+- 2026-12-20 · #303 · sito: lab/italia, a chi vanno in Italia i fondi europei per la difesa
+- 2026-12-20 · #302 · sito: lab, il finanziamento di Business Finland a ICEYE è soprattutto un prestito
+- 2026-12-20 · #301 · sito: lab/ per gli esperimenti, con «Chi paga i droni?»
+- 2026-12-20 · #300 · docs: STATUS.md dopo la chiusura del 2026-12-20
+- 2026-12-20 · #299 · docs: chiusura della sessione del 2026-12-20
 - 2026-12-20 · #298 · sito: ricerca da telefono, nome sulla prima riga e tag sulla seconda
 - 2026-12-20 · #297 · sito: tolta la cartella di prova docs/prova-mobile/
 - 2026-12-20 · #296 · sito: le quote SEC sono «of this class», non «of capital»
