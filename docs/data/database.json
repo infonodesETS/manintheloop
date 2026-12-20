@@ -310359,7 +310359,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Spain",
+          "country": "Portugal",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -310385,6 +310385,25 @@
           "old": null,
           "new": "Spain",
           "description": "Country curated: Iberis Capital — Madrid Spain VC"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Spain",
+          "new": null,
+          "description": "Country 'Spain' removed because it is wrong. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Source: https://iberiscapital.com/ Proposed by Claude, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Portugal",
+          "source_ref": "https://iberiscapital.com/",
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://iberiscapital.com/"
         }
       ],
       "validation": [
@@ -310393,6 +310412,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "Country 'Spain' removed because it is wrong. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Source: https://iberiscapital.com/ Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241), which names Iberis Capital among its shareholders. Decisive evidence: \"Iberis Capital is a leading private equity and venture capital manager in Portugal\", address Av. Eng. Duarte Pacheco 26, Lisbon. Weak point: none found; the old value came from a hand-made table (Madrid) without a source. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://iberiscapital.com/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -319945,7 +319983,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Australia",
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -319971,6 +320009,25 @@
           "old": null,
           "new": "Australia",
           "description": "Country curated: National Security Strategic Investment Fund — Canberra Australia"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Australia",
+          "new": null,
+          "description": "Country 'Australia' removed because it is wrong. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Source: https://www.nssif.gov.uk/about-us/your-questions-answered Proposed by Claude, approved by Nelson on 2026-12-20."
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.nssif.gov.uk/about-us/your-questions-answered",
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Proposed by Claude, approved by Nelson on 2026-12-20. Source: https://www.nssif.gov.uk/about-us/your-questions-answered"
         }
       ],
       "validation": [
@@ -319979,6 +320036,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "Country 'Australia' removed because it is wrong. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Source: https://www.nssif.gov.uk/about-us/your-questions-answered Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-20"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the investor. The card is the investor in TEKEVER (IN-1241): the fund's own case study says it took part in TEKEVER's EUR 70 million round (https://www.nssif.gov.uk/case-studies/tekever-accelerating-development-of-leading-uas-systems). Decisive evidence: \"The National Security Strategic Investment Fund (NSSIF) is the UK Government's deep tech venture capital fund for National Security and Defence\". Weak point: none found; the old value came from a hand-made table (Canberra) without a source. Proposed by Claude, approved by Nelson on 2026-12-20.",
+          "source_ref": "https://www.nssif.gov.uk/about-us/your-questions-answered",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
