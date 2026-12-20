@@ -69,6 +69,8 @@ La tabella resta come memoria delle alternative.
 
 **Import della PR 2 (2026-12-20).** Nel foglio sono stati corretti tre link: `IV-0177` (tolto « ??»), `IV-0322` (Wikipedia inglese al posto della catalana) e `IV-0500` (mancava); md5 `1fe77a3e6d83746dbb47e630a5a74234`, nessun'altra riga cambiata. Le righe escluse sono sei: oltre a `IV-0604` e `IV-0700`, anche `IV-0136` Connect Maryland e `IV-0185` Enova, perché il link del foglio parla di un altro soggetto, e `IV-0481` SACE e `IV-0097` Canaccord Genuity, perché la pagina collegata smentisce «Investment Fund». Schede scritte: **172**, cioè 117 dal foglio (46 venture capital, 31 investment fund, 29 bank, 11 company) e 55 enti pubblici; 165 `IV-` e 7 `IN-`. In `investitori.csv` la colonna `notes` è vuota: conteneva due appunti di lavoro. Rete dal database, investitori e senza categoria: Italia 26 (20), Francia 76 (51), Stati Uniti 275 (176), tutti i Paesi 653 (497). Enti pubblici nella rete: Italia 1, Francia 6, Stati Uniti 28, tutti i Paesi 48.
 
+**Unione dopo l'import (2026-12-20):** `IV-0291` è unita in `IV-0158`, rinominata «Department for Science, Innovation and Technology» (stesso ministero, nome spezzato sulla virgola dall'import Crunchbase). Al prossimo import, nella cartella nuova, la riga `IV-0291` di `enti-pubblici.csv` va tolta: altrimenti lo script si ferma («scheda ritirata, va indicata la canonica IV-0158»). Il file del 2026-12-20 resta com'è, perché documenta l'import fatto. Enti pubblici attivi: 54.
+
 **Enti lasciati «investor»** (non rientrano in modo chiaro nella regola della #292, decisione di Nelson): `IV-0745` SPRIN-D, `IV-0294` Innovation Norway, `IV-0033` Argonne National Laboratory.
 
 ### Fogli

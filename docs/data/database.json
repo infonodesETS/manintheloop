@@ -304533,7 +304533,7 @@
       "roles": [
         "investor"
       ],
-      "name": "Department for Science",
+      "name": "Department for Science, Innovation and Technology",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -304581,6 +304581,69 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/enti-pubblici.csv#IV-0158",
           "evidence_url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0291"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "field": "sources.infonodes.investor_category",
+          "old": null,
+          "new": "public_body",
+          "description": "Manual classification as a public body, editorial decision under the rule of issue #292; not taken from the sheet of issue #290. Reason: Refers to the Department for Science, Innovation and Technology, a United Kingdom ministerial department that existed until 2026.",
+          "author": "Infonodes editorial review",
+          "source_ref": "classificazioni/2026-12-20/enti-pubblici.csv#IV-0291",
+          "evidence_url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology",
+          "from_entity": "IV-0291"
+        },
+        {
+          "date": "2026-12-20",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Department for Science",
+          "new_value": "Department for Science, Innovation and Technology",
+          "author": "merge_entities.py",
+          "note": "Nome aggiornato in occasione dell'unione con IV-0291 (Innovation and Technology (DSIT))."
+        },
+        {
+          "date": "2026-12-20",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0291",
+          "note": "Unita IV-0291 (Innovation and Technology (DSIT)) in questa entita. Motivo: Same body: the UK Department for Science, Innovation and Technology (DSIT). Crunchbase lists it as one investor in Keysight (num_investors 1), but the import split its name on the comma into IV-0158 'Department for Science' and IV-0291 'Innovation and Technology (DSIT)'. Both cards have the same two investment links (Keysight IN-0197, Eutelsat IN-0669), created on 2026-04-22 from the same Crunchbase lists, and the same public_body classification. Source reopened: gov.uk page of the department (it existed until 2026). History and validation of both cards read: no QID, no Crunchbase or EDF block. Weak point: the investments themselves were not checked.",
+          "absorbed": [
+            "nome del vincitore: 'Department for Science' -> 'Department for Science, Innovation and Technology'",
+            "relazioni: 2 identiche a quelle del vincitore, tolte e conservate in history"
+          ],
+          "loser_name": "Innovation and Technology (DSIT)",
+          "preserved": {
+            "relationships_dropped": [
+              {
+                "source": "IV-0291",
+                "target": "IN-0197",
+                "type": "investment",
+                "source_ref": "crunchbase_top_investors",
+                "created_at": "2026-04-22"
+              },
+              {
+                "source": "IV-0291",
+                "target": "IN-0669",
+                "type": "investment",
+                "source_ref": "crunchbase_top_investors",
+                "created_at": "2026-04-22"
+              }
+            ]
+          }
         }
       ],
       "validation": [
@@ -304600,6 +304663,12 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/enti-pubblici.csv#IV-0158",
           "evidence_url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0291 (Innovation and Technology (DSIT)) merged into this one on 2026-12-20 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -315347,6 +315416,13 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/enti-pubblici.csv#IV-0291",
           "evidence_url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IV-0158 (Department for Science, Innovation and Technology). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same body: the UK Department for Science, Innovation and Technology (DSIT). Crunchbase lists it as one investor in Keysight (num_investors 1), but the import split its name on the comma into IV-0158 'Department for Science' and IV-0291 'Innovation and Technology (DSIT)'. Both cards have the same two investment links (Keysight IN-0197, Eutelsat IN-0669), created on 2026-04-22 from the same Crunchbase lists, and the same public_body classification. Source reopened: gov.uk page of the department (it existed until 2026). History and validation of both cards read: no QID, no Crunchbase or EDF block. Weak point: the investments themselves were not checked.",
+          "canonical": "IV-0158",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "validation": [
@@ -315366,6 +315442,13 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/enti-pubblici.csv#IV-0291",
           "evidence_url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IV-0158 (Department for Science, Innovation and Technology). Unita il 2026-12-20: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Same body: the UK Department for Science, Innovation and Technology (DSIT). Crunchbase lists it as one investor in Keysight (num_investors 1), but the import split its name on the comma into IV-0158 'Department for Science' and IV-0291 'Innovation and Technology (DSIT)'. Both cards have the same two investment links (Keysight IN-0197, Eutelsat IN-0669), created on 2026-04-22 from the same Crunchbase lists, and the same public_body classification. Source reopened: gov.uk page of the department (it existed until 2026). History and validation of both cards read: no QID, no Crunchbase or EDF block. Weak point: the investments themselves were not checked.",
+          "canonical": "IV-0158",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -439540,13 +439623,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0291",
-      "target": "IN-0197",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0104",
       "target": "IN-0200",
       "type": "investment",
@@ -442027,13 +442103,6 @@
     },
     {
       "source": "IV-0158",
-      "target": "IN-0669",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0291",
       "target": "IN-0669",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
