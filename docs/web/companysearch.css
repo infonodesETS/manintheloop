@@ -235,6 +235,17 @@
 }
 /* Questi in search.html valgono .82 di --fs-body: scenderebbero sotto il minimo */
 :is(#cs-profile, #cs-compare) :is(.badge, .src-flag, .cs-lead-badge, .graph-legend, .graph-note) { font-size: var(--fs-xs); }
+/* Quote SEC nel grafo (issue #307): viola, lontano da investitori, società e progetti EDF. Li legge anche app.js */
+#cs-profile { --sec-own: #c08cff; --graph-label: #ffffff; --graph-bg: #000000; --graph-inv: #ffaa55; --graph-edf: #64a0ff; }
+[data-theme="light"] #cs-profile { --sec-own: #6a2fc0; --graph-label: #1a1a1a; --graph-bg: #b9b8b5; --graph-inv: #9a4a00; --graph-edf: #1f56b8; }
+.graph-legend-dot--sec { background: var(--sec-own); }
+.graph-legend-dot--person { border: 2px solid var(--sec-own); }
+.graph-more-btn {
+  display: block; margin: 12px auto 0; padding: 8px 18px; min-height: 44px;
+  font-family: var(--font); font-size: var(--fs-base); color: var(--text-primary);
+  background: none; border: 1px solid var(--sec-own); border-radius: 50px; cursor: pointer;
+}
+.graph-more-btn:hover { background: var(--surface2); }
 /* Carte SEC: la quota conta più del riferimento al documento */
 .cs-card-own .cs-elist-meta { font-size: var(--fs-base); }
 .cs-card-own .cs-portfolio-inds { font-size: var(--fs-xs); }
