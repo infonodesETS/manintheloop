@@ -83118,6 +83118,25 @@
           "old": null,
           "new": "sources.wikidata populated (Q309865)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q309865)"
+        },
+        {
+          "date": "2026-12-20",
+          "source": "manual",
+          "author": "patch_remove_relationships.py",
+          "action": "relationships_removed",
+          "field": "relationships",
+          "old": [
+            {
+              "source": "IV-0459",
+              "target": "IN-0364",
+              "type": "investment",
+              "source_ref": "crunchbase_top_investors",
+              "created_at": "2026-04-22"
+            }
+          ],
+          "new": null,
+          "source_ref": "crunchbase_top_investors",
+          "description": "1 investment relationship(s) with source_ref crunchbase_top_investors removed from this card, not moved to another card (full copies in old): IV-0459. Wrong company: Quaestus invested in the Croatian operator Tele2 Croatia, not in its listed Swedish parent Tele2 AB. The name comes from the Top 5 Investors of the Crunchbase profile tele2 (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: Lider Media, 2007-10-04: 'Tele2 AB has increased its ownership stake in Croatian Tele2 to 93 percent' while 'the Croatian private equity fund Quaestus has reduced its stake in Tele2 from 49 to 7 percent' (https://en.lider.media/2007/10/04/swedish-tele2-ab-increases-stake-in-croatian-tele2-to-93-percent/). Tele2 AB, interim report January-December 2009: 'In June 2009, Tele2 acquired the remaining 7 percent of the shares in Tele2 Croatia for SEK 100 million' (https://www.tele2.com/files/Main/3372/9340014/interim-report-january-december-2009.pdf). Weak point: the Tele2 report does not name the seller; the Croatian press does (https://www.tportal.hr/biznis/clanak/skegro-izisao-iz-vlasnistva-hrvatskog-tele2-20090624). The press names the fund Quaestus Private Equity Kapital as the holder, while this investor card is its management company Quaestus Private Equity d.o.o. The Croatian company register was not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04."
         }
       ],
       "validation": [
@@ -83174,6 +83193,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q309865). label='Tele2'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "relationships_removed",
+          "relationship_sources": [
+            "IV-0459"
+          ],
+          "source_ref": "crunchbase_top_investors",
+          "description": "investment relationships removed (full copies in history): IV-0459. Wrong company: Quaestus invested in the Croatian operator Tele2 Croatia, not in its listed Swedish parent Tele2 AB. The name comes from the Top 5 Investors of the Crunchbase profile tele2 (export of 2026-04-13), which is otherwise the right profile for this card. Decisive evidence: Lider Media, 2007-10-04: 'Tele2 AB has increased its ownership stake in Croatian Tele2 to 93 percent' while 'the Croatian private equity fund Quaestus has reduced its stake in Tele2 from 49 to 7 percent' (https://en.lider.media/2007/10/04/swedish-tele2-ab-increases-stake-in-croatian-tele2-to-93-percent/). Tele2 AB, interim report January-December 2009: 'In June 2009, Tele2 acquired the remaining 7 percent of the shares in Tele2 Croatia for SEK 100 million' (https://www.tele2.com/files/Main/3372/9340014/interim-report-january-december-2009.pdf). Weak point: the Tele2 report does not name the seller; the Croatian press does (https://www.tportal.hr/biznis/clanak/skegro-izisao-iz-vlasnistva-hrvatskog-tele2-20090624). The press names the fund Quaestus Private Equity Kapital as the holder, while this investor card is its management company Quaestus Private Equity d.o.o. The Croatian company register was not checked. Proposed by Claude, checked by an independent review, applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_remove_relationships.py",
+          "datestamp": "2026-12-20"
         }
       ],
       "tags": []
@@ -436902,13 +436931,6 @@
     },
     {
       "source": "IV-0195",
-      "target": "IN-0364",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
-      "source": "IV-0459",
       "target": "IN-0364",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
