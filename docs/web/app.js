@@ -209,7 +209,7 @@ function buildRegistry() {
   // 3. Investor entities (IV-NNNN)
   for (const e of DB.entities) {
     if (!e.id.startsWith('IV-')) continue;
-    const country = e.sources?.wikidata?.country || '';
+    const country = e.sources?.infonodes?.country || e.sources?.wikidata?.country || '';
     REGISTRY.push({
       id:       e.id,
       name:     e.name,
@@ -624,7 +624,7 @@ function buildProfileColHtml(item, colId) {
     ];
     if (wd?.inception) stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded' });
     if (wd?.employees) stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees' });
-    if (wd?.country)   stats.push({ v: wd.country, l: 'Country' });
+    if (item.country)  stats.push({ v: item.country, l: 'Country' });
     statsHtml = stats.map(s =>
       `<div class="cs-stat"><div class="cs-stat-val">${esc(String(s.v))}</div><div class="cs-stat-lbl">${s.l}</div></div>`
     ).join('');
@@ -866,7 +866,7 @@ function renderInvestorProfile(item) {
   ];
   if (wd?.inception)  stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded', cls: '' });
   if (wd?.employees)  stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees', cls: '' });
-  if (wd?.country)    stats.push({ v: wd.country, l: 'Country', cls: '' });
+  if (item.country)   stats.push({ v: item.country, l: 'Country', cls: '' });
   document.getElementById('cs-stats').innerHTML = stats.map(s =>
     `<div class="cs-stat${s.cls ? ' '+s.cls : ''}">
       <div class="cs-stat-val">${esc(String(s.v))}</div>
