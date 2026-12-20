@@ -90,7 +90,11 @@ Voci emerse dal controllo delle fonti per il lab e non applicate:
 - **Venti legami e KfW Capital da aggiungere**, già verificati sui comunicati dei round (Quantum Systems, Helsing, ICEYE, Comand AI, Hadean): dopo la voce sopra. Airbus, Hensoldt, Nokia e Saab non hanno il ruolo `investor` e `add_investment.py` le rifiuta.
 - **Deutsche Bank e altre banche private** hanno `type: public_fund` per una parola nel nome: si riprende con le classificazioni, dopo la #292.
 - **Dipartimento della Difesa USA:** restano 10 legami `investment` non verificati; quello con Quantum Systems era un acquisto.
-- **Senza Paese:** Ventura Capital `IV-0664` (svuotato apposta), DNX Ventures `IV-0622`, Shape VC `IV-0506`; altri 20 investitori avevano un Paese nell'aprile 2026, poi sovrascritto con un vuoto, e si recuperano dalla `history`.
+- **Senza Paese:** Ventura Capital `IV-0664` (svuotato apposta), DNX Ventures `IV-0622`, Shape VC `IV-0506`. Dei 20 che l'avevano nell'aprile 2026, 18 sono a posto (#312). Restano `IV-0283` Index Ventures, vuoto perché le fonti danno Svizzera e Regno Unito, e `IV-0385` Mid Europa (Regno Unito, da scrivere dopo la voce sotto). `IV-0083` Bond risulta degli Stati Uniti, da scrivere.
+- **Legami da verificare (2026-12-20, nessuna azione fatta):** `IV-0385` Mid Europa e `IV-0348` Lehman Brothers Venture Partners verso `IN-0354` T-Mobile US (sembrano riguardare T-Mobile Czech Republic); `IV-0108` Celtic House e `IV-0232` Gimv verso `IN-0232` Micron; `IV-0459` Quaestus verso `IN-0364` Tele2.
+- **Schede che sono pezzi di nomi:** `IV-0278`, `IV-0279`, `IV-0290`, `IV-0415`. Identità da verificare: `IV-0055`, `IV-0133`, `IV-0137`, `IV-0203`.
+- **Philips:** `IN-0959` ha il QID della capogruppo (Q170416). La quota di EXOR nella capogruppo Koninklijke Philips è vera ma la capogruppo non ha una scheda: decide Nelson se crearla.
+- **Società nuove dei progetti EDF (#288):** 419 società senza azionisti registrati. Nei file Crunchbase già scaricati ci sono 5 profili da confermare e caricare; poi si parte dalle 21 società con almeno 3 milioni di quota UE, elencate in [`work/report-edf-2026-12-20/REPORT.md`](work/report-edf-2026-12-20/REPORT.md).
 
 ### Residui del 2026-12-13
 

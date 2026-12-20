@@ -1827,3 +1827,15 @@ Tutto in sola lettura (nessuna modifica a repo, GitHub o servizi). Script e risu
 - **Prova su una copia, con i fogli del 2026-12-20:** 123 investitori e 388 aziende, secondo giro identico, `validate.py` e `check_b3_branch.py` superati, indice MARLA identico. Gli investitori sono 123 e non 124 per l'unione di `IV-0748` in `IV-0549` (#305).
 - **Issue #307**, testo dell'AI modificato e pubblicato da Nelson: Davide chiede di vedere insieme investimenti Crunchbase e quote SEC. BlackRock ha 4 investimenti e 144 quote; 94 delle 110 organizzazioni con quote SEC non hanno investimenti. Cambierebbe la decisione del 2026-11-17: si aspetta Davide.
 - **Agenti**, file in `work/agenti-2026-12-20/` (non tracciata): Rijkaard (codice e documenti), Baresi (revisione: otto correzioni, tutte applicate).
+
+### 2026-12-20, terza sessione, seconda parte: investitori omonimi, Avalor e Intelic, Paesi, report EDF (#308-#313) (branch `docs/chiusura-sessione-2026-12-20-c`)
+
+- **Merge:** #308-#313 dall'AI con Claude in Chrome, su richiesta di Nelson. Dopo i merge il database su `main` è identico a quello usato per il report, `validate.py` PASSED e il sito vivo serve la versione nuova.
+- **#310** (13 commit, uno per scheda): tolti 44 legami `investment` nati dal profilo Crunchbase di un'altra azienda. `IN-0753` Indra Sistemas (5) e `IN-1341` United Aircraft (5): il profilo era già stato tolto ad aprile, i legami no. `IN-0068` CAR, `IN-0113` Disco, `IN-0167` IGO, `IN-0483` Alioth, `IN-0536` Bloom, `IN-0553` Hintsteiner, `IN-0760` Ino, `IN-0859` Masa Group, `IN-0931` Offroad Apps, `IN-0937` On-Air (31 in tutto) e `IN-0958` Philips (3): tolto anche il blocco Crunchbase. Paese da GLEIF: CAR e IGO Australia, Disco Giappone. Relazioni da 5990 a 5946.
+- **#311:** `IN-1746` Avalor AI unita in `IN-1236` Intelic. Stessa società (AVALOR AI B.V., KvK 82695806), Intelic è il nome commerciale. Punto debole: VIES dà un altro indirizzo e il registro olandese è stato letto solo da copie.
+- **#312:** Paese di 16 investitori che l'avevano ad aprile e l'hanno perso il 2026-05-07 (`enrich_wikidata.py`, commit `2e61f12`); `IV-0234` Global Finance senza il QID della rivista omonima (Q4039489) e in Grecia; `IV-0275` IDG Capital a Hong Kong.
+- **#309:** ricerca e scheda degli investitori leggevano il Paese solo da Wikidata; riguardava 281 investitori su 318. Provata con Chromium a 1280 e 390 px, non su un telefono vero.
+- **#313 e #288:** report in `work/report-edf-2026-12-20/`, con script e CSV. 172 progetti nuovi, 518 partecipanti nuovi (419 società), nessun azionista registrato per le società nuove. Commento pubblicato nella #288 con il testo approvato da Nelson.
+- **Effetto sul sito:** in Numeri chiave la Cina esce dai primi cinque Paesi degli investitori. L'indice di MARLA non è rigenerato (#241).
+- **Aperti:** in `ROADMAP.md`, «Investitori delle aziende della difesa».
+- **Agenti**, file in `work/agenti-2026-12-20/` (non tracciata): Maldini (report), Gullit (revisione), van Basten (Paesi), Costacurta (revisione), Antonioli (investitori), Simone (revisione).

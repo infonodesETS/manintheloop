@@ -8,6 +8,12 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-20 · #313 · report: nuovi progetti EDF, partecipanti e azionisti (#288)
+- 2026-12-20 · #312 · dati: Paese di 18 investitori
+- 2026-12-20 · #311 · dati: Avalor AI unita in Intelic, sono la stessa società
+- 2026-12-20 · #310 · dati: tolti gli investitori di aziende omonime da 13 schede
+- 2026-12-20 · #309 · sito: il Paese degli investitori nella ricerca e nella scheda
+- 2026-12-20 · #308 · strumenti: import delle classificazioni di investitori e aziende (#290, #291)
 - 2026-12-20 · #306 · docs: registrate #300-#305, /lab/ con tre pagine e correzioni sugli investitori
 - 2026-12-20 · #305 · dati: nove correzioni sugli investitori delle aziende della difesa, tre unioni comprese
 - 2026-12-20 · #304 · sito: lab/frontex-emsa, chi sorveglia dal cielo i mari e i confini d'Europa
