@@ -245,6 +245,38 @@ process.stdout.write(JSON.stringify(ctx.TR));
             self.assertNotEqual(start, -1, fn)
             body = js[start:js.find("\nfunction ", start + 1)]
             self.assertIn("categoryBadge(e, ", body, fn)
+        # il tipo grezzo degli investitori non si mostra più accanto alla categoria
+        for fn in ("renderAc", "renderAcB", "buildProfileColHtml", "renderInvestorProfile"):
+            start = js.find("function %s(" % fn)
+            body = js[start:js.find("\nfunction ", start + 1)]
+            self.assertIn("investorType(e, ", body, fn)
+            self.assertNotIn("e?.type || 'fund'", body, fn)
+            self.assertNotIn("e?.type || 'investor'", body, fn)
+
+    def test_investor_type(self):
+        # IV- con categoria: «investor»; IV- senza categoria e IN-: il tipo del database
+        js = read(os.path.join("web", "app.js"))
+        parti = []
+        for nome in ("const INVESTOR_CATEGORIES", "function investorCategory(", "function investorType("):
+            i = js.find(nome)
+            self.assertNotEqual(i, -1, nome)
+            parti.append(js[i:js.find("\n}\n", i) + 3] if nome.startswith("function") else js[i:js.find("\n", i) + 1])
+        casi = r'''
+const c = x => ({sources: {infonodes: {investor_category: x}}});
+const out = [
+  investorType({id: 'IV-0057', type: 'public_fund', ...c('bank')}, 'fund'),
+  investorType({id: 'IV-0002', type: 'fund', ...c(undefined)}, 'fund'),
+  investorType({id: 'IV-0003', type: 'public_fund', ...c(null)}, 'fund'),
+  investorType({id: 'IN-0339', type: 'company', ...c('investment_fund')}, 'fund'),
+  investorType({id: 'IV-0004'}, 'fund'),
+];
+process.stdout.write(JSON.stringify(out));
+'''
+        node = shutil.which("node")
+        self.assertTrue(node, "serve node")
+        res = subprocess.run([node, "-e", "".join(parti) + casi], capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+        self.assertEqual(json.loads(res.stdout), ["investor", "fund", "public_fund", "company", "fund"])
 
 
 if __name__ == "__main__":

@@ -66,6 +66,12 @@ function investorCategory(e) {
   const c = e?.sources?.infonodes?.investor_category;
   return INVESTOR_CATEGORIES.has(c) ? c : null;
 }
+// Tipo mostrato per un investitore IV-: con una categoria si mostra «investor», perché il tipo importato da Crunchbase
+// (public_fund, fund…) può contraddirla, per esempio «public fund | banca» su Bank of America. Il campo type non cambia.
+function investorType(e, fallback) {
+  if (e?.id?.startsWith('IV-') && investorCategory(e)) return 'investor';
+  return e?.type || fallback;
+}
 function categoryBadge(e, cls) {
   const c = investorCategory(e);
   if (!c) return '';
@@ -360,7 +366,7 @@ function renderAc(raw) {
       const e   = item.dbEntity;
       let badge = '';
       if (item.kind === 'investor') {
-        badge = `<span class="badge badge-investor">${esc(e?.type || 'investor')}</span>`;
+        badge = `<span class="badge badge-investor">${esc(investorType(e, 'investor'))}</span>`;
       } else if (e?.sector) {
         badge = sectorBadge(e.sector);
       } else if (e?.type) {
@@ -532,7 +538,7 @@ function renderAcB(raw) {
   for (const { item } of scored.slice(0, 20)) {
     const e   = item.dbEntity;
     let badge = '';
-    if (item.kind === 'investor') badge = `<span class="badge badge-investor">${esc(e?.type || 'fund')}</span>`;
+    if (item.kind === 'investor') badge = `<span class="badge badge-investor">${esc(investorType(e, 'fund'))}</span>`;
     else if (e?.sector) badge = sectorBadge(e.sector);
     else if (e?.type)   badge = typeBadge(e.type);
     badge += categoryBadge(e, 'investor');
@@ -596,7 +602,7 @@ function buildProfileColHtml(item, colId) {
 
   let badges = '';
   if (item.kind === 'investor') {
-    badges += typeBadge(e?.type || 'fund');
+    badges += typeBadge(investorType(e, 'fund'));
     badges += categoryBadge(e, 'fund');
     if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
   } else {
@@ -869,7 +875,7 @@ function renderInvestorProfile(item) {
   document.getElementById('cs-desc').style.display = wd?.description ? '' : 'none';
   document.getElementById('cs-eu-status').innerHTML = '';
 
-  let badges = typeBadge(e?.type || 'fund') + categoryBadge(e, 'fund');
+  let badges = typeBadge(investorType(e, 'fund')) + categoryBadge(e, 'fund');
   if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
   document.getElementById('cs-badges').innerHTML  = badges;
   document.getElementById('cs-src-flags').innerHTML = '';
