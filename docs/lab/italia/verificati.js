@@ -8,6 +8,7 @@ window.MITL_ITALIA = (function () {
     idv: { titolo: 'Leonardo, comunicato del 18/03/2026', data: '18/03/2026', url: 'https://www.leonardo.com/en/press-release-detail/-/detail/18-03-2026-leonardo-completes-the-acquisition-of-iveco-group-s-defence-business' },
     soci: { titolo: 'Leonardo, azionariato', data: '03/2025', url: 'https://www.leonardo.com/it/investors/stock-info/shareholders-base' },
     thales: { titolo: 'Thales, documento di registrazione 2025', data: '31/12/2025', url: 'https://bdif.amf-france.org/fr/details/D_26-0212' },
+    thalesIt: { titolo: 'GLEIF, registro mondiale dei codici LEI', data: '14/12/2026', url: 'https://search.gleif.org/#/record/52990022LWYAPEHEZZ10' },
     indra: { titolo: 'Indra, conti consolidati 2025', data: '31/12/2025', url: 'https://www.indragroup.com/cms-content/2026/02/Memoria-Consolidado-FY-2025-2026-02-25-20-56.pdf' },
     airbus: { titolo: 'Airbus, elenco delle partecipazioni 2025', data: '31/12/2025', url: 'https://mediaassets.airbus.com/pm_38_787_787971-ot1r0sg8jc.pdf?fileName=information-on-principal-investments-2025.pdf' },
     rheinmetall: { titolo: 'Rheinmetall, bilancio 2025', data: '31/12/2025', url: 'https://www.rheinmetall.com/Rheinmetall%20Group/Investor%20Relations/Ver%C3%B6ffentlichungen/2026/GB/Rheinmetall-Annual-Report-2025.pdf' },
@@ -26,7 +27,7 @@ window.MITL_ITALIA = (function () {
     ] },
     { nome: 'Thales', membri: [
       ['IN-1132', 'Thales', 'thales'], ['IN-1148', 'Thales SIX GTS France', 'thales'], ['IN-1139', 'Thales DMS France', 'thales'], ['IN-1135', 'Thales AVS France', 'thales'], ['IN-1144', 'Thales LAS France', 'thales'], ['IN-1138', 'Thales DIS France', 'thales'],
-      ['IN-1133', 'Thales Alenia Space France', 'thales', '67%; il resto è di Leonardo'], ['IN-1134', 'Thales Alenia Space Italia', 'thales', '67%; il resto è di Leonardo'], ['IN-2163', 'Thales Deutschland', 'thales']
+      ['IN-1133', 'Thales Alenia Space France', 'thales', '67%; il resto è di Leonardo'], ['IN-1134', 'Thales Alenia Space Italia', 'thales', '67%; il resto è di Leonardo'], ['IN-1143', 'Thales Italia', 'thalesIt'], ['IN-2163', 'Thales Deutschland', 'thales']
     ] },
     { nome: 'Indra', membri: [
       ['IN-0753', 'Indra Sistemas', 'indra'], ['IN-0752', 'Indra Espacio', 'indra'], ['IN-1907', 'Indra Factoría Tecnológica', 'indra'], ['IN-1908', 'Indra Sistemas Aéreos Autónomos', 'indra'],
@@ -50,6 +51,7 @@ window.MITL_ITALIA = (function () {
     'IN-0841': ['Fa elicotteri, aerei, radar ed elettronica militare. Il primo azionista è il Ministero dell\'Economia, con il 30,2%.', 'soci'],
     'IN-0641': ['Non la controlla Leonardo, che ne ha il 31,3%. Un altro 33% è di Thales.', 'leonardo', 'thales'],
     'IN-1134': ['È controllata dal gruppo francese Thales (67%). Il resto è di Leonardo.', 'thales'],
+    'IN-1143': ['È del gruppo francese Thales.', 'thalesIt'],
     'IN-0865': ['È una società mista: Airbus ne ha il 37,5%, Leonardo il 25%.', 'airbus', 'leonardo'],
     'IN-0803': ['È di Leonardo dal 18 marzo 2026. Prima era del gruppo Iveco.', 'idv'],
     'IN-1125': ['È controllata da Leonardo (67%). Il resto è di Thales.', 'leonardo'],

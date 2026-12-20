@@ -90,7 +90,7 @@
 
   function avvia(db) {
     const M = modello(db); if (!M.totale) throw new Error('nessun contributo EDF per l\'Italia');
-    const primo = M.V[0], comeSiChiama = v => v.muto ? 'Una società' + (v.citta ? ' di ' + v.citta : '') : v.nome;
+    const primo = M.V[0], comeSiChiama = v => v.muto ? 'Una società' : v.nome;
     const st = leggi();
 
     /* Lo stato sta nell'indirizzo: ogni scelta si annulla con Indietro. */
@@ -147,7 +147,7 @@
     }
     function riga(v) {
       const dati = `<span class="nome">${esc(comeSiChiama(v))}</span><span class="dove">${esc([v.tipo, v.muto ? '' : v.citta].filter(Boolean).join(' · '))}</span><span class="quanto">${v.euro ? euro(v.euro) : v.rel.length ? 'nessun contributo indicato' : 'fuori dal conto'}</span><span class="barra-e ${v.parte}" aria-hidden="true"><i style="width:${(v.euro / primo.euro * 100).toFixed(2)}%"></i></span>`;
-      if (v.muto) return `<li class="muto"><div class="testa">${dati}</div><p class="perche">Il nome di questa società è anche quello di una persona: per ora non lo mostriamo.</p></li>`;
+      if (v.muto) return `<li class="muto"><div class="testa">${dati}</div><p class="perche">Per ora non mostriamo il nome di questa società. Il contributo è compreso nel totale.</p></li>`;
       const su = st.ente === v.k;
       return `<li><button type="button" class="testa" data-ente="${esc(v.k)}" aria-expanded="${su}" ${su ? 'aria-controls="dettaglio"' : ''}>${dati}</button>${su ? `<div class="dettaglio" id="dettaglio">${dettaglio(v)}</div>` : ''}</li>`;
     }
@@ -156,7 +156,7 @@
       const visti = st.tutti ? r : r.slice(0, Math.max(QUANTI, iEnte + 1)), tot = r.reduce((s, v) => s + v.euro, 0);
       if (campo.value !== st.cerca) campo.value = st.cerca;
       $('conta').textContent = !r.length ? `Nessun risultato per «${q}». Cerchiamo solo tra chi ha contributi europei per la difesa e sede in Italia.`
-        : q ? `${n1(r.length, 'risultato', 'risultati')} per «${q}»: ${euro(tot)}`
+        : q ? `${n1(r.length, 'risultato', 'risultati')} per «${q}»${tot ? ': ' + euro(tot) : ''}`
         : st.parte ? `${etichette[st.parte]}: ${euro(tot)}` : `${n1(M.V.length, 'nome', 'nomi')}, dal contributo più alto al più basso`;
       $('togli').hidden = !(q || st.parte);
       $('righe').innerHTML = visti.map(riga).join('');
@@ -202,7 +202,7 @@
     const prog = Object.entries(M.programmi).filter(([, v]) => v > 0), nt = $('note'); nt.hidden = false;
     nt.innerHTML = `<h2 id="t-note">Come leggere questi numeri</h2><ul>
       <li>Il Fondo europeo per la difesa (EDF) finanzia progetti di ricerca e sviluppo militare fatti insieme da aziende ed enti di più Paesi. Per lo sviluppo, l'Europa può coprire solo una parte dei costi. <small>Fonte: ${fonte('edf')}</small></li>
-      <li>I contributi sono assegnati: non sono vendite${futuri ? `, e ${n1(futuri, 'progetto non era ancora cominciato', 'progetti non erano ancora cominciati')} alla data dei dati` : ''}.</li>
+      <li>I contributi sono assegnati: non sono vendite${futuri ? `. In base alle date previste, ${n1(futuri, 'progetto non era ancora cominciato', 'progetti non erano ancora cominciati')} quando abbiamo raccolto i dati` : ''}.</li>
       <li>«In Italia» vuol dire con sede in Italia. Alcune di queste aziende sono di gruppi stranieri: dove abbiamo una fonte, lo scriviamo nella loro riga.</li>
       ${prog.length ? `<li>Restano fuori ${euro(prog.reduce((s, [, v]) => s + v, 0))} di altri programmi europei: ${prog.map(([p, v]) => `${esc(p)}, per ${spiega(p)} (${euro(v)})`).join(', e ')}.</li>` : ''}
       <li>Importi e nomi vengono dal database di <a href="https://mitl.infonodes.org/">Man in the Loop</a>, che li prende dai dati della Commissione europea. Le righe con la scritta «Dal web» vengono da altre fonti, lette il ${W.verificatoIl.split('-').reverse().join('/')}.</li></ul>`;
