@@ -403,6 +403,13 @@ th.sel-col .col-inner { color: var(--text-primary) !important; }
 [data-theme="light"] .badge-follow { background: rgba(0,0,0,0.05); }
 [data-theme="light"] .badge-val-review { color: var(--warn); }
 [data-theme="light"] .badge-val-flag   { color: var(--error); }
+/* Contrasto AA in tema chiaro (≥4,5:1 anche su #e5e3e0); bordi nella tinta del testo, non quelli del tema scuro */
+[data-theme="light"] .badge-type--fund              { color: #aa2200; border-color: rgba(204,34,0,0.3); }
+[data-theme="light"] .badge-type--government_agency { border-color: rgba(153,0,0,0.3); }
+[data-theme="light"] .badge-type--bank              { border-color: rgba(119,0,0,0.3); }
+[data-theme="light"] .badge-type--institution       { border-color: rgba(170,34,85,0.3); }
+[data-theme="light"] .badge-follow    { color: var(--grey-light); }
+[data-theme="light"] .badge-val-flag  { color: #aa2200; }
 [data-theme="light"] .es-tag { background: rgba(0,0,0,0.05); }
 [data-theme="light"] .es-wd-block    { background: rgba(0,80,40,0.04); border-color: rgba(0,80,40,0.15); }
 [data-theme="light"] .es-wd-header   { color: rgba(0,80,40,0.75); }
