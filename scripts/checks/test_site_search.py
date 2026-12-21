@@ -21,6 +21,11 @@ e controlla:
   4. categoria dell'investitore (issue #290, 2026-12-20): i testi di ogni valore di
      investor_category nelle 4 lingue di web/i18n.js e il badge in tutti i punti di app.js
      (suggerimenti, scheda, confronto).
+  5. parte evidenziata nei suggerimenti (highlight di app.js e normSearchSpans, 2026-12-21):
+     cercando «&», «amp», «quot» l'escape HTML resta intero; i nomi trovati solo con la forma
+     normalizzata hanno la parte evidenziata («rolls royce» → «Rolls-Royce»);
+  6. link vecchi (web/router.js, 2026-12-21): ID, poi nome uguale, poi nome normalizzato,
+     solo se è di una scheda sola.
 
 Serve node (presente sui runner ubuntu-latest di GitHub). Senza node la prova fallisce.
 
@@ -277,6 +282,240 @@ process.stdout.write(JSON.stringify(out));
         res = subprocess.run([node, "-e", "".join(parti) + casi], capture_output=True, text=True, timeout=60)
         self.assertEqual(res.returncode, 0, res.stderr[-2000:])
         self.assertEqual(json.loads(res.stdout), ["investor", "fund", "public_fund", "company", "fund"])
+
+
+def highlight_code():
+    """Testo di docs/web/app.js da «const esc =» alla fine di «function highlight(»: esc,
+    highlight e le funzioni che usa (scritte fra le due), da far girare con node."""
+    js = read(os.path.join("web", "app.js"))
+    i = js.find("const esc =")
+    j = js.find("function highlight(")
+    if i == -1 or j == -1:
+        raise AssertionError("esc o highlight mancano in app.js")
+    return js[i:js.find("\n}\n", j) + 3]
+
+
+def run_highlight(pairs):
+    """highlight(nome, query) di app.js su ogni coppia, con search-normalize.js caricato."""
+    harness = r"""
+const fs = require('fs'), vm = require('vm');
+const ctx = { window: {} };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
+vm.runInContext('var normSearch = window.normSearch, normSearchSpans = window.normSearchSpans;', ctx);
+const inp = JSON.parse(fs.readFileSync(0, 'utf8'));
+vm.runInContext(inp.code + ';this.highlight = highlight; this.esc = esc;', ctx);
+const out = inp.pairs.map(([n, q]) => [ctx.highlight(n, q), ctx.esc(n)]);
+process.stdout.write(JSON.stringify(out));
+"""
+    node = shutil.which("node")
+    if not node:
+        raise RuntimeError("node non trovato")
+    res = subprocess.run([node, "-e", harness, NORM_JS],
+                         input=json.dumps({"code": highlight_code(), "pairs": pairs}),
+                         capture_output=True, text=True, timeout=300)
+    if res.returncode != 0:
+        raise RuntimeError("node è uscito con %d: %s" % (res.returncode, res.stderr[-2000:]))
+    return json.loads(res.stdout)
+
+
+def real_names():
+    with open(os.path.join(DOCS, "data", "database.json"), encoding="utf-8") as f:
+        db = json.load(f)
+    with open(os.path.join(DOCS, "data", "edf_orgs.json"), encoding="utf-8") as f:
+        orgs = json.load(f)
+    names = [e.get("name") or "" for e in db["entities"]]
+    names += [o.get("organization_name") or "" for o in orgs.get("orgs", {}).values()]
+    return names
+
+
+def unmark(html):
+    return html.replace("<mark>", "").replace("</mark>", "")
+
+
+ENTITY_RE = re.compile(r"&(amp|lt|gt|quot);")
+
+
+def broken_pieces(html):
+    """Pezzi fra i <mark> che non sono HTML sicuro da soli: un'entità tagliata da <mark>
+    (per esempio «&<mark>amp</mark>;») lascia un «&» spaiato; «<», «>», «"» non escapati."""
+    pieces = re.split(r"</?mark>", html)
+    return [p for p in pieces if re.search(r'[&<>"]', ENTITY_RE.sub("", p))]
+
+
+class HighlightEscape(unittest.TestCase):
+    """Parte evidenziata nei suggerimenti (highlight di app.js): l'escape HTML non si rompe
+    mai, qualunque cosa si cerchi (ROADMAP, import EDF del 2026-12-10, punto (b): cercando «&»
+    i nomi mostravano «&amp;amp;»)."""
+
+    def test_cases(self):
+        safran = "Safran Electronics & Defense"
+        cases = [
+            (safran, "&", "Safran Electronics <mark>&amp;</mark> Defense"),
+            (safran, " & ", "Safran Electronics <mark>&amp;</mark> Defense"),
+            (safran, "amp", "Safran Electronics &amp; Defense"),
+            (safran, "&amp", "Safran Electronics &amp; Defense"),
+            (safran, "&amp;", "Safran Electronics &amp; Defense"),
+            (safran, "", "Safran Electronics &amp; Defense"),
+            ("A<B> Ltd", "<", "A<mark>&lt;</mark>B&gt; Ltd"),
+            ("A<B> Ltd", "lt", "A&lt;B&gt; <mark>Lt</mark>d"),
+            ('Say "Quote" Inc', "quot", 'Say &quot;<mark>Quot</mark>e&quot; Inc'),
+            ('Say "Quote" Inc', '"', 'Say <mark>&quot;</mark>Quote<mark>&quot;</mark> Inc'),
+            ("AT&T", "t&t", "A<mark>T&amp;T</mark>"),
+            ("Leonardo S.p.A.", "leonardo", "<mark>Leonardo</mark> S.p.A."),
+            ("Price $1 (x)", "$1 (", "Price <mark>$1 (</mark>x)"),
+        ]
+        out = run_highlight([[n, q] for n, q, _ in cases])
+        for (n, q, exp), (got, _) in zip(cases, out):
+            self.assertEqual(got, exp, "highlight(%r, %r)" % (n, q))
+            self.assertEqual(broken_pieces(got), [], "highlight(%r, %r)" % (n, q))
+
+    def test_real_names_never_broken(self):
+        # su ogni nome vero e per query fatte di simboli e di pezzi del nome, togliendo <mark>
+        # resta esattamente il nome con l'escape (niente «&amp;amp;», niente «&<mark>amp</mark>;»)
+        names = [n for n in real_names() if n]
+        pairs = []
+        for n in names:
+            for q in ("&", "amp", "&amp", "<", "lt", ">", "gt", "quot", '"', ";", n[:3], n[-4:]):
+                pairs.append([n, q])
+        out = run_highlight(pairs)
+        bad = [(p, got) for p, (got, e) in zip(pairs, out) if unmark(got) != e or broken_pieces(got)]
+        self.assertEqual(bad[:10], [], "%d evidenziazioni rompono l'escape" % len(bad))
+        self.assertGreater(len(pairs), 10000)
+
+
+class HighlightNormalized(unittest.TestCase):
+    """Parte evidenziata anche per le schede trovate solo con la ricerca normalizzata
+    (ROADMAP, import EDF del 2026-12-10, punto (b))."""
+
+    def test_cases(self):
+        cases = [
+            ("Rolls-Royce Deutschland", "rolls royce", "<mark>Rolls-Royce</mark> Deutschland"),
+            ("Université de Bordeaux", "universite", "<mark>Université</mark> de Bordeaux"),
+            ("Safran Electronics & Defense", "safran electronics defense",
+             "<mark>Safran Electronics &amp; Defense</mark>"),
+            ("Safran Electronics & Defense", "electronics & defense",
+             "Safran <mark>Electronics &amp; Defense</mark>"),
+            ("Safran Electronics Defense", "electronics & defense",
+             "Safran <mark>Electronics Defense</mark>"),
+            ("D-Orbit", "d orbit", "<mark>D-Orbit</mark>"),
+            ("Universite de Bordeaux", "université", "<mark>Universite</mark> de Bordeaux"),
+            ("Ørsted A/S", "orsted", "<mark>Ørsted</mark> A/S"),
+            ("Kraus Straße GmbH", "strasse", "Kraus <mark>Straße</mark> GmbH"),
+            ("Kraus Straße GmbH", "stras", "Kraus <mark>Straß</mark>e GmbH"),
+            # «ß» dà «ss»: due corrispondenze sullo stesso carattere, evidenziato una volta sola
+            ("Gieß", "s", "Gie<mark>ß</mark>"),
+            ("L’Oréal <Test>", "l oreal", "<mark>L’Oréal</mark> &lt;Test&gt;"),
+            ("ΟΔΟΣ Α.Ε.", "οδος", "<mark>ΟΔΟΣ</mark> Α.Ε."),
+            ("Cafe\u0301 Noir", "cafe noir", "<mark>Cafe\u0301 Noir</mark>"),
+            # il testo così com'è vince: «a-» evidenzia solo «a-», non ogni «a»
+            ("Alfa-Beta", "a-", "Alf<mark>a-</mark>Beta"),
+            ("Thales", "rolls royce", "Thales"),
+        ]
+        out = run_highlight([[n, q] for n, q, _ in cases])
+        for (n, q, exp), (got, _) in zip(cases, out):
+            self.assertEqual(got, exp, "highlight(%r, %r)" % (n, q))
+            self.assertEqual(broken_pieces(got), [], "highlight(%r, %r)" % (n, q))
+
+    def test_real_names(self):
+        # sui nomi veri: ogni pezzo del nome (scritto anche minuscolo, senza accenti e con la
+        # punteggiatura come spazio) che la ricerca normalizzata trova ha una parte evidenziata;
+        # l'escape resta intero
+        names = [n for n in real_names() if n]
+        res = run_node({"texts": names})["texts"]
+        pairs = []
+        for n, nn in zip(names, res):
+            if not nn:
+                continue
+            for len_ in (3, 6, 10):
+                for i in range(0, max(1, len(nn) - len_ + 1), 7):
+                    q = nn[i:i + len_].strip()
+                    if q:
+                        pairs.append([n, q])
+            pairs.append([n, nn])
+        out = run_highlight(pairs)
+        nomark = [p for p, (got, _) in zip(pairs, out) if "<mark>" not in got]
+        bad = [(p, got) for p, (got, e) in zip(pairs, out) if unmark(got) != e or broken_pieces(got)]
+        self.assertGreater(len(pairs), 10000)
+        self.assertEqual(nomark[:10], [], "%d ricerche trovate senza parte evidenziata" % len(nomark))
+        self.assertEqual(bad[:10], [], "%d evidenziazioni rompono l'escape" % len(bad))
+
+
+class RouterOldLinks(unittest.TestCase):
+    """web/router.js: un link con l'ID che non c'è più e il nome scritto in un'altra forma
+    (punteggiatura, accenti, come prima delle rinomine #223 e #224) apre la scheda giusta;
+    l'ordine resta ID, nome uguale, nome normalizzato; con più schede dallo stesso nome
+    normalizzato nessuna (ROADMAP, import EDF del 2026-12-10, punto (b))."""
+
+    HARNESS = r"""
+const fs = require('fs'), vm = require('vm');
+const ctx = { window: {}, URLSearchParams, URL, console };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
+vm.runInContext('var normSearch = window.normSearch;', ctx);
+const src = fs.readFileSync(process.argv[2], 'utf8').replace(/^export /gm, '');
+vm.runInContext(src + ';this.resolve = resolve; this.resolveCompare = resolveCompare; this.resolveStored = resolveStored;', ctx);
+const reg = [
+  { name: 'Rolls-Royce Deutschland Ltd & Co KG', dbEntity: { id: 'IN-0100' } },
+  { name: 'Université de Bordeaux', dbEntity: { id: 'IN-0200' } },
+  { name: 'Safran Electronics & Defense', dbEntity: { id: 'IN-0300' } },
+  { name: 'Safran Electronics Defense', pic: 999 },
+  { name: 'Inc', dbEntity: { id: 'IV-0278' } },
+  { name: 'Inc.', dbEntity: { id: 'IV-0279' } },
+  { name: 'D-Orbit', pic: 123456 },
+];
+const who = r => r ? r.name : null;
+const out = [];
+for (const [q, id, name] of JSON.parse(fs.readFileSync(0, 'utf8'))) {
+  ctx.window.location = { search: q, href: 'https://x/search.html' + q };
+  // resolveStored: stesso ID e nome memorizzati al clic da un'altra pagina
+  const store = { 'mitl-entity-pending': id, 'mitl-entity-pendingName': name };
+  ctx.sessionStorage = { getItem: k => store[k] ?? null, removeItem: k => { delete store[k]; } };
+  out.push([who(ctx.resolve(reg)), who(ctx.resolveCompare(reg)), who(ctx.resolveStored(reg))]);
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+    def run_router(self, queries):
+        node = shutil.which("node")
+        self.assertTrue(node, "serve node")
+        res = subprocess.run([node, "-e", self.HARNESS, NORM_JS, os.path.join(DOCS, "web", "router.js")],
+                             input=json.dumps(queries), capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+        return json.loads(res.stdout)
+
+    def test_resolve(self):
+        from urllib.parse import urlencode
+
+        def q(id_=None, name=None):
+            p = {}
+            if id_: p["organization"] = id_; p["comparewith"] = id_
+            if name: p["organizationName"] = name; p["comparewithName"] = name
+            return ["?" + urlencode(p), id_, name]
+
+        rr = "Rolls-Royce Deutschland Ltd & Co KG"
+        cases = [
+            (q("IN-0100", "qualunque"), rr),                          # l'ID vince
+            (q("123456", "Rolls Royce"), "D-Orbit"),                   # PIC
+            (q("IN-9999", "rolls-royce deutschland ltd & co kg"), rr), # nome uguale (minuscolo)
+            (q("IN-9999", "ROLLS ROYCE DEUTSCHLAND LTD CO KG"), rr),   # link vecchio: punteggiatura
+            (q(None, "Rolls Royce Deutschland Ltd. & Co. KG"), rr),
+            (q(None, "Universite de Bordeaux"), "Université de Bordeaux"),  # accenti
+            # nome uguale prima del normalizzato: due schede con lo stesso nome normalizzato
+            (q(None, "Safran Electronics Defense"), "Safran Electronics Defense"),
+            (q(None, "Safran Electronics & Defense"), "Safran Electronics & Defense"),
+            # solo normalizzato e due schede: nessuna
+            (q(None, "SAFRAN ELECTRONICS - DEFENSE"), None),
+            (q(None, "inc,"), None),
+            (q(None, "&"), None),                                       # normalizzato vuoto
+            (q(None, "Rolls"), None),                                   # solo nomi interi
+            (q(None, None), None),
+        ]
+        out = self.run_router([c[0] for c in cases])
+        for (qs, exp), (got, got_cmp, got_stored) in zip(cases, out):
+            self.assertEqual(got, exp, "resolve %s" % qs[0])
+            self.assertEqual(got_cmp, exp, "resolveCompare %s" % qs[0])
+            self.assertEqual(got_stored, exp, "resolveStored %s" % qs[0])
 
 
 if __name__ == "__main__":
