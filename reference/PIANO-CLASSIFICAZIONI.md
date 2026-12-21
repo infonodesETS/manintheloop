@@ -54,6 +54,8 @@ La tabella resta come memoria delle alternative.
 3. **Chiuso il 2026-12-20: lo strumento che svuota i due campi c'è**, `scripts/clear_classifications.py` (`UPDATE_PROTOCOL.md`, *Manual classifications*). Per annullare un import il giudizio va tolto anche dal foglio, altrimenti l'import successivo lo riscrive.
 4. **La divisione degli investitori si pubblica subito?** È la nostra lettura della risposta (sezione 1). Da confermare prima della PR 5.
 
+**2026-12-21 (Nelson):** il foglio non verrà più ampliato: non arriveranno altri giudizi su investitori e aziende. Le parti di questo piano che aspettano altri giudizi (righe da rileggere, lotto delle 55 aziende, 196 non valutate) restano ferme finché non si decide se classificare noi. Domande a Davide nella #292 (commento del 2026-12-21): strada per i 497 investitori senza categoria (divisione subito, classificazione nostra, o tutte e due a lotti), rapporto fra «ente pubblico» e «Gov Agencies», Numeri chiave con 43 aziende o dopo una nostra valutazione delle 55.
+
 **Dove sarebbe entrato il nome di Jon (D6, chiusa: non entra).** In `author` e `description` di `history[]` e `validation[]` di 511 schede. La scheda di ricerca mostra entrambi i testi in «Change History» e «Validation», e le voci sono append-only: il testo si fissa prima della PR 2. Inoltre nei CSV sotto `rawdata/` (note e link suoi). Gli strumenti di `work/classificazioni/` non lo scrivono: l'autore è un argomento obbligatorio.
 
 **Da chiedere a Jon:**
