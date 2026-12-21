@@ -69,7 +69,12 @@
     var spans = [];
     var k = out.indexOf(q);
     while (k !== -1) {
-      spans.push([from[k], to[k + q.length - 1]]);
+      var a = from[k], b = to[k + q.length - 1];
+      // una lettera del testo può dare due lettere normalizzate («ß» → «ss»): due corrispondenze
+      // possono cadere sullo stesso carattere, e allora si uniscono (revisione di Tassotti)
+      var last = spans[spans.length - 1];
+      if (last && a < last[1]) { if (b > last[1]) last[1] = b; }
+      else spans.push([a, b]);
       k = out.indexOf(q, k + q.length);
     }
     return spans;

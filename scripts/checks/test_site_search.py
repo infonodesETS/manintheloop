@@ -403,6 +403,8 @@ class HighlightNormalized(unittest.TestCase):
             ("Ørsted A/S", "orsted", "<mark>Ørsted</mark> A/S"),
             ("Kraus Straße GmbH", "strasse", "Kraus <mark>Straße</mark> GmbH"),
             ("Kraus Straße GmbH", "stras", "Kraus <mark>Straß</mark>e GmbH"),
+            # «ß» dà «ss»: due corrispondenze sullo stesso carattere, evidenziato una volta sola
+            ("Gieß", "s", "Gie<mark>ß</mark>"),
             ("L’Oréal <Test>", "l oreal", "<mark>L’Oréal</mark> &lt;Test&gt;"),
             ("ΟΔΟΣ Α.Ε.", "οδος", "<mark>ΟΔΟΣ</mark> Α.Ε."),
             ("Cafe\u0301 Noir", "cafe noir", "<mark>Cafe\u0301 Noir</mark>"),
