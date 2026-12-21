@@ -434,6 +434,83 @@ class HighlightNormalized(unittest.TestCase):
         self.assertEqual(bad[:10], [], "%d evidenziazioni rompono l'escape" % len(bad))
 
 
+class RouterOldLinks(unittest.TestCase):
+    """web/router.js: un link con l'ID che non c'è più e il nome scritto in un'altra forma
+    (punteggiatura, accenti, come prima delle rinomine #223 e #224) apre la scheda giusta;
+    l'ordine resta ID, nome uguale, nome normalizzato; con più schede dallo stesso nome
+    normalizzato nessuna (ROADMAP, import EDF del 2026-12-10, punto (b))."""
+
+    HARNESS = r"""
+const fs = require('fs'), vm = require('vm');
+const ctx = { window: {}, URLSearchParams, URL, console };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
+vm.runInContext('var normSearch = window.normSearch;', ctx);
+const src = fs.readFileSync(process.argv[2], 'utf8').replace(/^export /gm, '');
+vm.runInContext(src + ';this.resolve = resolve; this.resolveCompare = resolveCompare; this.resolveStored = resolveStored;', ctx);
+const reg = [
+  { name: 'Rolls-Royce Deutschland Ltd & Co KG', dbEntity: { id: 'IN-0100' } },
+  { name: 'Université de Bordeaux', dbEntity: { id: 'IN-0200' } },
+  { name: 'Safran Electronics & Defense', dbEntity: { id: 'IN-0300' } },
+  { name: 'Safran Electronics Defense', pic: 999 },
+  { name: 'Inc', dbEntity: { id: 'IV-0278' } },
+  { name: 'Inc.', dbEntity: { id: 'IV-0279' } },
+  { name: 'D-Orbit', pic: 123456 },
+];
+const who = r => r ? r.name : null;
+const out = [];
+for (const [q, id, name] of JSON.parse(fs.readFileSync(0, 'utf8'))) {
+  ctx.window.location = { search: q, href: 'https://x/search.html' + q };
+  // resolveStored: stesso ID e nome memorizzati al clic da un'altra pagina
+  const store = { 'mitl-entity-pending': id, 'mitl-entity-pendingName': name };
+  ctx.sessionStorage = { getItem: k => store[k] ?? null, removeItem: k => { delete store[k]; } };
+  out.push([who(ctx.resolve(reg)), who(ctx.resolveCompare(reg)), who(ctx.resolveStored(reg))]);
+}
+process.stdout.write(JSON.stringify(out));
+"""
+
+    def run_router(self, queries):
+        node = shutil.which("node")
+        self.assertTrue(node, "serve node")
+        res = subprocess.run([node, "-e", self.HARNESS, NORM_JS, os.path.join(DOCS, "web", "router.js")],
+                             input=json.dumps(queries), capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+        return json.loads(res.stdout)
+
+    def test_resolve(self):
+        from urllib.parse import urlencode
+
+        def q(id_=None, name=None):
+            p = {}
+            if id_: p["organization"] = id_; p["comparewith"] = id_
+            if name: p["organizationName"] = name; p["comparewithName"] = name
+            return ["?" + urlencode(p), id_, name]
+
+        rr = "Rolls-Royce Deutschland Ltd & Co KG"
+        cases = [
+            (q("IN-0100", "qualunque"), rr),                          # l'ID vince
+            (q("123456", "Rolls Royce"), "D-Orbit"),                   # PIC
+            (q("IN-9999", "rolls-royce deutschland ltd & co kg"), rr), # nome uguale (minuscolo)
+            (q("IN-9999", "ROLLS ROYCE DEUTSCHLAND LTD CO KG"), rr),   # link vecchio: punteggiatura
+            (q(None, "Rolls Royce Deutschland Ltd. & Co. KG"), rr),
+            (q(None, "Universite de Bordeaux"), "Université de Bordeaux"),  # accenti
+            # nome uguale prima del normalizzato: due schede con lo stesso nome normalizzato
+            (q(None, "Safran Electronics Defense"), "Safran Electronics Defense"),
+            (q(None, "Safran Electronics & Defense"), "Safran Electronics & Defense"),
+            # solo normalizzato e due schede: nessuna
+            (q(None, "SAFRAN ELECTRONICS - DEFENSE"), None),
+            (q(None, "inc,"), None),
+            (q(None, "&"), None),                                       # normalizzato vuoto
+            (q(None, "Rolls"), None),                                   # solo nomi interi
+            (q(None, None), None),
+        ]
+        out = self.run_router([c[0] for c in cases])
+        for (qs, exp), (got, got_cmp, got_stored) in zip(cases, out):
+            self.assertEqual(got, exp, "resolve %s" % qs[0])
+            self.assertEqual(got_cmp, exp, "resolveCompare %s" % qs[0])
+            self.assertEqual(got_stored, exp, "resolveStored %s" % qs[0])
+
+
 if __name__ == "__main__":
     prog = unittest.main(exit=False, verbosity=1)
     sys.exit(0 if prog.result.wasSuccessful() else 1)

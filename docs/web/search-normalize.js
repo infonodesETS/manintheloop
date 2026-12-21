@@ -9,7 +9,7 @@
 // spazio; spazi ripetuti ridotti a uno; niente spazi ai lati.
 //
 // Script classico (non modulo): definisce la funzione globale normSearch, usata da
-// web/app.js e networks.html, e normSearchSpans (parte da evidenziare),
+// web/app.js, web/router.js e networks.html, e normSearchSpans (parte da evidenziare),
 // usata da web/app.js. Prova: scripts/checks/test_site_search.py.
 
 (function (root) {
