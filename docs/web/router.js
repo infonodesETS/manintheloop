@@ -89,15 +89,29 @@ export function resolveCompare(registry) {
     const byPic = registry.find(r => r.pic && String(r.pic) === id);
     if (byPic) return byPic;
   }
-  if (name) {
-    const lower = name.toLowerCase();
-    const byName = registry.find(r => r.name.toLowerCase() === lower);
-    if (byName) return byName;
-  }
+  if (name) return matchName(registry, name);
   return null;
 }
 
-// Match a registry item by id (dbEntity.id or PIC) then by exact name.
+// Nome del link → scheda. Prima il nome uguale (solo minuscolo, come prima); poi, per i
+// link vecchi scritti con un'altra punteggiatura o senza accenti (per esempio prima delle
+// rinomine del 2026-12-10, #223 e #224: «Rolls Royce Deutschland Ltd Co KG» per
+// «Rolls-Royce Deutschland Ltd & Co KG»), il nome normalizzato con normSearch
+// (web/search-normalize.js). Se il nome normalizzato è di più schede non se ne sceglie
+// nessuna: null (2026-12-21).
+function matchName(registry, name) {
+  const lower = name.toLowerCase();
+  const byName = registry.find(r => r.name.toLowerCase() === lower);
+  if (byName) return byName;
+
+  if (typeof normSearch !== 'function') return null;
+  const norm = normSearch(name);
+  if (!norm) return null;
+  const hits = registry.filter(r => (r._nameN ?? normSearch(r.name)) === norm);
+  return hits.length === 1 ? hits[0] : null;
+}
+
+// Match a registry item by id (dbEntity.id or PIC), then by name (exact, then normalized).
 function matchItem(registry, id, name) {
   if (!id && !name) return null;
 
@@ -108,17 +122,14 @@ function matchItem(registry, id, name) {
     if (byPic) return byPic;
   }
 
-  if (name) {
-    const lower = name.toLowerCase();
-    const byName = registry.find(r => r.name.toLowerCase() === lower);
-    if (byName) return byName;
-  }
+  if (name) return matchName(registry, name);
 
   return null;
 }
 
 // Returns the matching registry item for the current URL params, or null.
-// Tries: 1) exact id match on dbEntity.id or PIC  2) exact name match
+// Tries: 1) exact id match on dbEntity.id or PIC  2) exact name match  3) normalized name
+//        match, only if a single item has it (matchName)
 export function resolve(registry, entityMap) {
   const params = new URLSearchParams(window.location.search);
   return matchItem(registry, params.get(PARAM_ID), params.get(PARAM_NAME));

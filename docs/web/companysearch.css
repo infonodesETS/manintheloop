@@ -709,3 +709,29 @@ button.cs-tag-investor.cs-tag-investor--linked:hover {
 [data-theme="light"] .cs-inf-block .cs-src-hdr::before { background: rgba(0,102,34,0.65); }
 [data-theme="light"] .cs-ext-link.cs-wd      { border-color: rgba(0,80,40,.35); color: rgba(0,80,40,.80); }
 [data-theme="light"] .cs-ext-link.cs-wd:hover { border-color: rgba(0,80,40,.9); color: rgba(0,80,40,1); }
+
+/* ── Light theme: badge della scheda di ricerca (definiti in search.html per il tema scuro) ──
+   Stessa tinta del tema scuro, più scura, finché il testo arriva ad almeno 4,5:1 (WCAG AA)
+   sugli sfondi chiari reali: scheda #eeecea, suggerimenti #ffffff ed evidenziato, superfici
+   #e5e3e0-#f8f7f4. Sfondo del badge: stessa tinta al 10%, bordo al 35%.
+   Rapporti calcolati con la composizione dell'alpha (revisione del 2026-12-21: minimo 5,13:1). */
+[data-theme="light"] .badge-defence,
+[data-theme="light"] .badge-company     { background: rgba(0,100,60,.10);  border-color: rgba(0,100,60,.35);  color: #00643c; }
+[data-theme="light"] .badge-mining      { background: rgba(20,99,70,.10);  border-color: rgba(20,99,70,.35);  color: #146346; }
+[data-theme="light"] .badge-tech        { background: rgba(18,100,55,.10); border-color: rgba(18,100,55,.35); color: #126437; }
+[data-theme="light"] .badge-startup     { background: rgba(0,77,44,.10);   border-color: rgba(0,77,44,.35);   color: #004d2c; }
+[data-theme="light"] .badge-fund        { background: rgba(170,34,34,.10); border-color: rgba(170,34,34,.35); color: #aa2222; }
+[data-theme="light"] .badge-gov         { background: rgba(153,0,0,.10);   border-color: rgba(153,0,0,.35);   color: #990000; }
+[data-theme="light"] .badge-bank        { background: rgba(119,0,0,.10);   border-color: rgba(119,0,0,.35);   color: #770000; }
+[data-theme="light"] .badge-institution { background: rgba(170,0,60,.10);  border-color: rgba(170,0,60,.35);  color: #aa003c; }
+[data-theme="light"] .badge-default     { background: rgba(0,0,0,.05);     border-color: rgba(0,0,0,.25);     color: #595959; }
+[data-theme="light"] .badge-investor,
+[data-theme="light"] .cs-lead-badge     { background: rgba(130,80,0,.10);  border-color: rgba(130,80,0,.35);  color: #7a4d00; }
+[data-theme="light"] .src-flag-cb       { background: rgba(135,69,0,.07);  border-color: rgba(135,69,0,.35);  color: #874500; }
+[data-theme="light"] .src-flag-edf,
+[data-theme="light"] .src-badge.edf-only { background: rgba(0,76,197,.08); border-color: rgba(0,76,197,.35); color: #004cc5; }
+[data-theme="light"] .src-flag-is,
+[data-theme="light"] .src-badge.merged  { background: rgba(103,86,0,.08);  border-color: rgba(103,86,0,.35);  color: #675600; }
+[data-theme="light"] .src-flag-wd       { background: rgba(106,47,192,.07); border-color: rgba(106,47,192,.35); color: #6a2fc0; }
+[data-theme="light"] .src-flag-inf,
+[data-theme="light"] .src-badge.db-only { background: rgba(0,102,34,.07);  border-color: rgba(0,102,34,.30);  color: #006622; }
