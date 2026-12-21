@@ -22,11 +22,16 @@ function literalSpans(text, q) {
   const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi');
   return [...text.matchAll(re)].map(m => [m.index, m.index + m[0].length]);
 }
+// Prima il testo cercato così com'è (senza distinguere maiuscole); se non c'è, la forma
+// normalizzata (normSearchSpans in web/search-normalize.js): «rolls royce» evidenzia
+// «Rolls-Royce», «universite» evidenzia «Université» (2026-12-21).
 function highlight(text, q) {
   const s = String(text ?? '');
   const query = String(q ?? '').trim();
   if (!query) return esc(s);
-  return markSpans(s, literalSpans(s, query));
+  let spans = literalSpans(s, query);
+  if (!spans.length && typeof normSearchSpans === 'function') spans = normSearchSpans(s, query);
+  return markSpans(s, spans);
 }
 function fmtEur(val) {
   if (!val) return null;

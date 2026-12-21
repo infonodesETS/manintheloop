@@ -379,6 +379,61 @@ class HighlightEscape(unittest.TestCase):
         self.assertGreater(len(pairs), 10000)
 
 
+class HighlightNormalized(unittest.TestCase):
+    """Parte evidenziata anche per le schede trovate solo con la ricerca normalizzata
+    (ROADMAP, import EDF del 2026-12-10, punto (b))."""
+
+    def test_cases(self):
+        cases = [
+            ("Rolls-Royce Deutschland", "rolls royce", "<mark>Rolls-Royce</mark> Deutschland"),
+            ("Université de Bordeaux", "universite", "<mark>Université</mark> de Bordeaux"),
+            ("Safran Electronics & Defense", "safran electronics defense",
+             "<mark>Safran Electronics &amp; Defense</mark>"),
+            ("Safran Electronics & Defense", "electronics & defense",
+             "Safran <mark>Electronics &amp; Defense</mark>"),
+            ("Safran Electronics Defense", "electronics & defense",
+             "Safran <mark>Electronics Defense</mark>"),
+            ("D-Orbit", "d orbit", "<mark>D-Orbit</mark>"),
+            ("Universite de Bordeaux", "université", "<mark>Universite</mark> de Bordeaux"),
+            ("Ørsted A/S", "orsted", "<mark>Ørsted</mark> A/S"),
+            ("Kraus Straße GmbH", "strasse", "Kraus <mark>Straße</mark> GmbH"),
+            ("Kraus Straße GmbH", "stras", "Kraus <mark>Straß</mark>e GmbH"),
+            ("L’Oréal <Test>", "l oreal", "<mark>L’Oréal</mark> &lt;Test&gt;"),
+            ("ΟΔΟΣ Α.Ε.", "οδος", "<mark>ΟΔΟΣ</mark> Α.Ε."),
+            ("Cafe\u0301 Noir", "cafe noir", "<mark>Cafe\u0301 Noir</mark>"),
+            # il testo così com'è vince: «a-» evidenzia solo «a-», non ogni «a»
+            ("Alfa-Beta", "a-", "Alf<mark>a-</mark>Beta"),
+            ("Thales", "rolls royce", "Thales"),
+        ]
+        out = run_highlight([[n, q] for n, q, _ in cases])
+        for (n, q, exp), (got, _) in zip(cases, out):
+            self.assertEqual(got, exp, "highlight(%r, %r)" % (n, q))
+            self.assertEqual(broken_pieces(got), [], "highlight(%r, %r)" % (n, q))
+
+    def test_real_names(self):
+        # sui nomi veri: ogni pezzo del nome (scritto anche minuscolo, senza accenti e con la
+        # punteggiatura come spazio) che la ricerca normalizzata trova ha una parte evidenziata;
+        # l'escape resta intero
+        names = [n for n in real_names() if n]
+        res = run_node({"texts": names})["texts"]
+        pairs = []
+        for n, nn in zip(names, res):
+            if not nn:
+                continue
+            for len_ in (3, 6, 10):
+                for i in range(0, max(1, len(nn) - len_ + 1), 7):
+                    q = nn[i:i + len_].strip()
+                    if q:
+                        pairs.append([n, q])
+            pairs.append([n, nn])
+        out = run_highlight(pairs)
+        nomark = [p for p, (got, _) in zip(pairs, out) if "<mark>" not in got]
+        bad = [(p, got) for p, (got, e) in zip(pairs, out) if unmark(got) != e or broken_pieces(got)]
+        self.assertGreater(len(pairs), 10000)
+        self.assertEqual(nomark[:10], [], "%d ricerche trovate senza parte evidenziata" % len(nomark))
+        self.assertEqual(bad[:10], [], "%d evidenziazioni rompono l'escape" % len(bad))
+
+
 if __name__ == "__main__":
     prog = unittest.main(exit=False, verbosity=1)
     sys.exit(0 if prog.result.wasSuccessful() else 1)
