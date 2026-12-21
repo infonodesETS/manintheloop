@@ -279,6 +279,106 @@ process.stdout.write(JSON.stringify(out));
         self.assertEqual(json.loads(res.stdout), ["investor", "fund", "public_fund", "company", "fund"])
 
 
+def highlight_code():
+    """Testo di docs/web/app.js da «const esc =» alla fine di «function highlight(»: esc,
+    highlight e le funzioni che usa (scritte fra le due), da far girare con node."""
+    js = read(os.path.join("web", "app.js"))
+    i = js.find("const esc =")
+    j = js.find("function highlight(")
+    if i == -1 or j == -1:
+        raise AssertionError("esc o highlight mancano in app.js")
+    return js[i:js.find("\n}\n", j) + 3]
+
+
+def run_highlight(pairs):
+    """highlight(nome, query) di app.js su ogni coppia, con search-normalize.js caricato."""
+    harness = r"""
+const fs = require('fs'), vm = require('vm');
+const ctx = { window: {} };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
+vm.runInContext('var normSearch = window.normSearch, normSearchSpans = window.normSearchSpans;', ctx);
+const inp = JSON.parse(fs.readFileSync(0, 'utf8'));
+vm.runInContext(inp.code + ';this.highlight = highlight; this.esc = esc;', ctx);
+const out = inp.pairs.map(([n, q]) => [ctx.highlight(n, q), ctx.esc(n)]);
+process.stdout.write(JSON.stringify(out));
+"""
+    node = shutil.which("node")
+    if not node:
+        raise RuntimeError("node non trovato")
+    res = subprocess.run([node, "-e", harness, NORM_JS],
+                         input=json.dumps({"code": highlight_code(), "pairs": pairs}),
+                         capture_output=True, text=True, timeout=300)
+    if res.returncode != 0:
+        raise RuntimeError("node è uscito con %d: %s" % (res.returncode, res.stderr[-2000:]))
+    return json.loads(res.stdout)
+
+
+def real_names():
+    with open(os.path.join(DOCS, "data", "database.json"), encoding="utf-8") as f:
+        db = json.load(f)
+    with open(os.path.join(DOCS, "data", "edf_orgs.json"), encoding="utf-8") as f:
+        orgs = json.load(f)
+    names = [e.get("name") or "" for e in db["entities"]]
+    names += [o.get("organization_name") or "" for o in orgs.get("orgs", {}).values()]
+    return names
+
+
+def unmark(html):
+    return html.replace("<mark>", "").replace("</mark>", "")
+
+
+ENTITY_RE = re.compile(r"&(amp|lt|gt|quot);")
+
+
+def broken_pieces(html):
+    """Pezzi fra i <mark> che non sono HTML sicuro da soli: un'entità tagliata da <mark>
+    (per esempio «&<mark>amp</mark>;») lascia un «&» spaiato; «<», «>», «"» non escapati."""
+    pieces = re.split(r"</?mark>", html)
+    return [p for p in pieces if re.search(r'[&<>"]', ENTITY_RE.sub("", p))]
+
+
+class HighlightEscape(unittest.TestCase):
+    """Parte evidenziata nei suggerimenti (highlight di app.js): l'escape HTML non si rompe
+    mai, qualunque cosa si cerchi (ROADMAP, import EDF del 2026-12-10, punto (b): cercando «&»
+    i nomi mostravano «&amp;amp;»)."""
+
+    def test_cases(self):
+        safran = "Safran Electronics & Defense"
+        cases = [
+            (safran, "&", "Safran Electronics <mark>&amp;</mark> Defense"),
+            (safran, " & ", "Safran Electronics <mark>&amp;</mark> Defense"),
+            (safran, "amp", "Safran Electronics &amp; Defense"),
+            (safran, "&amp", "Safran Electronics &amp; Defense"),
+            (safran, "&amp;", "Safran Electronics &amp; Defense"),
+            (safran, "", "Safran Electronics &amp; Defense"),
+            ("A<B> Ltd", "<", "A<mark>&lt;</mark>B&gt; Ltd"),
+            ("A<B> Ltd", "lt", "A&lt;B&gt; <mark>Lt</mark>d"),
+            ('Say "Quote" Inc', "quot", 'Say &quot;<mark>Quot</mark>e&quot; Inc'),
+            ('Say "Quote" Inc', '"', 'Say <mark>&quot;</mark>Quote<mark>&quot;</mark> Inc'),
+            ("AT&T", "t&t", "A<mark>T&amp;T</mark>"),
+            ("Leonardo S.p.A.", "leonardo", "<mark>Leonardo</mark> S.p.A."),
+            ("Price $1 (x)", "$1 (", "Price <mark>$1 (</mark>x)"),
+        ]
+        out = run_highlight([[n, q] for n, q, _ in cases])
+        for (n, q, exp), (got, _) in zip(cases, out):
+            self.assertEqual(got, exp, "highlight(%r, %r)" % (n, q))
+            self.assertEqual(broken_pieces(got), [], "highlight(%r, %r)" % (n, q))
+
+    def test_real_names_never_broken(self):
+        # su ogni nome vero e per query fatte di simboli e di pezzi del nome, togliendo <mark>
+        # resta esattamente il nome con l'escape (niente «&amp;amp;», niente «&<mark>amp</mark>;»)
+        names = [n for n in real_names() if n]
+        pairs = []
+        for n in names:
+            for q in ("&", "amp", "&amp", "<", "lt", ">", "gt", "quot", '"', ";", n[:3], n[-4:]):
+                pairs.append([n, q])
+        out = run_highlight(pairs)
+        bad = [(p, got) for p, (got, e) in zip(pairs, out) if unmark(got) != e or broken_pieces(got)]
+        self.assertEqual(bad[:10], [], "%d evidenziazioni rompono l'escape" % len(bad))
+        self.assertGreater(len(pairs), 10000)
+
+
 if __name__ == "__main__":
     prog = unittest.main(exit=False, verbosity=1)
     sys.exit(0 if prog.result.wasSuccessful() else 1)

@@ -8,10 +8,25 @@ const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function initials(name) {
   return name.split(/\s+/).map(w => w[0]||'').join('').slice(0,2).toUpperCase() || '?';
 }
+// Nome con <mark> sulla parte cercata. Si cerca nel testo originale e si fa l'escape
+// di ogni pezzo dopo: cercando «&», «amp» o «quot» le entità HTML restano intere (2026-12-21).
+function markSpans(text, spans) {
+  let out = '', at = 0;
+  for (const [a, b] of spans) {
+    out += esc(text.slice(at, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>';
+    at = b;
+  }
+  return out + esc(text.slice(at));
+}
+function literalSpans(text, q) {
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'gi');
+  return [...text.matchAll(re)].map(m => [m.index, m.index + m[0].length]);
+}
 function highlight(text, q) {
-  if (!q) return esc(text);
-  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi');
-  return esc(text).replace(re,'<mark>$1</mark>');
+  const s = String(text ?? '');
+  const query = String(q ?? '').trim();
+  if (!query) return esc(s);
+  return markSpans(s, literalSpans(s, query));
 }
 function fmtEur(val) {
   if (!val) return null;
