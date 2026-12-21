@@ -21,6 +21,11 @@ e controlla:
   4. categoria dell'investitore (issue #290, 2026-12-20): i testi di ogni valore di
      investor_category nelle 4 lingue di web/i18n.js e il badge in tutti i punti di app.js
      (suggerimenti, scheda, confronto).
+  5. parte evidenziata nei suggerimenti (highlight di app.js e normSearchSpans, 2026-12-21):
+     cercando «&», «amp», «quot» l'escape HTML resta intero; i nomi trovati solo con la forma
+     normalizzata hanno la parte evidenziata («rolls royce» → «Rolls-Royce»);
+  6. link vecchi (web/router.js, 2026-12-21): ID, poi nome uguale, poi nome normalizzato,
+     solo se è di una scheda sola.
 
 Serve node (presente sui runner ubuntu-latest di GitHub). Senza node la prova fallisce.
 
