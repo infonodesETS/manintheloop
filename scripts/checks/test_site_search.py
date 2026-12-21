@@ -18,6 +18,9 @@ e controlla:
   3. collegamenti: search.html e networks.html caricano web/search-normalize.js prima del codice
      che lo usa; app.js (renderAc, renderAcB) e networks.html (renderAc) usano normSearch e
      l'ID della scheda (IN-0001) si confronta ancora col testo solo in minuscolo.
+  4. categoria dell'investitore (issue #290, 2026-12-20): i testi di ogni valore di
+     investor_category nelle 4 lingue di web/i18n.js e il badge in tutti i punti di app.js
+     (suggerimenti, scheda, confronto).
 
 Serve node (presente sui runner ubuntu-latest di GitHub). Senza node la prova fallisce.
 
@@ -199,6 +202,81 @@ class Wiring(unittest.TestCase):
         self.assertIn("item._nameN    = normSearch(item.name);", js)
         self.assertIn("item._keyN     = normSearch(item._key);", js)
         self.assertTrue(re.search(r"function searchForms\(raw\)", js))
+
+
+class InvestorCategory(unittest.TestCase):
+    """Categoria dell'investitore nella scheda e nei suggerimenti (issue #290, PR 4 di
+    reference/PIANO-CLASSIFICAZIONI.md): ogni valore ammesso ha un testo nelle 4 lingue,
+    e il badge compare in tutti i punti della scheda di ricerca."""
+
+    VALUES = ("venture_capital", "investment_fund", "bank", "company", "public_body")
+
+    def test_translations(self):
+        i18n = read(os.path.join("web", "i18n.js"))
+        harness = r"""
+const fs = require('fs'), vm = require('vm');
+const ctx = { document: { addEventListener() {} }, localStorage: {}, location: {}, history: {} };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(0, 'utf8') + ';this.TR = TRANSLATIONS;', ctx);
+process.stdout.write(JSON.stringify(ctx.TR));
+"""
+        node = shutil.which("node")
+        self.assertTrue(node, "serve node")
+        res = subprocess.run([node, "-e", harness], input=i18n, capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+        tr = json.loads(res.stdout)
+        for lang in ("it", "en", "fr", "es"):
+            keys = ["org.inv_cat_prefix"] + ["org.inv_cat." + v for v in self.VALUES]
+            for k in keys:
+                self.assertTrue(tr[lang].get(k, "").strip(), "%s manca in %s" % (k, lang))
+        self.assertEqual(tr["it"]["org.inv_cat.public_body"], "ente pubblico")
+        self.assertEqual(tr["en"]["org.inv_cat.public_body"], "public body")
+        self.assertEqual(tr["en"]["org.inv_cat.venture_capital"], "venture capital")
+        self.assertEqual(tr["en"]["org.inv_cat_prefix"], "investor: ")
+
+    def test_app_js(self):
+        js = read(os.path.join("web", "app.js"))
+        self.assertIn("const INVESTOR_CATEGORIES = new Set(['venture_capital', 'investment_fund', 'bank', 'company', 'public_body']);", js)
+        # sulle schede IN- il prefisso «investor: », sulle IV- no
+        self.assertIn("e.id?.startsWith('IV-') ? '' : tx('org.inv_cat_prefix')", js)
+        for fn in ("renderAc", "renderAcB", "renderSuggestions", "buildProfileColHtml",
+                   "renderProfile", "renderInvestorProfile"):
+            start = js.find("function %s(" % fn)
+            self.assertNotEqual(start, -1, fn)
+            body = js[start:js.find("\nfunction ", start + 1)]
+            self.assertIn("categoryBadge(e, ", body, fn)
+        # il tipo grezzo degli investitori non si mostra più accanto alla categoria
+        for fn in ("renderAc", "renderAcB", "buildProfileColHtml", "renderInvestorProfile"):
+            start = js.find("function %s(" % fn)
+            body = js[start:js.find("\nfunction ", start + 1)]
+            self.assertIn("investorType(e, ", body, fn)
+            self.assertNotIn("e?.type || 'fund'", body, fn)
+            self.assertNotIn("e?.type || 'investor'", body, fn)
+
+    def test_investor_type(self):
+        # IV- con categoria: «investor»; IV- senza categoria e IN-: il tipo del database
+        js = read(os.path.join("web", "app.js"))
+        parti = []
+        for nome in ("const INVESTOR_CATEGORIES", "function investorCategory(", "function investorType("):
+            i = js.find(nome)
+            self.assertNotEqual(i, -1, nome)
+            parti.append(js[i:js.find("\n}\n", i) + 3] if nome.startswith("function") else js[i:js.find("\n", i) + 1])
+        casi = r'''
+const c = x => ({sources: {infonodes: {investor_category: x}}});
+const out = [
+  investorType({id: 'IV-0057', type: 'public_fund', ...c('bank')}, 'fund'),
+  investorType({id: 'IV-0002', type: 'fund', ...c(undefined)}, 'fund'),
+  investorType({id: 'IV-0003', type: 'public_fund', ...c(null)}, 'fund'),
+  investorType({id: 'IN-0339', type: 'company', ...c('investment_fund')}, 'fund'),
+  investorType({id: 'IV-0004'}, 'fund'),
+];
+process.stdout.write(JSON.stringify(out));
+'''
+        node = shutil.which("node")
+        self.assertTrue(node, "serve node")
+        res = subprocess.run([node, "-e", "".join(parti) + casi], capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+        self.assertEqual(json.loads(res.stdout), ["investor", "fund", "public_fund", "company", "fund"])
 
 
 if __name__ == "__main__":

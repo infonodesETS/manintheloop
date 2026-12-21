@@ -57,6 +57,27 @@ function typeBadge(t) {
   const label = t?.replace(/_/g,' ') || t;
   return `<span class="badge badge-${cls}">${esc(label)}</span>`;
 }
+// Categoria dell'investitore (sources.infonodes.investor_category, issue #290; reference/PIANO-CLASSIFICAZIONI.md).
+// Campo assente o null (giudizio tolto): nessun badge, resta solo il tipo («investor»).
+// Sulle schede IN- (aziende che investono anche) il badge dice «investitore: …», per non confonderlo col tipo.
+// Testi in web/i18n.js (org.inv_cat.*), tradotti anche al cambio di lingua (tx).
+const INVESTOR_CATEGORIES = new Set(['venture_capital', 'investment_fund', 'bank', 'company', 'public_body']);
+function investorCategory(e) {
+  const c = e?.sources?.infonodes?.investor_category;
+  return INVESTOR_CATEGORIES.has(c) ? c : null;
+}
+// Tipo mostrato per un investitore IV-: con una categoria si mostra «investor», perché il tipo importato da Crunchbase
+// (public_fund, fund…) può contraddirla, per esempio «public fund | banca» su Bank of America. Il campo type non cambia.
+function investorType(e, fallback) {
+  if (e?.id?.startsWith('IV-') && investorCategory(e)) return 'investor';
+  return e?.type || fallback;
+}
+function categoryBadge(e, cls) {
+  const c = investorCategory(e);
+  if (!c) return '';
+  const prefix = e.id?.startsWith('IV-') ? '' : tx('org.inv_cat_prefix');
+  return `<span class="badge badge-${cls}">${prefix}${tx('org.inv_cat.' + c)}</span>`;
+}
 function srcBadge(kind) {
   const map = {
     merged:   ['DB + EDF','merged'],
@@ -345,12 +366,13 @@ function renderAc(raw) {
       const e   = item.dbEntity;
       let badge = '';
       if (item.kind === 'investor') {
-        badge = `<span class="badge badge-investor">${esc(e?.type || 'investor')}</span>`;
+        badge = `<span class="badge badge-investor">${esc(investorType(e, 'investor'))}</span>`;
       } else if (e?.sector) {
         badge = sectorBadge(e.sector);
       } else if (e?.type) {
         badge = typeBadge(e.type);
       }
+      badge += categoryBadge(e, 'investor');
       const portSize = item.kind === 'investor'
         ? (REL_MAP[item.id] || []).filter(r => r.role === 'investor').length
         : 0;
@@ -399,6 +421,7 @@ function renderSuggestions() {
       let badge = '';
       if (e?.sector) badge = sectorBadge(e.sector);
       else if (e?.type) badge = typeBadge(e.type);
+      badge += categoryBadge(e, 'investor');
       html += `<div class="cs-ac-item" role="option" data-idx="${acList.length}">
         <span class="cs-ac-name">${esc(item.name)}</span>
         ${country ? `<span class="cs-ac-country">${esc(country)}</span>` : ''}
@@ -515,9 +538,10 @@ function renderAcB(raw) {
   for (const { item } of scored.slice(0, 20)) {
     const e   = item.dbEntity;
     let badge = '';
-    if (item.kind === 'investor') badge = `<span class="badge badge-investor">${esc(e?.type || 'fund')}</span>`;
+    if (item.kind === 'investor') badge = `<span class="badge badge-investor">${esc(investorType(e, 'fund'))}</span>`;
     else if (e?.sector) badge = sectorBadge(e.sector);
     else if (e?.type)   badge = typeBadge(e.type);
+    badge += categoryBadge(e, 'investor');
     html += `<div class="cs-ac-item" role="option" data-idx="${acListB.length}">
       <span class="cs-ac-name">${highlight(item.name, raw)}</span>
       ${item.country ? `<span class="cs-ac-country">${esc(item.country)}</span>` : ''}
@@ -578,11 +602,13 @@ function buildProfileColHtml(item, colId) {
 
   let badges = '';
   if (item.kind === 'investor') {
-    badges += typeBadge(e?.type || 'fund');
+    badges += typeBadge(investorType(e, 'fund'));
+    badges += categoryBadge(e, 'fund');
     if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
   } else {
     if (e?.sector) badges += sectorBadge(e.sector);
     if (e?.type)   badges += typeBadge(e.type);
+    badges += categoryBadge(e, 'fund');
     if (item.kind !== 'db-only' && org?.pic)
       badges += `<span class="cs-hdr-id" title="PIC">PIC ${esc(org.pic)}</span>`;
     if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
@@ -770,6 +796,7 @@ function renderProfile(item) {
   let badges = '';
   if (e?.sector) badges += sectorBadge(e.sector);
   if (e?.type)   badges += typeBadge(e.type);
+  badges += categoryBadge(e, 'fund');
   if (item.kind !== 'db-only' && org?.pic)
     badges += `<span class="cs-hdr-id" title="EU Participant ID (PIC)">PIC ${esc(org.pic)}</span>`;
   if (e?.id)
@@ -848,7 +875,7 @@ function renderInvestorProfile(item) {
   document.getElementById('cs-desc').style.display = wd?.description ? '' : 'none';
   document.getElementById('cs-eu-status').innerHTML = '';
 
-  let badges = typeBadge(e?.type || 'fund');
+  let badges = typeBadge(investorType(e, 'fund')) + categoryBadge(e, 'fund');
   if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
   document.getElementById('cs-badges').innerHTML  = badges;
   document.getElementById('cs-src-flags').innerHTML = '';
