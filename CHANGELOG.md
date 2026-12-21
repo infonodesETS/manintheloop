@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-21 · #323 · Sito: la scheda di ricerca mostra la categoria dell'investitore; sulle IV- con categoria il primo badge dice «investor» (#290, prima parte)
 - 2026-12-20 · #322 · Dati: unione delle due schede del ministero britannico DSIT (IV-0291 in IV-0158)
 - 2026-12-20 · #321 · Dati: categoria su 172 investitori, 55 dei quali enti pubblici (#290, #292)
 - 2026-12-20 · #320 · Strumenti: i giudizi del foglio e gli enti pubblici entrano con un solo import (#290, #292)
