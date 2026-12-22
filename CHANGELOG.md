@@ -8,6 +8,11 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-22 · #339 · import_sec_ownership.py: fermo sulle chiavi ripetute in tutto il file della release
+- 2026-12-22 · #338 · enrich_wikidata.py: date con la precisione di Wikidata (AAAA, AAAA-MM) invece di AAAA-01-01
+- 2026-12-22 · #337 · sito: Indietro e Avanti nella scheda di ricerca; quote SEC nel confronto tra schede
+- 2026-12-22 · #336 · sito: quote SEC ≥5% nella rete e nella mappa, interruttore sec (#307, seconda parte)
+- 2026-12-22 · #335 · sito: giudizio defence tech nella scheda di ricerca (PR 6, prima parte, #291)
 - 2026-12-22 · #334 · dati: 50 enti pubblici da «ente pubblico» a government agency (#292)
 - 2026-12-22 · #333 · dati: giudizi defence tech del foglio su 388 aziende (PR 3, #291)
 - 2026-12-22 · #332 · classificazioni: categorie public fund e government agency (PR 1 bis, #292)
