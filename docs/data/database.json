@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-20",
+  "_updated": "2026-12-22",
   "entities": [
     {
       "id": "IN-0001",
@@ -299192,7 +299192,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -299227,6 +299227,16 @@
           "old": "Q2866747",
           "new": null,
           "description": "False positive QID rejected: Q2866747 is \"UK historical motorcycle manufacturer\", not an investor organisation"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1774633/000177463319000001/0001774633-19-000001.txt",
+          "description": "BOND, the growth investment firm of Mary Meeker (bondcap.com), is based in San Francisco: SEC Form D of Bond Capital Fund, LP (CIK 0001774633, 2019-04-24) gives business address '100 THE EMBARCADERO, SUITE 200, SAN FRANCISCO, CA 94105'. BOND is named as an existing investor of KoBold Metals (the company linked to this card) in the June 2023 round (Latham & Watkins: 'included existing investors Andreessen Horowitz, Breakthrough Energy Ventures, and BOND'). Weak point: the card name 'Bond' is generic; identity rests on the KoBold link. Nelson (proposed by Claude agents Galli and Gambaro, approved 2026-12-22). Source: https://www.sec.gov/Archives/edgar/data/1774633/000177463319000001/0001774633-19-000001.txt"
         }
       ],
       "validation": [
@@ -299241,6 +299251,16 @@
           "description": "QID Q2866747 matched by label only; entity is \"UK historical motorcycle manufacturer\". wikidata_id nulled.",
           "author": "manual_correction",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "BOND, the growth investment firm of Mary Meeker (bondcap.com), is based in San Francisco: SEC Form D of Bond Capital Fund, LP (CIK 0001774633, 2019-04-24) gives business address '100 THE EMBARCADERO, SUITE 200, SAN FRANCISCO, CA 94105'. BOND is named as an existing investor of KoBold Metals (the company linked to this card) in the June 2023 round (Latham & Watkins: 'included existing investors Andreessen Horowitz, Breakthrough Energy Ventures, and BOND'). Weak point: the card name 'Bond' is generic; identity rests on the KoBold link. Nelson (proposed by Claude agents Galli and Gambaro, approved 2026-12-22).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1774633/000177463319000001/0001774633-19-000001.txt",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
@@ -306626,7 +306646,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "United States",
+          "country": "Norway",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -306679,6 +306699,25 @@
           "old": "USA",
           "new": "United States",
           "description": "Country names in sources.infonodes.country are written in one form per country, as decided in PR #200 by Nelson and Andrea, so that the site groups the same country under one name. Country name normalized with the fixed table of PR #200 (USA -> United States, Russian Federation -> Russia, The Netherlands -> Netherlands, Czech Republic -> Czechia): 'USA' -> 'United States'. Same country, no new source."
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "United States",
+          "new": null,
+          "description": "'United States' (first 'USA') came from a curated lookup table of patch_investor_countries.py, without a source; the editorial sheet linked Enova International, a US lender (enova.com), probably the same confusion. This card is Enova SF, the Norwegian state enterprise that funds Norsk Hydro (IN-0265) and Elkem (IN-1278): Hydro, 2023-03-02, 'Hydro får 141 millioner kroner i støtte fra Enova' (https://www.hydro.com/no/global/media/news/2023/hydros-halzero-technology-reaches-a-new-milestone/); Elkem, 2026-04-28, 'Elkem has been awarded NOK 87 million by Enova' (https://news.cision.com/elkem/r/elkem-awarded-nok-87-million-by-enova-to-enable-scale-up-of-biocarbon-in-silicon-production,c4341277). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Norway",
+          "source_ref": "https://www.regjeringen.no/en/dep/kld/organisation/selskaper/enova/id2599611/",
+          "description": "Government of Norway: 'Enova is a state enterprise owned by the Ministry of Climate and Environment.' and 'Enova SF was established in 2001 and is based in Trondheim.' Weak point: the identity of the card rests on its two targets, both Norwegian companies funded by Enova SF; Crunchbase gave no profile. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04. Source: https://www.regjeringen.no/en/dep/kld/organisation/selskaper/enova/id2599611/"
         }
       ],
       "validation": [
@@ -306687,6 +306726,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "'United States' (first 'USA') came from a curated lookup table of patch_investor_countries.py, without a source; the editorial sheet linked Enova International, a US lender (enova.com), probably the same confusion. This card is Enova SF, the Norwegian state enterprise that funds Norsk Hydro (IN-0265) and Elkem (IN-1278): Hydro, 2023-03-02, 'Hydro får 141 millioner kroner i støtte fra Enova' (https://www.hydro.com/no/global/media/news/2023/hydros-halzero-technology-reaches-a-new-milestone/); Elkem, 2026-04-28, 'Elkem has been awarded NOK 87 million by Enova' (https://news.cision.com/elkem/r/elkem-awarded-nok-87-million-by-enova-to-enable-scale-up-of-biocarbon-in-silicon-production,c4341277). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Government of Norway: 'Enova is a state enterprise owned by the Ministry of Climate and Environment.' and 'Enova SF was established in 2001 and is based in Trondheim.' Weak point: the identity of the card rests on its two targets, both Norwegian companies funded by Enova SF; Crunchbase gave no profile. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://www.regjeringen.no/en/dep/kld/organisation/selskaper/enova/id2599611/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
@@ -322447,7 +322505,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": null,
+          "country": "United Kingdom",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -322524,6 +322582,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q6840956)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q6840956)"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://find-and-update.company-information.service.gov.uk/company/OC310725",
+          "description": "Companies House: MIDEUROPA LLP, OC310725, registered office 50 Queen Anne Street, London, England, previous name MID EUROPA PARTNERS LLP (22 Dec 2004 - 20 Dec 2021). The firm's offices page (https://mideuropa.com/offices/) lists 'MidEuropa LLP 50 Queen Anne Street London W1G 8HJ United Kingdom'. Weak point: the group also has fund management entities in Guernsey and Luxembourg and offices in Warsaw and Bucharest. Nelson (proposed by Claude agents Galli and Gambaro, approved 2026-12-22). Source: https://find-and-update.company-information.service.gov.uk/company/OC310725"
         }
       ],
       "validation": [
@@ -322550,6 +322618,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q6840956). label='Mid Europa Partners'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Companies House: MIDEUROPA LLP, OC310725, registered office 50 Queen Anne Street, London, England, previous name MID EUROPA PARTNERS LLP (22 Dec 2004 - 20 Dec 2021). The firm's offices page (https://mideuropa.com/offices/) lists 'MidEuropa LLP 50 Queen Anne Street London W1G 8HJ United Kingdom'. Weak point: the group also has fund management entities in Guernsey and Luxembourg and offices in Warsaw and Bucharest. Nelson (proposed by Claude agents Galli and Gambaro, approved 2026-12-22).",
+          "source_ref": "https://find-and-update.company-information.service.gov.uk/company/OC310725",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
@@ -336151,7 +336229,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Australia",
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -336189,6 +336267,25 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/investitori.csv#IV-0547",
           "evidence_url": "https://www.crunchbase.com/organization/technology-venture-investors-2"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Australia",
+          "new": null,
+          "description": "'Australia' was assigned on 2026-04-22 by patch_investor_countries.py from a curated lookup table, without a source. Technology Venture Investors (TVI) is the Menlo Park, California venture capital firm founded in 1980 by Burt McMurtry, Jim Bochnowski and David Marquardt, the only venture investor in Microsoft (oral history of David Marquardt, Computer History Museum, https://archive.computerhistory.org/resources/access/text/2021/05/102792229-05-01-acc.pdf). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://data.sec.gov/submissions/CIK0001030970.json",
+          "description": "SEC EDGAR: TECHNOLOGY VENTURE INVESTORS 4 LP, CIK 1030970, state of incorporation DE, business address 2480 Sand Hill Rd, Menlo Park, CA. Weak point: the record is one of the firm's funds, not the management firm; the firm is closed (last filing 2004). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04. Source: https://data.sec.gov/submissions/CIK0001030970.json"
         }
       ],
       "validation": [
@@ -336208,6 +336305,25 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/investitori.csv#IV-0547",
           "evidence_url": "https://www.crunchbase.com/organization/technology-venture-investors-2"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "'Australia' was assigned on 2026-04-22 by patch_investor_countries.py from a curated lookup table, without a source. Technology Venture Investors (TVI) is the Menlo Park, California venture capital firm founded in 1980 by Burt McMurtry, Jim Bochnowski and David Marquardt, the only venture investor in Microsoft (oral history of David Marquardt, Computer History Museum, https://archive.computerhistory.org/resources/access/text/2021/05/102792229-05-01-acc.pdf). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "SEC EDGAR: TECHNOLOGY VENTURE INVESTORS 4 LP, CIK 1030970, state of incorporation DE, business address 2480 Sand Hill Rd, Menlo Park, CA. Weak point: the record is one of the firm's funds, not the management firm; the firm is closed (last filing 2004). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://data.sec.gov/submissions/CIK0001030970.json",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
@@ -337344,7 +337460,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "United States",
+          "country": "Netherlands",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -337382,6 +337498,25 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/investitori.csv#IV-0561",
           "evidence_url": "https://www.tincapital.vc/"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "United States",
+          "new": null,
+          "description": "'United States' was written on 2026-04-23 by patch_iv_countries_batch2.py ('Country curated: TIN Capital - USA') without a source. TIN Capital is a Dutch venture capital firm (TIN Capital B.V., Amsterdam), investor in the Dutch companies EclecticIQ and Emproof. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Netherlands",
+          "source_ref": "https://www.tincapital.vc/",
+          "description": "Website of the firm: 'TIN Capital is a Dutch venture capital firm founded in 1998.'; contact 'De Boelelaan 7 1083 HJ Amsterdam The Netherlands'; 'TIN Capital B.V. and TIN Capital Fund Management B.V.'. Weak point: the Dutch business register (KvK) was not reopened. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04. Source: https://www.tincapital.vc/"
         }
       ],
       "validation": [
@@ -337401,6 +337536,25 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/investitori.csv#IV-0561",
           "evidence_url": "https://www.tincapital.vc/"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "'United States' was written on 2026-04-23 by patch_iv_countries_batch2.py ('Country curated: TIN Capital - USA') without a source. TIN Capital is a Dutch venture capital firm (TIN Capital B.V., Amsterdam), investor in the Dutch companies EclecticIQ and Emproof. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Website of the firm: 'TIN Capital is a Dutch venture capital firm founded in 1998.'; contact 'De Boelelaan 7 1083 HJ Amsterdam The Netherlands'; 'TIN Capital B.V. and TIN Capital Fund Management B.V.'. Weak point: the Dutch business register (KvK) was not reopened. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://www.tincapital.vc/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
