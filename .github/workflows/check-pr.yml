@@ -158,6 +158,9 @@ jobs:
       - name: Prova dei gruppi riga_documento fra due release (import, validate e sito; serve node)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_import_sec_gruppi.py
+      - name: Prova delle chiavi ripetute nel file della release (import_sec_ownership.py, senza rete)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_import_sec_chiavi.py
       - name: Prova degli script che scrivono solo con --apply
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_script_sicuri.py
