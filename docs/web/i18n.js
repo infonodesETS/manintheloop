@@ -168,6 +168,28 @@ const TRANSLATIONS = {
     'org.graph_less':         'Mostra solo le {n} quote più alte',
     'org.graph_note':         'Clicca su un nodo per aprire la sua scheda',
 
+    // RETE e MAPPA: quote SEC ≥5% (issue #307, web/sec-stakes.js)
+    'sec.toggle':             'Quote SEC (≥5%)',
+    'sec.tip':                'Quote di almeno il 5% di una classe di azioni, dai documenti depositati alla SEC statunitense. Non sono investimenti: si contano a parte.',
+    'sec.legend':             'Quote SEC ≥5% (dal detentore alla società)',
+    'sec.st_links':           'quote SEC ≥5%',
+    'sec.st_holders':         'detentori di quote SEC ≥5%',
+    'sec.map_how':            'Archi viola: quote di almeno il 5% di una classe di azioni (SEC), dal Paese di chi le detiene a quello della società. Non sono investimenti e non entrano nei numeri degli investimenti. Si nascondono con l\'interruttore «Quote SEC (≥5%)» in alto.',
+    'sec.flow_in':            '↓ Detentori esteri di quote SEC ≥5% ({n})',
+    'sec.flow_out':           '↑ Detentori di quote SEC ≥5% in società estere ({n})',
+    'sec.arc_total':          '{n} quote SEC ≥5% tra {a} e {b}. Non sono investimenti: non entrano nel numero sopra.',
+    'sec.arc_head':           'Quote SEC ≥5%: {from} → {to} ({holders} · {stakes})',
+    'sec.arc_none':           'Nessuna quota SEC ≥5% da {from} in {to}',
+    'sec.st_links_one':       'quota SEC ≥5%',
+    'sec.st_holders_one':     'detentore di quote SEC ≥5%',
+    'sec.st_only':            'soggetti in più, visibili solo per le quote SEC',
+    'sec.st_only_one':        'soggetto in più, visibile solo per le quote SEC',
+    'sec.arc_total_one':      '1 quota SEC ≥5% tra {a} e {b}. Non è un investimento: non entra nel numero sopra.',
+    'sec.holders':            '{n} detentori',
+    'sec.holders_one':        '1 detentore',
+    'sec.stakes':             '{n} quote',
+    'sec.stakes_one':         '1 quota',
+
     // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
     'org.inv_cat_prefix':     'investitore: ',
     'org.inv_cat.venture_capital': 'venture capital',
@@ -349,6 +371,28 @@ const TRANSLATIONS = {
     'org.graph_more':         'Show the other {n} SEC stakes',
     'org.graph_less':         'Show only the {n} highest stakes',
     'org.graph_note':         'Click a node to open its page',
+
+    // RETE e MAPPA: quote SEC ≥5% (issue #307, web/sec-stakes.js)
+    'sec.toggle':             'SEC stakes (≥5%)',
+    'sec.tip':                'Stakes of at least 5% of a share class, from filings with the US SEC. They are not investments and are counted separately.',
+    'sec.legend':             'SEC stakes ≥5% (from holder to company)',
+    'sec.st_links':           'SEC stakes ≥5%',
+    'sec.st_holders':         'holders of SEC stakes ≥5%',
+    'sec.map_how':            'Purple arcs: stakes of at least 5% of a share class (SEC), from the holder\'s country to the company\'s. They are not investments and are not included in the investment figures. Hide them with the «SEC stakes (≥5%)» switch at the top.',
+    'sec.flow_in':            '↓ Foreign holders of SEC stakes ≥5% ({n})',
+    'sec.flow_out':           '↑ Holders of SEC stakes ≥5% in foreign companies ({n})',
+    'sec.arc_total':          '{n} SEC stakes ≥5% between {a} and {b}. They are not investments and are not included in the number above.',
+    'sec.arc_head':           'SEC stakes ≥5%: {from} → {to} ({holders} · {stakes})',
+    'sec.arc_none':           'No SEC stakes ≥5% from {from} in {to}',
+    'sec.st_links_one':       'SEC stake ≥5%',
+    'sec.st_holders_one':     'holder of SEC stakes ≥5%',
+    'sec.st_only':            'additional entities, shown only for SEC stakes',
+    'sec.st_only_one':        'additional entity, shown only for SEC stakes',
+    'sec.arc_total_one':      '1 SEC stake ≥5% between {a} and {b}. It is not an investment and is not included in the number above.',
+    'sec.holders':            '{n} holders',
+    'sec.holders_one':        '1 holder',
+    'sec.stakes':             '{n} stakes',
+    'sec.stakes_one':         '1 stake',
 
     // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
     'org.inv_cat_prefix':     'investor: ',
@@ -532,6 +576,28 @@ const TRANSLATIONS = {
     'org.graph_less':         'Afficher seulement les {n} participations les plus élevées',
     'org.graph_note':         'Cliquez sur un nœud pour ouvrir sa fiche',
 
+    // RETE e MAPPA: quote SEC ≥5% (issue #307, web/sec-stakes.js)
+    'sec.toggle':             'Participations SEC (≥5 %)',
+    'sec.tip':                'Participations d\'au moins 5 % d\'une catégorie d\'actions, d\'après les documents déposés auprès de la SEC américaine. Ce ne sont pas des investissements : elles sont comptées à part.',
+    'sec.legend':             'Participations SEC ≥5 % (du détenteur à la société)',
+    'sec.st_links':           'participations SEC ≥5 %',
+    'sec.st_holders':         'détenteurs de participations SEC ≥5 %',
+    'sec.map_how':            'Arcs violets : participations d\'au moins 5 % d\'une catégorie d\'actions (SEC), du pays du détenteur à celui de la société. Ce ne sont pas des investissements et elles n\'entrent pas dans les chiffres des investissements. Masquez-les avec l\'interrupteur « Participations SEC (≥5 %) » en haut.',
+    'sec.flow_in':            '↓ Détenteurs étrangers de participations SEC ≥5 % ({n})',
+    'sec.flow_out':           '↑ Détenteurs de participations SEC ≥5 % dans des sociétés étrangères ({n})',
+    'sec.arc_total':          '{n} participations SEC ≥5 % entre {a} et {b}. Ce ne sont pas des investissements : elles n\'entrent pas dans le chiffre ci-dessus.',
+    'sec.arc_head':           'Participations SEC ≥5 % : {from} → {to} ({holders} · {stakes})',
+    'sec.arc_none':           'Aucune participation SEC ≥5 % de {from} dans {to}',
+    'sec.st_links_one':       'participation SEC ≥5 %',
+    'sec.st_holders_one':     'détenteur de participations SEC ≥5 %',
+    'sec.st_only':            'entités supplémentaires, visibles uniquement par les participations SEC',
+    'sec.st_only_one':        'entité supplémentaire, visible uniquement par les participations SEC',
+    'sec.arc_total_one':      '1 participation SEC ≥5 % entre {a} et {b}. Ce n\'est pas un investissement : elle n\'entre pas dans le chiffre ci-dessus.',
+    'sec.holders':            '{n} détenteurs',
+    'sec.holders_one':        '1 détenteur',
+    'sec.stakes':             '{n} participations',
+    'sec.stakes_one':         '1 participation',
+
     // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
     'org.inv_cat_prefix':     'investisseur : ',
     'org.inv_cat.venture_capital': 'capital-risque',
@@ -714,6 +780,28 @@ const TRANSLATIONS = {
     'org.graph_less':         'Mostrar solo las {n} participaciones más altas',
     'org.graph_note':         'Haz clic en un nodo para abrir su ficha',
 
+    // RETE e MAPPA: quote SEC ≥5% (issue #307, web/sec-stakes.js)
+    'sec.toggle':             'Participaciones SEC (≥5 %)',
+    'sec.tip':                'Participaciones de al menos el 5 % de una clase de acciones, según los documentos presentados ante la SEC estadounidense. No son inversiones: se cuentan aparte.',
+    'sec.legend':             'Participaciones SEC ≥5 % (del titular a la empresa)',
+    'sec.st_links':           'participaciones SEC ≥5 %',
+    'sec.st_holders':         'titulares de participaciones SEC ≥5 %',
+    'sec.map_how':            'Arcos violetas: participaciones de al menos el 5 % de una clase de acciones (SEC), del país del titular al de la empresa. No son inversiones y no entran en las cifras de inversiones. Se ocultan con el interruptor «Participaciones SEC (≥5 %)» de arriba.',
+    'sec.flow_in':            '↓ Titulares extranjeros de participaciones SEC ≥5 % ({n})',
+    'sec.flow_out':           '↑ Titulares de participaciones SEC ≥5 % en empresas extranjeras ({n})',
+    'sec.arc_total':          '{n} participaciones SEC ≥5 % entre {a} y {b}. No son inversiones: no entran en la cifra de arriba.',
+    'sec.arc_head':           'Participaciones SEC ≥5 %: {from} → {to} ({holders} · {stakes})',
+    'sec.arc_none':           'Ninguna participación SEC ≥5 % de {from} en {to}',
+    'sec.st_links_one':       'participación SEC ≥5 %',
+    'sec.st_holders_one':     'titular de participaciones SEC ≥5 %',
+    'sec.st_only':            'entidades adicionales, visibles solo por las participaciones SEC',
+    'sec.st_only_one':        'entidad adicional, visible solo por las participaciones SEC',
+    'sec.arc_total_one':      '1 participación SEC ≥5 % entre {a} y {b}. No es una inversión: no entra en la cifra de arriba.',
+    'sec.holders':            '{n} titulares',
+    'sec.holders_one':        '1 titular',
+    'sec.stakes':             '{n} participaciones',
+    'sec.stakes_one':         '1 participación',
+
     // SEARCH — scheda: categoria dell'investitore (issue #290; sources.infonodes.investor_category)
     'org.inv_cat_prefix':     'inversor: ',
     'org.inv_cat.venture_capital': 'capital riesgo',
@@ -755,6 +843,15 @@ function t(key, vars) {
     }
   }
   return str;
+}
+
+// Testo con un numero: la chiave «<key>_one» quando il numero è 1 (se esiste), altrimenti <key>.
+// Il numero va in vars come n (lo aggiunge la funzione).
+function tCount(key, n, vars) {
+  const dict = TRANSLATIONS[_currentLang] || TRANSLATIONS['it'];
+  const one  = key + '_one';
+  const k    = n === 1 && (one in dict || one in TRANSLATIONS['it']) ? one : key;
+  return t(k, Object.assign({ n }, vars || {}));
 }
 
 function setLang(lang) {

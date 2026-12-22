@@ -55,6 +55,16 @@
     .arc-legend-out { background: #4d9fff; }
     .arc-legend-in  { background: #ff5555; }
     .arc-legend-bi  { background: #b06aff; }
+    /* Quote SEC >=5% (issue #307): stesso viola della scheda (web/companysearch.css, --sec-own) */
+    :root { --sec-own: #c08cff; }
+    [data-theme="light"] { --sec-own: #6a2fc0; }
+    .arc-legend-sec { background: var(--sec-own); }
+    .map-sec-arc { fill: none; stroke: var(--sec-own); stroke-opacity: .8; stroke-dasharray: 5 3; transition: opacity .2s; }
+    .map-sec-arc.arc-dim { opacity: 0.06 !important; }
+    .map-sec-arrow { fill: var(--sec-own); }
+    .map-flow-sec-hd { color: var(--sec-own) !important; }
+    .map-sec-label { font-size: var(--fs-xs); color: var(--text-faint); font-family: var(--font); text-transform: uppercase; letter-spacing: .4px; }
+    .map-sec-label input { accent-color: var(--sec-own); cursor: pointer; margin: 0; }
     .map-arc-legend.arc-filter { display: inline-flex; gap: 4px; cursor: default; }
     .arc-filter-btn { font: inherit; text-transform: uppercase; letter-spacing: .4px; color: var(--text-faint); background: transparent; border: 1px solid var(--border); border-radius: 3px; padding: 1px 7px; cursor: pointer; line-height: 1.5; }
     .arc-filter-btn:hover { color: var(--text-primary); border-color: var(--text-muted); }
@@ -245,6 +255,10 @@
           <input type="checkbox" id="map-arc-toggle"> Show investment flow arcs
         </label>
         -->
+        <!-- Quote SEC >=5% (issue #307): acceso per default, sec=0 nell'URL se spento -->
+        <label class="map-toggle-label map-sec-label" id="map-sec-label">
+          <input type="checkbox" id="map-sec-toggle" checked><span class="arc-legend-swatch arc-legend-sec"></span><span data-i18n="sec.toggle">Quote SEC (≥5%)</span>
+        </label>
         <span class="map-arc-legend" title="Arc direction: faint = investor country · bright = company country">arc: faint→investor · bright→company</span>
         <button class="tnav-btn map-ctrl-btn" id="map-reset-zoom-btn" data-i18n="map.reset_zoom">Reset zoom</button>
         <button class="tnav-btn map-ctrl-btn" id="map-export-btn" data-i18n="common.print" title="Salva la mappa corrente come immagine PNG">Stampa</button>
@@ -413,6 +427,7 @@ document.addEventListener('mitl-lang-change', function(e) {
 <script src="web/theme.js"></script>
 <script src="web/i18n.js"></script>
 <script src="web/countries.js"></script>
+<script src="web/sec-stakes.js"></script>
 <script>
 'use strict';
 
@@ -474,11 +489,15 @@ const mapState = {
   edfOnly: false, edfISOs: new Set(),
   selectedArc: null,
   mode: 'investment',
+  // Quote SEC >=5% (issue #307, web/sec-stakes.js): archi propri, mai sommati agli investimenti
+  showSec: MITLSec.fromURL(location.search),
+  secStakes: [], secArcData: [],
 };
 
 // Data (loaded once)
 let entityMap = {};
-const NEW_REL_TYPES = new Set(['ownership', 'role', 'parte_di']);   // quote SEC e ruoli: non entrano nella mappa
+const NEW_REL_TYPES = new Set(['ownership', 'role', 'parte_di']);   // quote SEC e ruoli: fuori da `relationships` (investimenti); le quote SEC hanno archi propri (mapState.secStakes)
+const isoOf = id => WD_TO_ISO[getCountry(entityMap[id])] || null;
 let relationships = [];
 
 // ── Routing ───────────────────────────────────────────────────────────────────
@@ -493,8 +512,61 @@ function pushMapState({ country = null, countryname = null, entity = null, entit
   if (entityname)        p.set('entityname', entityname);
   if (arc)               p.set('arc', arc);
   if (mapState.edfOnly)  p.set('type', 'EUfunded');
+  if (!mapState.showSec && mapState.mode !== 'edf') p.set('sec', '0');
   const qs = p.toString();
-  history.pushState({ country, entity, type: mapState.edfOnly ? 'EUfunded' : null, arc }, '', qs ? `?${qs}` : location.pathname);
+  history.pushState({ country, entity, type: mapState.edfOnly ? 'EUfunded' : null, arc, sec: mapState.showSec }, '', qs ? `?${qs}` : location.pathname);
+}
+
+// ── Quote SEC >=5% (issue #307) ───────────────────────────────────────────────
+// Archi viola in un livello proprio (#map-sec-layer, dentro #map-arc-layer): si vedono
+// quando si vedono gli archi degli investimenti e seguono la stessa selezione.
+function updateSecArcs() {
+  const layer = document.getElementById('map-sec-layer');
+  if (layer) layer.style.display = mapState.showSec && mapState.mode !== 'edf' ? '' : 'none';
+  const label = document.getElementById('map-sec-label');
+  if (label) label.style.display = mapState.mode === 'edf' ? 'none' : '';
+  const box = document.getElementById('map-sec-toggle');
+  if (box) box.checked = mapState.showSec;
+  if (!mapState.g) return;
+  const f = mapState.activeFilter, sel = mapState.selectedIso, arc = mapState.selectedArc;
+  mapState.g.selectAll('.map-sec-arc').classed('arc-dim', d => {
+    if (arc) return !((d.src === arc.src && d.tgt === arc.tgt) || (d.src === arc.tgt && d.tgt === arc.src));
+    if (f)   return !f.secPairs?.has(`${d.src}→${d.tgt}`);
+    if (sel) return d.src !== sel && d.tgt !== sel;
+    return false;
+  });
+}
+
+// Interruttore: pushState (CONVENZIONI-SITO.md), poi la stessa vista ridisegnata.
+function setSecVisible(on) {
+  mapState.showSec = on;
+  const url = new URL(location.href);
+  MITLSec.setURL(url, on);
+  history.pushState({ ...(history.state || {}), sec: on }, '', url);
+  redrawSecView(history.state || {});
+}
+
+function redrawSecView(st) {
+  updateSecArcs();
+  if (!mapState.built || mapState.mode === 'edf') return;
+  if (st.country || st.entity || st.arc) restoreMapState(st);
+  else setDefaultPanelContent();
+}
+
+// Testi dell'arco con il numero: singolare con 1 (tCount in web/i18n.js).
+function secArcTotal(n, a, b) { return tCount('sec.arc_total', n, { a, b }); }
+function secArcHead(from, to, h, n) {
+  return t('sec.arc_head', { from, to, holders: tCount('sec.holders', h), stakes: tCount('sec.stakes', n) });
+}
+
+// Elenco di soggetti con quote SEC: i nomi portano al filtro, salvo le persone (PER-), che non hanno scheda.
+function secItems(list) {
+  return list.map(e => e.id.startsWith('PER-')
+    ? `<div class="map-co-item"><span>${esc(e.name)}</span></div>`
+    : `<div class="map-co-item clickable" data-action="filterMapByEntity" data-id="${esc(e.id)}">
+        <button class="map-entity-name">${esc(e.name)}</button>
+        <span class="map-item-id">${esc(e.id)}</span>
+      </div>`).join('');
 }
 
 function applyEdfToggle(edfOnly) {
@@ -633,6 +705,7 @@ function setDefaultPanelContent() {
         <span style="color:#ff5555">■</span> ${t('map.arc_red')}<br>
         <span style="color:#4d9fff">■</span><span style="color:#ff5555">■</span> ${t('map.arc_purple')}
       </p>
+      ${mapState.showSec ? `<p class="map-intro-text"><span style="color:var(--sec-own)">■</span> ${t('sec.map_how')}</p>` : ''}
       <p class="map-intro-text">${t('map.arc_click')}</p>
     </div>
     <div class="sl-panel-section">
@@ -669,7 +742,7 @@ function closeMapPanel(skipHistory = false) {
   const arcEl = document.getElementById('map-arc-layer');
   if (arcEl) arcEl.style.display = mapState.showArcs ? '' : 'none';
   // Un-hide any arcs hidden by the in/out selector, reset it to "both"
-  mapState.g?.selectAll('.map-arc, .map-arc-hit').style('display', null);
+  mapState.g?.selectAll('.map-arc, .map-arc-hit, .map-sec-arc').style('display', null);
   mapState.arcFilter = 'both';
   // Restore arc legend
   const arcLegend = document.querySelector('.map-arc-legend');
@@ -684,6 +757,7 @@ function closeMapPanel(skipHistory = false) {
   restoreCountryLabels();
   mapState.g?.selectAll('.map-node').classed('node-dim', false).classed('node-focus', false).style('opacity', null);
   mapState.g?.selectAll('.map-country').classed('country-dim', false);
+  updateSecArcs();
   setDefaultPanelContent();
 }
 
@@ -701,7 +775,7 @@ function applyArcInOut(iso = mapState.selectedIso) {
   document.querySelectorAll('.arc-filter-btn').forEach(b =>
     b.classList.toggle('active', b.dataset.filter === f));
   if (!iso) return;
-  mapState.g?.selectAll('.map-arc, .map-arc-hit').each(function(d) {
+  mapState.g?.selectAll('.map-arc, .map-arc-hit, .map-sec-arc').each(function(d) {
     if (d.src !== iso && d.tgt !== iso) return;   // only this country's arcs
     const isOut = d.src === iso;
     const show  = f === 'both' || (f === 'out' && isOut) || (f === 'in' && !isOut);
@@ -802,6 +876,9 @@ function showMapCountry(iso, skipHistory = false) {
       b.onclick = e => { e.stopPropagation(); setArcFilter(b.dataset.filter); };
     });
   }
+  mapState.selectedIso = iso;
+  mapState.g?.selectAll('.map-sec-arc').style('display', null);
+  updateSecArcs();
   applyArcInOut(iso);
 
   const sectorCount = {};
@@ -823,6 +900,19 @@ function showMapCountry(iso, skipHistory = false) {
 
   const flowInArr  = Object.entries(flowIn);
   const flowOutArr = Object.entries(flowOut);
+
+  // Quote SEC tra Paesi: elenchi propri, a parte dagli investimenti
+  const secIn = new Map(), secOut = new Map();
+  if (mapState.showSec) mapState.secStakes.forEach(s => {
+    const compISO = isoOf(s.target), holdISO = isoOf(s.source);
+    if (compISO === iso && holdISO && holdISO !== iso) secIn.set(s.source, entityMap[s.source]);
+    if (holdISO === iso && compISO && compISO !== iso) secOut.set(s.source, entityMap[s.source]);
+  });
+  const bySecName = m => [...m.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const secFlows = (m, key) => m.size ? `<div class="sl-panel-section">
+      <div class="sl-section-lbl map-section-hd map-flow-sec-hd">${esc(t(key, { n: m.size }))}</div>
+      <div>${secItems(bySecName(m))}</div>
+    </div>` : '';
 
   mapState.selectedIso   = iso;
   mapState.selectedFlows = { flowIn: flowInArr, flowOut: flowOutArr };
@@ -886,6 +976,7 @@ function showMapCountry(iso, skipHistory = false) {
       </div>
       <div id="map-flow-out-list">${renderInvList([...flowOutArr].sort((a, b) => a[1].localeCompare(b[1])))}</div>
     </div>` : '<div class="map-no-flow">↑ No outbound cross-border investments recorded</div>'}
+    ${secFlows(secIn, 'sec.flow_in')}${secFlows(secOut, 'sec.flow_out')}
     <div class="sl-panel-section">
       <div class="sl-section-lbl map-section-hd">
         <span id="map-co-count">${cd.companies.length}</span> Organizations
@@ -943,7 +1034,8 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
   // then dim all arcs except the active pair
   const arcEl = document.getElementById('map-arc-layer');
   if (arcEl) arcEl.style.display = '';
-  mapState.g?.selectAll('.map-arc, .map-arc-hit').style('display', null);
+  mapState.g?.selectAll('.map-arc, .map-arc-hit, .map-sec-arc').style('display', null);
+  updateSecArcs();
 
   mapState.g?.selectAll('.map-arc').each(function(d) {
     const active = (d.src === srcIso && d.tgt === tgtIso) || (d.src === tgtIso && d.tgt === srcIso);
@@ -983,6 +1075,17 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
   relsAB.sort((a, b) => a.inv.name.localeCompare(b.inv.name));
   relsBA.sort((a, b) => a.inv.name.localeCompare(b.inv.name));
 
+  // Quote SEC tra i due Paesi: sezioni proprie, non entrano nel numero degli investimenti
+  const secAB = [], secBA = [];
+  if (mapState.showSec) mapState.secStakes.forEach(s => {
+    const holdISO = isoOf(s.source), compISO = isoOf(s.target);
+    const pair = { inv: entityMap[s.source], comp: entityMap[s.target] };
+    if (holdISO === srcIso && compISO === tgtIso) secAB.push(pair);
+    if (holdISO === tgtIso && compISO === srcIso) secBA.push(pair);
+  });
+  secAB.sort((a, b) => a.inv.name.localeCompare(b.inv.name));
+  secBA.sort((a, b) => a.inv.name.localeCompare(b.inv.name));
+
   const srcName = ISO_TO_NAME[srcIso] || String(srcIso);
   const tgtName = ISO_TO_NAME[tgtIso] || String(tgtIso);
   const total   = relsAB.length + relsBA.length;
@@ -998,7 +1101,7 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
   const titleEl = document.getElementById('map-panel-title');
   titleEl.textContent = `${srcName} ↔ ${tgtName}`;
 
-  const renderSection = (pairs, dirLabel, colorClass, noFlowMsg) => {
+  const renderSection = (pairs, dirLabel, colorClass, noFlowMsg, headFn) => {
     if (!pairs.length) return `<div class="map-no-flow">${noFlowMsg}</div>`;
 
     // Group by investor, deduplicate portfolio companies per investor
@@ -1013,7 +1116,7 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
     return `
       <div class="sl-panel-section">
         <div class="sl-section-lbl map-section-hd ${colorClass}" style="margin-bottom:6px">
-          ${dirLabel} (${invCount} investor${invCount !== 1 ? 's' : ''} · ${pairs.length} connection${pairs.length !== 1 ? 's' : ''})
+          ${headFn ? headFn(invCount, pairs.length) : `${dirLabel} (${invCount} investor${invCount !== 1 ? 's' : ''} · ${pairs.length} connection${pairs.length !== 1 ? 's' : ''})`}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:6px;border-radius:3px;overflow:hidden;border:1px solid #d3d8d8">
           <div style="font-size:var(--fs-xs);color:#1a1a1a;font-weight:var(--fw-bold);padding:5px 8px;text-transform:uppercase;letter-spacing:.5px;background:#d3d8d8">From</div>
@@ -1038,6 +1141,14 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
     </div>
     ${renderSection(relsAB, `${esc(srcName)} → ${esc(tgtName)}`, 'map-flow-out-hd', `No investments from ${esc(srcName)} into ${esc(tgtName)}`)}
     ${renderSection(relsBA, `${esc(tgtName)} → ${esc(srcName)}`, 'map-flow-in-hd', `No investments from ${esc(tgtName)} into ${esc(srcName)}`)}
+    ${mapState.showSec && (secAB.length || secBA.length) ? `
+    <div class="sl-panel-section">
+      <p class="map-intro-text">${esc(secArcTotal(secAB.length + secBA.length, srcName, tgtName))}</p>
+    </div>
+    ${renderSection(secAB, '', 'map-flow-sec-hd', esc(t('sec.arc_none', { from: srcName, to: tgtName })),
+        (h, n) => esc(secArcHead(srcName, tgtName, h, n)))}
+    ${renderSection(secBA, '', 'map-flow-sec-hd', esc(t('sec.arc_none', { from: tgtName, to: srcName })),
+        (h, n) => esc(secArcHead(tgtName, srcName, h, n)))}` : ''}
   `;
 
   document.getElementById('map-panel').classList.remove('d-none');
@@ -1088,9 +1199,31 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
     });
   }
 
-  mapState.activeFilter = { id: entityId, name: ent.name, isos: activeISOs, pairs: activePairs, ownISO: entityISO };
+  // Quote SEC: Paesi e coppie propri; `isos` e `pairs` restano quelli degli investimenti
+  const secISOs = new Set(), secPairs = new Set();
+  const secHolders = [], secHeld = [];
+  if (mapState.showSec) mapState.secStakes.forEach(s => {
+    if (s.source !== entityId && s.target !== entityId) return;
+    if (s.target === entityId) secHolders.push(entityMap[s.source]);
+    else                       secHeld.push(entityMap[s.target]);
+    const a = isoOf(s.source), b = isoOf(s.target);
+    if (a) secISOs.add(a);
+    if (b) secISOs.add(b);
+    if (a && b && a !== b) secPairs.add(`${a}→${b}`);
+  });
+  secHolders.sort((a, b) => a.name.localeCompare(b.name));
+  secHeld.sort((a, b) => a.name.localeCompare(b.name));
+  const secSection = () => (secHolders.length ? `
+      <div class="sl-section-lbl map-flow-sec-hd" style="margin-top:12px">${esc(t('org.st_holders'))} (${secHolders.length})</div>
+      ${secItems(secHolders)}` : '') + (secHeld.length ? `
+      <div class="sl-section-lbl map-flow-sec-hd" style="margin-top:12px">${esc(t('org.st_holdings'))} (${secHeld.length})</div>
+      ${secItems(secHeld)}` : '');
+
+  mapState.activeFilter = { id: entityId, name: ent.name, isos: activeISOs, pairs: activePairs, ownISO: entityISO, secIsos: secISOs, secPairs };
   applyMapFilter();
-  if (activeISOs.size > 0) fitMapToISOs(activeISOs);
+  updateSecArcs();
+  const fitISOs = new Set([...activeISOs, ...secISOs]);
+  if (fitISOs.size > 0) fitMapToISOs(fitISOs);
 
   // Change the country node label to the entity name
   if (entityISO) {
@@ -1152,6 +1285,7 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
       ${cb.description ? `<p class="map-intro-text" style="margin-top:8px;font-size:var(--fs-sm)">${esc(cb.description)}</p>` : ''}
       ${invSection()}
       ${portfolioSection()}
+      ${secSection()}
     `;
   } else {
     const portfolio = relationships.filter(r => r.source === entityId).map(r => entityMap[r.target]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
@@ -1163,6 +1297,7 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
           <button class="map-entity-name">${esc(c.name)}</button>
           ${sectorBadge(c.sector)}
         </div>`).join('')}` : ''}
+      ${secSection()}
     `;
   }
 
@@ -1264,6 +1399,7 @@ function switchMapMode(mode) {
   mapState.selectedIso  = null;
   mapState.selectedArc  = null;
   mapState.g?.selectAll('.map-node').style('opacity', null);
+  updateSecArcs();
   setDefaultPanelContent();
 }
 
@@ -1348,10 +1484,10 @@ function applyMapFilter() {
 
   mapState.g.selectAll('.map-country.has-data').classed('country-dim', d => {
     const iso = +d.id;
-    return (edf && !mapState.edfISOs.has(iso)) || (f && !f.isos.has(iso));
+    return (edf && !mapState.edfISOs.has(iso)) || (f && !f.isos.has(iso) && !f.secIsos?.has(iso));
   });
   mapState.g.selectAll('.map-node').each(function(d) {
-    const dim = (edf && !mapState.edfISOs.has(d.iso)) || (f && !f.isos.has(d.iso));
+    const dim = (edf && !mapState.edfISOs.has(d.iso)) || (f && !f.isos.has(d.iso) && !f.secIsos?.has(d.iso));
     d3.select(this).classed('node-dim', dim).classed('node-focus', !dim && !!f);
   });
   mapState.g.selectAll('.map-arc').each(function(d) {
@@ -1427,6 +1563,51 @@ function drawArcs(layer) {
     layer.append('path')
       .datum({ src: arc.src, tgt: arc.tgt })
       .attr('class', 'map-arc-hit')
+      .attr('d', arcPath)
+      .attr('fill', 'none')
+      .attr('stroke', 'transparent')
+      .attr('stroke-width', 12)
+      .attr('cursor', 'pointer')
+      .attr('pointer-events', 'stroke')
+      .on('click', e => { e.stopPropagation(); showArcDetail(arc.src, arc.tgt); });
+  });
+
+  drawSecArcs(layer, defs);
+}
+
+// Archi delle quote SEC: tratteggiati e più curvi (non coprono l'arco degli investimenti tra
+// gli stessi Paesi), freccia verso il Paese della società. Colore dal CSS (.map-sec-arc), così segue il tema.
+function drawSecArcs(layer, defs) {
+  const secLayer = layer.append('g').attr('id', 'map-sec-layer');
+  if (!mapState.secArcData.length) return;
+  defs.append('marker').attr('id', 'map-sec-arrow')
+    .attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+    .attr('markerWidth', 4).attr('markerHeight', 4).attr('orient', 'auto')
+    .append('path').attr('class', 'map-sec-arrow').attr('d', 'M0,0 L10,5 L0,10 z');
+  const maxW = Math.max(...mapState.secArcData.map(d => d.weight), 1);
+  const strokeScale = d3.scaleLinear().domain([1, maxW]).range([1, 3.5]);
+  mapState.secArcData.forEach(arc => {
+    const s = mapState.centroids[arc.src];
+    const t = mapState.centroids[arc.tgt];
+    if (!s || !t) return;
+    const dx = t[0]-s[0], dy = t[1]-s[1];
+    const len = Math.hypot(dx, dy) || 1;
+    const bow = len * 0.3;
+    const mx  = (s[0] + t[0]) / 2 + (-dy / len) * bow;
+    const my  = (s[1] + t[1]) / 2 + ( dx / len) * bow;
+    const sw  = strokeScale(arc.weight);
+    const arcPath = `M${s[0]},${s[1]} Q${mx},${my} ${t[0]},${t[1]}`;
+    secLayer.append('path')
+      .datum({ src: arc.src, tgt: arc.tgt, baseSw: sw })
+      .attr('class', 'map-sec-arc')
+      .attr('d', arcPath)
+      .attr('stroke-width', sw)
+      .attr('marker-end', 'url(#map-sec-arrow)')
+      .append('title')
+      .text(`SEC ≥5%: ${ISO_TO_NAME[arc.src]||arc.src} → ${ISO_TO_NAME[arc.tgt]||arc.tgt} (${arc.weight})`);
+    secLayer.append('path')
+      .datum({ src: arc.src, tgt: arc.tgt })
+      .attr('class', 'map-arc-hit map-sec-hit')
       .attr('d', arcPath)
       .attr('fill', 'none')
       .attr('stroke', 'transparent')
@@ -1547,6 +1728,9 @@ function drawMap(world) {
     mapState.g.selectAll('.map-arc-hit').each(function() {
       d3.select(this).attr('stroke-width', 12 / k);
     });
+    mapState.g.selectAll('.map-sec-arc').each(function(d) {
+      d3.select(this).attr('stroke-width', d.baseSw / k);
+    });
   });
   mapState.svg.call(mapState.zoom);
 
@@ -1567,6 +1751,7 @@ function drawMap(world) {
   mapState.svg.call(mapState.zoom.transform, mapState.defaultTransform);
 
   applyMapFilter();
+  updateSecArcs();
 }
 
 // ── buildMapView ──────────────────────────────────────────────────────────────
@@ -1650,6 +1835,10 @@ function buildMapView(db) {
     return { src, tgt, weight };
   });
 
+  // Quote SEC >=5% attuali: archi propri (dal Paese del detentore a quello della società)
+  mapState.secStakes  = MITLSec.stakes(db.relationships, entityMap);
+  mapState.secArcData = MITLSec.countryArcs(mapState.secStakes, isoOf);
+
   return fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
     .then(r => r.json())
     .then(world => drawMap(world))
@@ -1671,6 +1860,8 @@ function setupSectionNav() {
   try { sessionStorage.setItem('mitl-section', section); } catch (e) {}
 
   document.getElementById('nav-' + section)?.classList.add('active');
+  // L'interruttore delle quote SEC vale solo per gli investimenti: nascosto subito, prima dei dati
+  if (isEdf) document.getElementById('map-sec-label')?.style.setProperty('display', 'none');
 
   const lang   = p.get('lang');
   const langQS = lang ? '&lang=' + lang : '';
@@ -1699,13 +1890,16 @@ async function init() {
     const initEntity  = initParams.get('entity') || null;
     const initType    = initParams.get('type') || null;
     const initArc     = initParams.get('arc') || null;
-    history.replaceState({ country: initCountry, entity: initEntity, type: initType, arc: initArc }, '', location.href);
+    history.replaceState({ country: initCountry, entity: initEntity, type: initType, arc: initArc, sec: mapState.showSec }, '', location.href);
     if (initCountry || initEntity || initType || initArc) restoreMapState({ country: initCountry, entity: initEntity, type: initType, arc: initArc });
 
     window.addEventListener('popstate', e => {
       if (!mapState.built) return;
+      const sec = MITLSec.fromURL(location.search);
+      if (sec !== mapState.showSec) { mapState.showSec = sec; updateSecArcs(); }
       restoreMapState(e.state || {});
     });
+    document.getElementById('map-sec-toggle').addEventListener('change', e => setSecVisible(e.target.checked));
 
     // Wire toolbar mode buttons
     document.getElementById('mode-btn-investment').addEventListener('click', () => switchMapMode('investment'));
