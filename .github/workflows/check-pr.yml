@@ -164,6 +164,9 @@ jobs:
       - name: Prova della ricerca del sito (punteggiatura e accenti)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_site_search.py
+      - name: Prova della cronologia della scheda di ricerca (Indietro e Avanti, confronto; serve node)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_site_history.py
       - name: Prova di github_aperti.py (contenuti di PR e issue)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_github_aperti.py
