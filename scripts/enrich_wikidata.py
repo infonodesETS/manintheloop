@@ -6,7 +6,8 @@ and populate sources.wikidata in database.json.
 Wikidata properties extracted:
   P31   instance_of      → list[str]  (item labels; [] when the item has no P31)
   P17   country          → str        (item label)
-  P571  inception        → str        (YYYY, YYYY-MM, or YYYY-MM-DD)
+  P571  inception        → str        (YYYY, YYYY-MM, or YYYY-MM-DD, by the Wikidata precision:
+                                       9 or less = year, 10 = month, 11 = day; since 2026-12-22)
   P159  headquarters     → str        (item label)
   P856  official_website → str        (URL)
   P946  isin             → str
@@ -128,6 +129,38 @@ def resolve_item_labels(qids: list[str]) -> dict[str, str]:
 
 # ── Value extraction ──────────────────────────────────────────────────────────
 
+def format_time_value(value: dict) -> str:
+    """Format a Wikidata time value as YYYY, YYYY-MM or YYYY-MM-DD, following its precision.
+
+    Wikidata writes a year-only date (precision 9) as "+2010-00-00T00:00:00Z" or, often,
+    as "+2010-01-01T00:00:00Z"; the "-01-01" is padding, not a day. Before 2026-12-22 the
+    script read only the digits and wrote "2010-01-01" for the second form (ROADMAP,
+    "Residui del 2026-12-13", point 2). Rule (reference/SCHEMA.md, sources.wikidata):
+      precision 11 or more (day, hour, ...)  -> YYYY-MM-DD
+      precision 10 (month)                   -> YYYY-MM
+      precision 9 or less (year, decade, ...) -> YYYY
+    Without a precision the old rule applies: "00" in month or day shortens the date.
+    A time that does not start with a 4-digit year (e.g. BCE) is returned as written.
+    """
+    raw = value.get("time", "")
+    m = re.match(r"^\+?(\d{4})-(\d{2})-(\d{2})", raw)
+    if not m:
+        return raw
+    y, mo, d = m.group(1), m.group(2), m.group(3)
+    precision = value.get("precision")
+    if isinstance(precision, int):
+        if precision <= 9 or mo == "00":
+            return y
+        if precision == 10 or d == "00":
+            return f"{y}-{mo}"
+        return f"{y}-{mo}-{d}"
+    if mo == "00":
+        return y
+    if d == "00":
+        return f"{y}-{mo}"
+    return f"{y}-{mo}-{d}"
+
+
 def extract_claim_value(snak: dict, item_labels: dict) -> str | int | None:
     """Extract a human-readable value from a claim snak."""
     sv = snak.get("datavalue", {})
@@ -139,16 +172,7 @@ def extract_claim_value(snak: dict, item_labels: dict) -> str | int | None:
         return item_labels.get(qid, qid)  # fallback to QID if label not resolved
 
     if vtype == "time":
-        raw = value.get("time", "")
-        m = re.match(r"^\+?(\d{4})-(\d{2})-(\d{2})", raw)
-        if m:
-            y, mo, d = m.group(1), m.group(2), m.group(3)
-            if mo == "00":
-                return y
-            if d == "00":
-                return f"{y}-{mo}"
-            return f"{y}-{mo}-{d}"
-        return raw
+        return format_time_value(value)
 
     if vtype == "string":
         return str(value)

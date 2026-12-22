@@ -15,6 +15,9 @@ SCHEMA.md (Relationships); UPDATE_PROTOCOL.md prima di qualunque scrittura sui d
   - entita nuove (`PER-` per le persone, `IV-` per i depositanti senza scheda): ID reali, il primo libero della
     classe, assegnati in ordine alfabetico del nome; le schede esistenti (aziende e depositanti gia nel DB) NON
     si toccano; `sources.sec` porta solo release, righe di origine e P####/E#### (mai indirizzi);
+  - chiave mai ripetuta nella release (S5): se due righe del file portano alla stessa (titolare, azienda, classe), anche
+    gia nel database (per esempio due titolari di una posizione congiunta uniti in una scheda), l'apply si ferma e
+    non scrive; il report elenca le righe (revisione di van Basten, punto 8a, 2026-12-12);
   - re-import (S5): stessa chiave e stessi valori = 0 modifiche; valori diversi = voce in `history[]` della
     relazione con il valore vecchio; riga scomparsa = `current: false` con voce in `history[]`, mai cancellata;
   - nota (#157, decisione di Nelson del 2026-12-12): se `detentori-oltre-5.csv` ha la colonna `nota`, il testo non
@@ -229,8 +232,9 @@ def applica(a, db, db_path, out, nuove, righe_di, rels, cambiate, scomparse, rig
             campi=CAMPI_VALORI):
     """Scrive nel database (solo con --apply). Si ferma prima di scrivere se qualcosa non torna."""
     if tot != righe_tot or cont.get("bloccata", 0) or dup or ruoli["mancanti"]:
-        sys.exit(f"STOP: riconciliazione {tot}/{righe_tot}, bloccate {cont.get('bloccata', 0)}, chiavi duplicate {len(dup)}, "
-                 f"ruoli non risolti {len(ruoli['mancanti'])}: non scrivo")
+        sys.exit(f"STOP: riconciliazione {tot}/{righe_tot}, bloccate {cont.get('bloccata', 0)}, chiavi ripetute nel file {len(dup)}, "
+                 f"ruoli non risolti {len(ruoli['mancanti'])}: non scrivo"
+                 + "".join(f"\n  chiave ripetuta {d}" for d in dup))
     riga_di = lambda n: {"file": "detentori-oltre-5.csv", "row": n}
     nuove_schede = []
     for eid, e in sorted(nuove.items()):
@@ -363,6 +367,7 @@ def main():
     esito = []          # una voce per riga del file
     rels = []
     cambiate, viste = [], set()
+    righe_chiave = collections.defaultdict(list)   # chiave -> righe del file (S5: mai ripetuta, nuova o gia nel DB)
     da_controllare = []
     for n, r in enumerate(righe, start=2):   # n = numero di riga del file (intestazione = 1)
         pct, voti, az = num(r["percentuale"]), num(r["percentuale_voti"]), num(r["azioni"])
@@ -423,6 +428,7 @@ def main():
             rel["note"] = nota
         k = (source, target, "ownership", r["classe"])
         viste.add(k)
+        righe_chiave[k].append(n)
         if k in esistenti:
             vecchio = esistenti[k]
             uguale = all(vecchio.get(f) == rel.get(f) for f in campi) and vecchio.get("current") is True
@@ -482,8 +488,9 @@ def main():
                    and (r["source"], r["target"]) not in visti_r]
     ruoli = {"nuove": r_nuove, "cambiate": r_cambiate, "scomparse": r_scomparse, "mancanti": ruoli_manc}
 
-    # duplicati di chiave tra le relazioni da creare (atteso 0, S5)
-    dup = [k for k, v in collections.Counter((x["source"], x["target"], x["classe"]) for x in rels).items() if v > 1]
+    # chiavi ripetute nel file (atteso 0, S5), fra le nuove e fra quelle gia nel DB: prima si guardava solo fra le nuove, e
+    # due righe sulla stessa relazione esistente la cambiavano due volte (van Basten, punto 8a, 2026-12-12)
+    dup = [f"{mappa.get(k[0], k[0])} {k[1]} {k[3]}: righe {', '.join(map(str, v))}" for k, v in righe_chiave.items() if len(v) > 1]
     for i, x in enumerate(rels, start=1):
         x["id"] = f"REL-{max_rel + i:04d}"
     for i, x in enumerate(r_nuove, start=1):
@@ -509,7 +516,7 @@ def main():
            f"Righe nel file: {righe_tot}", *[f"- {k}: {v}" for k, v in sorted(cont.items())],
            f"Riconciliazione: {tot} = {righe_tot} -> {'OK' if tot == righe_tot else 'NON TORNA'}",
            riga_s4(a.release, tot - cont.get("scartata", 0), cont.get("scartata", 0)),
-           f"Chiavi duplicate tra le relazioni da creare: {len(dup)}",
+           f"Chiavi ripetute nel file (nuove o gia nel DB): {len(dup)}", *[f"- {d}" for d in dup],
            f"Entita nuove (ID provvisori): PER {sum(1 for i in nuove if i.startswith('PER'))}, IV {sum(1 for i in nuove if i.startswith('IV'))}",
            f"Relazioni `ownership` da creare: {len(rels)} (da REL-{max_rel + 1:04d})", "", "## Righe bloccate (motivi)"]
     rep += [f"- {v:3} x {k}" for k, v in blocc.most_common()]
