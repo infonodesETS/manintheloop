@@ -14,7 +14,9 @@ Differenze rispetto a dedup_entities.py:
   - (2026-12-12) le voci validation 'confirmed_no_entry' del perdente (nessun elemento Wikidata) non passano al
     vincitore se dopo l'unione ha un wikidata_id: finiscono in 'preserved' e il dry-run lo segnala (riga SEGNALE);
   - (2026-12-20) le classificazioni manuali di sources.infonodes (investor_category, defence_tech) diverse tra le due
-    schede, o che il vincitore non puo avere, danno nel dry-run una riga «DA DECIDERE a mano»;
+    schede, o che il vincitore non puo avere, danno nel dry-run una riga «DA DECIDERE a mano»; (2026-12-22) la stessa
+    riga se il giudizio e tolto (null) su una scheda e presente sull'altra, e il valore presente resta (campo assente
+    su una scheda e null sull'altra: nessuna riga, per gli strumenti si equivalgono);
   - i blocchi iShares si deduplicano per (ETF, ticker, file) e non solo per ticker;
   - docs/data/edf_orgs.json viene aggiornato (db_id del perdente -> vincitore).
 
@@ -184,7 +186,11 @@ def main():
         wi = w_src["infonodes"]
         diff = {}
         for k, v in l_src["infonodes"].items():
+            # null = giudizio tolto (clear_classifications.py), campo assente = mai valutata: un giudizio tolto su una
+            # scheda e presente sull'altra va visto da chi unisce; il valore resta quello di sempre (2026-12-22)
             if v is None:
+                if k in CLASSIFICAZIONI and wi.get(k) is not None:
+                    da_decidere.append("sources.infonodes.%s: giudizio tolto sul perdente (None), %r sul vincitore: tenuto quello del vincitore" % (k, wi[k]))
                 continue
             # stesse regole di validate.py: defence_tech solo su schede IN- di tipo company, investor_category solo su
             # IV- e IN- (il ruolo investor il vincitore lo riceve dal perdente). Su un altro vincitore non si copia
@@ -193,6 +199,8 @@ def main():
                 diff[k] = v
                 da_decidere.append("sources.infonodes.%s: il perdente ha %r, ma il vincitore %s (%s) non puo avere il campo: non copiato, conservato in history" % (k, v, a.winner, w.get("type")))
             elif wi.get(k) is None:
+                if k in CLASSIFICAZIONI and k in wi:
+                    da_decidere.append("sources.infonodes.%s: giudizio tolto sul vincitore (None), %r sul perdente: copiato quello del perdente" % (k, v))
                 wi[k] = copy.deepcopy(v)
                 absorbed.append("sources.infonodes.%s copiato dal perdente" % k)
             elif wi[k] != v:

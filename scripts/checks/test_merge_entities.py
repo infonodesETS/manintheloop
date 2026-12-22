@@ -17,6 +17,8 @@ Checked:
     the loser, or the same on both: no line; `defence_tech` on a loser merged into a card that cannot have it (not `IN-`,
     or not a company), or `investor_category` on a loser merged into a `PER-` card: line, not copied, kept in `preserved`. Every result passes validate.py, also with the retired
     loser that still carries the field.
+  - (2026-12-22) a classification `null` (judgement withdrawn) on one card and a value on the other: `DA DECIDERE a mano`
+    line, the value is the same as before (winner's, or loser's copied onto a null winner); absent and null: no line.
 The real docs/data/database.json and docs/data/edf_orgs.json are never written (md5 checked before and after).
 
 Usage (from the repo root):  python3 -B -I scripts/checks/test_merge_entities.py
@@ -181,6 +183,32 @@ class TestMergeNoEntry(unittest.TestCase):
             self.assertEqual((lines, w["sources"]["infonodes"], preserved), ([], {"defence_tech": "no"}, {}))
         # the other fields keep the generic line only
         self.assertEqual(self.merge({"country": "Italy"}, {"country": "France"})[0], [])
+
+    # judgement removed (null) on one card and present on the other (2026-12-22, review of Costacurta, point 3)
+    def test_judgement_removed_on_winner(self):
+        for field, val in (("defence_tech", "yes"), ("investor_category", "bank")):
+            lines, w, preserved = self.merge({field: None}, {field: val})
+            self.assertEqual(len(lines), 1, lines)
+            self.assertIn("sources.infonodes.%s: giudizio tolto sul vincitore (None), '%s' sul perdente: copiato quello "
+                          "del perdente" % (field, val), lines[0])
+            self.assertEqual(w["sources"]["infonodes"][field], val)   # same value as before the fix
+            self.assertEqual(preserved, {})
+
+    def test_judgement_removed_on_loser(self):
+        for field, val in (("defence_tech", "no"), ("investor_category", "public_body")):
+            lines, w, preserved = self.merge({field: val}, {field: None})
+            self.assertEqual(len(lines), 1, lines)
+            self.assertIn("sources.infonodes.%s: giudizio tolto sul perdente (None), '%s' sul vincitore: tenuto quello "
+                          "del vincitore" % (field, val), lines[0])
+            self.assertEqual(w["sources"]["infonodes"][field], val)
+            self.assertEqual(preserved, {})
+
+    def test_absent_and_null_no_line(self):
+        # absent and null are the same for the tools: no line, the field stays absent (or null)
+        lines, w, preserved = self.merge({"country": "Italy"}, {"defence_tech": None})
+        self.assertEqual((lines, w["sources"]["infonodes"], preserved), ([], {"country": "Italy"}, {}))
+        lines, w, preserved = self.merge({"defence_tech": None}, {"defence_tech": None})
+        self.assertEqual((lines, w["sources"]["infonodes"], preserved), ([], {"defence_tech": None}, {}))
 
     def test_winner_cannot_have_defence_tech(self):
         for k in ({"winner_id": "IV-0001", "type": "company", "roles": ["investor"]}, {"type": "institution"}):
