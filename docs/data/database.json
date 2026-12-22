@@ -306626,7 +306626,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "United States",
+          "country": "Norway",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -306679,6 +306679,25 @@
           "old": "USA",
           "new": "United States",
           "description": "Country names in sources.infonodes.country are written in one form per country, as decided in PR #200 by Nelson and Andrea, so that the site groups the same country under one name. Country name normalized with the fixed table of PR #200 (USA -> United States, Russian Federation -> Russia, The Netherlands -> Netherlands, Czech Republic -> Czechia): 'USA' -> 'United States'. Same country, no new source."
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "United States",
+          "new": null,
+          "description": "'United States' (first 'USA') came from a curated lookup table of patch_investor_countries.py, without a source; the editorial sheet linked Enova International, a US lender (enova.com), probably the same confusion. This card is Enova SF, the Norwegian state enterprise that funds Norsk Hydro (IN-0265) and Elkem (IN-1278): Hydro, 2023-03-02, 'Hydro får 141 millioner kroner i støtte fra Enova' (https://www.hydro.com/no/global/media/news/2023/hydros-halzero-technology-reaches-a-new-milestone/); Elkem, 2026-04-28, 'Elkem has been awarded NOK 87 million by Enova' (https://news.cision.com/elkem/r/elkem-awarded-nok-87-million-by-enova-to-enable-scale-up-of-biocarbon-in-silicon-production,c4341277). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Norway",
+          "source_ref": "https://www.regjeringen.no/en/dep/kld/organisation/selskaper/enova/id2599611/",
+          "description": "Government of Norway: 'Enova is a state enterprise owned by the Ministry of Climate and Environment.' and 'Enova SF was established in 2001 and is based in Trondheim.' Weak point: the identity of the card rests on its two targets, both Norwegian companies funded by Enova SF; Crunchbase gave no profile. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04. Source: https://www.regjeringen.no/en/dep/kld/organisation/selskaper/enova/id2599611/"
         }
       ],
       "validation": [
@@ -306687,6 +306706,25 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "'United States' (first 'USA') came from a curated lookup table of patch_investor_countries.py, without a source; the editorial sheet linked Enova International, a US lender (enova.com), probably the same confusion. This card is Enova SF, the Norwegian state enterprise that funds Norsk Hydro (IN-0265) and Elkem (IN-1278): Hydro, 2023-03-02, 'Hydro får 141 millioner kroner i støtte fra Enova' (https://www.hydro.com/no/global/media/news/2023/hydros-halzero-technology-reaches-a-new-milestone/); Elkem, 2026-04-28, 'Elkem has been awarded NOK 87 million by Enova' (https://news.cision.com/elkem/r/elkem-awarded-nok-87-million-by-enova-to-enable-scale-up-of-biocarbon-in-silicon-production,c4341277). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Government of Norway: 'Enova is a state enterprise owned by the Ministry of Climate and Environment.' and 'Enova SF was established in 2001 and is based in Trondheim.' Weak point: the identity of the card rests on its two targets, both Norwegian companies funded by Enova SF; Crunchbase gave no profile. Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://www.regjeringen.no/en/dep/kld/organisation/selskaper/enova/id2599611/",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
