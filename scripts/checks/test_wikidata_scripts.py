@@ -12,7 +12,9 @@ enrich_wikidata.py
   (a) --db su un file che non esiste: messaggio "--db: database file not found", exit 2;
       se manca il database di default (senza --db): "default database file not found", exit 2;
   (b) --ids senza --force su schede già arricchite: elenca gli ID e chiede --force;
-  (c) con --db la riga finale "Next:" nomina il file dato.
+  (c) con --db la riga finale "Next:" nomina il file dato;
+  (d) dal 2026-12-22 P571 (inception) segue la precisione di Wikidata: 9 o meno = AAAA,
+      10 = AAAA-MM, 11 = AAAA-MM-GG (risposte finte con +AAAA-01-01 e +AAAA-MM-01).
 fetch_wikidata_websites.py
   - select_targets salta le schede ritirate (history action entity_retired);
   - --db su un file che non esiste: exit 2;
@@ -229,6 +231,63 @@ class ForceKeepsOldBlock(Base):
         out = self._enrich("--ids", "IN-0001", "--force", "--dry-run")
         self.assertEqual(self.raw(), before)
         self.assertIn("would be replaced and kept whole in history old", out)
+
+
+def _time_entity(qid, time, precision):
+    """Risposta finta di wbgetentities con la sola P571 (inception)."""
+    snak = {"snaktype": "value", "property": "P571",
+            "datavalue": {"type": "time", "value": {
+                "time": time, "precision": precision, "timezone": 0, "before": 0, "after": 0,
+                "calendarmodel": "http://www.wikidata.org/entity/Q1985727"}}}
+    return {"id": qid, "labels": {"en": {"value": f"Item {qid}"}},
+            "claims": {"P571": [{"mainsnak": snak, "rank": "normal"}]}}
+
+
+class InceptionPrecision(Base):
+    """P571 scritta secondo la precisione di Wikidata (ROADMAP, «Residui del 2026-12-13», punto 2):
+    9 = anno -> AAAA, 10 = mese -> AAAA-MM, 11 = giorno -> AAAA-MM-GG. Prima del 2026-12-22 una data
+    di sola annata scritta su Wikidata come +AAAA-01-01 diventava AAAA-01-01."""
+
+    CASES = [
+        ("+2010-01-01T00:00:00Z", 9, "2010"),        # anno, con -01-01 di riempimento
+        ("+2010-00-00T00:00:00Z", 9, "2010"),        # anno, forma vecchia
+        ("+1990-01-01T00:00:00Z", 8, "1990"),        # decennio: resta l'anno scritto
+        ("+2015-06-01T00:00:00Z", 10, "2015-06"),    # mese, con -01 di riempimento
+        ("+2015-06-00T00:00:00Z", 10, "2015-06"),    # mese, forma vecchia
+        ("+2001-01-01T00:00:00Z", 11, "2001-01-01"), # giorno vero: 1° gennaio
+        ("+1998-03-17T00:00:00Z", 11, "1998-03-17"), # giorno
+    ]
+
+    def test_parse_entity(self):
+        for time, prec, expected in self.CASES:
+            with self.subTest(time=time, precision=prec):
+                got = enrich_wikidata.parse_entity(_time_entity("Q9", time, prec), {})["inception"]
+                self.assertEqual(got, expected)
+
+    def test_without_precision_keeps_old_rule(self):
+        snak = {"datavalue": {"type": "time", "value": {"time": "+2010-00-00T00:00:00Z"}}}
+        self.assertEqual(enrich_wikidata.extract_claim_value(snak, {}), "2010")
+        snak = {"datavalue": {"type": "time", "value": {"time": "+2010-05-07T00:00:00Z"}}}
+        self.assertEqual(enrich_wikidata.extract_claim_value(snak, {}), "2010-05-07")
+
+    def test_written_to_db(self):
+        """Corsa intera su una copia: --force su IN-0001 (anno) e IN-0002 (mese), funzioni di rete finte."""
+        fake = {"Q1": _time_entity("Q1", "+2010-01-01T00:00:00Z", 9),
+                "Q2": _time_entity("Q2", "+2015-06-01T00:00:00Z", 10)}
+        m = enrich_wikidata
+        saved = (m.fetch_entities, m.resolve_item_labels, m.time.sleep, sys.argv)
+        m.fetch_entities = lambda qids, *a, **k: {q: fake[q] for q in qids if q in fake}
+        m.resolve_item_labels = lambda qids: {}
+        m.time.sleep = lambda s: None
+        sys.argv = ["enrich_wikidata.py", "--ids", "IN-0001,IN-0002", "--force", "--db", self.db]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                m.main()
+        finally:
+            m.fetch_entities, m.resolve_item_labels, m.time.sleep, sys.argv = saved
+        cards = {e["id"]: e for e in self.load()["entities"]}
+        self.assertEqual(cards["IN-0001"]["sources"]["wikidata"]["inception"], "2010")
+        self.assertEqual(cards["IN-0002"]["sources"]["wikidata"]["inception"], "2015-06")
 
 
 class FetchWikidataWebsites(Base):
