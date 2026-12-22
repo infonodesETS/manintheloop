@@ -148,6 +148,9 @@ jobs:
       - name: Prova di merge_entities.py (voci confirmed_no_entry, classificazioni manuali)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_merge_entities.py
+      - name: Prova della cronologia della scheda di ricerca (Indietro e Avanti, confronto; serve node)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_site_history.py
       - name: Prova di sparql_search_qids.py e reprocess_skipped_qids.py (schede confirmed_no_entry, senza rete)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_qid_pipeline_no_entry.py

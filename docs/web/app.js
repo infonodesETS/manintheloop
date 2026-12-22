@@ -701,10 +701,10 @@ function buildProfileColHtml(item, colId) {
   if (item.kind === 'investor') {
     const portfolio = (REL_MAP[e?.id] || []).filter(r => r.role === 'investor');
     const leads = portfolio.filter(r => r.rel.details?.lead);
-    const stats = [
-      { v: portfolio.length, l: 'Portfolio' },
-      { v: leads.length,     l: 'Lead rounds' },
-    ];
+    // Come la scheda singola (#318): con quote SEC due numeri separati, mai «0 Portfolio».
+    const sec = secStats(e?.id);
+    const stats = sec.length ? [...sec] : [{ v: portfolio.length, l: 'Portfolio' }];
+    if (!sec.length || portfolio.length) stats.push({ v: leads.length, l: 'Lead rounds' });
     if (wd?.inception) stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded' });
     if (wd?.employees) stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees' });
     if (item.country)  stats.push({ v: item.country, l: 'Country' });
@@ -712,10 +712,11 @@ function buildProfileColHtml(item, colId) {
       `<div class="cs-stat"><div class="cs-stat-val">${esc(String(s.v))}</div><div class="cs-stat-lbl">${s.l}</div></div>`
     ).join('');
   } else {
-    const stats = [];
+    const sec = secStats(e?.id);   // quote SEC separate dagli investimenti, come la scheda singola
+    const stats = [...sec];
     if (cb?.total_funding_usd) stats.push({ v: fmtFunding(cb.total_funding_usd), l: 'Total Funding', cls: '' });
     const dualRolePortfolio = (REL_MAP[e?.id] || []).filter(r => r.role === 'investor').length;
-    if (dualRolePortfolio) stats.push({ v: dualRolePortfolio, l: 'Portfolio', cls: '' });
+    if (dualRolePortfolio && !sec.length) stats.push({ v: dualRolePortfolio, l: 'Portfolio', cls: '' });
     if (wd?.employees)         stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees', cls: '' });
     if (wd?.inception)         stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded', cls: '' });
     if (org) {
@@ -2145,7 +2146,7 @@ async function init() {
         document.getElementById('cs-clear-b').style.display = '';
         cmpChk.checked = true;
         cmpSecond.classList.add('open');
-        openCompare();
+        Router.restore(openCompare);   // il confronto è già nell'URL: nessuna voce in più
       }
     }
 
