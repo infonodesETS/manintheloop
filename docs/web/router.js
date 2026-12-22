@@ -3,9 +3,10 @@
 // ── router.js ─────────────────────────────────────────────────────────────────
 // URL scheme: ?organization=IN-0461&organizationName=Airbus
 //
-// push(item)      — call on selectItem(); updates URL without page reload
+// push(item)      — call on selectItem(); updates URL without page reload (drops compare)
 // replace(item)   — use for initial load (avoids duplicate history entry)
 // clear()         — call on clearSelection(); removes params from URL
+// restore(fn)     — run fn without writing history (back/forward, link with compare)
 // resolve(registry, entityMap) — call after buildRegistry(); returns the
 //                   registry item matching current URL params, or null
 
@@ -20,14 +21,31 @@ function itemId(item) {
   return item.dbEntity?.id ?? (item.pic ? String(item.pic) : null);
 }
 
+// Mentre la pagina ricostruisce uno stato che è già nell'URL (Indietro/Avanti, apertura di
+// un link col confronto) push, pushCompare, clear e clearCompare non scrivono la cronologia:
+// la voce giusta c'è già. Prima il gestore di popstate richiamava selectItem → pushState e
+// aggiungeva una voce: al secondo Indietro si restava sulla stessa scheda e Avanti non
+// funzionava più (ROADMAP, residui della #307; 2026-12-22).
+let restoring = false;
+
+export function restore(fn) {
+  const prev = restoring;
+  restoring = true;
+  try { return fn(); } finally { restoring = prev; }
+}
+
 export function push(item) {
   const id   = itemId(item);
   const name = item.name;
-  if (!id) return;
+  if (!id || restoring) return;
 
   const url = new URL(window.location.href);
   url.searchParams.set(PARAM_ID,   id);
   url.searchParams.set(PARAM_NAME, name);
+  // Una scheda scelta col clic chiude il confronto (selectItem lo nasconde): senza questo
+  // Indietro, Avanti e la ricarica riaprivano il confronto con la B di prima (2026-12-22).
+  url.searchParams.delete(PARAM_CMP_ID);
+  url.searchParams.delete(PARAM_CMP_NAME);
   history.pushState({ organization: id, organizationName: name }, '', url);
 }
 
@@ -43,6 +61,7 @@ export function replace(item) {
 }
 
 export function clear() {
+  if (restoring) return;
   const url = new URL(window.location.href);
   url.searchParams.delete(PARAM_ID);
   url.searchParams.delete(PARAM_NAME);
@@ -55,7 +74,7 @@ export function clear() {
 export function pushCompare(itemA, itemB) {
   const idA = itemId(itemA);
   const idB = itemId(itemB);
-  if (!idA || !idB) return;
+  if (!idA || !idB || restoring) return;
   const url = new URL(window.location.href);
   url.searchParams.set(PARAM_ID,       idA);
   url.searchParams.set(PARAM_NAME,     itemA.name);
@@ -70,6 +89,7 @@ export function pushCompare(itemA, itemB) {
 
 // Remove compare params, keeping the main entity in the URL.
 export function clearCompare() {
+  if (restoring) return;
   const url = new URL(window.location.href);
   url.searchParams.delete(PARAM_CMP_ID);
   url.searchParams.delete(PARAM_CMP_NAME);
@@ -154,6 +174,6 @@ export function resolveStored(registry) {
 export function onPopState(registry, entityMap, callback) {
   window.addEventListener('popstate', () => {
     const item = resolve(registry, entityMap);
-    callback(item);
+    restore(() => callback(item));
   });
 }
