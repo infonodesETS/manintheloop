@@ -8,6 +8,13 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-22 · #334 · dati: 50 enti pubblici da «ente pubblico» a government agency (#292)
+- 2026-12-22 · #333 · dati: giudizi defence tech del foglio su 388 aziende (PR 3, #291)
+- 2026-12-22 · #332 · classificazioni: categorie public fund e government agency (PR 1 bis, #292)
+- 2026-12-22 · #331 · dati: unione di Connect Maryland (IV-0136) nel Maryland DHCD (IV-0371)
+- 2026-12-22 · #330 · merge_entities.py: avviso quando un giudizio di classificazione è tolto su una scheda e presente sull'altra
+- 2026-12-22 · #329 · dati: Paese di cinque investitori (TVI, TIN Capital, Enova, Mid Europa, Bond)
+- 2026-12-21 · #327 · docs: chiusura della sessione del 2026-12-21 (#325 e #326 fuse, commento nella #292, ripartenza)
 - 2026-12-21 · #326 · sito: colori dei badge per il tema chiaro (contrasto almeno 4,5:1)
 - 2026-12-21 · #325 · sito: ricerca con «&», parte evidenziata con la ricerca normalizzata, link vecchi ritrovati per nome
 - 2026-12-21 · #324 · docs: chiusura della quinta sessione del 2026-12-20 (#323 registrata, ripartenza)
