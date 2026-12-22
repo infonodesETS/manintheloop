@@ -303012,6 +303012,13 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "action": "entity_retired",
+          "note": "Duplicato di IV-0371 (Maryland Department of Housing and Community Development). Unita il 2026-12-22: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Connect Maryland is not a legal entity: it is a broadband initiative run by the Office of Statewide Broadband, which is housed in the Maryland Department of Housing and Community Development (DHCD press release of 2023-04-05, https://dhcd.maryland.gov/news-stories/press-releases/governor-moore-announces-nearly-92-million-awarded-expand-broadband-access: 'through Connect Maryland, an initiative to close the digital divide through the Office of Statewide Broadband' and 'The Office of Statewide Broadband is housed in the Maryland Department of Housing and Community Development'). Both cards were created from Crunchbase top investors on 2026-04-22; the loser has no QID, no other source and one needs_review entry; its link to Verizon duplicates the winner's, its link to Comcast moves to the winner. Proposed by Claude agents Galli and Gambaro, approved by Nelson on 2026-12-22. Weak point: the investment links are broadband grants, not equity stakes (open item on the form of financing).",
+          "canonical": "IV-0371",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "validation": [
@@ -303020,6 +303027,13 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-04-22"
+        },
+        {
+          "status": "retired",
+          "description": "Duplicato di IV-0371 (Maryland Department of Housing and Community Development). Unita il 2026-12-22: relazioni e dati spostati sul vincitore, contenuto originale conservato qui. Motivo: Connect Maryland is not a legal entity: it is a broadband initiative run by the Office of Statewide Broadband, which is housed in the Maryland Department of Housing and Community Development (DHCD press release of 2023-04-05, https://dhcd.maryland.gov/news-stories/press-releases/governor-moore-announces-nearly-92-million-awarded-expand-broadband-access: 'through Connect Maryland, an initiative to close the digital divide through the Office of Statewide Broadband' and 'The Office of Statewide Broadband is housed in the Maryland Department of Housing and Community Development'). Both cards were created from Crunchbase top investors on 2026-04-22; the loser has no QID, no other source and one needs_review entry; its link to Verizon duplicates the winner's, its link to Comcast moves to the winner. Proposed by Claude agents Galli and Gambaro, approved by Nelson on 2026-12-22. Weak point: the investment links are broadband grants, not equity stakes (open item on the form of financing).",
+          "canonical": "IV-0371",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
@@ -321384,6 +321398,41 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/enti-pubblici.csv#IV-0371",
           "evidence_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghs&section=2-101"
+        },
+        {
+          "date": "2026-04-22",
+          "source": "crunchbase",
+          "author": "import_investors_crunchbase.py",
+          "field": "*",
+          "old": null,
+          "new": null,
+          "description": "Investor entity created from crunchbase.top_investors reference",
+          "from_entity": "IV-0136"
+        },
+        {
+          "date": "2026-12-22",
+          "action": "dedup_decision",
+          "author": "merge_entities.py",
+          "field": "entity",
+          "old": null,
+          "new": "merged from IV-0136",
+          "note": "Unita IV-0136 (Connect Maryland) in questa entita. Motivo: Connect Maryland is not a legal entity: it is a broadband initiative run by the Office of Statewide Broadband, which is housed in the Maryland Department of Housing and Community Development (DHCD press release of 2023-04-05, https://dhcd.maryland.gov/news-stories/press-releases/governor-moore-announces-nearly-92-million-awarded-expand-broadband-access: 'through Connect Maryland, an initiative to close the digital divide through the Office of Statewide Broadband' and 'The Office of Statewide Broadband is housed in the Maryland Department of Housing and Community Development'). Both cards were created from Crunchbase top investors on 2026-04-22; the loser has no QID, no other source and one needs_review entry; its link to Verizon duplicates the winner's, its link to Comcast moves to the winner. Proposed by Claude agents Galli and Gambaro, approved by Nelson on 2026-12-22. Weak point: the investment links are broadband grants, not equity stakes (open item on the form of financing).",
+          "absorbed": [
+            "relazioni: 1 identiche a quelle del vincitore, tolte e conservate in history",
+            "relazioni: 1 spostate sul vincitore"
+          ],
+          "loser_name": "Connect Maryland",
+          "preserved": {
+            "relationships_dropped": [
+              {
+                "source": "IV-0136",
+                "target": "IN-0406",
+                "type": "investment",
+                "source_ref": "crunchbase_top_investors",
+                "created_at": "2026-04-22"
+              }
+            ]
+          }
         }
       ],
       "validation": [
@@ -321421,6 +321470,12 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/enti-pubblici.csv#IV-0371",
           "evidence_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghs&section=2-101"
+        },
+        {
+          "status": "merged_from",
+          "description": "Entity IV-0136 (Connect Maryland) merged into this one on 2026-12-22 and left as a retired entity.",
+          "author": "merge_entities.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
@@ -441500,13 +441555,6 @@
       "created_at": "2026-04-22"
     },
     {
-      "source": "IV-0136",
-      "target": "IN-0406",
-      "type": "investment",
-      "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-04-22"
-    },
-    {
       "source": "IV-0364",
       "target": "IN-0408",
       "type": "investment",
@@ -459041,11 +459089,18 @@
       "created_at": "2026-06-18"
     },
     {
-      "source": "IV-0136",
+      "source": "IV-0371",
       "target": "IN-0095",
       "type": "investment",
       "source_ref": "crunchbase_top_investors",
-      "created_at": "2026-06-18"
+      "created_at": "2026-06-18",
+      "history": [
+        {
+          "date": "2026-12-22",
+          "author": "merge_entities.py",
+          "description": "Entity reference redirected: IV-0136 -> IV-0371 (merge)"
+        }
+      ]
     },
     {
       "source": "IV-0081",
