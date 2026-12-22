@@ -67,6 +67,7 @@ Le sei categorie, con le sue definizioni (testo esatto in inglese, esempi suoi):
 - **P3, rete:** la voce «Investor / Fund» diventa «Investor» con le sei categorie sotto, più «non ancora classificati» finché i lotti non sono finiti. «Gov Agencies» resta per le schede che non sono investitori (ministeri ed enti dei progetti EDF); gli investitori di `type` `government_agency` passano sotto «Investor» con la loro categoria.
 - **P4, lotti:** classificazione dei 497 a lotti per Paese, cominciando dall'Italia (20), poi Francia, Germania, Regno Unito, Stati Uniti e il resto; un agente propone, un secondo rifà, la regola di autonomia del 2026-12-04 decide cosa si applica.
 - **P5, tempi:** la divisione nella rete (PR 5) si pubblica dopo il primo lotto, con la voce «non ancora classificati» che si riduce a ogni lotto. Da chiedere a Davide.
+- **Connect Maryland (2026-12-22, Nelson):** `IV-0136` si unisce in `IV-0371` (Maryland DHCD), dopo aver riaperto la fonte.
 - **P6, defence tech:** prima la PR 3 (giudizi di Jon), poi il lotto delle 55 (PR 7) valutato da noi, poi Numeri chiave (PR 8). Le 196 restano «non valutate» salvo una richiesta di Davide.
 
 ## 2. Decisioni
@@ -76,10 +77,10 @@ Le sei categorie, con le sue definizioni (testo esatto in inglese, esempi suoi):
 | **D1** | Dove vivono i campi | Nelson | **Chiusa il 2026-12-20 (Nelson):** `sources.infonodes` (sezione 5) | PR 1 |
 | **D2** | Quale definizione usa il sito: #292 (a), (b), (c) | Davide, Nelson | **Definizione chiusa il 2026-12-20 (Davide, #292):** quella di Jon, dichiarata sul sito come nostra definizione operativa. I tempi no: punto aperto 1. Parere di prima, di Rossi e Tassotti: (a), solo dopo il lotto. Sono due perimetri legittimi: chi lavora per la difesa (149) e chi fa difesa con AI propria (43). (c) non è stata confrontata dagli agenti | PR 3, 6, 7, 8 |
 | **D3** | Divisione subito o dopo: #292 (d); categoria per gli enti pubblici: #292 (e) | Davide, Nelson | **(e) chiusa il 2026-12-20 (Davide, #292):** sì, «ente pubblico», nel database `public_body`; chi non ha una categoria esplicita resta nella voce generica «investor». **(d) da confermare:** Davide non l'ha detto in modo esplicito, punto aperto 4. Parere di prima: subito con «non classificati»; sì alla categoria (Tassotti), perché la colonna «IF PUBLIC, WHICH KIND?» mostra che era prevista | PR 1, 5 |
-| **D4** | Le 43 aziende guardate senza sì né no si scrivono `unclear`? | Nelson | sì: la #291 le definisce già («unclear or it is a company linked to another»); va confermato solo il modo di scriverle | PR 3 |
+| **D4** | Le 43 aziende guardate senza sì né no si scrivono `unclear`? | Nelson | **Chiusa il 2026-12-22 (Nelson): sì, `unclear`** (non `null`, che vuol dire giudizio tolto). Parere di prima: sì: la #291 le definisce già («unclear or it is a company linked to another»); va confermato solo il modo di scriverle | PR 3 |
 | **D5** | In quali pagine va il filtro | Nelson | ricerca e rete subito, mappa dopo. Da mobile la home porterà alla ricerca | PR 6 |
 | **D6** | Il nome di Jon può comparire nei dati pubblici? | Jon, Nelson | **Chiusa il 2026-12-20 (Nelson):** no. La firma (`--author`) è «Infonodes editorial review»; il nome non compare in nessun testo del database, nome di file o argomento | PR 1, 2, 3 |
-| **D7** | I NO da rileggere si pubblicano subito o dopo la rilettura? | Nelson | dopo: sono tre schede | PR 3 |
+| **D7** | I NO da rileggere si pubblicano subito o dopo la rilettura? | Nelson | **Chiusa il 2026-12-22 (Nelson): subito**, con gli altri giudizi. Parere di prima: dopo, sono tre schede | PR 3 |
 
 **Cosa ne ricaviamo per le PR (2026-12-20):**
 - **PR 4 e 5:** un investitore senza categoria si mostra come «investor», non come «non classificato». Nel database il campo è assente e non si scrive nessun valore. La PR 5 aspetta il punto aperto 4.
