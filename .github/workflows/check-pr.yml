@@ -57,6 +57,8 @@
 # test_validate_struttura.py.
 # scripts/checks/test_clear_classifications.py, prova di clear_classifications.py, che toglie quei due campi: righe ferme,
 # history e validation, giro import, svuotamento, import (database e fogli finti, senza rete; 2026-12-20).
+# scripts/checks/test_site_sec_reti.py, quote SEC >=5% nella rete e nella mappa (#307): archi propri, investimenti
+# invariati, current: false, parametro sec nell'URL, testi nelle 4 lingue (pagine provate con node; 2026-12-22).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -164,6 +166,9 @@ jobs:
       - name: Prova della ricerca del sito (punteggiatura e accenti)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_site_search.py
+      - name: Prova delle quote SEC nella rete e nella mappa (serve node)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_site_sec_reti.py
       - name: Prova di github_aperti.py (contenuti di PR e issue)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_github_aperti.py

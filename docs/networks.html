@@ -131,6 +131,16 @@
       border-top: 2px dashed rgba(255,165,80,.5);
     }
 
+    /* Quote SEC >=5% (issue #307): stesso viola della scheda (web/companysearch.css, --sec-own) */
+    :root { --sec-own: #c08cff; }
+    [data-theme="light"] { --sec-own: #6a2fc0; }
+    .net-stat-sec { color: var(--sec-own); font-weight: var(--fw-bold); }
+    .net-legend-line-sec { width: 18px; height: 2px; background: var(--sec-own); flex-shrink: 0; }
+    .net-legend-person { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--sec-own); box-sizing: border-box; }
+    .net-legend-text { flex: 1; min-width: 0; }
+    .detail-sec { color: var(--sec-own); font-weight: var(--fw-bold); }
+    .detail-lbl.detail-lbl-wrap { white-space: normal; max-width: 120px; }
+
     #net-note {
       font-family: var(--font);
       font-size: calc(var(--fs-body) * .82);
@@ -356,6 +366,14 @@
       Large graph — layout may take a few seconds.
     </div>
 
+    <!-- Quote SEC >=5% (issue #307): solo nella sezione Investimenti; acceso per default, sec=0 nell'URL se spento -->
+    <div class="net-filter-group" id="sec-filter" style="display:none">
+      <label class="net-filter-row">
+        <input type="checkbox" id="chk-sec" checked> <span data-i18n="sec.toggle">Quote SEC (≥5%)</span>
+        <i class="info-tip">i<span class="tip-box" data-i18n="sec.tip">Quote di almeno il 5% di una classe di azioni, dai documenti depositati alla SEC statunitense. Non sono investimenti: si contano a parte.</span></i>
+      </label>
+    </div>
+
     <div class="net-section-label" data-i18n="net.relationships" style="display:none">Relationships</div>
     <div class="net-filter-group" style="display:none">
       <label class="net-filter-row">
@@ -377,6 +395,7 @@
       <div class="net-legend-item"><span class="net-legend-dot" style="background:#ff99bb"></span>Institutions <span class="net-legend-count" id="lc-institution"></span></div>
       <div class="net-legend-item" id="legend-investor"><span class="net-legend-dot" style="background:#ffaa55"></span>Investor / Fund <span class="net-legend-count" id="lc-investor"></span></div>
       <div class="net-legend-item"><span class="net-legend-dot" style="background:#ff5555"></span>Gov Agencies <span class="net-legend-count" id="lc-gov"></span></div>
+      <div class="net-legend-item" id="legend-person" style="display:none"><span class="net-legend-person"></span><span class="net-legend-text" data-i18n="org.legend_person">Persona (senza scheda)</span> <span class="net-legend-count" id="lc-person"></span></div>
     </div>
 
     <div class="net-section-label" data-i18n="net.connections">Connections</div>
@@ -384,6 +403,7 @@
       <div class="net-legend-item"><span class="net-legend-diamond"></span>EU funded projects <span class="net-legend-count" id="lc-project"></span></div>
       <div class="net-legend-item"><span class="net-legend-line-solid"></span>EU funded connections <span class="net-legend-count" id="lc-edf"></span></div>
       <div class="net-legend-item" id="legend-privinv"><span class="net-legend-line-dashed"></span>Private investments <span class="net-legend-count" id="lc-inv"></span></div>
+      <div class="net-legend-item" id="legend-sec" style="display:none"><span class="net-legend-line-sec"></span><span class="net-legend-text" data-i18n="sec.legend">Quote SEC ≥5% (dal detentore alla società)</span> <span class="net-legend-count" id="lc-sec"></span></div>
     </div>
 
     <div id="net-note" data-i18n-html="net.note">
@@ -415,6 +435,7 @@
 <script src="web/cytoscape.min.js"></script>
 <script src="web/countries.js"></script>
 <script src="web/search-normalize.js"></script>
+<script src="web/sec-stakes.js"></script>
 <script>
 'use strict';
 
@@ -447,7 +468,7 @@ const LABEL_COLORS = {
 const TYPE_LABELS = {
   company: 'Company', institution: 'Institution', fund: 'Fund',
   investor: 'Investor', public_fund: 'Public fund', government_agency: 'Gov. agency',
-  bank: 'Bank', edf_project: 'EDF Project',
+  bank: 'Bank', edf_project: 'EDF Project', person: 'Person',
 };
 
 function nodeColor(type) { return NODE_COLORS[type] || NODE_COLORS.default; }
@@ -478,6 +499,7 @@ let DB            = null;
 let entityMap     = {};
 let edfRels       = [];
 let investmentRels= [];
+let secStakes     = [];   // quote SEC >=5% attuali, una per detentore e società (web/sec-stakes.js)
 let countryIndex  = {};
 let countryCounts = [];
 let edfCountryIndex  = {};   // solo Paesi con partecipazioni EDF (sezione Finanziamenti EU)
@@ -494,6 +516,7 @@ async function loadData() {
 
   edfRels        = DB.relationships.filter(r => r.type === 'edf_participation');
   investmentRels = DB.relationships.filter(r => r.type === 'investment');
+  secStakes      = MITLSec.stakes(DB.relationships, entityMap);
 
   const ci = {};
   for (const e of DB.entities) {
@@ -532,7 +555,9 @@ async function loadData() {
 const CIRCLE_SIZE = 14;
 const DIAM_MIN = 10, DIAM_MAX = 36;
 
-function buildElements(country, showEdf, showInv) {
+// showSec: quote SEC >=5% (issue #307). Archi propri (etype 'sec'), contati a parte:
+// non toccano investitori, investimenti né la dimensione dei nodi degli investimenti.
+function buildElements(country, showEdf, showInv, showSec = false) {
   const isAll = country === '__all__';
 
   let entityIds;
@@ -581,7 +606,17 @@ function buildElements(country, showEdf, showInv) {
     }
   }
 
-  if (!showEdf && !showInv) return {
+  // Quote SEC: verso le società del Paese (o di tutti), e dai detentori del Paese verso l'estero.
+  // Niente bump(): la dimensione dei nodi resta quella degli investimenti.
+  const secEdgesRaw = [];
+  if (showSec) {
+    for (const s of secStakes) {
+      if (entityIds.has(s.target)) secEdgesRaw.push(s);
+      else if (!isAll && getCountry(entityMap[s.source]) === country) secEdgesRaw.push(s);
+    }
+  }
+
+  if (!showEdf && !showInv && !showSec) return {
     elements: [], nodeCount: 0, entityCount: 0,
     projectCount: 0, investorCount: 0, edfEdgeCount: 0, invEdgeCount: 0,
   };
@@ -590,7 +625,8 @@ function buildElements(country, showEdf, showInv) {
   const connectedIds = new Set();
   if (showEdf) for (const r of edfEdgesRaw) connectedIds.add(r.source);
   if (showInv) for (const r of invEdgesRaw) connectedIds.add(r.target);
-  const renderEntityIds = (showEdf || showInv) && connectedIds.size > 0 ? connectedIds : entityIds;
+  if (showSec) for (const s of secEdgesRaw) if (entityIds.has(s.target)) connectedIds.add(s.target);
+  const renderEntityIds = (showEdf || showInv || showSec) && connectedIds.size > 0 ? connectedIds : entityIds;
 
   for (const eid of renderEntityIds) {
     const e = entityMap[eid];
@@ -671,16 +707,29 @@ function buildElements(country, showEdf, showInv) {
     edgesList.push({ data: { id: `eo${ivId}${tgtId}`, source: ivId, target: tgtId, etype: 'investment' } });
   }
 
+  for (const s of secEdgesRaw) {
+    for (const id of [s.source, s.target]) {
+      if (nodes.has(id)) continue;
+      const x = entityMap[id];
+      nodes.set(id, {
+        data: { id, label: truncate(x?.name || id, 16), fullName: x?.name || id,
+                type: x?.type || 'company', kind: nodeKind(id), size: CIRCLE_SIZE }
+      });
+    }
+    edgesList.push({ data: { id: `es${s.source}${s.target}`, source: s.source, target: s.target, etype: 'sec' } });
+  }
+
   const projectIds  = new Set(edfEdgesRaw.map(r => r.target));
   const investorIds = new Set([...invEdgesRaw.map(r => r.source), ...outboundEdgesRaw.map(r => r.source)]);
 
-  const typeCounts = { company: 0, institution: 0, investor: 0, gov: 0 };
+  const typeCounts = { company: 0, institution: 0, investor: 0, gov: 0, person: 0 };
   for (const [id, n] of nodes) {
     const t = n.data.type;
     if (t === 'company')                                       typeCounts.company++;
     else if (t === 'institution')                              typeCounts.institution++;
     else if (t === 'investor' || t === 'fund' || t === 'public_fund' || t === 'bank') typeCounts.investor++;
     else if (t === 'government_agency')                        typeCounts.gov++;
+    else if (t === 'person')                                   typeCounts.person++;
   }
 
   return {
@@ -691,8 +740,19 @@ function buildElements(country, showEdf, showInv) {
     investorCount: investorIds.size,
     edfEdgeCount:  edfEdgesRaw.length,
     invEdgeCount:  invEdgesRaw.length + outboundEdgesRaw.length,
+    secEdgeCount:  secEdgesRaw.length,
+    secHolderCount: new Set(secEdgesRaw.map(s => s.source)).size,
     typeCounts,
   };
+}
+
+function nodeKind(id) {
+  return id.startsWith('IV-') ? 'investor' : id.startsWith('PER-') ? 'person' : 'entity';
+}
+
+// Interruttore «Quote SEC (≥5%)»: solo nella sezione Investimenti.
+function secOn() {
+  return NET_SECTION !== 'edf' && !!document.getElementById('chk-sec')?.checked;
 }
 
 // ── Cytoscape ─────────────────────────────────────────────────────────────────
@@ -755,6 +815,21 @@ function buildCyStyle() { return [
     }
   },
   {
+    // Persone (PER-) che detengono quote SEC: cerchio vuoto, come nella scheda; non hanno una scheda
+    selector: 'node[kind = "person"]',
+    style: {
+      'shape': 'ellipse',
+      'background-opacity': 0,
+      'border-width': 1.5, 'border-color': cssVar('--sec-own', '#c08cff'),
+      'width': 'data(size)', 'height': 'data(size)',
+      'label': 'data(label)',
+      'color': cssVar('--sec-own', '#c08cff'), 'font-size': '7px',
+      'font-family': '"JetBrains Mono", monospace',
+      'text-valign': 'bottom', 'text-halign': 'center',
+      'text-margin-y': '2px', 'text-wrap': 'wrap', 'text-max-width': '60px',
+    }
+  },
+  {
     selector: 'node:selected',
     style: { 'border-width': 2, 'border-color': cssVar('--text-primary', '#fff'), 'border-opacity': 0.6 }
   },
@@ -771,6 +846,16 @@ function buildCyStyle() { return [
       'width': 0.8, 'line-color': 'rgba(255,165,80,0.25)',
       'line-style': 'dashed', 'line-dash-pattern': [4, 3],
       'curve-style': 'haystack', 'target-arrow-shape': 'none',
+    }
+  },
+  {
+    // Quote SEC >=5%: viola, curve (così non coprono un investimento tra gli stessi nodi), freccia verso la società
+    selector: 'edge[etype = "sec"]',
+    style: {
+      'width': 0.9, 'line-color': cssVar('--sec-own', '#c08cff'), 'line-opacity': 0.6,
+      'curve-style': 'unbundled-bezier', 'control-point-distances': [14], 'control-point-weights': [0.5],
+      'target-arrow-shape': 'triangle', 'target-arrow-color': cssVar('--sec-own', '#c08cff'),
+      'arrow-scale': 0.45,
     }
   },
   // Extra nodes (cross-country neighbors): smaller font + opaque label background.
@@ -814,14 +899,22 @@ function buildLayout(nodeCount) {
   };
 }
 
-function updateStats({ entityCount, projectCount, investorCount, edfEdgeCount, invEdgeCount, typeCounts }) {
+let lastStats = null;   // per riscrivere i testi tradotti al cambio di lingua
+function updateStats(stats) {
+  lastStats = stats;
+  const { entityCount, projectCount, investorCount, edfEdgeCount, invEdgeCount, secEdgeCount, secHolderCount, typeCounts } = stats;
   const rows = [];
   if (entityCount)   rows.push(`<span class="net-stat-val">${entityCount}</span> entities`);
   if (projectCount)  rows.push(`<span class="net-stat-val">${projectCount}</span> EDF projects`);
   if (investorCount) rows.push(`<span class="net-stat-inv">${investorCount}</span> investors`);
   if (edfEdgeCount)  rows.push(`<span class="net-stat-val">${edfEdgeCount}</span> participations`);
   if (invEdgeCount)  rows.push(`<span class="net-stat-inv">${invEdgeCount}</span> investments`);
+  // Quote SEC: righe proprie, mai sommate agli investimenti
+  if (secEdgeCount)   rows.push(`<span class="net-stat-sec">${secEdgeCount}</span> ${esc(t('sec.st_links'))}`);
+  if (secHolderCount) rows.push(`<span class="net-stat-sec">${secHolderCount}</span> ${esc(t('sec.st_holders'))}`);
   document.getElementById('net-stats').innerHTML = rows.join('<br>') || '—';
+  document.getElementById('legend-sec').style.display    = secOn() ? '' : 'none';
+  document.getElementById('legend-person').style.display = typeCounts?.person ? '' : 'none';
 
   const fmt = n => n ? String(n) : '';
   document.getElementById('lc-company').textContent     = fmt(typeCounts?.company);
@@ -831,6 +924,8 @@ function updateStats({ entityCount, projectCount, investorCount, edfEdgeCount, i
   document.getElementById('lc-project').textContent     = fmt(projectCount);
   document.getElementById('lc-edf').textContent         = fmt(edfEdgeCount);
   document.getElementById('lc-inv').textContent         = fmt(invEdgeCount);
+  document.getElementById('lc-sec').textContent         = fmt(secEdgeCount);
+  document.getElementById('lc-person').textContent      = fmt(typeCounts?.person);
 }
 
 // ── Extra neighbors (cross-country) ──────────────────────────────────────────
@@ -888,6 +983,27 @@ function addExtraNeighbors(nodeId) {
     }});
   }
 
+  // Quote SEC dei vicini in altri Paesi (issue #307): nodi mancanti e archi propri
+  if (secOn()) {
+    for (const s of secStakes) {
+      if (s.source !== nodeId && s.target !== nodeId) continue;
+      const otherId = s.source === nodeId ? s.target : s.source;
+      const other = entityMap[otherId];
+      if (!other) continue;
+      if (!existingIds.has(otherId) && !addedIds.has(otherId)) {
+        toAdd.push({ data: {
+          id: otherId, label: truncate(other.name, 16), fullName: other.name,
+          type: other.type || 'company', kind: nodeKind(otherId), size: CIRCLE_SIZE, extra: true,
+        }});
+        addedIds.add(otherId);
+      }
+      if (!cy.getElementById(`es${s.source}${s.target}`).empty()) continue;   // già nel grafo
+      toAdd.push({ data: {
+        id: `extra_sec_${s.source}_${s.target}`, source: s.source, target: s.target, etype: 'sec', extra: true,
+      }});
+    }
+  }
+
   if (toAdd.length === 0) return;
 
   extraElements = cy.add(toAdd);
@@ -902,14 +1018,16 @@ function updateFocusStats(nodeId) {
   const neighborNodes = node.neighborhood().nodes();
   const neighborEdges = node.neighborhood().edges();
 
-  const typeCounts = { company: 0, institution: 0, investor: 0, gov: 0 };
+  const typeCounts = { company: 0, institution: 0, investor: 0, gov: 0, person: 0 };
   neighborNodes.forEach(n => {
     const t = n.data('type');
     if      (t === 'company')       typeCounts.company++;
     else if (t === 'institution')   typeCounts.institution++;
     else if (t === 'investor' || t === 'fund' || t === 'public_fund') typeCounts.investor++;
     else if (t === 'government_agency') typeCounts.gov++;
+    else if (t === 'person')        typeCounts.person++;
   });
+  const secEdges = neighborEdges.filter(e => e.data('etype') === 'sec');
 
   document.getElementById('view-label').textContent = typeof t === 'function' ? t('net.selected_node') : 'Selected node';
   updateStats({
@@ -918,6 +1036,8 @@ function updateFocusStats(nodeId) {
     investorCount: neighborNodes.filter(n => n.data('kind') === 'investor').length,
     edfEdgeCount:  neighborEdges.filter(e => e.data('etype') === 'edf').length,
     invEdgeCount:  neighborEdges.filter(e => e.data('etype') === 'investment').length,
+    secEdgeCount:  secEdges.length,
+    secHolderCount: new Set(secEdges.map(e => e.data('source'))).size,
     typeCounts,
   });
 }
@@ -1019,11 +1139,19 @@ function showEntityDetail(id, notInGraph) {
   if (edfCount)   rows.push(['EDF proj', `<span class="detail-accent">${edfCount}</span>`]);
   if (invCount)   rows.push(['Investors',`<span class="detail-accent">${invCount}</span>`]);
   if (portCount)  rows.push(['Portfolio',`<span class="detail-accent">${portCount}</span>`]);
+  // Quote SEC >=5%: righe proprie, a parte da investitori e Portfolio (issue #307)
+  if (secOn()) {
+    const holders = secStakes.filter(s => s.target === id).length;
+    const held    = secStakes.filter(s => s.source === id).length;
+    if (holders) rows.push([t('org.st_holders'),  `<span class="detail-sec">${holders}</span>`, 'detail-lbl-wrap']);
+    if (held)    rows.push([t('org.st_holdings'), `<span class="detail-sec">${held}</span>`, 'detail-lbl-wrap']);
+  }
   if (website)    rows.push(['Website',  `<a class="detail-link" href="${esc(website)}" target="_blank">${esc(truncate(website.replace(/^https?:\/\//, ''), 28))}</a>`]);
-  rows.push(['Profile', `<a class="detail-link" href="search.html?organization=${encodeURIComponent(id)}&organizationName=${encodeURIComponent(e.name)}${themeParam()}">Open full profile →</a>`]);
+  // Le persone (PER-) non hanno una scheda
+  if (!id.startsWith('PER-')) rows.push(['Profile', `<a class="detail-link" href="search.html?organization=${encodeURIComponent(id)}&organizationName=${encodeURIComponent(e.name)}${themeParam()}">Open full profile →</a>`]);
 
-  document.getElementById('detail-rows').innerHTML = rows.map(([l, v]) =>
-    `<div class="detail-row"><span class="detail-lbl">${esc(l)}</span><span class="detail-val">${v}</span></div>`
+  document.getElementById('detail-rows').innerHTML = rows.map(([l, v, cls]) =>
+    `<div class="detail-row"><span class="detail-lbl${cls ? ' ' + cls : ''}">${esc(l)}</span><span class="detail-val">${v}</span></div>`
   ).join('');
   document.getElementById('detail-panel').classList.add('visible');
 }
@@ -1051,6 +1179,7 @@ function readParams() {
     inv,
     selected:     p.get('selected') || null,
     selectedName: p.get('selectedName') || null,
+    sec:          MITLSec.fromURL(window.location.search),
   };
 }
 
@@ -1081,7 +1210,10 @@ function pushURL(country, edf, inv, selected, selectedName) {
     url.searchParams.delete('selected');
     url.searchParams.delete('selectedName');
   }
-  history.pushState({ country, edf, inv, selected, selectedName }, '', url);
+  // sec=0 solo con l'interruttore spento nella sezione Investimenti (acceso: nessun parametro)
+  const sec = NET_SECTION === 'edf' || !!document.getElementById('chk-sec')?.checked;
+  MITLSec.setURL(url, sec);
+  history.pushState({ country, edf, inv, selected, selectedName, sec }, '', url);
 }
 
 function replaceURL(country, edf, inv, selected, selectedName) {
@@ -1097,7 +1229,10 @@ function replaceURL(country, edf, inv, selected, selectedName) {
     url.searchParams.delete('selected');
     url.searchParams.delete('selectedName');
   }
-  history.replaceState({ country, edf, inv, selected, selectedName }, '', url);
+  // sec=0 solo con l'interruttore spento nella sezione Investimenti (acceso: nessun parametro)
+  const sec = NET_SECTION === 'edf' || !!document.getElementById('chk-sec')?.checked;
+  MITLSec.setURL(url, sec);
+  history.replaceState({ country, edf, inv, selected, selectedName, sec }, '', url);
 }
 
 // ── Render ────────────────────────────────────────────────────────────────────
@@ -1106,6 +1241,7 @@ function renderNetwork(country, restoreSelected) {
   const isAll     = country === '__all__';
   const showEdf   = document.getElementById('chk-edf').checked;
   const showInv   = document.getElementById('chk-inv').checked;
+  const showSec   = secOn();
 
   document.getElementById('all-edf-warn').style.display = isAll ? '' : 'none';
   loadingEl.classList.remove('hidden');
@@ -1113,7 +1249,7 @@ function renderNetwork(country, restoreSelected) {
   closeDetailSilent();
 
   setTimeout(() => {
-    const result = buildElements(country, showEdf, showInv);
+    const result = buildElements(country, showEdf, showInv, showSec);
     cachedStats = result;
     document.getElementById('view-label').textContent = typeof t === 'function' ? t('net.in_view') : 'In this view';
     updateStats(result);
@@ -1162,7 +1298,7 @@ function renderNetwork(country, restoreSelected) {
       const chkEdf = document.getElementById('chk-edf');
       const chkInv = document.getElementById('chk-inv');
 
-      cy.on('tap', 'node[kind = "entity"], node[kind = "investor"]', evt => {
+      cy.on('tap', 'node[kind = "entity"], node[kind = "investor"], node[kind = "person"]', evt => {
         const d = evt.target.data();
         applyFocus(d.id);
         showEntityDetail(d.id);
@@ -1258,6 +1394,15 @@ function resolveEntityCountry(id) {
       if (!se) continue;
       const sc = getCountry(se);
       if (sc && countryIndex[sc]) return sc;
+    }
+  }
+  // Detentori di quote SEC senza Paese nei dati (persone PER-, gestori come The Vanguard Group):
+  // si apre il Paese di una società di cui hanno la quota
+  if ((id.startsWith('PER-') || id.startsWith('IV-')) && secOn()) {
+    for (const s of secStakes) {
+      if (s.source !== id) continue;
+      const tc = getCountry(entityMap[s.target]);
+      if (tc && countryIndex[tc]) return tc;
     }
   }
   return null;
@@ -1446,6 +1591,7 @@ async function init() {
   const select  = document.getElementById('country-select');
   const chkEdf  = document.getElementById('chk-edf');
   const chkInv  = document.getElementById('chk-inv');
+  const chkSec  = document.getElementById('chk-sec');
 
   const params = readParams();
 
@@ -1480,6 +1626,8 @@ async function init() {
   select.value   = country;
   chkEdf.checked = params.edf;
   chkInv.checked = params.inv;
+  chkSec.checked = params.sec;
+  if (_section !== 'edf') document.getElementById('sec-filter').style.display = '';
 
   // Sezione EDF: rete di soli fondi europei → nascondi le voci di legenda
   // legate agli investimenti privati e usa la descrizione dedicata.
@@ -1502,6 +1650,7 @@ async function init() {
   select.addEventListener('change', rerender);
   chkEdf.addEventListener('change', rerender);
   chkInv.addEventListener('change', rerender);
+  chkSec.addEventListener('change', rerender);
 
   document.getElementById('detail-close').addEventListener('click', () => {
     closeDetailSilent();
@@ -1516,6 +1665,7 @@ async function init() {
     select.value   = c;
     chkEdf.checked = p.edf;
     chkInv.checked = p.inv;
+    chkSec.checked = p.sec;
     renderNetwork(select.value, p.selected);
   });
 
@@ -1542,6 +1692,7 @@ document.addEventListener('mitl-lang-change', () => {
   if (netStats && netStats.getAttribute('data-i18n')) {
     netStats.textContent = t(netStats.getAttribute('data-i18n'));
   }
+  if (lastStats) updateStats(lastStats);   // righe delle quote SEC nella nuova lingua
 });
 </script>
 
