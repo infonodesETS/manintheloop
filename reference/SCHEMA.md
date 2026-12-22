@@ -315,7 +315,7 @@ Only on `EDF-NNNN` entities (type `edf_project`), written by `scripts/import_edf
 | `instance_of` | list | labels of P31; `[]` when the item has no P31 (`null` on 5 entities until 2026-12-11, corrected by PR #251, PR #200 point 8). `validate.py` check 13 accepts only a list (2026-12-12) |
 | `country` | string or `null` | label of P17 |
 | `headquarters` | string or `null` | label of P159 |
-| `inception` | string or `null` | P571: `YYYY`, `YYYY-MM` or `YYYY-MM-DD` |
+| `inception` | string or `null` | P571: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, by the precision of the Wikidata value: 9 or less (year, decade, century) → `YYYY`, 10 (month) → `YYYY-MM`, 11 or more (day) → `YYYY-MM-DD`. Wikidata often stores a year-only date as `+YYYY-01-01`: the `-01-01` is padding, not a day. Until 2026-12-22 the script ignored the precision and wrote such dates as `YYYY-01-01` (241 blocks on 2026-12-22, 236 on active cards: some may be true 1 January dates; they are corrected only by re-running the script, `SCRIPTS.md`, *Wikidata enrichment*). The site shows only the year (`slice(0,4)`), except the map panel of `docs/index.html`, which shows the string as written when Crunchbase has no `founded_date` |
 | `employees` | number or `null` | P1128 |
 | `isin` | string or `null` | P946 |
 | `official_website` | string or `null` | P856 |
