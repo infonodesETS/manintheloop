@@ -1,5 +1,7 @@
 # Piano: classificazioni manuali di investitori e aziende (issue #290 e #291)
 
+> **Stato (2026-12-22):** PR 1, 2 e 4 fuse. Il 2026-12-21 Davide ha risposto di nuovo nella #292 (sezione 1 bis): classifichiamo noi gli investitori senza categoria, a lotti per Paese, con sei categorie definite da lui; le aziende mancanti le valutiamo noi con la definizione di Jon, in modo stretto. Le proposte che ne derivano (sezione 1 bis, «Proposte») sono confermate da Nelson il 2026-12-22.
+>
 > **Stato (2026-12-20): PR 1 scritta (strumenti e regole, nessun dato).** Davide ha risposto nella [#292](https://github.com/infonodesETS/manintheloop/issues/292) (testo nella sezione 1): definizione di defence tech e categoria per gli enti pubblici sono decise. Nelson ha chiuso D1 e D6. Lo script importa insieme i giudizi del foglio e gli enti pubblici (PR 2). Restano aperte D4, D5, D7 e i quattro punti in fondo alla sezione 2: ogni PR aspetta quelli che la riguardano.
 > Scritto da Rossi, rivisto da Tassotti (agenti). Tutti i numeri sono del 2026-12-20, su `main` a `c5c4d0a`: prima di lavorare si rimisurano (sezione 4).
 
@@ -30,6 +32,44 @@ La tabella resta come memoria delle alternative.
 | **(e)** sì | valore in più nella PR 1 (nome da decidere, per esempio `public_body`) e righe da riclassificare | nella rete va deciso il rapporto con «Gov Agencies», che è già una voce a parte (17 schede) |
 | **(e)** no | restano quattro categorie | gli enti pubblici senza categoria stanno tra i «non classificati» |
 
+## 1 bis. Seconda risposta di Davide (2026-12-21)
+
+[Commento del 2026-12-21](https://github.com/infonodesETS/manintheloop/issues/292), account `infonodesETS`, in risposta al commento di Nelson dello stesso giorno. Arrivato alle 14:35, prima della chiusura della sessione del 2026-12-21, ma non registrato quel giorno. Le sue parole, senza le citazioni:
+
+> Sì, perché per rendere fattibile la classificazione a mano, se ricordi, ci siamo dati il criterio di classificare solo le entità con almeno due investimenti / finanziamenti registrati, quindi le realtà escluse sono quelle che ne hanno solo uno.
+> Procediamo pure con "classifichiamo noi i 497, a lotti per Paese, con le stesse regole usate per gli enti pubblici" ma senza "infonodes editorial review" che è inutile... tutte le categorizzazioni sono di info.nodes, non c'è nulla in questo esercizio che sia preso da fonti esterne […]
+> La voce "investors" deve scomparire, o meglio, diventare la categoria "madre" da cui discendono le altre […]
+> L'ideale è valutare le società mancanti, ma la categorizzazione deve essere stringente rispetto alla definizione che ha utilizzato Jon
+
+Le sei categorie, con le sue definizioni (testo esatto in inglese, esempi suoi):
+
+| Categoria | Definizione | Esempi |
+|---|---|---|
+| investment fund | A private firm that pools and manages capital from investors and invests it in mostly established companies, listed or not (asset managers, private equity, hedge funds, holding vehicles). | BlackRock, The Vanguard |
+| venture capital | A firm or fund that invests in startups and early or growth-stage companies in exchange for equity, accepting high risk for high returns. | Founders Fund, Sequoia, General Catalyst |
+| bank | A licensed financial institution that takes deposits, lends or provides investment banking services, and may also hold stakes in companies. | BNP Paribas, Goldman Sachs, Deutsche Bank |
+| company | A business whose core activity is producing goods or services, which invests in other companies on the side, often for strategic reasons. | NVIDIA, Tencent, Palantir |
+| public fund | An investment vehicle owned or capitalised by a state or public body that invests public money, usually in exchange for equity or returns (sovereign wealth funds, state investment funds). | Abu Dhabi Investment Authority, European Investment Bank |
+| government agency | A public body that finances companies or projects through grants, contracts or programmes as part of its policy mandate, not mainly to earn a return. | US Department of Defense, US Department of Energy, EISMEA |
+
+**Come la leggiamo:**
+- **Investitori:** strada (2) del commento del 2026-12-21, classificazione nostra a lotti per Paese. «investor» resta come categoria madre (il sito la mostra già così dalla PR 4: «investor | venture capital»); alla fine dei lotti nessun investitore resta con la sola voce generica.
+- **Enti pubblici:** «ente pubblico» (`public_body`) si divide in `public_fund` e `government_agency`. Misura del 2026-12-22: i 54 enti pubblici attivi sono quasi tutti agenzie, ministeri e programmi (DARPA, NASA, EISMEA, ministeri della difesa); nessuno dei due esempi di «public fund» di Davide (ADIA, BEI) è tra loro.
+- **Firma:** Davide non vuole «Infonodes editorial review». Le voci di `history` e `validation` sono append-only: le 172 scritte il 2026-12-20 restano come sono.
+- **Defence tech:** lotto delle 55 aziende (PR 7) valutato da noi, con la definizione di Jon letta in modo stretto. Non dice nulla sulle 196 partecipate né segnalate né scelte, né sui tempi di Numeri chiave.
+- **Il «Sì» iniziale** spiega perché tanti investitori sono senza categoria (Jon classificava solo chi ha almeno due finanziamenti). Non dice se la divisione nella rete si pubblica subito o alla fine dei lotti.
+
+**Misura del 2026-12-22** (`node work/classificazioni/misura_rete.js --da-db`, `main` a `482a913`): nella rete 652 investitori, 497 senza categoria (Italia 26 e 20, Francia 75 e 51, Germania 66 e 43, Regno Unito 66 e 41, Stati Uniti 274 e 176). La voce «Gov Agencies» della rete conta le schede di `type` `government_agency` (17 nella vista di tutti i Paesi): il tipo viene da Crunchbase e da EDF e contiene errori (`IV-0639` Panasonic, `IV-0658` Toyota Motor, `IV-0619` China Merchants Bank, `IV-0632` KfW).
+
+**Proposte, confermate da Nelson il 2026-12-22** (risposta a Davide nella #292 lo stesso giorno; lavori avviati: PR 1 bis, agente Baresi; riclassificazione dei 54 enti, agenti Costacurta e Albertini):
+- **P1, firma:** dal prossimo import `--author "info.nodes"`; le 172 voci del 2026-12-20 non si toccano.
+- **P2, vocabolario:** `public_body` sostituito da `public_fund` e `government_agency` in `validate.py`, `import_classifications.py`, `i18n.js` e `SCHEMA.md` (PR 1 bis, codice); i 54 enti riclassificati con un import (PR 2 bis), con un esito scritto per i casi incerti (per esempio `IV-0104` Cardiff Capital Region, `IV-0134` CDFI Fund, `IV-0159` Office of Strategic Capital, `IV-0468` Riksgälden).
+- **P3, rete:** la voce «Investor / Fund» diventa «Investor» con le sei categorie sotto, più «non ancora classificati» finché i lotti non sono finiti. «Gov Agencies» resta per le schede che non sono investitori (ministeri ed enti dei progetti EDF); gli investitori di `type` `government_agency` passano sotto «Investor» con la loro categoria.
+- **P4, lotti:** classificazione dei 497 a lotti per Paese, cominciando dall'Italia (20), poi Francia, Germania, Regno Unito, Stati Uniti e il resto; un agente propone, un secondo rifà, la regola di autonomia del 2026-12-04 decide cosa si applica.
+- **P5, tempi:** la divisione nella rete (PR 5) si pubblica dopo il primo lotto, con la voce «non ancora classificati» che si riduce a ogni lotto. Da chiedere a Davide.
+- **Connect Maryland (2026-12-22, Nelson):** `IV-0136` si unisce in `IV-0371` (Maryland DHCD), dopo aver riaperto la fonte.
+- **P6, defence tech:** prima la PR 3 (giudizi di Jon), poi il lotto delle 55 (PR 7) valutato da noi, poi Numeri chiave (PR 8). Le 196 restano «non valutate» salvo una richiesta di Davide.
+
 ## 2. Decisioni
 
 | | Domanda | Chi | Parere | Serve per |
@@ -37,10 +77,10 @@ La tabella resta come memoria delle alternative.
 | **D1** | Dove vivono i campi | Nelson | **Chiusa il 2026-12-20 (Nelson):** `sources.infonodes` (sezione 5) | PR 1 |
 | **D2** | Quale definizione usa il sito: #292 (a), (b), (c) | Davide, Nelson | **Definizione chiusa il 2026-12-20 (Davide, #292):** quella di Jon, dichiarata sul sito come nostra definizione operativa. I tempi no: punto aperto 1. Parere di prima, di Rossi e Tassotti: (a), solo dopo il lotto. Sono due perimetri legittimi: chi lavora per la difesa (149) e chi fa difesa con AI propria (43). (c) non è stata confrontata dagli agenti | PR 3, 6, 7, 8 |
 | **D3** | Divisione subito o dopo: #292 (d); categoria per gli enti pubblici: #292 (e) | Davide, Nelson | **(e) chiusa il 2026-12-20 (Davide, #292):** sì, «ente pubblico», nel database `public_body`; chi non ha una categoria esplicita resta nella voce generica «investor». **(d) da confermare:** Davide non l'ha detto in modo esplicito, punto aperto 4. Parere di prima: subito con «non classificati»; sì alla categoria (Tassotti), perché la colonna «IF PUBLIC, WHICH KIND?» mostra che era prevista | PR 1, 5 |
-| **D4** | Le 43 aziende guardate senza sì né no si scrivono `unclear`? | Nelson | sì: la #291 le definisce già («unclear or it is a company linked to another»); va confermato solo il modo di scriverle | PR 3 |
+| **D4** | Le 43 aziende guardate senza sì né no si scrivono `unclear`? | Nelson | **Chiusa il 2026-12-22 (Nelson): sì, `unclear`** (non `null`, che vuol dire giudizio tolto). Parere di prima: sì: la #291 le definisce già («unclear or it is a company linked to another»); va confermato solo il modo di scriverle | PR 3 |
 | **D5** | In quali pagine va il filtro | Nelson | ricerca e rete subito, mappa dopo. Da mobile la home porterà alla ricerca | PR 6 |
 | **D6** | Il nome di Jon può comparire nei dati pubblici? | Jon, Nelson | **Chiusa il 2026-12-20 (Nelson):** no. La firma (`--author`) è «Infonodes editorial review»; il nome non compare in nessun testo del database, nome di file o argomento | PR 1, 2, 3 |
-| **D7** | I NO da rileggere si pubblicano subito o dopo la rilettura? | Nelson | dopo: sono tre schede | PR 3 |
+| **D7** | I NO da rileggere si pubblicano subito o dopo la rilettura? | Nelson | **Chiusa il 2026-12-22 (Nelson): subito**, con gli altri giudizi. Parere di prima: dopo, sono tre schede | PR 3 |
 
 **Cosa ne ricaviamo per le PR (2026-12-20):**
 - **PR 4 e 5:** un investitore senza categoria si mostra come «investor», non come «non classificato». Nel database il campo è assente e non si scrive nessun valore. La PR 5 aspetta il punto aperto 4.
