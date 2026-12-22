@@ -1,6 +1,6 @@
 # Piano: classificazioni manuali di investitori e aziende (issue #290 e #291)
 
-> **Stato (2026-12-22):** PR 1, 2 e 4 fuse. Il 2026-12-21 Davide ha risposto di nuovo nella #292 (sezione 1 bis): classifichiamo noi gli investitori senza categoria, a lotti per Paese, con sei categorie definite da lui; le aziende mancanti le valutiamo noi con la definizione di Jon, in modo stretto. Le proposte che ne derivano (sezione 1 bis, «Proposte») aspettano l'ok di Nelson.
+> **Stato (2026-12-22):** PR 1, 2 e 4 fuse. Il 2026-12-21 Davide ha risposto di nuovo nella #292 (sezione 1 bis): classifichiamo noi gli investitori senza categoria, a lotti per Paese, con sei categorie definite da lui; le aziende mancanti le valutiamo noi con la definizione di Jon, in modo stretto. Le proposte che ne derivano (sezione 1 bis, «Proposte») sono confermate da Nelson il 2026-12-22.
 >
 > **Stato (2026-12-20): PR 1 scritta (strumenti e regole, nessun dato).** Davide ha risposto nella [#292](https://github.com/infonodesETS/manintheloop/issues/292) (testo nella sezione 1): definizione di defence tech e categoria per gli enti pubblici sono decise. Nelson ha chiuso D1 e D6. Lo script importa insieme i giudizi del foglio e gli enti pubblici (PR 2). Restano aperte D4, D5, D7 e i quattro punti in fondo alla sezione 2: ogni PR aspetta quelli che la riguardano.
 > Scritto da Rossi, rivisto da Tassotti (agenti). Tutti i numeri sono del 2026-12-20, su `main` a `c5c4d0a`: prima di lavorare si rimisurano (sezione 4).
@@ -61,7 +61,7 @@ Le sei categorie, con le sue definizioni (testo esatto in inglese, esempi suoi):
 
 **Misura del 2026-12-22** (`node work/classificazioni/misura_rete.js --da-db`, `main` a `482a913`): nella rete 652 investitori, 497 senza categoria (Italia 26 e 20, Francia 75 e 51, Germania 66 e 43, Regno Unito 66 e 41, Stati Uniti 274 e 176). La voce «Gov Agencies» della rete conta le schede di `type` `government_agency` (17 nella vista di tutti i Paesi): il tipo viene da Crunchbase e da EDF e contiene errori (`IV-0639` Panasonic, `IV-0658` Toyota Motor, `IV-0619` China Merchants Bank, `IV-0632` KfW).
 
-**Proposte (da confermare da Nelson prima di rispondere a Davide):**
+**Proposte, confermate da Nelson il 2026-12-22** (risposta a Davide nella #292 lo stesso giorno; lavori avviati: PR 1 bis, agente Baresi; riclassificazione dei 54 enti, agenti Costacurta e Albertini):
 - **P1, firma:** dal prossimo import `--author "info.nodes"`; le 172 voci del 2026-12-20 non si toccano.
 - **P2, vocabolario:** `public_body` sostituito da `public_fund` e `government_agency` in `validate.py`, `import_classifications.py`, `i18n.js` e `SCHEMA.md` (PR 1 bis, codice); i 54 enti riclassificati con un import (PR 2 bis), con un esito scritto per i casi incerti (per esempio `IV-0104` Cardiff Capital Region, `IV-0134` CDFI Fund, `IV-0159` Office of Strategic Capital, `IV-0468` Riksgälden).
 - **P3, rete:** la voce «Investor / Fund» diventa «Investor» con le sei categorie sotto, più «non ancora classificati» finché i lotti non sono finiti. «Gov Agencies» resta per le schede che non sono investitori (ministeri ed enti dei progetti EDF); gli investitori di `type` `government_agency` passano sotto «Investor» con la loro categoria.
