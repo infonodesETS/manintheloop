@@ -8,6 +8,8 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-22 · #341 · dati: date di fondazione da Wikidata secondo la precisione, 199 schede da AAAA-01-01 ad AAAA (patch_wikidata_inception_precision.py)
+- 2026-12-22 · #340 · docs: chiusura della sessione del 2026-12-22 (#329-#339 registrate, ripartenza)
 - 2026-12-22 · #339 · import_sec_ownership.py: fermo sulle chiavi ripetute in tutto il file della release
 - 2026-12-22 · #338 · enrich_wikidata.py: date con la precisione di Wikidata (AAAA, AAAA-MM) invece di AAAA-01-01
 - 2026-12-22 · #337 · sito: Indietro e Avanti nella scheda di ricerca; quote SEC nel confronto tra schede
