@@ -135,8 +135,12 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
                      aliases=(L,), employees=(N, Z), retrieved_at=(S,), instance_of=(L,)),
 }
 # manual classifications in sources.infonodes: absent = never assessed, null = removed (see reference/SCHEMA.md)
-CLASSIFICATIONS = {"investor_category": {"venture_capital", "investment_fund", "bank", "company", "public_body"},
+# investor_category: the six categories of Davide (#292, 2026-12-21; reference/SCHEMA.md) plus public_body, being
+# phased out: still accepted, with one warning, until its entities are reclassified as public_fund or government_agency
+CLASSIFICATIONS = {"investor_category": {"venture_capital", "investment_fund", "bank", "company", "public_fund",
+                                         "government_agency", "public_body"},
                    "defence_tech": {"yes", "no", "unclear"}}
+CLASSIFICATIONS_OUTGOING = {"investor_category": {"public_body": ("public_fund", "government_agency")}}
 REL_COMMON = {"source": (S,), "target": (S,), "type": (S,)}   # required on every relationship
 REL_KEYS = {   # (required, optional) besides REL_COMMON; the values of the new types are checked in [11]
     "edf_participation": ({"created_at": (S,), "role": (S,), "eu_contribution": (N,)}, {"history": (L,)}),
@@ -233,6 +237,15 @@ def check_structure(db: dict) -> tuple[list[str], list[str]]:
         for j, h in enumerate(r.get("history") or []) if isinstance(r.get("history"), list) else []:
             if not isinstance(h, dict) or not isinstance(h.get("date"), str):
                 errs.append(f"{where} history[{j}]: expected an object with 'date'")
+    for k, outgoing in CLASSIFICATIONS_OUTGOING.items():   # retired entities left out, as below
+        for v, new in outgoing.items():
+            n = sum(1 for e in db.get("entities") or [] if isinstance(e, dict) and isinstance(e.get("sources"), dict)
+                    and isinstance(e["sources"].get("infonodes"), dict) and e["sources"]["infonodes"].get(k) == v
+                    and not (isinstance(e.get("history"), list) and any(
+                        isinstance(h, dict) and h.get("action") == "entity_retired" for h in e["history"])))
+            if n:
+                warns.append(f"sources.infonodes.{k}: '{v}' on {n} active entities, value being phased out: "
+                             f"to be reclassified as {' or '.join(new)}")
     for b in ("infonodes", "wikidata", "edf"):
         seen: dict[str, int] = {}
         for e in db.get("entities") or []:

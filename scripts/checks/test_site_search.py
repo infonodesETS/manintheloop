@@ -214,7 +214,8 @@ class InvestorCategory(unittest.TestCase):
     reference/PIANO-CLASSIFICAZIONI.md): ogni valore ammesso ha un testo nelle 4 lingue,
     e il badge compare in tutti i punti della scheda di ricerca."""
 
-    VALUES = ("venture_capital", "investment_fund", "bank", "company", "public_body")
+    VALUES = ("venture_capital", "investment_fund", "bank", "company", "public_fund", "government_agency",
+              "public_body")   # public_body in uscita (2026-12-22): si mostra finché le schede non sono riclassificate
 
     def test_translations(self):
         i18n = read(os.path.join("web", "i18n.js"))
@@ -235,13 +236,21 @@ process.stdout.write(JSON.stringify(ctx.TR));
             for k in keys:
                 self.assertTrue(tr[lang].get(k, "").strip(), "%s manca in %s" % (k, lang))
         self.assertEqual(tr["it"]["org.inv_cat.public_body"], "ente pubblico")
+        # categorie di Davide del 2026-12-21 (#292)
+        for lang, fondo, agenzia in (("it", "fondo pubblico", "agenzia governativa"),
+                                     ("en", "public fund", "government agency"),
+                                     ("fr", "fonds public", "agence gouvernementale"),
+                                     ("es", "fondo público", "agencia gubernamental")):
+            self.assertEqual(tr[lang]["org.inv_cat.public_fund"], fondo, lang)
+            self.assertEqual(tr[lang]["org.inv_cat.government_agency"], agenzia, lang)
         self.assertEqual(tr["en"]["org.inv_cat.public_body"], "public body")
         self.assertEqual(tr["en"]["org.inv_cat.venture_capital"], "venture capital")
         self.assertEqual(tr["en"]["org.inv_cat_prefix"], "investor: ")
 
     def test_app_js(self):
         js = read(os.path.join("web", "app.js"))
-        self.assertIn("const INVESTOR_CATEGORIES = new Set(['venture_capital', 'investment_fund', 'bank', 'company', 'public_body']);", js)
+        self.assertIn("const INVESTOR_CATEGORIES = new Set(['venture_capital', 'investment_fund', 'bank', 'company', "
+                      "'public_fund', 'government_agency', 'public_body']);", js)
         # sulle schede IN- il prefisso «investor: », sulle IV- no
         self.assertIn("e.id?.startsWith('IV-') ? '' : tx('org.inv_cat_prefix')", js)
         for fn in ("renderAc", "renderAcB", "renderSuggestions", "buildProfileColHtml",
@@ -282,6 +291,27 @@ process.stdout.write(JSON.stringify(out));
         res = subprocess.run([node, "-e", "".join(parti) + casi], capture_output=True, text=True, timeout=60)
         self.assertEqual(res.returncode, 0, res.stderr[-2000:])
         self.assertEqual(json.loads(res.stdout), ["investor", "fund", "public_fund", "company", "fund"])
+
+    def test_investor_category_values(self):
+        # badge per le sei categorie di Davide (#292) e per public_body, in uscita; un valore ignoto: nessun badge
+        js = read(os.path.join("web", "app.js"))
+        parti = []
+        for nome in ("const INVESTOR_CATEGORIES", "function investorCategory(", "function investorType("):
+            i = js.find(nome)
+            self.assertNotEqual(i, -1, nome)
+            parti.append(js[i:js.find("\n}\n", i) + 3] if nome.startswith("function") else js[i:js.find("\n", i) + 1])
+        valori = list(self.VALUES) + ["public_entity", "Public Fund"]
+        casi = """
+const out = %s.map(x => [investorCategory({sources: {infonodes: {investor_category: x}}}),
+                         investorType({id: 'IV-0001', type: 'public_fund', sources: {infonodes: {investor_category: x}}}, 'fund')]);
+process.stdout.write(JSON.stringify(out));
+""" % json.dumps(valori)
+        node = shutil.which("node")
+        self.assertTrue(node, "serve node")
+        res = subprocess.run([node, "-e", "".join(parti) + casi], capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+        self.assertEqual(json.loads(res.stdout), [[v, "investor"] for v in self.VALUES]
+                         + [[None, "public_fund"], [None, "public_fund"]])
 
 
 def highlight_code():
