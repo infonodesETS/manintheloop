@@ -553,6 +553,12 @@ function redrawSecView(st) {
   else setDefaultPanelContent();
 }
 
+// Testi dell'arco con il numero: singolare con 1 (tCount in web/i18n.js).
+function secArcTotal(n, a, b) { return tCount('sec.arc_total', n, { a, b }); }
+function secArcHead(from, to, h, n) {
+  return t('sec.arc_head', { from, to, holders: tCount('sec.holders', h), stakes: tCount('sec.stakes', n) });
+}
+
 // Elenco di soggetti con quote SEC: i nomi portano al filtro, salvo le persone (PER-), che non hanno scheda.
 function secItems(list) {
   return list.map(e => e.id.startsWith('PER-')
@@ -1137,12 +1143,12 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
     ${renderSection(relsBA, `${esc(tgtName)} → ${esc(srcName)}`, 'map-flow-in-hd', `No investments from ${esc(tgtName)} into ${esc(srcName)}`)}
     ${mapState.showSec && (secAB.length || secBA.length) ? `
     <div class="sl-panel-section">
-      <p class="map-intro-text">${esc(t('sec.arc_total', { n: secAB.length + secBA.length, a: srcName, b: tgtName }))}</p>
+      <p class="map-intro-text">${esc(secArcTotal(secAB.length + secBA.length, srcName, tgtName))}</p>
     </div>
     ${renderSection(secAB, '', 'map-flow-sec-hd', esc(t('sec.arc_none', { from: srcName, to: tgtName })),
-        (h, n) => esc(t('sec.arc_head', { from: srcName, to: tgtName, h, n })))}
+        (h, n) => esc(secArcHead(srcName, tgtName, h, n)))}
     ${renderSection(secBA, '', 'map-flow-sec-hd', esc(t('sec.arc_none', { from: tgtName, to: srcName })),
-        (h, n) => esc(t('sec.arc_head', { from: tgtName, to: srcName, h, n })))}` : ''}
+        (h, n) => esc(secArcHead(tgtName, srcName, h, n)))}` : ''}
   `;
 
   document.getElementById('map-panel').classList.remove('d-none');

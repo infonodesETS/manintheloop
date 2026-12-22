@@ -19,7 +19,12 @@ in sola lettura e controlla:
      e le quote non si vedono;
   5. testi: le chiavi `sec.*` e quelle della scheda usate dalle due pagine esistono nelle 4 lingue di
      docs/web/i18n.js, con un testo diverso dalla chiave; le due pagine caricano web/sec-stakes.js
-     prima del loro script.
+     prima del loro script;
+  6. singolare con 1 (revisione di Maldini, 2026-12-22): righe dei numeri della rete e testi dell'arco
+     della mappa nelle 4 lingue, con 1 e con 2;
+  7. conteggi degli attori (decisione del coordinatore, 2026-12-22): «entities» e la legenda «Actors»
+     (Companies, Institutions, Investor / Fund, Gov Agencies) sono gli stessi a interruttore acceso e
+     spento; chi compare solo per le quote SEC si conta nella riga propria (secOnlyCount).
 
 Serve node (presente sui runner ubuntu-latest di GitHub). Senza node la prova fallisce.
 
@@ -98,6 +103,7 @@ NETWORK_TEST = r"""
   out.hasSecStakes = typeof secStakes !== 'undefined';
   const sum = r => ({ investorCount: r.investorCount, invEdgeCount: r.invEdgeCount, projectCount: r.projectCount,
                       edfEdgeCount: r.edfEdgeCount, secEdgeCount: r.secEdgeCount || 0,
+                      entityCount: r.entityCount, typeCounts: r.typeCounts || null, secOnlyCount: r.secOnlyCount || 0,
                       sec: r.elements.filter(x => x.data.etype === 'sec').length });
   const secOf = (r, id) => r.elements.filter(x => x.data.etype === 'sec' && x.data.source === id).length;
   out.views = {};
@@ -131,6 +137,16 @@ NETWORK_TEST = r"""
   out.lastCall = __history[__history.length - 1][0];
   location.href = 'http://127.0.0.1/networks.html?country=Italy&edf=0&inv=1&sec=0';
   out.readOff = readParams().sec;
+  // righe dei numeri con 1 e con 2, nelle 4 lingue
+  out.stats = {};
+  document.getElementById('chk-sec').checked = true;
+  for (const lang of ['it', 'en', 'fr', 'es']) {
+    _currentLang = lang;
+    const row = n => { updateStats({ secEdgeCount: n, secHolderCount: n, secOnlyCount: n, typeCounts: {} });
+                       return document.getElementById('net-stats').innerHTML; };
+    out.stats[lang] = { one: row(1), two: row(2) };
+  }
+  _currentLang = 'it';
   __done(out);
 })().catch(e => { process.stdout.write(JSON.stringify({ error: String(e && e.stack || e) })); });
 """
@@ -185,6 +201,14 @@ MAP_TEST = r"""
     setSecVisible(true);
     out.toggleCallOn = __history[__history.length - 1];
   }
+  out.arcTexts = {};
+  for (const lang of ['it', 'en', 'fr', 'es']) {
+    _currentLang = lang;
+    out.arcTexts[lang] = typeof secArcHead === 'function' ? {
+      head1: secArcHead('Australia', 'Canada', 1, 1), head2: secArcHead('Australia', 'Canada', 2, 3),
+      total1: secArcTotal(1, 'Australia', 'Canada'), total2: secArcTotal(2, 'Australia', 'Canada') } : null;
+  }
+  _currentLang = 'it';
   mapState.mode = 'edf'; mapState.showSec = false; pushMapState({});
   out.urlEdf = location.search;
   __done(out);
@@ -271,6 +295,31 @@ class Rete(unittest.TestCase):
             self.assertEqual(v["on"]["sec"], v["on"]["secEdgeCount"], "%s: il numero delle quote è quello degli archi" % c)
         self.assertGreater(self.out["views"]["United States"]["on"]["secEdgeCount"], 0)
 
+    def test_attori_invariati(self):
+        for c, v in self.out["views"].items():
+            self.assertEqual(v["on"]["entityCount"], v["off"]["entityCount"], "%s: entities cambia con le quote SEC" % c)
+            on, off = dict(v["on"]["typeCounts"]), dict(v["off"]["typeCounts"])
+            on.pop("person", None); self.assertFalse(off.pop("person", 0))
+            self.assertEqual(on, off, "%s: la legenda Actors cambia con le quote SEC" % c)
+            self.assertEqual(v["off"]["secOnlyCount"], 0)
+        self.assertGreater(self.out["views"]["__all__"]["on"]["secOnlyCount"], 0,
+                           "chi compare solo per le quote SEC ha la sua riga")
+
+    def test_singolare(self):
+        attese = {
+            "it": ("1</span> quota SEC ≥5%<", "1</span> detentore di quote SEC ≥5%<", "2</span> quote SEC ≥5%<", "2</span> detentori di quote SEC ≥5%<"),
+            "en": ("1</span> SEC stake ≥5%<", "1</span> holder of SEC stakes ≥5%<", "2</span> SEC stakes ≥5%<", "2</span> holders of SEC stakes ≥5%<"),
+            "fr": ("1</span> participation SEC ≥5 %<", "1</span> détenteur de participations", "2</span> participations SEC ≥5 %<", "2</span> détenteurs de participations"),
+            "es": ("1</span> participación SEC ≥5 %<", "1</span> titular de participaciones", "2</span> participaciones SEC ≥5 %<", "2</span> titulares de participaciones"),
+        }
+        for lang, (l1, h1, l2, h2) in attese.items():
+            one, two = self.out["stats"][lang]["one"] + "<", self.out["stats"][lang]["two"] + "<"
+            for x in (l1, h1):
+                self.assertIn(x, one, "%s, con 1: %s" % (lang, one))
+            for x in (l2, h2):
+                self.assertIn(x, two, "%s, con 2: %s" % (lang, two))
+            self.assertEqual(one.count("<br>"), 2, "tre righe: quote, detentori, soggetti in più")
+
     def test_persone(self):
         kinds = self.out["views"]["__all__"]["kinds"]
         self.assertEqual(kinds, ["person"], "le persone (PER-) sono nodi di tipo person")
@@ -328,6 +377,19 @@ class Mappa(unittest.TestCase):
         self.assertIs(self.out["toggleState"]["sec"], False)
         self.assertNotIn("sec=", self.out["toggleCallOn"][1])
 
+    def test_singolare(self):
+        attese = {
+            "it": ("(1 detentore · 1 quota)", "(2 detentori · 3 quote)", "1 quota SEC ≥5% tra", "2 quote SEC ≥5% tra"),
+            "en": ("(1 holder · 1 stake)", "(2 holders · 3 stakes)", "1 SEC stake ≥5% between", "2 SEC stakes ≥5% between"),
+            "fr": ("(1 détenteur · 1 participation)", "(2 détenteurs · 3 participations)", "1 participation SEC ≥5 % entre", "2 participations SEC ≥5 % entre"),
+            "es": ("(1 titular · 1 participación)", "(2 titulares · 3 participaciones)", "1 participación SEC ≥5 % entre", "2 participaciones SEC ≥5 % entre"),
+        }
+        for lang, (h1, h2, t1, t2) in attese.items():
+            x = self.out["arcTexts"][lang]
+            self.assertIsNotNone(x, "secArcHead e secArcTotal mancano")
+            self.assertIn(h1, x["head1"]); self.assertIn(h2, x["head2"])
+            self.assertTrue(x["total1"].startswith(t1), x["total1"]); self.assertTrue(x["total2"].startswith(t2), x["total2"])
+
     def test_parametro_all_apertura(self):
         out = run_page("index.html", "?country=840&sec=0", MAP_OFF_TEST)
         self.assertIs(out["showSecAtLoad"], False, "sec=0 nell'indirizzo spegne l'interruttore")
@@ -341,6 +403,8 @@ class Testi(unittest.TestCase):
         for page in ("networks.html", "index.html"):
             src = read(page)
             used |= set(re.findall(r"""\bt\(\s*'((?:sec|org)\.[a-z_]+)'""", src))
+            counted = set(re.findall(r"""\btCount\(\s*'((?:sec|org)\.[a-z_]+)'""", src))
+            used |= counted | {k + "_one" for k in counted}
             used |= set(re.findall(r"""data-i18n="((?:sec|org)\.[a-z_]+)\"""", src))
         self.assertIn("sec.toggle", used)
         self.assertIn("sec.legend", used)

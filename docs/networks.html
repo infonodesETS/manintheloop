@@ -625,8 +625,10 @@ function buildElements(country, showEdf, showInv, showSec = false) {
   const connectedIds = new Set();
   if (showEdf) for (const r of edfEdgesRaw) connectedIds.add(r.source);
   if (showInv) for (const r of invEdgesRaw) connectedIds.add(r.target);
-  if (showSec) for (const s of secEdgesRaw) if (entityIds.has(s.target)) connectedIds.add(s.target);
-  const renderEntityIds = (showEdf || showInv || showSec) && connectedIds.size > 0 ? connectedIds : entityIds;
+  // Come in main: le quote SEC non decidono quali soggetti contano come «entities»; quelli che
+  // compaiono solo per le quote si aggiungono dopo e si contano a parte (secOnlyCount).
+  const renderEntityIds = !(showEdf || showInv) ? new Set()
+    : connectedIds.size > 0 ? connectedIds : entityIds;
 
   for (const eid of renderEntityIds) {
     const e = entityMap[eid];
@@ -713,7 +715,7 @@ function buildElements(country, showEdf, showInv, showSec = false) {
       const x = entityMap[id];
       nodes.set(id, {
         data: { id, label: truncate(x?.name || id, 16), fullName: x?.name || id,
-                type: x?.type || 'company', kind: nodeKind(id), size: CIRCLE_SIZE }
+                type: x?.type || 'company', kind: nodeKind(id), size: CIRCLE_SIZE, secOnly: true }
       });
     }
     edgesList.push({ data: { id: `es${s.source}${s.target}`, source: s.source, target: s.target, etype: 'sec' } });
@@ -722,15 +724,7 @@ function buildElements(country, showEdf, showInv, showSec = false) {
   const projectIds  = new Set(edfEdgesRaw.map(r => r.target));
   const investorIds = new Set([...invEdgesRaw.map(r => r.source), ...outboundEdgesRaw.map(r => r.source)]);
 
-  const typeCounts = { company: 0, institution: 0, investor: 0, gov: 0, person: 0 };
-  for (const [id, n] of nodes) {
-    const t = n.data.type;
-    if (t === 'company')                                       typeCounts.company++;
-    else if (t === 'institution')                              typeCounts.institution++;
-    else if (t === 'investor' || t === 'fund' || t === 'public_fund' || t === 'bank') typeCounts.investor++;
-    else if (t === 'government_agency')                        typeCounts.gov++;
-    else if (t === 'person')                                   typeCounts.person++;
-  }
+  const typeCounts = countTypes([...nodes.values()].map(n => n.data));
 
   return {
     elements: [...nodes.values(), ...edgesList],
@@ -742,8 +736,26 @@ function buildElements(country, showEdf, showInv, showSec = false) {
     invEdgeCount:  invEdgesRaw.length + outboundEdgesRaw.length,
     secEdgeCount:  secEdgesRaw.length,
     secHolderCount: new Set(secEdgesRaw.map(s => s.source)).size,
+    secOnlyCount:  [...nodes.values()].filter(n => n.data.secOnly && n.data.kind !== 'person').length,
     typeCounts,
   };
+}
+
+// Conteggi per tipo della legenda «Actors»: solo i soggetti che compaiono per i fondi EDF o per gli
+// investimenti, come in main. Chi compare solo per le quote SEC (secOnly) ha la sua riga; le persone
+// (PER-) compaiono solo per le quote e hanno la loro voce di legenda.
+function countTypes(list) {
+  const c = { company: 0, institution: 0, investor: 0, gov: 0, person: 0 };
+  for (const d of list) {
+    const t = d.type;
+    if (t === 'person') { c.person++; continue; }
+    if (d.secOnly) continue;
+    if (t === 'company')                                       c.company++;
+    else if (t === 'institution')                              c.institution++;
+    else if (t === 'investor' || t === 'fund' || t === 'public_fund' || t === 'bank') c.investor++;
+    else if (t === 'government_agency')                        c.gov++;
+  }
+  return c;
 }
 
 function nodeKind(id) {
@@ -902,7 +914,7 @@ function buildLayout(nodeCount) {
 let lastStats = null;   // per riscrivere i testi tradotti al cambio di lingua
 function updateStats(stats) {
   lastStats = stats;
-  const { entityCount, projectCount, investorCount, edfEdgeCount, invEdgeCount, secEdgeCount, secHolderCount, typeCounts } = stats;
+  const { entityCount, projectCount, investorCount, edfEdgeCount, invEdgeCount, secEdgeCount, secHolderCount, secOnlyCount, typeCounts } = stats;
   const rows = [];
   if (entityCount)   rows.push(`<span class="net-stat-val">${entityCount}</span> entities`);
   if (projectCount)  rows.push(`<span class="net-stat-val">${projectCount}</span> EDF projects`);
@@ -910,8 +922,10 @@ function updateStats(stats) {
   if (edfEdgeCount)  rows.push(`<span class="net-stat-val">${edfEdgeCount}</span> participations`);
   if (invEdgeCount)  rows.push(`<span class="net-stat-inv">${invEdgeCount}</span> investments`);
   // Quote SEC: righe proprie, mai sommate agli investimenti
-  if (secEdgeCount)   rows.push(`<span class="net-stat-sec">${secEdgeCount}</span> ${esc(t('sec.st_links'))}`);
-  if (secHolderCount) rows.push(`<span class="net-stat-sec">${secHolderCount}</span> ${esc(t('sec.st_holders'))}`);
+  // (chiavi al singolare per 1: tCount in web/i18n.js)
+  if (secEdgeCount)   rows.push(`<span class="net-stat-sec">${secEdgeCount}</span> ${esc(tCount('sec.st_links', secEdgeCount))}`);
+  if (secHolderCount) rows.push(`<span class="net-stat-sec">${secHolderCount}</span> ${esc(tCount('sec.st_holders', secHolderCount))}`);
+  if (secOnlyCount)   rows.push(`<span class="net-stat-sec">${secOnlyCount}</span> ${esc(tCount('sec.st_only', secOnlyCount))}`);
   document.getElementById('net-stats').innerHTML = rows.join('<br>') || '—';
   document.getElementById('legend-sec').style.display    = secOn() ? '' : 'none';
   document.getElementById('legend-person').style.display = typeCounts?.person ? '' : 'none';
@@ -1018,26 +1032,30 @@ function updateFocusStats(nodeId) {
   const neighborNodes = node.neighborhood().nodes();
   const neighborEdges = node.neighborhood().edges();
 
+  // Vicini legati al nodo solo da quote SEC: fuori da entities, investitori e legenda, contati a parte
+  const secOnly = n => node.edgesWith(n).every(e => e.data('etype') === 'sec');
   const typeCounts = { company: 0, institution: 0, investor: 0, gov: 0, person: 0 };
   neighborNodes.forEach(n => {
     const t = n.data('type');
+    if (t === 'person') { typeCounts.person++; return; }
+    if (secOnly(n)) return;
     if      (t === 'company')       typeCounts.company++;
     else if (t === 'institution')   typeCounts.institution++;
     else if (t === 'investor' || t === 'fund' || t === 'public_fund') typeCounts.investor++;
     else if (t === 'government_agency') typeCounts.gov++;
-    else if (t === 'person')        typeCounts.person++;
   });
   const secEdges = neighborEdges.filter(e => e.data('etype') === 'sec');
 
   document.getElementById('view-label').textContent = typeof t === 'function' ? t('net.selected_node') : 'Selected node';
   updateStats({
-    entityCount:   neighborNodes.filter(n => n.data('kind') === 'entity').length,
+    entityCount:   neighborNodes.filter(n => n.data('kind') === 'entity' && !secOnly(n)).length,
     projectCount:  neighborNodes.filter(n => n.data('kind') === 'project').length,
-    investorCount: neighborNodes.filter(n => n.data('kind') === 'investor').length,
+    investorCount: neighborNodes.filter(n => n.data('kind') === 'investor' && !secOnly(n)).length,
     edfEdgeCount:  neighborEdges.filter(e => e.data('etype') === 'edf').length,
     invEdgeCount:  neighborEdges.filter(e => e.data('etype') === 'investment').length,
     secEdgeCount:  secEdges.length,
     secHolderCount: new Set(secEdges.map(e => e.data('source'))).size,
+    secOnlyCount:  neighborNodes.filter(n => n.data('kind') !== 'person' && n.data('kind') !== 'project' && secOnly(n)).length,
     typeCounts,
   });
 }
