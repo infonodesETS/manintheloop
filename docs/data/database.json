@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-20",
+  "_updated": "2026-12-22",
   "entities": [
     {
       "id": "IN-0001",
@@ -336151,7 +336151,7 @@
         "infonodes": {
           "extracted_at": "2026-04-22",
           "sector": null,
-          "country": "Australia",
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -336189,6 +336189,25 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/investitori.csv#IV-0547",
           "evidence_url": "https://www.crunchbase.com/organization/technology-venture-investors-2"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_clear_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": "Australia",
+          "new": null,
+          "description": "'Australia' was assigned on 2026-04-22 by patch_investor_countries.py from a curated lookup table, without a source. Technology Venture Investors (TVI) is the Menlo Park, California venture capital firm founded in 1980 by Burt McMurtry, Jim Bochnowski and David Marquardt, the only venture investor in Microsoft (oral history of David Marquardt, Computer History Museum, https://archive.computerhistory.org/resources/access/text/2021/05/102792229-05-01-acc.pdf). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-22",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://data.sec.gov/submissions/CIK0001030970.json",
+          "description": "SEC EDGAR: TECHNOLOGY VENTURE INVESTORS 4 LP, CIK 1030970, state of incorporation DE, business address 2480 Sand Hill Rd, Menlo Park, CA. Weak point: the record is one of the firm's funds, not the management firm; the firm is closed (last filing 2004). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04. Source: https://data.sec.gov/submissions/CIK0001030970.json"
         }
       ],
       "validation": [
@@ -336208,6 +336227,25 @@
           "author": "Infonodes editorial review",
           "source_ref": "classificazioni/2026-12-20/investitori.csv#IV-0547",
           "evidence_url": "https://www.crunchbase.com/organization/technology-venture-investors-2"
+        },
+        {
+          "status": "infonodes_field_removed",
+          "fields_removed": [
+            "country"
+          ],
+          "description": "'Australia' was assigned on 2026-04-22 by patch_investor_countries.py from a curated lookup table, without a source. Technology Venture Investors (TVI) is the Menlo Park, California venture capital firm founded in 1980 by Burt McMurtry, Jim Bochnowski and David Marquardt, the only venture investor in Microsoft (oral history of David Marquardt, Computer History Museum, https://archive.computerhistory.org/resources/access/text/2021/05/102792229-05-01-acc.pdf). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "author": "patch_clear_infonodes.py",
+          "datestamp": "2026-12-22"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "SEC EDGAR: TECHNOLOGY VENTURE INVESTORS 4 LP, CIK 1030970, state of incorporation DE, business address 2480 Sand Hill Rd, Menlo Park, CA. Weak point: the record is one of the firm's funds, not the management firm; the firm is closed (last filing 2004). Proposed by Claude agents Galli and Gambaro (independent review); applied under Nelson's autonomy rule of 2026-12-04.",
+          "source_ref": "https://data.sec.gov/submissions/CIK0001030970.json",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-22"
         }
       ],
       "tags": []
