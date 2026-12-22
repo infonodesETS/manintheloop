@@ -83,6 +83,7 @@ const TRANSLATIONS = {
     'kf.scope_all':            'Tutte le entità',
     'kf.scope_count':          '{n} aziende defence tech su {tot} partecipate',
     'kf.caveat_scope':         'Il perimetro "defence tech" è provvisorio. Un\'azienda vi rientra se partecipa a progetti EDF, se è classificata come difesa nel database o nell\'ETF Aerospace & Defence, oppure se Crunchbase le assegna un settore militare, aerospaziale, satellitare o di sicurezza nazionale. Le etichette di settore sono però generiche, quindi il perimetro tende a escludere per difetto. I criteri sono in data/defence_criteria.json.',
+    'kf.note_dtech':           'La pagina usa ancora il perimetro largo descritto in fondo, diverso dalla definizione operativa di defence tech mostrata nelle schede delle aziende.',
     'kf.caveat_inv':           'Le relazioni di investimento nel database registrano il legame fra investitore e azienda, non l\'importo versato. Tutte le classifiche di questa pagina contano quindi partecipazioni, non capitali: dicono chi è più presente, non chi ha speso di più. Il conteggio riflette inoltre solo ciò che è documentato nel database, non l\'intero portafoglio di un investitore.',
 
     // NETWORKS — sidebar
@@ -177,6 +178,16 @@ const TRANSLATIONS = {
     'org.inv_cat.government_agency': 'agenzia governativa',
     'org.inv_cat.public_body': 'ente pubblico',
 
+    // SEARCH — scheda: giudizio defence tech (issue #291; sources.infonodes.defence_tech). Assente o null = non valutata
+    'org.dtech_label':        'Defence tech:',
+    'org.dtech_badge':        'defence tech',
+    'org.dtech.yes':          'sì',
+    'org.dtech.no':           'no',
+    'org.dtech.unclear':      'non chiaro o controllata di un\'altra società',
+    'org.dtech.unassessed':   'non valutata',
+    'org.dtech_def':          'definizione operativa di info.nodes',
+    'org.dtech_evidence':     'fonte del giudizio',
+
     // Common — export buttons
     'common.print':       'Stampa',
   },
@@ -254,6 +265,7 @@ const TRANSLATIONS = {
     'kf.scope_all':            'All entities',
     'kf.scope_count':          '{n} defence tech companies out of {tot} funded',
     'kf.caveat_scope':         'The "defence tech" scope is provisional. A company falls inside it if it takes part in EDF projects, if it is classified as defence in the database or in the Aerospace & Defence ETF, or if Crunchbase assigns it a military, aerospace, satellite or national security sector. Sector labels are generic, though, so the scope errs on the side of leaving companies out. The criteria live in data/defence_criteria.json.',
+    'kf.note_dtech':           'This page still uses the broad scope described at the bottom, which differs from the working definition of defence tech shown on company pages.',
     'kf.caveat_inv':           'Investment relationships in the database record the link between an investor and a company, not the amount invested. Every ranking on this page therefore counts holdings, not capital: it shows who is most present, not who spent the most. The count also reflects only what is documented in the database, not an investor\'s full portfolio.',
 
     // NETWORKS — sidebar
@@ -348,6 +360,16 @@ const TRANSLATIONS = {
     'org.inv_cat.government_agency': 'government agency',
     'org.inv_cat.public_body': 'public body',
 
+    // SEARCH — scheda: giudizio defence tech (issue #291; sources.infonodes.defence_tech). Assente o null = non valutata
+    'org.dtech_label':        'Defence tech:',
+    'org.dtech_badge':        'defence tech',
+    'org.dtech.yes':          'yes',
+    'org.dtech.no':           'no',
+    'org.dtech.unclear':      'unclear, or a subsidiary of another company',
+    'org.dtech.unassessed':   'not assessed',
+    'org.dtech_def':          'info.nodes working definition',
+    'org.dtech_evidence':     'source of the assessment',
+
     // Common — export buttons
     'common.print':       'Print',
   },
@@ -425,6 +447,7 @@ const TRANSLATIONS = {
     'kf.scope_all':            'Toutes les entités',
     'kf.scope_count':          '{n} entreprises defence tech sur {tot} financées',
     'kf.caveat_scope':         'Le périmètre « defence tech » est provisoire. Une entreprise y entre si elle participe à des projets EDF, si elle est classée dans la défense dans la base ou dans l\'ETF Aerospace & Defence, ou si Crunchbase lui attribue un secteur militaire, aérospatial, satellitaire ou de sécurité nationale. Les étiquettes sectorielles sont toutefois génériques, si bien que le périmètre pèche par défaut. Les critères se trouvent dans data/defence_criteria.json.',
+    'kf.note_dtech':           'Cette page utilise encore le périmètre large décrit en bas, différent de la définition opérationnelle de defence tech affichée sur les fiches des entreprises.',
     'kf.caveat_inv':           'Les relations d\'investissement de la base enregistrent le lien entre un investisseur et une entreprise, pas le montant investi. Tous les classements de cette page comptent donc des participations, pas des capitaux : ils montrent qui est le plus présent, pas qui a le plus dépensé. Ce décompte ne reflète en outre que ce qui est documenté dans la base, et non l\'intégralité du portefeuille d\'un investisseur.',
 
     // NETWORKS — sidebar
@@ -519,6 +542,16 @@ const TRANSLATIONS = {
     'org.inv_cat.government_agency': 'agence gouvernementale',
     'org.inv_cat.public_body': 'organisme public',
 
+    // SEARCH — scheda: giudizio defence tech (issue #291; sources.infonodes.defence_tech). Assente o null = non valutata
+    'org.dtech_label':        'Defence tech :',
+    'org.dtech_badge':        'defence tech',
+    'org.dtech.yes':          'oui',
+    'org.dtech.no':           'non',
+    'org.dtech.unclear':      'pas clair, ou filiale d\'une autre société',
+    'org.dtech.unassessed':   'non évaluée',
+    'org.dtech_def':          'définition opérationnelle d\'info.nodes',
+    'org.dtech_evidence':     'source de l\'évaluation',
+
     // Common — export buttons
     'common.print':       'Imprimer',
   },
@@ -596,6 +629,7 @@ const TRANSLATIONS = {
     'kf.scope_all':            'Todas las entidades',
     'kf.scope_count':          '{n} empresas defence tech de {tot} participadas',
     'kf.caveat_scope':         'El perímetro «defence tech» es provisional. Una empresa entra en él si participa en proyectos EDF, si está clasificada como defensa en la base o en el ETF Aerospace & Defence, o si Crunchbase le asigna un sector militar, aeroespacial, satelital o de seguridad nacional. Las etiquetas sectoriales son sin embargo genéricas, de modo que el perímetro tiende a excluir por defecto. Los criterios están en data/defence_criteria.json.',
+    'kf.note_dtech':           'Esta página usa todavía el perímetro amplio descrito al final, distinto de la definición operativa de defence tech que aparece en las fichas de las empresas.',
     'kf.caveat_inv':           'Las relaciones de inversión de la base registran el vínculo entre un inversor y una empresa, no el importe invertido. Todas las clasificaciones de esta página cuentan por tanto participaciones, no capitales: muestran quién está más presente, no quién ha gastado más. El recuento refleja además solo lo documentado en la base, no la cartera completa de un inversor.',
 
     // NETWORKS — sidebar
@@ -689,6 +723,16 @@ const TRANSLATIONS = {
     'org.inv_cat.public_fund': 'fondo público',
     'org.inv_cat.government_agency': 'agencia gubernamental',
     'org.inv_cat.public_body': 'organismo público',
+
+    // SEARCH — scheda: giudizio defence tech (issue #291; sources.infonodes.defence_tech). Assente o null = non valutata
+    'org.dtech_label':        'Defence tech:',
+    'org.dtech_badge':        'defence tech',
+    'org.dtech.yes':          'sí',
+    'org.dtech.no':           'no',
+    'org.dtech.unclear':      'no está claro, o filial de otra empresa',
+    'org.dtech.unassessed':   'no evaluada',
+    'org.dtech_def':          'definición operativa de info.nodes',
+    'org.dtech_evidence':     'fuente de la evaluación',
 
     // Common — export buttons
     'common.print':       'Imprimir',

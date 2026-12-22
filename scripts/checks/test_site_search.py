@@ -26,6 +26,11 @@ e controlla:
      normalizzata hanno la parte evidenziata («rolls royce» → «Rolls-Royce»);
   6. link vecchi (web/router.js, 2026-12-21): ID, poi nome uguale, poi nome normalizzato,
      solo se è di una scheda sola.
+  7. giudizio defence tech (issue #291, PR 6 di reference/PIANO-CLASSIFICAZIONI.md, 2026-12-22):
+     badge solo con yes, nell'intestazione e nel confronto; riga con quattro testi diversi nelle
+     4 lingue (sì, no, non chiaro, non valutata: campo assente e null non si leggono mai «no»);
+     link alla definizione e alla prova (evidence_url dell'ultima voce di history); nota in
+     Numeri chiave sul perimetro largo.
 
 Serve node (presente sui runner ubuntu-latest di GitHub). Senza node la prova fallisce.
 
@@ -312,6 +317,144 @@ process.stdout.write(JSON.stringify(out));
         self.assertEqual(res.returncode, 0, res.stderr[-2000:])
         self.assertEqual(json.loads(res.stdout), [[v, "investor"] for v in self.VALUES]
                          + [[None, "public_fund"], [None, "public_fund"]])
+
+
+def load_translations():
+    """TRANSLATIONS di docs/web/i18n.js, letto con node."""
+    harness = r"""
+const fs = require('fs'), vm = require('vm');
+const ctx = { document: { addEventListener() {} }, localStorage: {}, location: {}, history: {} };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(0, 'utf8') + ';this.TR = TRANSLATIONS;', ctx);
+process.stdout.write(JSON.stringify(ctx.TR));
+"""
+    node = shutil.which("node")
+    if not node:
+        raise RuntimeError("node non trovato")
+    res = subprocess.run([node, "-e", harness], input=read(os.path.join("web", "i18n.js")),
+                         capture_output=True, text=True, timeout=60)
+    if res.returncode != 0:
+        raise RuntimeError(res.stderr[-2000:])
+    return json.loads(res.stdout)
+
+
+def fn_body(js, name):
+    start = js.find("function %s(" % name)
+    if start == -1:
+        raise AssertionError("%s manca in app.js" % name)
+    return js[start:js.find("\nfunction ", start + 1)]
+
+
+class DefenceTech(unittest.TestCase):
+    """Giudizio defence tech nella scheda (issue #291; PR 6 di reference/PIANO-CLASSIFICAZIONI.md, sezione 7
+    riga «Quattro stati»): badge solo con yes; quattro testi diversi; assente e null = «non valutata»."""
+
+    STATES = ("yes", "no", "unclear", "unassessed")
+
+    def test_translations(self):
+        tr = load_translations()
+        keys = ["org.dtech_label", "org.dtech_badge", "org.dtech_def", "org.dtech_evidence", "kf.note_dtech"]
+        keys += ["org.dtech." + v for v in self.STATES]
+        for lang in ("it", "en", "fr", "es"):
+            for k in keys:
+                self.assertTrue(tr[lang].get(k, "").strip(), "%s manca in %s" % (k, lang))
+            testi = [tr[lang]["org.dtech." + v] for v in self.STATES]
+            self.assertEqual(len(set(testi)), 4, "%s: i quattro stati devono avere testi diversi" % lang)
+        it = tr["it"]
+        self.assertEqual([it["org.dtech." + v] for v in self.STATES],
+                         ["sì", "no", "non chiaro o controllata di un'altra società", "non valutata"])
+        self.assertIn("definizione operativa", it["org.dtech_def"])
+        self.assertIn("info.nodes", it["org.dtech_def"])
+
+    def code(self):
+        js = read(os.path.join("web", "app.js"))
+        i = js.find("const DEFENCE_TECH_VALUES")
+        self.assertNotEqual(i, -1, "DEFENCE_TECH_VALUES manca in app.js")
+        j = js.find("function defenceTechRowHtml(")
+        self.assertNotEqual(j, -1, "defenceTechRowHtml manca in app.js")
+        return js[i:js.find("\n}\n", j) + 3]
+
+    def run_cases(self, entities):
+        # tx e esc finti: tx restituisce la chiave, così si vede quale testo si mostra
+        pre = ("const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')"
+               ".replace(/\"/g,'&quot;');\nconst tx = k => '[' + k + ']';\n")
+        casi = """
+const inp = %s;
+process.stdout.write(JSON.stringify(inp.map(e => [defenceTech(e), defenceTechBadge(e), defenceTechRowHtml(e)])));
+""" % json.dumps(entities)
+        node = shutil.which("node")
+        self.assertTrue(node, "serve node")
+        res = subprocess.run([node, "-e", pre + self.code() + casi], capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+        return json.loads(res.stdout)
+
+    def test_values(self):
+        H = "sources.infonodes.defence_tech"
+        def az(id_, **inf):
+            return {"id": id_, "type": "company", "sources": {"infonodes": inf}}
+        yes = az("IN-1318", defence_tech="yes")
+        yes["history"] = [{"field": H, "new": "no", "evidence_url": "https://vecchia.example/"},
+                          {"field": "name", "evidence_url": "https://altro.example/"},
+                          {"field": H, "new": "yes", "evidence_url": "https://www.palantir.com/"}]
+        no = az("IN-0347", defence_tech="no")
+        no["history"] = [{"field": H, "new": "no", "evidence_url": "non un url"}]
+        tolto = az("IN-0002", defence_tech=None)
+        tolto["history"] = [{"field": H, "new": "yes", "evidence_url": "https://x.example/"},
+                            {"field": H, "old": "yes", "new": None, "evidence_url": "https://x.example/"}]
+        casi = [yes, no, az("IN-0464", defence_tech="unclear"), az("IN-1235"), tolto,
+                az("IN-0003", defence_tech="YES"),
+                {"id": "IV-0001", "type": "fund", "sources": {"infonodes": {}}},
+                {"id": "IN-0010", "type": "institution", "sources": {"infonodes": {}}},
+                None]
+        out = self.run_cases(casi)
+        self.assertEqual([o[0] for o in out],
+                         ["yes", "no", "unclear", "unassessed", "unassessed", "unassessed",
+                          "unassessed", "unassessed", "unassessed"])
+        # badge solo sul primo
+        self.assertIn("[org.dtech_badge]", out[0][1])
+        self.assertTrue(all(o[1] == "" for o in out[1:]), out)
+        # la riga: testo dello stato, link alla definizione (#291) sempre, prova solo se è un URL dell'ultima voce
+        for o, stato in zip(out[:6], ["yes", "no", "unclear", "unassessed", "unassessed", "unassessed"]):
+            self.assertIn("[org.dtech.%s]" % stato, o[2])
+            self.assertIn("issues/291", o[2])
+            if stato != "no":
+                self.assertNotIn("[org.dtech.no]", o[2])
+        self.assertIn("https://www.palantir.com/", out[0][2])
+        self.assertNotIn("vecchia.example", out[0][2])
+        self.assertNotIn("[org.dtech_evidence]", out[1][2])   # evidence_url non valido
+        self.assertNotIn("x.example", out[4][2])              # giudizio tolto: nessuna prova
+        # niente riga per investitori, enti non aziende e schede senza entità
+        self.assertEqual([o[2] for o in out[6:]], ["", "", ""])
+
+    def test_real_entities(self):
+        with open(os.path.join(DOCS, "data", "database.json"), encoding="utf-8") as f:
+            ents = {e["id"]: e for e in json.load(f)["entities"]}
+        def primo(v):
+            return next(e for k, e in sorted(ents.items())
+                        if k.startswith("IN-") and (e.get("sources") or {}).get("infonodes", {}).get("defence_tech") == v)
+        casi = [ents["IN-1318"], primo("no"), primo("unclear"), ents["IN-1235"]]
+        out = self.run_cases(casi)
+        self.assertEqual([o[0] for o in out], list(self.STATES))
+        self.assertEqual([bool(o[1]) for o in out], [True, False, False, False])
+        self.assertTrue(all(o[2] for o in out))
+
+    def test_wiring(self):
+        js = read(os.path.join("web", "app.js"))
+        for fn in ("renderProfile", "buildProfileColHtml"):
+            body = fn_body(js, fn)
+            self.assertIn("defenceTechBadge(e)", body, fn)
+            self.assertIn("defenceTechRowHtml(e)", body, fn)
+        # le schede di investitori e progetti EDF svuotano la riga
+        for fn in ("renderInvestorProfile", "renderEdfProjectProfile"):
+            self.assertIn("getElementById('cs-dtech').innerHTML = ''", fn_body(js, fn), fn)
+        self.assertIn('<div id="cs-dtech" hidden></div>', read("search.html"))
+
+    def test_key_figures_note(self):
+        html = read("key-figures.html")
+        self.assertIn('id="kf-note-dtech" data-i18n="kf.note_dtech" hidden', html)
+        i = html.find("if (isInv) {")
+        self.assertNotEqual(i, -1)
+        self.assertIn("getElementById('kf-note-dtech').hidden = false", html[i:html.find("\n  }\n", i)])
 
 
 def highlight_code():

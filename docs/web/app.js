@@ -100,6 +100,39 @@ function categoryBadge(e, cls) {
   const prefix = e.id?.startsWith('IV-') ? '' : tx('org.inv_cat_prefix');
   return `<span class="badge badge-${cls}">${prefix}${tx('org.inv_cat.' + c)}</span>`;
 }
+// Giudizio defence tech (sources.infonodes.defence_tech, issue #291; PR 6 di reference/PIANO-CLASSIFICAZIONI.md).
+// Valori: yes, no, unclear. Campo assente (mai valutata) e null (giudizio tolto) si mostrano come «non valutata»:
+// nessuno deve leggere «no» dove il giudizio manca. Badge solo con yes, nell'intestazione e nel confronto.
+// La definizione è quella operativa di info.nodes (testo della #291 scelto nella #292): si rimanda al commento.
+const DEFENCE_TECH_VALUES = new Set(['yes', 'no', 'unclear']);
+const DEFENCE_TECH_DEF_URL = 'https://github.com/infonodesETS/manintheloop/issues/291#issuecomment-7778334310';
+function defenceTech(e) {
+  const v = e?.sources?.infonodes?.defence_tech;
+  return DEFENCE_TECH_VALUES.has(v) ? v : 'unassessed';
+}
+function defenceTechBadge(e) {
+  return defenceTech(e) === 'yes' ? `<span class="badge badge-defence badge-dtech">${tx('org.dtech_badge')}</span>` : '';
+}
+// Prova: evidence_url dell'ultima voce di history sul campo, se è un indirizzo web.
+function defenceTechEvidence(e) {
+  const hist = (e?.history || []).filter(h => h?.field === 'sources.infonodes.defence_tech');
+  const url = hist.length ? hist[hist.length - 1].evidence_url : null;
+  return typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null;
+}
+// La riga compare sulle aziende IN- e su ogni scheda che ha il campo, anche null.
+function defenceTechRowHtml(e) {
+  const inf = e?.sources?.infonodes;
+  const hasField = !!inf && Object.prototype.hasOwnProperty.call(inf, 'defence_tech');
+  if (!hasField && !(e?.id?.startsWith('IN-') && e?.type === 'company')) return '';
+  const v = defenceTech(e);
+  const ev = v === 'unassessed' ? null : defenceTechEvidence(e);
+  return `<div class="cs-dtech" data-dtech="${v}">`
+    + `<span class="cs-dtech-lbl">${tx('org.dtech_label')}</span>`
+    + `<span class="cs-dtech-val">${tx('org.dtech.' + v)}</span>`
+    + `<a class="cs-dtech-link" href="${DEFENCE_TECH_DEF_URL}" target="_blank" rel="noopener">${tx('org.dtech_def')} ↗</a>`
+    + (ev ? `<a class="cs-dtech-link" href="${esc(ev)}" target="_blank" rel="noopener">${tx('org.dtech_evidence')} ↗</a>` : '')
+    + `</div>`;
+}
 function srcBadge(kind) {
   const map = {
     merged:   ['DB + EDF','merged'],
@@ -631,6 +664,7 @@ function buildProfileColHtml(item, colId) {
     if (e?.sector) badges += sectorBadge(e.sector);
     if (e?.type)   badges += typeBadge(e.type);
     badges += categoryBadge(e, 'fund');
+    badges += defenceTechBadge(e);
     if (item.kind !== 'db-only' && org?.pic)
       badges += `<span class="cs-hdr-id" title="PIC">PIC ${esc(org.pic)}</span>`;
     if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
@@ -758,6 +792,7 @@ function buildProfileColHtml(item, colId) {
         <div class="cs-hdr-badges">${badges}</div>
         ${srcFlagsHtml ? `<div>${srcFlagsHtml}</div>` : ''}
         ${euHtml ? `<div>${euHtml}</div>` : ''}
+        ${item.kind !== 'investor' ? defenceTechRowHtml(e) : ''}
         ${desc ? `<div class="cs-hdr-desc">${esc(desc)}</div>` : ''}
         ${links ? `<div class="cs-hdr-actions"><div class="cs-ext-links">${links}</div></div>` : ''}
       </div>
@@ -819,6 +854,7 @@ function renderProfile(item) {
   if (e?.sector) badges += sectorBadge(e.sector);
   if (e?.type)   badges += typeBadge(e.type);
   badges += categoryBadge(e, 'fund');
+  badges += defenceTechBadge(e);
   if (item.kind !== 'db-only' && org?.pic)
     badges += `<span class="cs-hdr-id" title="EU Participant ID (PIC)">PIC ${esc(org.pic)}</span>`;
   if (e?.id)
@@ -835,6 +871,9 @@ function renderProfile(item) {
   } else {
     euEl.innerHTML = `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag eu-flag--inactive"><span class="eu-status-unfunded">Not funded by European Commission</span>`;
   }
+  const dtechEl = document.getElementById('cs-dtech');
+  dtechEl.innerHTML = defenceTechRowHtml(e);
+  dtechEl.hidden = !dtechEl.innerHTML;
 
   const desc = cb?.description || wd?.description || '';
   const descEl = document.getElementById('cs-desc');
@@ -896,6 +935,8 @@ function renderInvestorProfile(item) {
   document.getElementById('cs-desc').textContent  = wd?.description || '';
   document.getElementById('cs-desc').style.display = wd?.description ? '' : 'none';
   document.getElementById('cs-eu-status').innerHTML = '';
+  document.getElementById('cs-dtech').innerHTML = '';
+  document.getElementById('cs-dtech').hidden = true;
 
   let badges = typeBadge(investorType(e, 'fund')) + categoryBadge(e, 'fund');
   if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
@@ -1889,6 +1930,8 @@ function renderEdfProjectProfile(item) {
   if (e?.id) badges += `<span class="cs-hdr-id">${esc(e.id)}</span>`;
   document.getElementById('cs-badges').innerHTML  = badges;
   document.getElementById('cs-src-flags').innerHTML = '';
+  document.getElementById('cs-dtech').innerHTML = '';
+  document.getElementById('cs-dtech').hidden = true;
   document.getElementById('cs-eu-status').innerHTML =
     `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag"><span class="eu-status-funded">European Defence Fund project</span>`;
 

@@ -330,6 +330,16 @@ html:not([data-theme="light"]) .cs-card-own .cs-portfolio-item { border-bottom-c
   max-width: 640px;
   margin-bottom: 14px;
 }
+/* Giudizio defence tech (issue #291): etichetta leggera, valore forte, link alla definizione e alla prova */
+.cs-dtech {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px;
+  margin-top: 6px; margin-bottom: 10px;
+  font-family: var(--font); font-size: var(--fs-body);
+}
+.cs-dtech-lbl { color: var(--text-secondary); font-weight: 400; }
+.cs-dtech-val { color: var(--text-primary); font-weight: 600; }
+.cs-dtech-link { color: var(--dim); font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; }
+.cs-dtech-link:hover { color: var(--accent); }
 .cs-hdr-actions {
   display: flex; align-items: center; gap: 10px;
   flex-wrap: wrap;
