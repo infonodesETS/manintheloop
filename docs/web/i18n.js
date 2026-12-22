@@ -173,6 +173,8 @@ const TRANSLATIONS = {
     'org.inv_cat.investment_fund': 'fondo d\'investimento',
     'org.inv_cat.bank':       'banca',
     'org.inv_cat.company':    'azienda',
+    'org.inv_cat.public_fund': 'fondo pubblico',
+    'org.inv_cat.government_agency': 'agenzia governativa',
     'org.inv_cat.public_body': 'ente pubblico',
 
     // Common — export buttons
@@ -342,6 +344,8 @@ const TRANSLATIONS = {
     'org.inv_cat.investment_fund': 'investment fund',
     'org.inv_cat.bank':       'bank',
     'org.inv_cat.company':    'company',
+    'org.inv_cat.public_fund': 'public fund',
+    'org.inv_cat.government_agency': 'government agency',
     'org.inv_cat.public_body': 'public body',
 
     // Common — export buttons
@@ -511,6 +515,8 @@ const TRANSLATIONS = {
     'org.inv_cat.investment_fund': 'fonds d\'investissement',
     'org.inv_cat.bank':       'banque',
     'org.inv_cat.company':    'entreprise',
+    'org.inv_cat.public_fund': 'fonds public',
+    'org.inv_cat.government_agency': 'agence gouvernementale',
     'org.inv_cat.public_body': 'organisme public',
 
     // Common — export buttons
@@ -680,6 +686,8 @@ const TRANSLATIONS = {
     'org.inv_cat.investment_fund': 'fondo de inversión',
     'org.inv_cat.bank':       'banco',
     'org.inv_cat.company':    'empresa',
+    'org.inv_cat.public_fund': 'fondo público',
+    'org.inv_cat.government_agency': 'agencia gubernamental',
     'org.inv_cat.public_body': 'organismo público',
 
     // Common — export buttons

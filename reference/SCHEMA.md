@@ -251,12 +251,26 @@ Added in B1 (decisions S1, S4, S7 in `reference/S1…S7`). **Reference to the so
 
 | Field | Values | Only on |
 |---|---|---|
-| `investor_category` | `venture_capital`, `investment_fund`, `bank`, `company`, `public_body` (ministries, authorities, public universities and similar) | `IV-` and `IN-` entities with role `investor` (not persons) |
+| `investor_category` | `investment_fund`, `venture_capital`, `bank`, `company`, `public_fund`, `government_agency` (definitions below); `public_body` is being phased out | `IV-` and `IN-` entities with role `investor` (not persons) |
 | `defence_tech` | `yes`, `no`, `unclear` (looked at, without a yes or a no) | `IN-` entities of type `company` |
+
+Values of `investor_category`: the six categories defined by Davide (info.nodes) in issue #292 on 2026-12-21 (`reference/PIANO-CLASSIFICAZIONI.md`, section 1 bis). "investor" is the parent category: an investor without the field is shown as "investor" only.
+
+| Value | Definition | Examples |
+|---|---|---|
+| `investment_fund` | A private firm that pools and manages capital from investors and invests it in mostly established companies, listed or not (asset managers, private equity, hedge funds, holding vehicles). | BlackRock, The Vanguard |
+| `venture_capital` | A firm or fund that invests in startups and early or growth-stage companies in exchange for equity, accepting high risk for high returns. | Founders Fund, Sequoia, General Catalyst |
+| `bank` | A licensed financial institution that takes deposits, lends or provides investment banking services, and may also hold stakes in companies. | BNP Paribas, Goldman Sachs, Deutsche Bank |
+| `company` | A business whose core activity is producing goods or services, which invests in other companies on the side, often for strategic reasons. | NVIDIA, Tencent, Palantir |
+| `public_fund` | An investment vehicle owned or capitalised by a state or public body that invests public money, usually in exchange for equity or returns (sovereign wealth funds, state investment funds). | Abu Dhabi Investment Authority, European Investment Bank |
+| `government_agency` | A public body that finances companies or projects through grants, contracts or programmes as part of its policy mandate, not mainly to earn a return. | US Department of Defense, US Department of Energy, EISMEA |
+| `public_body` | Being phased out (2026-12-22): "public body" (ministries, authorities, public universities and similar), used from 2026-12-20 to 2026-12-22. Still accepted, and shown on the site, until its entities are reclassified as `public_fund` or `government_agency`; `validate.py` prints one warning with their number. Not to be used for new judgements. | |
+
+The `investor_category` value `public_fund` is not the entity `type` `public_fund`, which comes from Crunchbase and does not change.
 
 - **Field absent: never assessed.** For an investor it means the generic "investor": no value is written. `null` means that a judgement was removed (its old value is in `history[]`). Neither is a "no".
 - `investor_category` does not change `type`, and `defence_tech` does not change `sector`. `defence_tech` is our working definition, not an official classification.
-- Who judged, the row of the sheet (`source_ref`) and the link to the evidence (`evidence_url`, when the sheet has a URL) are in the `history[]` and `validation[]` entries of the field. For a public body decided by the editorial team (rule of issue #292) and absent from the sheet, `source_ref` is the row of `enti-pubblici.csv` in the same folder.
+- Who judged, the row of the sheet (`source_ref`) and the link to the evidence (`evidence_url`, when the sheet has a URL) are in the `history[]` and `validation[]` entries of the field. For a public fund, a government agency or a public body decided by the editorial team (rule of issue #292) and absent from the sheet, `source_ref` is the row of `enti-pubblici.csv` in the same folder.
 - Retired entities: the import writes only on active ones, but the loser of a later merge keeps the fields it had. `validate.py` applies the same rules to them and does not report them.
 
 ### `sources.edf`

@@ -4,7 +4,9 @@ import_classifications.py - porta nel database le classificazioni manuali dei fo
 reference/PIANO-CLASSIFICAZIONI.md). Dry-run di default.
 
 Scrive solo due campi di sources.infonodes, sulle schede attive:
-  investor_category  venture_capital | investment_fund | bank | company | public_body   (schede IV- e IN- con ruolo investor)
+  investor_category  venture_capital | investment_fund | bank | company | public_fund | government_agency
+                     (schede IV- e IN- con ruolo investor; public_body, «ente pubblico», è in uscita: ammesso finché
+                     i 54 enti non sono riclassificati, PIANO-CLASSIFICAZIONI.md sezione 1 bis)
   defence_tech       yes | no | unclear                                                 (schede IN- di tipo company)
 Campo assente = mai valutata (per un investitore: la voce generica "investor"). Cella vuota = non importata.
 La categoria si legge solo dalla colonna del giudizio: nessun valore è dedotto da altre colonne.
@@ -18,7 +20,8 @@ La categoria si legge solo dalla colonna del giudizio: nessun valore è dedotto 
   niente: si corregge il foglio (o si aggiunge --update) e si rifà il dry-run. Per un giudizio tolto dal foglio non
   basta: prima si toglie dal database con clear_classifications.py (UPDATE_PROTOCOL.md, Manual classifications).
 - --integrazioni FILE (solo investor_category; id,name,type,source,reason): enti pubblici decisi dalla redazione con la
-  regola della issue #292, non presi dal foglio; type è sempre «Public Body». Hanno una descrizione propria, che finisce
+  regola della issue #292, non presi dal foglio; type è «Public Fund», «Government Agency» o «Public Body» (in uscita,
+  per i file già importati). Hanno una descrizione propria, che finisce
   con reason (testo pubblico, in inglese); source_ref è la riga di quel file. FERMA: valore diverso, scheda ritirata,
   scheda che ha un giudizio anche nel foglio. Va passato a ogni import: senza, i suoi giudizi risultano tolti.
 - --esclusi FILE (id,name,reason): righe del foglio da non importare; stanno nel rapporto con il motivo. FERMA: nel
@@ -49,12 +52,17 @@ RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAMPI = {
     "investor_category": ("type", "source", "290", {"Venture Capital": "venture_capital", "Bank": "bank",
                                                     "Investment Fund": "investment_fund", "Company": "company",
-                                                    "Public Body": "public_body"}),
+                                                    "Public Fund": "public_fund", "Government Agency": "government_agency",
+                                                    "Public Body": "public_body"}),   # public_body in uscita (#292)
     # "." "," e le note brevi: guardata, senza un sì né un no (NULL nella #291)
     "defence_tech": ("defence_tech", "colonna_M", "291", {"YES": "yes", ".YES": "yes", "NO": "no", ".": "unclear",
                                                          ",": "unclear", "not sure which one": "unclear",
                                                          ". cant access website": "unclear"}),
 }
+
+# --integrazioni: valori della colonna type -> testo della descrizione (in inglese). Public Body resta per i file già
+# importati; i due nuovi sono le categorie di Davide del 2026-12-21 (#292, PIANO-CLASSIFICAZIONI.md sezione 1 bis)
+TIPI_ENTI = {"Public Fund": "public fund", "Government Agency": "government agency", "Public Body": "public body"}
 
 
 def ritirata(e):
@@ -184,8 +192,8 @@ def main():
         esiti.append((i, "FERMA", motivo))
     for i, r in integrazioni.items():
         dest = canonica(E, i)
-        if r["type"] != "Public Body":
-            motivo = "integrazioni: valore non ammesso %r, solo 'Public Body'" % r["type"]
+        if r["type"] not in TIPI_ENTI:
+            motivo = "integrazioni: valore non ammesso %r, solo %s" % (r["type"], ", ".join(map(repr, TIPI_ENTI)))
         elif dest is None:
             motivo = "integrazioni: scheda assente, o ritirata senza canonica"
         elif dest != i:
@@ -246,8 +254,8 @@ def main():
         testo = "Manual classification, issue #%s; value in the sheet: '%s'%s.%s" % (
             issue, cella, "" if origine == dest else " on retired card %s" % origine, " " + criterio if criterio else "")
         if extra:
-            testo = ("Manual classification as a public body, editorial decision under the rule of issue #292; not taken "
-                     "from the sheet of issue #290. Reason: %s" % extra["reason"])
+            testo = ("Manual classification as a %s, editorial decision under the rule of issue #292; not taken "
+                     "from the sheet of issue #290. Reason: %s" % (TIPI_ENTI[extra["type"]], extra["reason"]))
         for _, altra, _, cella2, link2, _ in voci[1:]:
             testo += " Same judgement in row %s: '%s'%s." % (altra, cella2, ", link " + link2 if url_valido(link2) else "")
         esiti.append((dest, "SCRIVE", "%s -> %s%s%s" % (ora, nuovo, "" if origine == dest else " da %s ritirata" % origine,

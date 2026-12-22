@@ -7,6 +7,8 @@ righe dei fogli veri. Casi:
   - ogni etichetta dei due fogli scrive il valore previsto, una voce di history e una infonodes_field_set; le altre
     schede non cambiano; il risultato passa validate.py e check_b3_branch.py; i valori sono quelli di validate.py;
   - «Public Body» nella colonna del giudizio diventa public_body; la colonna public_kind da sola non scrive niente;
+  - «Public Fund» e «Government Agency» (categorie di Davide, #292, 2026-12-21) nel foglio e in enti-pubblici.csv
+    diventano public_fund e government_agency, con la loro descrizione; un altro tipo in enti-pubblici.csv ferma;
   - riga su una ritirata (anche in catena) senza conflitto e con conflitto; ritirate in ciclo; ritirata che ha già il
     campo, come la lascia un'unione: non ferma l'import;
   - due righe per la stessa scheda: entrambe, con i loro link, nella descrizione e nel rapporto;
@@ -214,6 +216,42 @@ class TestImportClassifications(unittest.TestCase):
             self.assertTrue(e["history"][0]["description"].endswith(CRITERIO))
             self.assertNotIn("evidence_url", e["history"][0])
         self.controlli()
+
+    def test_investitori_categorie_di_davide(self):
+        # le due categorie nuove del 2026-12-21 (#292) nel foglio; Public Body, in uscita, resta ammesso
+        casi = [("IV-0001", "Public Fund", "public_fund"), ("IV-0002", "Government Agency", "government_agency"),
+                ("IV-0003", "Public Body", "public_body")]
+        self.applica(INV, self.foglio(INV, *[(i, v, LINK) for i, v, _ in casi]))
+        dopo = self.schede()
+        for i, cella, valore in casi:
+            self.assertEqual(dopo[i]["sources"]["infonodes"], {INV: valore})
+            self.assertIn("'%s'" % cella, dopo[i]["history"][0]["description"])
+        self.controlli()
+
+    def test_integrazioni_categorie_di_davide(self):
+        foglio = self.foglio(INV, ("IV-0003", "Bank", LINK))
+        opzioni = self.extra("--integrazioni", ("IV-0001", "Public Fund", LINK + "/1", "Sovereign wealth fund."),
+                             ("IV-0002", "Government Agency", LINK + "/2", "Defence ministry."),
+                             ("IV-0004", "Public Body", LINK + "/4", "Public university."))
+        _, out = self.dry_run(INV, foglio, *opzioni)
+        self.assertIn("schede dal foglio 1, dalle integrazioni 3; righe escluse 0", out)
+        self.applica(INV, foglio, *opzioni)
+        dopo = self.schede()
+        for i, valore, testo, motivo in (("IV-0001", "public_fund", "a public fund", "Sovereign wealth fund."),
+                                         ("IV-0002", "government_agency", "a government agency", "Defence ministry."),
+                                         ("IV-0004", "public_body", "a public body", "Public university.")):
+            self.assertEqual(dopo[i]["sources"]["infonodes"], {INV: valore})
+            self.assertEqual(dopo[i]["history"][0]["description"], "Manual classification as %s, editorial decision "
+                             "under the rule of issue #292; not taken from the sheet of issue #290. Reason: %s" % (testo, motivo))
+        self.controlli()
+
+    def test_integrazioni_tipo_sconosciuto(self):
+        # un tipo che non è una delle tre etichette ferma l'import, anche se è il valore del database
+        foglio = self.foglio(INV, ("IV-0002", "Bank"))
+        for valore in ("Sovereign Fund", "public_fund", "Government agency", "Investment Fund"):
+            self.ferma("valore non ammesso %r" % valore, INV, foglio, *self.ente("IV-0001", tipo=valore))
+        self.via("--integrazioni")
+        self.ferma("valore non previsto: 'Public fund'", INV, self.foglio(INV, ("IV-0001", "Public fund")))
 
     def test_stessi_valori_di_validate(self):
         campi = modulo("import_classifications").CAMPI

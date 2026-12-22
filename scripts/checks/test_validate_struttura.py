@@ -7,7 +7,8 @@ modificate in una cartella temporanea, una modifica per copia: ognuna deve
 fallire con il messaggio atteso. I casi di AVVISI invece devono passare e
 mostrare (o non mostrare) un avviso: per ora quello dei paesi scritti in due
 forme, che esclude le schede ritirate (decisione di Nelson, 2026-12-12), e le classificazioni manuali ammesse,
-anche su una scheda ritirata (2026-12-20). Il database del repo non viene toccato.
+anche su una scheda ritirata (2026-12-20), comprese public_fund e government_agency e l'avviso su public_body, in
+uscita (2026-12-22). Il database del repo non viene toccato.
 
 Quando si aggiunge una chiave nelle tabelle di validate.py (TOP_KEYS,
 ENTITY_KEYS, SOURCE_BLOCKS, REL_KEYS) questa prova continua a passare; se un
@@ -134,6 +135,26 @@ def classificazioni_ammesse(db):
     classifica(db, "defence_tech", "no", ritirata=True)   # la lascia così un'unione: nessun errore
 
 
+def categorie_di_davide(db):
+    """Le due categorie del 2026-12-21 (#292) su due investitori IV- attivi."""
+    for v in ("public_fund", "government_agency"):
+        classifica(db, "investor_category", v, "IV-", "fund", "investor")
+
+
+def ente_pubblico_in_uscita(db):
+    """Toglie public_body da tutte le schede e lo mette su una sola attiva: l'avviso la conta."""
+    for e in db["entities"]:
+        if (e["sources"].get("infonodes") or {}).get("investor_category") == "public_body":
+            e["sources"]["infonodes"]["investor_category"] = "government_agency"
+    classifica(db, "investor_category", "public_body", "IV-", "fund", "investor")
+
+
+def ente_pubblico_assente(db):
+    for e in db["entities"]:
+        if (e["sources"].get("infonodes") or {}).get("investor_category") == "public_body":
+            e["sources"]["infonodes"]["investor_category"] = "public_fund"
+
+
 # avvisi (non bloccanti): validate.py deve passare (exit 0) e il testo deve comparire o no
 # (nome, modifica della copia, testo, deve comparire)
 AVVISI = [
@@ -144,6 +165,13 @@ AVVISI = [
      "sources.infonodes.country: the same country in 2 forms: 'USA' (", True),
     ("classificazioni manuali ammesse, null e scheda ritirata compresi: passa",
      classificazioni_ammesse, "VALIDATION PASSED", True),
+    ("investor_category public_fund e government_agency (#292, 2026-12-21): passa",
+     categorie_di_davide, "VALIDATION PASSED", True),
+    ("investor_category public_body, in uscita: passa con un avviso che conta le schede attive",
+     ente_pubblico_in_uscita, "sources.infonodes.investor_category: 'public_body' on 1 active entities, "
+     "value being phased out: to be reclassified as public_fund or government_agency", True),
+    ("nessun public_body: nessun avviso di uscita",
+     ente_pubblico_assente, "being phased out", False),
 ]
 
 

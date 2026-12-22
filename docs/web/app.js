@@ -81,7 +81,9 @@ function typeBadge(t) {
 // Campo assente o null (giudizio tolto): nessun badge, resta solo il tipo («investor»).
 // Sulle schede IN- (aziende che investono anche) il badge dice «investitore: …», per non confonderlo col tipo.
 // Testi in web/i18n.js (org.inv_cat.*), tradotti anche al cambio di lingua (tx).
-const INVESTOR_CATEGORIES = new Set(['venture_capital', 'investment_fund', 'bank', 'company', 'public_body']);
+// Le sei categorie di Davide (#292, 2026-12-21); public_body («ente pubblico») è in uscita e si mostra finché
+// le sue schede non sono riclassificate in public_fund o government_agency.
+const INVESTOR_CATEGORIES = new Set(['venture_capital', 'investment_fund', 'bank', 'company', 'public_fund', 'government_agency', 'public_body']);
 function investorCategory(e) {
   const c = e?.sources?.infonodes?.investor_category;
   return INVESTOR_CATEGORIES.has(c) ? c : null;
