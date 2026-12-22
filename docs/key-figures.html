@@ -57,6 +57,7 @@
     .kf-scope-btn.is-active { background: var(--accent); color: #05130a; }
     [data-theme="light"] .kf-scope-btn.is-active { color: #fff; }
     .kf-scope-count { font-size: var(--fs-xs); color: var(--text-faint); }
+    .kf-note { margin: -16px 0 24px; max-width: 760px; font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh-body); }
     .kf-caveat { margin-top: 30px; max-width: 760px; font-size: var(--fs-sm); color: var(--text-muted); line-height: var(--lh-body); border-left: 2px solid var(--border); padding-left: 14px; }
 
     .lang-switcher { display: flex; gap: 4px; margin-left: 12px; }
@@ -118,6 +119,7 @@
     </span>
     <span class="kf-scope-count" id="kf-scope-count"></span>
   </div>
+  <div class="kf-note" id="kf-note-dtech" data-i18n="kf.note_dtech" hidden></div>
   <div class="kf-grid" id="kf-grid"></div>
   <div class="kf-caveat" id="kf-caveat" hidden></div>
   <div class="kf-caveat" id="kf-caveat-scope" hidden></div>
@@ -161,6 +163,9 @@ try {
     cavScope.setAttribute('data-i18n', 'kf.caveat_scope');
     cavScope.hidden = false;
     document.getElementById('kf-scope').hidden = false;
+    // Nota (PR 6 di reference/PIANO-CLASSIFICAZIONI.md): il perimetro qui è ancora quello largo di
+    // data/defence_criteria.json, non la definizione operativa mostrata nelle schede (cambierà con la PR 8).
+    document.getElementById('kf-note-dtech').hidden = false;
   }
 })();
 
