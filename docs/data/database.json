@@ -100900,7 +100900,7 @@
       ],
       "name": "Abeking & Rasmussen Schiffs- Und Yachtwerft",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q318326",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -101072,6 +101072,15 @@
           "new_value": "Abeking & Rasmussen Schiffs- Und Yachtwerft",
           "author": "patch_rename_entity.py",
           "note": "The EDF build dropped the hyphen of the EDF raw name 'ABEKING & RASMUSSEN SCHIFFS- UND YACHTWERFT SE' (edf_orgs.json organization_name, PIC 946618248); hyphen restored, build capitalisation kept; renamed earlier today for the '&'. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q318326",
+          "description": "wikidata_id set via search: label='Abeking & Rasmussen', description='shipyard in Lemwerder, Lower Saxony, Germany'. Search name used: 'Abeking & Rasmussen Schiffs- Und Yachtwerft'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -101110,6 +101119,18 @@
           "description": "Name corrected: 'Abeking & Rasmussen Schiffs Und Yachtwerft' -> 'Abeking & Rasmussen Schiffs- Und Yachtwerft'. The EDF build dropped the hyphen of the EDF raw name 'ABEKING & RASMUSSEN SCHIFFS- UND YACHTWERFT SE' (edf_orgs.json organization_name, PIC 946618248); hyphen restored, build capitalisation kept; renamed earlier today for the '&'. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q318326 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q318326 set by search_missing_qids.py: Wikidata item of Abeking & Rasmussen, shipyard in Lemwerder, Germany. Decisive evidence: read on 2026-12-23, the item carries the German Lobby Register ID R002102 (P10301), whose page on lobbyregister.bundestag.de is headed 'ABEKING & RASMUSSEN Schiffs- und Yachtwerft SE', the legal name of PIC 946618248 (edf_orgs.json, Lemwerder, www.abeking.com); the item's headquarters Lemwerder and website abeking.com are those of the PIC. Weak point: the commercial register number HRB 210774 and LEI 529900LPV0ORXGGNGX88 (GLEIF) are not on the item; a second item built from French Sirene data, Q131798775 (SIREN 524489168, name ending in AG), describes the same shipyard company.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -103336,7 +103357,7 @@
       ],
       "name": "Agencja Uzbrojenia",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q110428989",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -103429,6 +103450,15 @@
           "call_id": "EDF-EDIRPA-2024-FNLC-AMMO-S2S",
           "projects_fetched_at": "2026-12-10T06:16:06.214627+00:00",
           "description": "edf_participation IN-0455 -> EDF-0078 eu_contribution set to the raw value (1 row, PIC 877179343) (rawdata/edf_calls.json, call EDF-EDIRPA-2024-FNLC-AMMO-S2S, projects fetched 2026-12-10T06:16:06.214627+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q110428989",
+          "description": "wikidata_id set via search: label='Agencja Uzbrojenia', description=''. Search name used: 'Agencja Uzbrojenia'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -103449,6 +103479,18 @@
           "description": "1 edf_participation value(s) (EDF-0078) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q110428989 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q110428989 set by search_missing_qids.py: Wikidata item of the Polish Armament Agency (Agencja Uzbrojenia), Warsaw. Decisive evidence: read on 2026-12-23, the item's label Agencja Uzbrojenia is the legal name of PIC 877179343 (edf_orgs.json, WARSZAWA), and the Polish Wikipedia article linked to the item describes 'jednostka organizacyjna Ministerstwa Obrony Narodowej z siedzibą w Warszawie'; no other item has this name. Weak point: the item has no statements: no website, no headquarters, no identifier.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -105100,7 +105142,7 @@
       ],
       "name": "Airbus Defence And Space GmbH",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q134303142",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -105321,6 +105363,15 @@
           "description": "Manual classification, issue #291; value in the sheet: '.'. Working definition of defence tech adopted by info.nodes (issues #291, #292): a company that produces and sells AI-integrated defence systems (weapons and platforms, targeting or command-and-control software, or hardware and systems built specifically for military use, such as ISR and sensing), where the AI, like the system itself, is developed mainly by the same company; dual-use counts if the military is a primary, active market for the product.",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0464"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q134303142",
+          "description": "wikidata_id set via search: label='Airbus Defence and Space GmbH', description='German company'. Search name used: 'Airbus Defence And Space GmbH'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -105402,6 +105453,18 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0464"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q134303142 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q134303142 set by search_missing_qids.py: Wikidata item of Airbus Defence and Space GmbH, the German company (Taufkirchen), not the division Q15529123 removed from this card on 2026-11-19. Decisive evidence: read on 2026-12-23, the item carries P5785 999991819, the PIC of this card (edf_orgs.json organization_name AIRBUS DEFENCE AND SPACE GMBH), and LEI 529900OFZBZWJFOYDZ63, whose GLEIF record gives AIRBUS DEFENCE AND SPACE GMBH, Taufkirchen, registered as HRB 107648. Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal; the item has no sitelinks and names the division Q15529123 as parent organization.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -105414,7 +105477,7 @@
       ],
       "name": "Airbus Defence And Space SA",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q1128353",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -105635,6 +105698,15 @@
           "description": "Manual classification, issue #291; value in the sheet: '.'. Working definition of defence tech adopted by info.nodes (issues #291, #292): a company that produces and sells AI-integrated defence systems (weapons and platforms, targeting or command-and-control software, or hardware and systems built specifically for military use, such as ISR and sensing), where the AI, like the system itself, is developed mainly by the same company; dual-use counts if the military is a primary, active market for the product.",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0465"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1128353",
+          "description": "wikidata_id set via search: label='Airbus Defence and Space S.A.', description='Spanish aerospace manufacturer, later subsidiary of EADS and Airbus'. Search name used: 'Airbus Defence And Space SA'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -105716,6 +105788,18 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0465"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1128353 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q1128353 set by search_missing_qids.py: Wikidata item of Airbus Defence and Space S.A., the Spanish company formerly named Construcciones Aeronauticas S.A. (CASA) and EADS Construcciones Aeronauticas S.A., not the division Q15529123 removed from this card on 2026-11-19. Decisive evidence: read on 2026-12-23, the item carries the EU VAT number ESA28006104 (P3608) and the official name Airbus Defence and Space S.A.; GLEIF record 529900U1P1JEV71EBO44 gives AIRBUS DEFENCE AND SPACE SA, registered as A28006104, with the other name EADS CONSTRUCCIONES AERONAUTICAS SA; it is the legal name of PIC 999699558 (edf_orgs.json, Getafe), and Getafe is the preferred headquarters on the item. Weak point: the PIC is linked to the tax number by name only; the item mostly describes the history of CASA before the renaming (inception 1923).",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -105728,7 +105812,7 @@
       ],
       "name": "Airbus Defence And Space SAS",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q118465008",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -105949,6 +106033,15 @@
           "description": "Manual classification, issue #291; value in the sheet: '.'. Working definition of defence tech adopted by info.nodes (issues #291, #292): a company that produces and sells AI-integrated defence systems (weapons and platforms, targeting or command-and-control software, or hardware and systems built specifically for military use, such as ISR and sensing), where the AI, like the system itself, is developed mainly by the same company; dual-use counts if the military is a primary, active market for the product.",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0466"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q118465008",
+          "description": "wikidata_id set via search: label='Airbus Defence and Space France', description='French subsidiary of Airbus Defence and Space'. Search name used: 'Airbus Defence And Space SAS'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -106030,6 +106123,18 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0466"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q118465008 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q118465008 set by search_missing_qids.py: Wikidata item of Airbus Defence and Space SAS, the French company (Toulouse), not the division Q15529123 removed from this card on 2026-11-19. Decisive evidence: read on 2026-12-23, the item carries SIREN 393341516 (P1616) and LEI 529900Y4XPC9XGDHPO82; the French Sirene register and GLEIF give AIRBUS DEFENCE AND SPACE SAS, Toulouse, the legal name and city of PIC 999809265 (edf_orgs.json). Weak point: the PIC is linked to the SIREN by name and city only; the item has no sitelinks and its label is Airbus Defence and Space France.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -117586,7 +117691,7 @@
       ],
       "name": "Baltijos Pazangiu Technologiju Institutas",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q50040106",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -117688,6 +117793,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 968727943, 27 projects, €15,314,532 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q50040106",
+          "description": "wikidata_id set via search: label='Baltic Institute of Advanced Technology', description='facility in Vilnius, Lithuania'. Search name used: 'Baltijos Pazangiu Technologiju Institutas'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -117702,6 +117816,18 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q50040106 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q50040106 set by search_missing_qids.py: Wikidata item of the Baltic Institute of Advanced Technology (Baltijos pažangių technologijų institutas, BPTI), Vilnius. Decisive evidence: read on 2026-12-23, the item's Lithuanian label is the legal name of PIC 968727943 (edf_orgs.json, Vilnius); its website bpti.lt names Baltijos pažangių technologijų institutas (BPTI) in Vilnius, and bpti.eu, the EDF website of the PIC, names The Baltic Institute of Advanced Technology (BPTI). Weak point: the item's website domain differs from the EDF website; no registry identifier links the item to the PIC.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -120769,6 +120895,12 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0533"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for BITTIUM WIRELESS OY (business ID 1737565-0); no item found. The group item Bittium Q30302789 was removed from this card on 2026-11-16 and does not describe this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 999647372 return no item; name and full-text searches for Bittium Wireless and Elektrobit Wireless return nothing; no item carries VAT number FI17375650; bittium.com is linked only from the group item Q30302789 and from the phone Bittium Tough Mobile 2, Q68910891. Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; GLEIF has no LEI for the company.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -123899,6 +124031,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for CAFA TECH OU (Tallinn); no item found. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 907711936 return no item; name and full-text searches for Cafa Tech and CAFA Tech OÜ return nothing; no item links to cafatech.com (exturlusage). Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; GLEIF has no LEI for the company and the Estonian register number was not searched.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -130875,6 +131013,12 @@
           "description": "Name corrected: 'Cs France' -> 'Cs Group France'. The EDF build dropped the word 'GROUP'; EDF raw name (edf_calls.json organization_name, PIC 999938275): 'CS GROUP - France'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for CS GROUP - FRANCE (SIREN 393135298); no item found for this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 999938275 return no item; no item carries SIREN 393135298 (P1616); name searches for the company return nothing; the item CS Group Q2932026 describes the listed group, whose parent CS GROUP (CS) is a different company in the Sirene register (SIREN 692000946, closed on 2023-12-30). Weak point: Q2932026 carries no SIREN and has the same head office, Le Plessis-Robinson: it may come to describe this company now that the former parent is closed.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -131207,7 +131351,7 @@
       ],
       "name": "CyRIC Cyprus Research And Innovation Center",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30256188",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -131376,6 +131520,15 @@
           "new_value": "CyRIC Cyprus Research And Innovation Center",
           "author": "patch_rename_entity.py",
           "note": "The EDF build split a dotted acronym or legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 952429809): 'CY.R.I.C CYPRUS RESEARCH AND INNOVATION CENTER LTD'; the company writes its acronym 'CyRIC' (ebn.eu member page). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30256188",
+          "description": "wikidata_id set via search: label='Cyprus Research and Innovation Center', description='Cypriot company; operates the IoT hardware store shopioT for businesses and int. Search name used: 'CyRIC Cyprus Research And Innovation Center'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -131402,6 +131555,18 @@
           "description": "Name corrected: 'Cy R I C Cyprus Research And Innovation Center' -> 'CyRIC Cyprus Research And Innovation Center'. The EDF build split a dotted acronym or legal form into single letters; EDF raw name (edf_calls.json organization_name, PIC 952429809): 'CY.R.I.C CYPRUS RESEARCH AND INNOVATION CENTER LTD'; the company writes its acronym 'CyRIC' (ebn.eu member page). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30256188 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30256188 set by search_missing_qids.py: Wikidata item of the Cyprus Research and Innovation Center (CyRIC), Nicosia. Decisive evidence: read on 2026-12-23, the item's label is the legal name of PIC 952429809 without the acronym and LTD (edf_orgs.json organization_name CY.R.I.C CYPRUS RESEARCH AND INNOVATION CENTER LTD, LEFKOSIA), its website cyric.eu is the EDF website of the PIC and its headquarters is Nicosia; the ROR record 01ha10g31 gives the acronym CyRIC, the same website and Nicosia. Weak point: no PIC and no registry number; the website was added to the item on 2026-12-18 from the ROR record, so the two are one source; a second website, shopiot.eu, was added on 2026-12-20.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -133353,6 +133518,12 @@
           "description": "QID Q950580 removed: on Wikidata it is 'Damen Group'. Why the entity had it: assigned by name search on 2026-04-12 as the group QID, removed by hand on 2026-04-23 (parent, not this entity), put back by search_missing_qids.py on 2026-06-18; on Wikidata Q950580 is the parent group (corporate group, Gorinchem). The entity is: Damen Naval B.V. (KvK 89106253, Vlissingen, incorporated 2023-01-26 per a registry aggregator), a legal entity within the Damen Shipyards Group; separate from Damen Schelde Naval Shipbuilding (IN-0601, its own QID Q1158347). No QID for Damen Naval B.V. looked up yet (absence of evidence, not evidence of absence).",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-14"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for DAMEN NAVAL BV (Vlissingen); no item found. The group item Damen Group Q950580 was removed from this card on 2026-11-14 and does not describe this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 874038774 return no item; name and full-text searches for Damen Naval return nothing; no item carries KvK number 89106253; damennaval.com is linked only from Q1158347 (Damen Schelde Naval Shipbuilding), the QID of card IN-0601, which has another PIC. Weak point: Q1158347 uses the website of this card (damennaval.com), so a later website search will propose it again: it stays on IN-0601; the KvK number comes from an aggregator; an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -136622,6 +136793,12 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0617"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for DEIMOS ENGINEERING AND SYSTEMS SLU (Puertollano); no item found for this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 952545239 return no item; name and full-text searches for Deimos Engineering and Systems return nothing; elecnor-deimos.com is linked only from Q39053820 (Elecnor Deimos, alias Deimos Space, headquarters Tres Cantos, ROR 02jygec53), which describes the Deimos business as a whole. Weak point: Q39053820 has the EDF website of this card, so a later website search will propose it again; GLEIF has no LEI for the company and the Spanish register number was not searched.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -140646,7 +140823,7 @@
       ],
       "name": "Patrimoine de l'Ecole royale militaire",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q1515214",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -140837,6 +141014,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 999831575, 16 projects, €10,173,978 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1515214",
+          "description": "wikidata_id set via search: label='Royal Military Academy', description='Military university of Belgium'. Search name used: \"Patrimoine de l'Ecole royale militaire\". Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -140857,6 +141043,18 @@
           "description": "Entity IN-1439 (Patrimoine De L'Ecole Royale Militaire Vermogen Van De Koninklijke Militaire School) merged into this one on 2026-12-05 and left as a retired entity.",
           "author": "merge_entities.py",
           "datestamp": "2026-12-05"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1515214 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q1515214 set by search_missing_qids.py: Wikidata item of the Royal Military Academy of Belgium (École royale militaire), Brussels. Decisive evidence: read on 2026-12-23, the item carries the Belgian enterprise number 0209460513 (P3376), which the Crossroads Bank for Enterprises gives for Patrimoine de l'Ecole royale militaire / Vermogen van de Koninklijke Militaire School, the legal name of PIC 999831575 (edf_orgs.json); the item's website rma.ac.be is the EDF website of the PIC. Weak point: the item describes the academy, while the registered entity is its patrimony with legal personality.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -144913,7 +145111,7 @@
       ],
       "name": "Ericsson AB",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q18289280",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -145221,6 +145419,15 @@
           "description": "Manual classification, issue #291; value in the sheet: 'NO'. Working definition of defence tech adopted by info.nodes (issues #291, #292): a company that produces and sells AI-integrated defence systems (weapons and platforms, targeting or command-and-control software, or hardware and systems built specifically for military use, such as ISR and sensing), where the AI, like the system itself, is developed mainly by the same company; dual-use counts if the military is a primary, active market for the product.",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0655"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q18289280",
+          "description": "wikidata_id set via search: label='Ericsson AB', description=''. Search name used: 'Ericsson AB'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -145326,6 +145533,18 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0655"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q18289280 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q18289280 set by search_missing_qids.py: Wikidata item of Ericsson AB (Sweden), not the group item Q52618 removed from this card on 2026-11-19. Decisive evidence: read on 2026-12-23, the item carries P5785 999910921, the PIC of this card (edf_orgs.json organization_name ERICSSON AB, Stockholm), and EU VAT number SE556056625801, which contains 556056-6258, the registration number that GLEIF (549300MLH00Y3BN4HD49) gives for Ericsson AB, Stockholm. Weak point: a second item, Q10487583 (Ericsson Radio Systems AB, alias Ericsson AB), carries the same registration number 556056-6258 and LEI 549300MLH00Y3BN4HD49 but no PIC: under Nelson's rule of 2026-12-11 the item with the PIC is chosen; the PIC statement was not checked against the EU Participant Portal.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -164781,6 +165000,12 @@
           "description": "QID Q1661823 removed: on Wikidata it is 'Indra Sistemas'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Indra Espacio Slu' to the item of the Indra Sistemas group; removed before by manual patch on 2026-04-23. The QID stays on IN-0753. The entity is: Indra Espacio, S.L.U., a Spanish sociedad limitada unipersonal created in 2024 as the beneficiary of the segregation of the space business of Indra Sistemas, S.A.; wholly owned by Indra Sistemas, S.A.; a separate legal entity, not the parent group card. A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: BORME announcement BORME-C-2024-4032 (reopened), phrases: 'una sociedad de responsabilidad limitada de nueva creación íntegramente participada por la Sociedad Segregada denominada Indra Espacio, S.L.U.' and 'INDRA SISTEMAS, S.A. (SOCIEDAD SEGREGADA) INDRA ESPACIO, S.L.U. (SOCIEDAD BENEFICIARIA DE NUEVA CREACIÓN)'. Weak point: The NIF B55437891 comes only from an aggregator (einforma.com); the BORME notice does not state it and no LEI was found. The verdict does not depend on the NIF.",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for INDRA ESPACIO SLU; no item found. The group item Indra Sistemas Q1661823 (card IN-0753) was removed from this card on 2026-11-16 and does not describe this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 877159943 return no item; name and full-text searches for Indra Espacio return only the group item Q1661823; no item for Indra Space or indraspace.es. Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; the company was created in 2024 and GLEIF has no LEI for it.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -172649,7 +172874,7 @@
       ],
       "name": "Isd Ae",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30290210",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -172760,6 +172985,15 @@
           "new_value": "Isd Ae",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'ISD LYSEIS OLOKRIROMENON SYSTIMATONANONYMOS ETAIREIA' (edf_orgs.json organization_name, PIC 997607656) is the transliterated Greek legal name; name as the company uses it in Latin script, reopened page https://www.isd.gr/terms-conditions: 'trade name “I.S.D. S.A.”'; Greek legal form written compact as for the other Greek cards. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10."
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30290210",
+          "description": "wikidata_id set via search: label='Integrated Systems Development (Greece)', description='company in Marousi, Greece'. Search name used: 'Isd Ae'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -172780,6 +173014,18 @@
           "description": "Name corrected: 'Isd Lyseis Olokriromenon Systimatonanonymos Etaireia' -> 'Isd Ae'. EDF raw name 'ISD LYSEIS OLOKRIROMENON SYSTIMATONANONYMOS ETAIREIA' (edf_orgs.json organization_name, PIC 997607656) is the transliterated Greek legal name; name as the company uses it in Latin script, reopened page https://www.isd.gr/terms-conditions: 'trade name “I.S.D. S.A.”'; Greek legal form written compact as for the other Greek cards. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30290210 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30290210 set by search_missing_qids.py: Wikidata item of Integrated Systems Development (ISD), company in Marousi, Greece. Decisive evidence: the item carries ROR 02wghjg14; the ROR record (reopened on 2026-12-23) gives the acronym ISD, the website https://www.isd.gr/ and the location Marousi, that is the EDF website and city of PIC 997607656 (edf_orgs.json organization_name ISD LYSEIS OLOKRIROMENON SYSTIMATONANONYMOS ETAIREIA, MAROUSSI, www.isd.gr); Marousi is also the item's headquarters. Weak point: the website is only in the ROR record, not on the item; the item has no registry number and its label is not the legal name.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -189688,7 +189934,7 @@
       ],
       "name": "Ministerie Van Defensie",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q2119820",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -189791,6 +190037,15 @@
           "call_id": "EDF-EDIRPA-2024-FNLC-AMMO-S2S",
           "projects_fetched_at": "2026-12-10T06:16:06.214627+00:00",
           "description": "edf_participation IN-0881 -> EDF-0078 eu_contribution set to the raw value (1 row, PIC 959680462) (rawdata/edf_calls.json, call EDF-EDIRPA-2024-FNLC-AMMO-S2S, projects fetched 2026-12-10T06:16:06.214627+00:00). EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q2119820",
+          "description": "wikidata_id set via search: label='Ministry of Defence of the Netherlands', description='Dutch government ministry responsible for military, veterans, and national defe. Search name used: 'Ministerie Van Defensie'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -189805,6 +190060,18 @@
           "description": "1 edf_participation value(s) (EDF-0078) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q2119820 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q2119820 set by search_missing_qids.py: Wikidata item of the Ministry of Defence of the Netherlands (Ministerie van Defensie), The Hague. Decisive evidence: read on 2026-12-23, the item's Dutch label Ministerie van Defensie is the legal name of PIC 959680462 (edf_orgs.json, Den Haag), its type is ministry of the Netherlands and its headquarters is The Hague. Weak point: the PIC has no website and no registry identifier links the item to it; a ministry is part of the State, not a separate legal person.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -203552,6 +203819,12 @@
           "description": "2 edf_participation value(s) (EDF-0002, EDF-0035) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for PATRIA AVIATION OY (business ID 0869036-8); no item for the company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 899023064 return no item; no item carries LEI 743700DATZCTDQLYDH04 or VAT number FI08690368; the only item named Patria Aviation, Q11886874, has no statements about the company and its Finnish Wikipedia article describes a business unit of the Patria group (liiketoimintayksikkö) that includes the company Patria Aerostructures. Weak point: the business unit and the company largely overlap, so Q11886874 could be reconsidered if it gets a registry number; an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -215714,7 +215987,7 @@
       ],
       "name": "Saab Kockums",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q1408079",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -215861,6 +216134,15 @@
           "new_value": "Saab Kockums",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'SAAB KOCKUMS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 998683871); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q1408079",
+          "description": "wikidata_id set via search: label='Kockums', description='shipyard in Malmö, Sweden'. Search name used: 'Saab Kockums'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -215887,6 +216169,18 @@
           "description": "Name corrected: 'Saab Kockums Aktiebolag' -> 'Saab Kockums'. EDF raw name 'SAAB KOCKUMS AKTIEBOLAG' (edf_orgs.json organization_name, PIC 998683871); AKTIEBOLAG is the AB legal form written in full; dropped as on the 40 Swedish cards whose raw name carries AB or AKTIEBOLAG and whose name carries no form (the build drops AB; IN-1329 'SAAB AKTIEBOLAG' is named 'Saab'). Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-11"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q1408079 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q1408079 set by search_missing_qids.py: Wikidata item of Kockums, today Saab Kockums AB, shipyard company in Malmo, Sweden. Decisive evidence: read on 2026-12-23, the item has the alias SAAB Kockums AB, the legal form aktiebolag, the owner Saab, the headquarters Malmo and the website saab.com, that is the city and website of PIC 998683871 (edf_orgs.json organization_name SAAB KOCKUMS AKTIEBOLAG, Malmo, www.saab.com); its English Wikipedia article is titled Saab Kockums and describes Saab Kockums AB. Weak point: the item is typed as a shipyard with inception 1840 and covers the history before the present company; the registration number 556205-5623 and LEI 549300PWJZ31RPYPZI53 that GLEIF gives for Saab Kockums Aktiebolag are not on any Wikidata item.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -224114,7 +224408,7 @@
       ],
       "name": "Siec Badawcza Lukasiewicz Instytut Lotnictwa",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q6039917",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -224216,6 +224510,15 @@
           },
           "new": null,
           "description": "EDF participant data updated: PIC 892488077, 10 projects, €9,256,803 EU contribution (from edf_calls.json)"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q6039917",
+          "description": "wikidata_id set via search: label='Institute of Aviation, Warsaw', description='research institute'. Search name used: 'Siec Badawcza Lukasiewicz Instytut Lotnictwa'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -224230,6 +224533,18 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q6039917 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q6039917 set by search_missing_qids.py: Wikidata item of the Institute of Aviation (Instytut Lotnictwa), Warsaw, today part of the Lukasiewicz Research Network. Decisive evidence: the item carries ROR 003g5mn55; the ROR record (reopened on 2026-12-23) gives the label Sieć Badawcza Łukasiewicz - Instytut Lotnictwa, the website https://ilot.lukasiewicz.gov.pl and the location Warsaw, that is the legal name, website and city of PIC 892488077 (edf_orgs.json). Weak point: the item has no PIC and no registry number (GLEIF record 259400F1DKX1FXAH4U51 gives 0000862006, found on no item); its website (P856) is the older domain ilot.edu.pl.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -241977,7 +242292,7 @@
       ],
       "name": "Thales Alenia Space France",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q131652019",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -242216,6 +242531,15 @@
           "description": "Manual classification, issue #291; value in the sheet: 'NO'. Working definition of defence tech adopted by info.nodes (issues #291, #292): a company that produces and sells AI-integrated defence systems (weapons and platforms, targeting or command-and-control software, or hardware and systems built specifically for military use, such as ISR and sensing), where the AI, like the system itself, is developed mainly by the same company; dual-use counts if the military is a primary, active market for the product.",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-1133"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q131652019",
+          "description": "wikidata_id set via search: label='Thales Alenia Space France', description='subsidiary company in France'. Search name used: 'Thales Alenia Space France'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -242296,6 +242620,18 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-1133"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q131652019 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q131652019 set by search_missing_qids.py: Wikidata item of THALES ALENIA SPACE FRANCE, the French company (Toulouse), not the group item Q128356 removed from this card on 2026-12-04. Decisive evidence: read on 2026-12-23, the item carries SIREN 414725101 (P1616), which the French Sirene register gives to THALES ALENIA SPACE FRANCE, head office in Toulouse: the SIREN already recorded on this card on 2026-12-04, and the legal name and city of PIC 999908205 (edf_orgs.json). Weak point: the item was built from Sirene data and has no sitelinks; the PIC is linked to the SIREN by name and city only.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -244825,6 +245161,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for THALES ESPANA SISTEMAS SA (Leganes); no item found for this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 991579009 return no item; name and full-text searches for Thales España Sistemas and Thales España return nothing; the Spanish pages of thalesgroup.com are linked only from Q30338121 (Thales, Spanish business, headquarters Madrid, ROR 03340ra78) and Q6143870 (Thales Alenia Space España), which do not name this company. Weak point: Q30338121 describes Thales in Spain without saying which legal entity it is, so it could overlap with this company; the Spanish register number was not searched.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -259771,7 +260113,7 @@
       ],
       "name": "Xenics",
       "sector": null,
-      "wikidata_id": null,
+      "wikidata_id": "Q30285526",
       "sources": {
         "edf": {
           "extracted_at": "2026-12-10",
@@ -259943,6 +260285,15 @@
           "description": "Manual classification, issue #291; value in the sheet: 'NO'. Working definition of defence tech adopted by info.nodes (issues #291, #292): a company that produces and sells AI-integrated defence systems (weapons and platforms, targeting or command-and-control software, or hardware and systems built specifically for military use, such as ISR and sensing), where the AI, like the system itself, is developed mainly by the same company; dual-use counts if the military is a primary, active market for the product.",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-1221"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "wikidata",
+          "author": "search_missing_qids.py",
+          "field": "wikidata_id",
+          "old": null,
+          "new": "Q30285526",
+          "description": "wikidata_id set via search: label='Xenics (Belgium)', description='company in Leuven, Belgium'. Search name used: 'Xenics'. Human-reviewed via qid_candidates.json before applying."
         }
       ],
       "validation": [
@@ -259979,6 +260330,18 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-1221"
+        },
+        {
+          "status": "needs_review",
+          "description": "wikidata_id Q30285526 applied from qid_candidates.json (human-approved). Run enrich_wikidata.py to populate sources.wikidata block.",
+          "author": "search_missing_qids.py",
+          "datestamp": "2026-12-23"
+        },
+        {
+          "status": "confirmed",
+          "description": "QID Q30285526 set by search_missing_qids.py: Wikidata item of Xenics, Leuven, today Exosens Imaging Belgium NV (enterprise number 0473.044.848). Decisive evidence: the Belgian official gazette (company annexes, read on 2026-12-23) lists the same number 473.044.848 as XENICS NV, then EXOSENS ADVANCED IMAGING BELGIUM NV (June 2026), the legal name of PIC 996151880 (edf_orgs.json, Leuven, www.xenics.com), then EXOSENS IMAGING BELGIUM NV; the item carries ROR 02nj1s179, whose record gives the website https://www.xenics.com/, Leuven and the year 2000, and the Crossroads Bank for Enterprises gives the start date 16 October 2000 and a seat in Leuven. Weak point: the item carries no registry number and no website of its own (the website is in the ROR record); its label Xenics (Belgium) is the former name.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -415937,6 +416300,12 @@
           "description": "Name corrected: 'Ellinika Pyromachika Anonymi Etaireia' -> 'Hellenic Ammunition Ae'. EDF raw name 'ELLINIKA PYROMACHIKA ANONYMI ETAIREIA' (edf_orgs.json organization_name, PIC 865570092) is the transliterated Greek legal name; name as the company uses it in Latin script, page text returned by Exa search https://hellenicammunition.com: 'The new company, Hellenic Ammunition S.A., is based in Lavrio, near Athens.'; Greek legal form written compact as for the other Greek cards. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for Hellenic Ammunition (ELLINIKA PYROMACHIKA ANONYMI ETAIREIA, Lavrio); no item found. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 865570092 return no item; name and full-text searches for Hellenic Ammunition, Ellinika Pyromachika and the Greek form return nothing; no item links to hellenicammunition.com (exturlusage). Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; GLEIF has no LEI for the company, so the search relies on name, PIC and website.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
