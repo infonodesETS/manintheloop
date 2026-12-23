@@ -397707,7 +397707,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "Cayman Islands"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397731,6 +397733,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Cayman Islands",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm",
+          "description": "Country where the fund is organized and has its registered address (c/o Maples, Grand Cayman), as stated in the issuer's proxy; its investment manager is in the United States. Same treatment as Alto Opportunity Master Fund in the same proxy. Source: https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm"
         }
       ],
       "validation": [
@@ -397739,6 +397751,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country where the fund is organized and has its registered address (c/o Maples, Grand Cayman), as stated in the issuer's proxy; its investment manager is in the United States. Same treatment as Alto Opportunity Master Fund in the same proxy.",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -403649,7 +403671,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "Switzerland"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -403673,6 +403697,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Switzerland",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/861177/000086117724000009/Logitec_4Q2023_initial.txt",
+          "description": "The stake is reported by UBS Group AG and its subsidiaries; the Schedule 13G gives Switzerland as place of organization of UBS Group AG, and the issuer's proxy gives its Zurich address. The card keeps the name written in the proxy row. Source: https://www.sec.gov/Archives/edgar/data/861177/000086117724000009/Logitec_4Q2023_initial.txt"
         }
       ],
       "validation": [
@@ -403681,6 +403715,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "The stake is reported by UBS Group AG and its subsidiaries; the Schedule 13G gives Switzerland as place of organization of UBS Group AG, and the issuer's proxy gives its Zurich address. The card keeps the name written in the proxy row.",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/861177/000086117724000009/Logitec_4Q2023_initial.txt",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
