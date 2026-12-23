@@ -8,6 +8,9 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-23 · #344 · dati: Paese degli ultimi 15 gestori con quote SEC; Paesi piccoli nella mappa
+- 2026-12-23 · #343 · dati: Paese di 80 gestori con quote SEC, dall'indirizzo nel proxy
+- 2026-12-22 · #342 · docs: registro di #340 e #341, ripartenza aggiornata
 - 2026-12-22 · #341 · dati: date di fondazione da Wikidata secondo la precisione, 199 schede da AAAA-01-01 ad AAAA (patch_wikidata_inception_precision.py)
 - 2026-12-22 · #340 · docs: chiusura della sessione del 2026-12-22 (#329-#339 registrate, ripartenza)
 - 2026-12-22 · #339 · import_sec_ownership.py: fermo sulle chiavi ripetute in tutto il file della release
