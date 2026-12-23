@@ -120895,6 +120895,12 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0533"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for BITTIUM WIRELESS OY (business ID 1737565-0); no item found. The group item Bittium Q30302789 was removed from this card on 2026-11-16 and does not describe this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 999647372 return no item; name and full-text searches for Bittium Wireless and Elektrobit Wireless return nothing; no item carries VAT number FI17375650; bittium.com is linked only from the group item Q30302789 and from the phone Bittium Tough Mobile 2, Q68910891. Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; GLEIF has no LEI for the company.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -124025,6 +124031,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for CAFA TECH OU (Tallinn); no item found. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 907711936 return no item; name and full-text searches for Cafa Tech and CAFA Tech OÜ return nothing; no item links to cafatech.com (exturlusage). Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; GLEIF has no LEI for the company and the Estonian register number was not searched.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -131001,6 +131013,12 @@
           "description": "Name corrected: 'Cs France' -> 'Cs Group France'. The EDF build dropped the word 'GROUP'; EDF raw name (edf_calls.json organization_name, PIC 999938275): 'CS GROUP - France'. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for CS GROUP - FRANCE (SIREN 393135298); no item found for this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 999938275 return no item; no item carries SIREN 393135298 (P1616); name searches for the company return nothing; the item CS Group Q2932026 describes the listed group, whose parent CS GROUP (CS) is a different company in the Sirene register (SIREN 692000946, closed on 2023-12-30). Weak point: Q2932026 carries no SIREN and has the same head office, Le Plessis-Robinson: it may come to describe this company now that the former parent is closed.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -133500,6 +133518,12 @@
           "description": "QID Q950580 removed: on Wikidata it is 'Damen Group'. Why the entity had it: assigned by name search on 2026-04-12 as the group QID, removed by hand on 2026-04-23 (parent, not this entity), put back by search_missing_qids.py on 2026-06-18; on Wikidata Q950580 is the parent group (corporate group, Gorinchem). The entity is: Damen Naval B.V. (KvK 89106253, Vlissingen, incorporated 2023-01-26 per a registry aggregator), a legal entity within the Damen Shipyards Group; separate from Damen Schelde Naval Shipbuilding (IN-0601, its own QID Q1158347). No QID for Damen Naval B.V. looked up yet (absence of evidence, not evidence of absence).",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-14"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for DAMEN NAVAL BV (Vlissingen); no item found. The group item Damen Group Q950580 was removed from this card on 2026-11-14 and does not describe this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 874038774 return no item; name and full-text searches for Damen Naval return nothing; no item carries KvK number 89106253; damennaval.com is linked only from Q1158347 (Damen Schelde Naval Shipbuilding), the QID of card IN-0601, which has another PIC. Weak point: Q1158347 uses the website of this card (damennaval.com), so a later website search will propose it again: it stays on IN-0601; the KvK number comes from an aggregator; an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -136769,6 +136793,12 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-0617"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for DEIMOS ENGINEERING AND SYSTEMS SLU (Puertollano); no item found for this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 952545239 return no item; name and full-text searches for Deimos Engineering and Systems return nothing; elecnor-deimos.com is linked only from Q39053820 (Elecnor Deimos, alias Deimos Space, headquarters Tres Cantos, ROR 02jygec53), which describes the Deimos business as a whole. Weak point: Q39053820 has the EDF website of this card, so a later website search will propose it again; GLEIF has no LEI for the company and the Spanish register number was not searched.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -164970,6 +165000,12 @@
           "description": "QID Q1661823 removed: on Wikidata it is 'Indra Sistemas'. Why the entity had it: Re-applied on 2026-06-18 by search_missing_qids.py from the name 'Indra Espacio Slu' to the item of the Indra Sistemas group; removed before by manual patch on 2026-04-23. The QID stays on IN-0753. The entity is: Indra Espacio, S.L.U., a Spanish sociedad limitada unipersonal created in 2024 as the beneficiary of the segregation of the space business of Indra Sistemas, S.A.; wholly owned by Indra Sistemas, S.A.; a separate legal entity, not the parent group card. A correct QID may not exist: to be searched with the QID pipeline. Decisive evidence: BORME announcement BORME-C-2024-4032 (reopened), phrases: 'una sociedad de responsabilidad limitada de nueva creación íntegramente participada por la Sociedad Segregada denominada Indra Espacio, S.L.U.' and 'INDRA SISTEMAS, S.A. (SOCIEDAD SEGREGADA) INDRA ESPACIO, S.L.U. (SOCIEDAD BENEFICIARIA DE NUEVA CREACIÓN)'. Weak point: The NIF B55437891 comes only from an aggregator (einforma.com); the BORME notice does not state it and no LEI was found. The verdict does not depend on the NIF.",
           "author": "patch_qid_removed.py",
           "datestamp": "2026-11-16"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for INDRA ESPACIO SLU; no item found. The group item Indra Sistemas Q1661823 (card IN-0753) was removed from this card on 2026-11-16 and does not describe this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 877159943 return no item; name and full-text searches for Indra Espacio return only the group item Q1661823; no item for Indra Space or indraspace.es. Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; the company was created in 2024 and GLEIF has no LEI for it.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -203783,6 +203819,12 @@
           "description": "2 edf_participation value(s) (EDF-0002, EDF-0035) updated from rawdata/edf_calls.json (md5 a43bf0bb30f9ae8bbe7b56c252eb8b46); old values in history. EDF participation amounts and project fields updated from the full EDF fetch of 2026-12-10 adopted as rawdata/edf_calls.json (decision 1 and 2b of Nelson, 2026-12-10); applied under Nelson's autonomy rule of 2026-12-04",
           "author": "patch_edf_participation.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for PATRIA AVIATION OY (business ID 0869036-8); no item for the company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 899023064 return no item; no item carries LEI 743700DATZCTDQLYDH04 or VAT number FI08690368; the only item named Patria Aviation, Q11886874, has no statements about the company and its Finnish Wikipedia article describes a business unit of the Patria group (liiketoimintayksikkö) that includes the company Patria Aerostructures. Weak point: the business unit and the company largely overlap, so Q11886874 could be reconsidered if it gets a registry number; an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -245119,6 +245161,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for THALES ESPANA SISTEMAS SA (Leganes); no item found for this company. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 991579009 return no item; name and full-text searches for Thales España Sistemas and Thales España return nothing; the Spanish pages of thalesgroup.com are linked only from Q30338121 (Thales, Spanish business, headquarters Madrid, ROR 03340ra78) and Q6143870 (Thales Alenia Space España), which do not name this company. Weak point: Q30338121 describes Thales in Spain without saying which legal entity it is, so it could overlap with this company; the Spanish register number was not searched.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -416252,6 +416300,12 @@
           "description": "Name corrected: 'Ellinika Pyromachika Anonymi Etaireia' -> 'Hellenic Ammunition Ae'. EDF raw name 'ELLINIKA PYROMACHIKA ANONYMI ETAIREIA' (edf_orgs.json organization_name, PIC 865570092) is the transliterated Greek legal name; name as the company uses it in Latin script, page text returned by Exa search https://hellenicammunition.com: 'The new company, Hellenic Ammunition S.A., is based in Lavrio, near Athens.'; Greek legal form written compact as for the other Greek cards. Proposed by Claude (agents Mammolo, Eolo, Dotto 2), reviewed by independent agents (Gongolo, Cucciolo, Brontolo 2, Pisolo), approved by Nelson on 2026-12-10.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-10"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata for Hellenic Ammunition (ELLINIKA PYROMACHIKA ANONYMI ETAIREIA, Lavrio); no item found. Decisive evidence: searched on 2026-12-23: Wikidata SPARQL and haswbstatement on P5785 for PIC 865570092 return no item; name and full-text searches for Hellenic Ammunition, Ellinika Pyromachika and the Greek form return nothing; no item links to hellenicammunition.com (exturlusage). Weak point: an absence is not proven: an item without PIC or registry number, or with a differently written label, may exist; GLEIF has no LEI for the company, so the search relies on name, PIC and website.",
+          "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
