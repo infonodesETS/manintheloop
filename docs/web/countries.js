@@ -1,9 +1,9 @@
 // ── Nomi dei Paesi: normalizzazione condivisa ────────────────────────────────
 //
-// Le quattro fonti del database scrivono lo stesso Paese in modi diversi:
+// Le fonti del database scrivono lo stesso Paese in modi diversi:
 // EDF usa "Czechia" e "Netherlands", Crunchbase "Czech Republic" e "The
-// Netherlands", Wikidata a volte "Russian Federation". Senza questa mappa lo
-// stesso Paese si spezza in due voci e nessuna delle due arriva in cima alle
+// Netherlands", Wikidata a volte "Russian Federation", iShares "Korea (South)".
+// Senza questa mappa lo stesso Paese si spezza in due voci e nessuna delle due arriva in cima alle
 // classifiche: gli Stati Uniti risultavano 117 + 56 investitori invece di 173.
 //
 // La forma canonica è quella usata dai dati EDF, che sono la fonte principale
@@ -34,6 +34,7 @@
     'russian federation':         'Russia',
     'slovakia (slovak republic)': 'Slovakia',
     'republic of korea':          'South Korea',
+    'korea (south)':              'South Korea',   // iShares
 
     // Non sono Paesi: vanno scartati, non conteggiati.
     // 'Internationality' è il valore che Wikidata assegna all'Unione Europea.
@@ -51,11 +52,29 @@
     return trimmed;
   }
 
+  // Paese dal blocco iShares. Viene per ultimo perché `location` è il Paese che
+  // il fondo assegna al titolo, non una sede verificata. sources.ishares è una
+  // lista (la stessa società può stare in più ETF): se le voci danno Paesi
+  // diversi, il risultato è null e non una scelta arbitraria.
+  function isharesCountry(blocks) {
+    if (!Array.isArray(blocks)) return null;
+    var found = null;
+    for (var i = 0; i < blocks.length; i++) {
+      var c = normalizeCountry((blocks[i] || {}).location);
+      if (!c) continue;
+      if (found && c !== found) return null;
+      found = c;
+    }
+    return found;
+  }
+
   // Ricava il Paese di un'entità dalle sue fonti, in ordine di affidabilità:
   //
   //   1. infonodes  — verifiche fatte a mano dalla redazione, hanno la meglio
   //   2. edf        — dichiarato dal beneficiario nel record del progetto
-  //   3. wikidata   — ultima risorsa
+  //   3. wikidata
+  //   4. crunchbase — sede, solo con { useHeadquarters: true } (vedi sotto)
+  //   5. ishares    — ultima risorsa, solo se le fonti qui sopra non danno un Paese
   //
   // EDF precede Wikidata perché descrive la singola entità giuridica che ha
   // incassato i fondi, mentre Wikidata associa spesso il nome alla capogruppo:
@@ -78,7 +97,7 @@
       var hq = (s.crunchbase || {}).headquarters;
       if (hq) raw = String(hq).split(',').pop();
     }
-    return normalizeCountry(raw);
+    return normalizeCountry(raw) || isharesCountry(s.ishares);
   }
 
   // ── Country name → ISO 3166-1 numeric code ──────────────────────────────────
@@ -128,6 +147,7 @@
     'British Virgin Islands': 92,
     'United Arab Emirates': 784, 'EAU (Dubai)': 784,
     'Saudi Arabia': 682,
+    'Qatar': 634,
     'Portugal': 620,
     'Greece': 300,
     'Hungary': 348,
