@@ -10,6 +10,8 @@ svuota con patch_clear_infonodes.py (che conserva il vecchio valore nella histor
 ATTIVA ha gia lo stesso valore (segno di duplicato o di scheda di gruppo: da guardare a mano, non da forzare).
 country (dal 2026-12-20): la fonte deve essere un URL http(s); il valore deve essere un nome di Paese gia usato dalle
 schede attive, non una forma corretta da patch_normalize_infonodes_country.py; il controllo di unicita non vale.
+Solo per country (dal 2026-12-23): se sources.infonodes e null esplicito (gestori IV- nati dall'import SEC; non le EDF-, che non hanno la chiave) il blocco nasce con
+il solo campo country, come fa import_classifications.py; per tax_id e website una scheda senza blocco resta rifiutata.
 
 Scrive: history (append-only) {field: "sources.infonodes.<campo>", old: null, new: valore, source_ref, ...} e una sola
 validation `infonodes_field_set` con la fonte. Non tocca altri campi, altre entita, relazioni.
@@ -81,6 +83,10 @@ def main():
     if retired(e):
         sys.exit("ERRORE: %s e una scheda ritirata." % a.entity)
     inf = (e.get("sources") or {}).get("infonodes")
+    nuovo_blocco = (a.field == "country" and isinstance(e.get("sources"), dict)
+                    and "infonodes" in e["sources"] and inf is None)  # null esplicito: non le EDF-, che non hanno la chiave
+    if nuovo_blocco:  # 2026-12-23: gestori IV- dell'import SEC, nati con sources.infonodes null
+        inf = {}
     if not isinstance(inf, dict):
         sys.exit("ERRORE: %s non ha sources.infonodes." % a.entity)
     if inf.get(a.field) is not None:
@@ -102,13 +108,16 @@ def main():
         sys.exit("ERRORE: lo stesso %s e gia su schede attive %s: guardare a mano (duplicato o gruppo), non forzare." % (a.field, others))
 
     print("%s patch_set_infonodes: %s (%s)" % ("APPLICA" if a.apply else "DRY-RUN", a.entity, e["name"]))
-    print("  sources.infonodes.%s: null -> %r" % (a.field, value))
+    print("  sources.infonodes.%s: null -> %r%s" % (a.field, value,
+                                                     "  (sources.infonodes era null: nasce con il solo country)" if nuovo_blocco else ""))
     print("  fonte: %s" % a.source)
     print("  motivo: %s" % a.why)
     if not a.apply:
         print("\nDRY-RUN: nessuna modifica scritta.")
         return
     inf[a.field] = value
+    if nuovo_blocco:
+        e["sources"]["infonodes"] = inf
     e.setdefault("history", []).append({"date": TODAY, "source": "manual", "author": AUTHOR,
                                         "field": "sources.infonodes." + a.field, "old": None, "new": value,
                                         "source_ref": a.source.strip(),
