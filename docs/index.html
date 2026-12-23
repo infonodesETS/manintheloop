@@ -1656,6 +1656,16 @@ function drawMap(world) {
     if (p && !isNaN(p[0])) mapState.centroids[+iso] = p;
   });
 
+  // Paesi troppo piccoli per la geometria a 110m (nessun poligono, quindi nessun
+  // centroide): un punto fisso, così gli archi verso e da questi Paesi si vedono.
+  // Singapore, Hong Kong, Isole Cayman, Isole Vergini Britanniche (2026-12-23).
+  const SMALL = { 702:[103.82,1.35], 344:[114.17,22.32], 136:[-81.25,19.31], 92:[-64.62,18.42] };
+  Object.entries(SMALL).forEach(([iso,[lon,lat]]) => {
+    if (mapState.centroids[+iso]) return;
+    const p = mapState.projection([lon,lat]);
+    if (p && !isNaN(p[0])) mapState.centroids[+iso] = p;
+  });
+
   // Country paths
   mapState.g.selectAll('.map-country')
     .data(countries.features)

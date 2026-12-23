@@ -9,7 +9,8 @@ file invariato): fonte che non è un URL http(s); Paese mai usato dalle schede a
 ritirata; grafia corretta da patch_normalize_infonodes_country.py, anche se una scheda attiva la usa; campo già
 pieno; scheda ritirata, inesistente o senza sources.infonodes; campo non ammesso; --apply senza --history-letta.
 Le grafie rifiutate sono le stesse della tabella di patch_normalize_infonodes_country.py.
-Dal 2026-12-23 country su una scheda con sources.infonodes null crea il blocco con il solo country.
+Dal 2026-12-23 i Paesi di COUNTRIES_ADDED sono ammessi anche se nessuna scheda li usa, e devono essere in
+WD_TO_ISO di docs/web/countries.js. Dal 2026-12-23 country su una scheda con sources.infonodes null crea il blocco con il solo country.
 Regressione: tax_id e website rifiutano ancora un valore che è già su un'altra scheda attiva.
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_patch_set_infonodes.py
@@ -145,6 +146,18 @@ class TestPatchSetInfonodes(unittest.TestCase):
         self.assertEqual(e["validation"][0]["status"], "infonodes_field_set")
         for x in FAKE_DB["entities"][:5]:
             self.assertEqual(dopo[x["id"]], x)
+
+    def test_country_aggiunti(self):
+        dopo = self.applica("IV-0001", "country", "Cayman Islands")  # mai usato, ma in COUNTRIES_ADDED
+        self.assertEqual(dopo["IV-0001"]["sources"]["infonodes"]["country"], "Cayman Islands")
+        self.rifiuto("controllare la grafia", "IV-0003", "country", "Cayman islands")  # grafia diversa: rifiutata
+
+    def test_country_aggiunti_nella_mappa(self):
+        with open(PATCH, encoding="utf-8") as f:
+            aggiunti = ast.literal_eval(re.search(r"^COUNTRIES_ADDED = (\{.*?\})", f.read(), re.M).group(1))
+        with open(os.path.join(ROOT, "docs", "web", "countries.js"), encoding="utf-8") as f:
+            iso = set(re.findall(r"'([^']+)':\s*\d+", f.read()))
+        self.assertTrue(aggiunti and aggiunti <= iso, aggiunti - iso)
 
     def test_unicita_di_tax_id_e_website(self):
         self.rifiuto("IV-0002", "IV-0001", "tax_id", "SE1")
