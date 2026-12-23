@@ -27,9 +27,9 @@ Il piano operativo è in [`reference/PIANO-RIORGANIZZAZIONE.md`](reference/PIANO
 
 **A fine sessione** l'AI esegue la checklist del piano, §0.5 (una PR di chiusura al giorno, regola di Nelson del 2026-12-11), e riscrive la «Ripartenza» qui sotto: prima il blocco `valori-attesi` (le chiavi sono quelle stampate da `misura_stato.py`), poi in prosa le PR da fondere in ordine, i lavori in corso, ciò che aspetta altri. Gli aperti sui dati (decisioni di Nelson, casi, difetti degli strumenti) non stanno qui ma nella sezione «Manutenzione dei dati» di `ROADMAP.md`. Il riepilogo del piano non si salva. Qui non si scrivono conteggi del database né SHA che scadono, salvo i valori attesi. Messaggio di commit per questo file: `docs(refactoringDB): update STATUS.md`. **Il piano deve essere sempre aggiornato** (regola di Nelson, 2026-11-16).
 
-## Ripartenza (aggiornata il 2026-12-22, chiusura della sessione del 2026-12-22: classificazioni, Paesi, Connect Maryland; #335-#339 fuse; si stampa all'avvio e si riscrive a ogni fine sessione)
+## Ripartenza (aggiornata il 2026-12-23, chiusura della sessione del 2026-12-23: Paese dei gestori con quote SEC, #343 e #344 fuse; si stampa all'avvio e si riscrive a ogni fine sessione)
 
-1. **Misurare** con `python3 -I scripts/misura_stato.py`. Valori attesi dopo il merge di questo aggiornamento (`docs/registro-341`), con i branch locali dei lavori non ancora fusi (quelli già in `main` tolti il 2026-12-22 con l'ok di Nelson). Il contenuto di PR e issue si legge con `python3 -I scripts/github_aperti.py --leggi`, mai accorciato.
+1. **Misurare** con `python3 -I scripts/misura_stato.py`. Valori attesi dopo il merge di questo aggiornamento (`docs/chiusura-sessione-2026-12-23`), con i branch locali dei lavori non ancora fusi (quelli già in `main` tolti con l'ok di Nelson del 2026-12-22). Il contenuto di PR e issue si legge con `python3 -I scripts/github_aperti.py --leggi`, mai accorciato.
 
 ```valori-attesi
 main_uguale_origin: si
@@ -37,20 +37,20 @@ validate: PASSED
 entita: 3425
 relazioni: 5938
 qid_condivisi: 8
-site_refs: 149
+site_refs: 151
 site_refs_mancanti: 0
-site_clean_file: 56
+site_clean_file: 57
 indice_avvisi: 6
 segreti_percorsi: ok
 sync_site_data: ok
 check_docs: in pari
 sito_vivo_uguale_main: si
-branch_locali: archivio/locale-2026-11-10, ci/controllo-rawdata, code/indice-marla-quote, code/vocabolario-ruoli-19, docs/registro-341, main, v.2026-c
+branch_locali: archivio/locale-2026-11-10, ci/controllo-rawdata, code/indice-marla-quote, code/vocabolario-ruoli-19, docs/chiusura-sessione-2026-12-23, main, v.2026-c
 ```
 
-2. **Fuse il 2026-12-22 sera:** #335-#339 (sito e strumenti), #340 (chiusura), #341 (date di fondazione da Wikidata: 199 schede corrette; restano 18 casi dubbi in `ROADMAP.md`, «Residui del 2026-12-13», punto 2). Sito vivo controllato; commento nella #307 a Davide pubblicato. **Da fare:** Paese dei 95 gestori IV- con quote SEC (261 quote su 548), che fa comparire gli archi nella mappa: proposta a Nelson, non avviata; nella scheda in italiano alcune etichette restano in inglese («ENTITY A», «Compare with», «HOLDINGS ≥5% (SEC)»); il pannello della mappa mostra la data di fondazione intera. Su GitHub resta il branch `dati/defence-tech-giudizi` (primo tentativo della #333, senza PR): da cancellare a mano (Nelson).
+2. **Fuse il 2026-12-23:** #342 (registro), #343 e #344: tutti i 105 gestori `IV-` con quote SEC hanno il Paese, dai loro depositi SEC; Singapore, Hong Kong, Cayman e Isole Vergini hanno un punto nella mappa; archi SEC nella mappa da 13 a 22; sito vivo controllato. **Da fare:** gli aperti dei gestori (iShares e Paese delle 20 società, `parte_di` di UBS, Cina e Qatar in `WD_TO_ISO`) sono in `ROADMAP.md`, «Investitori delle aziende della difesa», voce «Senza Paese»: la scelta tra le due strade per le 20 società è di Nelson; nella scheda in italiano alcune etichette restano in inglese («ENTITY A», «Compare with», «HOLDINGS ≥5% (SEC)»); il pannello della mappa mostra la data di fondazione intera. Su GitHub restano il branch `dati/defence-tech-giudizi` (primo tentativo della #333, senza PR) e i branch delle PR fuse: da cancellare a mano (Nelson).
 3. **Classificazioni (#290, #291, #292):** piano in [`reference/PIANO-CLASSIFICAZIONI.md`](reference/PIANO-CLASSIFICAZIONI.md), sezione 1 bis (seconda risposta di Davide, sei categorie, P1-P6 confermate, D4 `unclear`, D7 subito). In `main`: categorie nel codice (#332), giudizi defence tech del foglio (#333), 50 enti pubblici `government_agency` (#334). Prossimi: lotti per Paese dei 497 investitori senza categoria (prima l'Italia, 20), lotto delle 55 aziende defence tech valutato da noi, 4 enti incerti (`IV-0104`, `IV-0241`, `IV-0299`, `IV-0707`): **tutti aspettano Exa**, che risponde HTTP 402 (credito finito; Nelson lo ricarica su dashboard.exa.ai). PR 5 (categorie nella rete) dopo il primo lotto; domanda a Davide nella #292 sui tempi. PR 8 (Numeri chiave) dopo il lotto delle 55. Nel foglio la riga di Connect Maryland va svuotata a ogni import (`rawdata/classificazioni/2026-12-22/README.md`).
-4. **Issue per Davide:** #328 (episodio di CRASH: tre startup, round recenti, EDGE e Milrem; proposta di un lotto di dati con fine dichiarata, aspetta il suo sì e Exa), #292 (domanda sui tempi della divisione nella rete), #307 (seconda parte fusa con la #336; commento a Davide del 2026-12-22 sera). Le altre issue di Nelson: #286, #287, #289 come prima.
+4. **Issue per Davide:** #328 (episodio di CRASH: tre startup, round recenti, EDGE e Milrem; proposta di un lotto di dati con fine dichiarata, aspetta il suo sì e Exa), #292 (domanda sui tempi della divisione nella rete), #307 (commento di correzione del 2026-12-23 sugli archi della mappa; Davide ha risposto il 2026-12-23: i 13F (#25) non ora, ma come obiettivo della richiesta di finanziamento 2027). **Nelson, entro gennaio 2027** (quando Davide scrive la proposta; risposta del 2026-12-23 nella #307): preparare per Davide un elenco puntato di dati e fonti da integrare, a partire dai 13F. Le altre issue di Nelson: #286, #287, #289 come prima.
 5. **MARLA, issue #241:** aspetta Davide; poi indice rigenerato con `scripts/build_chat_index.py` di `main` in una PR a sé. Il punto (2), indice con quote e ruoli (`code/indice-marla-quote`), resta in attesa.
 6. **In attesa di altri:** (a) **Andrea**: release SEC ripubblicata (solo ciò che serve all'import più `warnings.csv`, #281); poi release piccola con CSCO, MSFT e PANW; primo controllo trimestrale dei depositi a metà febbraio (#21); #138 e la Release 2 (B6), colonna `nota` (#157); la modifica della release 2026-11-21 dopo l'import (commit `22d6962`, regola S4) da dirgli; (b) **Davide**: #328, #292, #281 (legale per il GDPR), #241, #78, CSV iShares (F5.5, F6.4), `WORKFLOW.md`.
 7. **Decisioni per Nelson** (`ROADMAP.md`, «Decisioni aperte di Nelson», «Residui del 2026-12-13», «Dati personali», «Investitori delle aziende della difesa»): righe QID non concordi, 4 nomi iShares, schede iShares con la classe nel nome; dopo il parere legale le release vecchie, l'avviso sui dati personali e il bilanciamento scritto; KGHM International e P31 di Jindal; `IV-0491`/`IV-0290` forse un nome spezzato in due schede (segnalato da Albertini); `IN-0812` con ruolo `manufacturer`; nella rete con le quote SEC accese «entities» e «Investor / Fund» restano quelli di `main` e i detentori solo SEC stanno in una riga propria (scelta del coordinatore, da confermare guardando la pagina).
