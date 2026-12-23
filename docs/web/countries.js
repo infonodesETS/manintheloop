@@ -122,6 +122,10 @@
     'Brazil': 76,
     'South Africa': 710,
     'Singapore': 702,
+    'Hong Kong': 344,
+    // Territori dei gestori con quote SEC (2026-12-23): domicilio dichiarato nelle Schedule 13G
+    'Cayman Islands': 136,
+    'British Virgin Islands': 92,
     'United Arab Emirates': 784, 'EAU (Dubai)': 784,
     'Saudi Arabia': 682,
     'Portugal': 620,

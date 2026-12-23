@@ -10,7 +10,8 @@ svuota con patch_clear_infonodes.py (che conserva il vecchio valore nella histor
 ATTIVA ha gia lo stesso valore (segno di duplicato o di scheda di gruppo: da guardare a mano, non da forzare).
 country (dal 2026-12-20): la fonte deve essere un URL http(s); il valore deve essere un nome di Paese gia usato dalle
 schede attive, non una forma corretta da patch_normalize_infonodes_country.py; il controllo di unicita non vale.
-Solo per country (dal 2026-12-23): se sources.infonodes e null esplicito (gestori IV- nati dall'import SEC; non le EDF-, che non hanno la chiave) il blocco nasce con
+Dal 2026-12-23 sono ammessi anche i Paesi di COUNTRIES_ADDED (Singapore, Cayman Islands, British Virgin Islands),
+che nessuna scheda usava ancora. Solo per country (dal 2026-12-23): se sources.infonodes e null esplicito (gestori IV- nati dall'import SEC; non le EDF-, che non hanno la chiave) il blocco nasce con
 il solo campo country, come fa import_classifications.py; per tax_id e website una scheda senza blocco resta rifiutata.
 
 Scrive: history (append-only) {field: "sources.infonodes.<campo>", old: null, new: valore, source_ref, ...} e una sola
@@ -35,6 +36,9 @@ TODAY = date.today().isoformat()
 ALLOWED = {"tax_id", "website", "country"}
 URL_FIELDS = {"website"}  # valore e fonte: URL http(s)
 COUNTRY_VARIANTS = {"USA", "Russian Federation", "The Netherlands", "Czech Republic"}  # patch_normalize_infonodes_country.py
+# Paesi ammessi anche se nessuna scheda attiva li usa ancora (2026-12-23, gestori con quote SEC: domicilio
+# dichiarato nelle Schedule 13G). Ognuno deve essere in WD_TO_ISO di docs/web/countries.js (lo controlla la prova).
+COUNTRIES_ADDED = {"Singapore", "Cayman Islands", "British Virgin Islands"}
 
 
 def is_http_url(s):
@@ -101,7 +105,7 @@ def main():
             sys.exit("ERRORE: per country --source deve essere un URL http(s) da riaprire (ricevuto %r)." % a.source)
         used = {((x.get("sources") or {}).get(b) or {}).get("country") for x in db["entities"] if not retired(x)
                 for b in ("infonodes", "edf")}
-        if value in COUNTRY_VARIANTS or value not in used:
+        if value in COUNTRY_VARIANTS or (value not in used and value not in COUNTRIES_ADDED):
             sys.exit("ERRORE: %r non e un nome di Paese gia usato dalle schede attive: controllare la grafia." % value)
         others = []
     if others:
