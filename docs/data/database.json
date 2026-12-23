@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-22",
+  "_updated": "2026-12-23",
   "entities": [
     {
       "id": "IN-0001",
@@ -374959,7 +374959,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "Switzerland",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -374976,6 +374976,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Switzerland",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm"
         }
       ],
       "validation": [
@@ -374984,6 +374994,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -377401,7 +377421,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "United States",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -377418,6 +377438,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1352010/000114036126013337/ny20062726x2_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1352010/000114036126013337/ny20062726x2_def14a.htm"
         }
       ],
       "validation": [
@@ -377426,6 +377456,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1352010/000114036126013337/ny20062726x2_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -377536,7 +377576,7 @@
         "infonodes": {
           "extracted_at": "2026-06-18",
           "sector": null,
-          "country": null,
+          "country": "South Korea",
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
@@ -377553,6 +377593,16 @@
           "old": null,
           "new": null,
           "description": "Investor entity created from crunchbase.top_investors reference"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "South Korea",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm"
         }
       ],
       "validation": [
@@ -377561,6 +377611,16 @@
           "description": "Auto-created from Crunchbase top_investors list. Country/HQ pending Wikidata enrichment.",
           "author": "import_investors_crunchbase.py",
           "datestamp": "2026-06-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397146,7 +397206,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397170,6 +397232,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2000178/000119312526153469/d71575ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/2000178/000119312526153469/d71575ddef14a.htm"
         }
       ],
       "validation": [
@@ -397178,6 +397250,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2000178/000119312526153469/d71575ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397195,7 +397277,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397219,6 +397303,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm"
         }
       ],
       "validation": [
@@ -397227,6 +397321,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397244,7 +397348,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397268,6 +397374,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026027022/lunr-20260424.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1844452/000162828026027022/lunr-20260424.htm"
         }
       ],
       "validation": [
@@ -397276,6 +397392,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026027022/lunr-20260424.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397293,7 +397419,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397321,6 +397449,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000050/rdw-20260410.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1819810/000181981026000050/rdw-20260410.htm"
         }
       ],
       "validation": [
@@ -397329,6 +397467,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000050/rdw-20260410.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397346,7 +397494,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397370,6 +397520,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/80172/000143774926012242/npk20260403_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/80172/000143774926012242/npk20260403_def14a.htm"
         }
       ],
       "validation": [
@@ -397378,6 +397538,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/80172/000143774926012242/npk20260403_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397395,7 +397565,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397419,6 +397591,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/717605/000119312526135884/hxl-20260401.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/717605/000119312526135884/hxl-20260401.htm"
         }
       ],
       "validation": [
@@ -397427,6 +397609,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/717605/000119312526135884/hxl-20260401.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397542,7 +397734,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397566,6 +397760,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/8063/000114036126015301/ny20063632x1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/8063/000114036126015301/ny20063632x1_def14a.htm"
         }
       ],
       "validation": [
@@ -397574,6 +397778,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/8063/000114036126015301/ny20063632x1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397591,7 +397805,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397615,6 +397831,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926044982/scco-20260529xdef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1001838/000110465926044982/scco-20260529xdef14a.htm"
         }
       ],
       "validation": [
@@ -397623,6 +397849,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926044982/scco-20260529xdef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397689,7 +397925,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397713,6 +397951,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/8063/000114036126015301/ny20063632x1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/8063/000114036126015301/ny20063632x1_def14a.htm"
         }
       ],
       "validation": [
@@ -397721,6 +397969,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/8063/000114036126015301/ny20063632x1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397738,7 +397996,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397762,6 +398022,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000159/it-20260415.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/749251/000074925126000159/it-20260415.htm"
         }
       ],
       "validation": [
@@ -397770,6 +398040,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000159/it-20260415.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397787,7 +398067,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397811,6 +398093,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/30305/000130817926000067/dco014947-def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/30305/000130817926000067/dco014947-def14a.htm"
         }
       ],
       "validation": [
@@ -397819,6 +398111,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/30305/000130817926000067/dco014947-def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397836,7 +398138,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "South Korea"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397860,6 +398164,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "South Korea",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm"
         }
       ],
       "validation": [
@@ -397868,6 +398182,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397885,7 +398209,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "France"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397909,6 +398235,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "France",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1563411/000156341126000142/cstm-20260410.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1563411/000156341126000142/cstm-20260410.htm"
         }
       ],
       "validation": [
@@ -397917,6 +398253,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1563411/000156341126000142/cstm-20260410.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -397934,7 +398280,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -397982,6 +398330,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1018963/000119312526121340/d932857ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1018963/000119312526121340/d932857ddef14a.htm"
         }
       ],
       "validation": [
@@ -397990,6 +398348,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1018963/000119312526121340/d932857ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398007,7 +398375,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398035,6 +398405,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000022/mtrn-20260326.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1104657/000110465726000022/mtrn-20260326.htm"
         }
       ],
       "validation": [
@@ -398043,6 +398423,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1104657/000110465726000022/mtrn-20260326.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398060,7 +398450,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398104,6 +398496,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1018963/000119312526121340/d932857ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1018963/000119312526121340/d932857ddef14a.htm"
         }
       ],
       "validation": [
@@ -398112,6 +398514,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1018963/000119312526121340/d932857ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398129,7 +398541,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "Hong Kong"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398153,6 +398567,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "Hong Kong",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1879016/000114036126015947/ny20062456x1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1879016/000114036126015947/ny20062456x1_def14a.htm"
         }
       ],
       "validation": [
@@ -398161,6 +398585,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1879016/000114036126015947/ny20062456x1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398178,7 +398612,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398202,6 +398638,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000096/fslr-20260401.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1274494/000127449426000096/fslr-20260401.htm"
         }
       ],
       "validation": [
@@ -398210,6 +398656,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000096/fslr-20260401.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398227,7 +398683,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398251,6 +398709,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/101538/000114036126015650/ny20066417x2_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/101538/000114036126015650/ny20066417x2_def14a.htm"
         }
       ],
       "validation": [
@@ -398259,6 +398727,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/101538/000114036126015650/ny20066417x2_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398276,7 +398754,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398300,6 +398780,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm"
         }
       ],
       "validation": [
@@ -398308,6 +398798,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398325,7 +398825,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398373,6 +398875,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm"
         }
       ],
       "validation": [
@@ -398381,6 +398893,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398398,7 +398920,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398422,6 +398946,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm"
         }
       ],
       "validation": [
@@ -398430,6 +398964,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398447,7 +398991,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398471,6 +399017,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm"
         }
       ],
       "validation": [
@@ -398479,6 +399035,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398496,7 +399062,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398524,6 +399092,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526115997/aa-20260319.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1675149/000119312526115997/aa-20260319.htm"
         }
       ],
       "validation": [
@@ -398532,6 +399110,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526115997/aa-20260319.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398549,7 +399137,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398577,6 +399167,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm"
         }
       ],
       "validation": [
@@ -398585,6 +399185,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398602,7 +399212,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398626,6 +399238,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1543418/000110465926035492/tm266290d2_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1543418/000110465926035492/tm266290d2_def14a.htm"
         }
       ],
       "validation": [
@@ -398634,6 +399256,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1543418/000110465926035492/tm266290d2_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398651,7 +399283,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398675,6 +399309,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1598428/000119312526102544/d13614ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1598428/000119312526102544/d13614ddef14a.htm"
         }
       ],
       "validation": [
@@ -398683,6 +399327,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1598428/000119312526102544/d13614ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398700,7 +399354,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398728,6 +399384,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1973266/000119312526173833/d913980ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1973266/000119312526173833/d913980ddef14a.htm"
         }
       ],
       "validation": [
@@ -398736,6 +399402,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1973266/000119312526173833/d913980ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398753,7 +399429,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398777,6 +399455,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926096689/tm264166-4_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1368622/000110465926096689/tm264166-4_def14a.htm"
         }
       ],
       "validation": [
@@ -398785,6 +399473,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1368622/000110465926096689/tm264166-4_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398802,7 +399500,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398826,6 +399526,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1512228/000153949726000784/n2574_x310-def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1512228/000153949726000784/n2574_x310-def14a.htm"
         }
       ],
       "validation": [
@@ -398834,6 +399544,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1512228/000153949726000784/n2574_x310-def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398851,7 +399571,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398875,6 +399597,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026023922/rklb-20260406.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1819994/000162828026023922/rklb-20260406.htm"
         }
       ],
       "validation": [
@@ -398883,6 +399615,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026023922/rklb-20260406.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398900,7 +399642,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398924,6 +399668,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000030/gddy-20260423.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1609711/000160971126000030/gddy-20260423.htm"
         }
       ],
       "validation": [
@@ -398932,6 +399686,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1609711/000160971126000030/gddy-20260423.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398949,7 +399713,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -398973,6 +399739,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm"
         }
       ],
       "validation": [
@@ -398981,6 +399757,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926044955/tm261539-1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -398998,7 +399784,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399022,6 +399810,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/101538/000114036126015650/ny20066417x2_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/101538/000114036126015650/ny20066417x2_def14a.htm"
         }
       ],
       "validation": [
@@ -399030,6 +399828,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/101538/000114036126015650/ny20066417x2_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399047,7 +399855,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399071,6 +399881,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000018/ge-20260312.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/40545/000004054526000018/ge-20260312.htm"
         }
       ],
       "validation": [
@@ -399079,6 +399899,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000018/ge-20260312.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399096,7 +399926,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399208,6 +400040,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/820313/000110465926040688/tm261344-1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/820313/000110465926040688/tm261344-1_def14a.htm"
         }
       ],
       "validation": [
@@ -399216,6 +400058,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/820313/000110465926040688/tm261344-1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399233,7 +400085,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399257,6 +400111,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1481582/000119312526114120/ryz-20260318.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1481582/000119312526114120/ryz-20260318.htm"
         }
       ],
       "validation": [
@@ -399265,6 +400129,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1481582/000119312526114120/ryz-20260318.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399331,7 +400205,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399355,6 +400231,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2000178/000119312526153469/d71575ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/2000178/000119312526153469/d71575ddef14a.htm"
         }
       ],
       "validation": [
@@ -399363,6 +400249,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2000178/000119312526153469/d71575ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399380,7 +400276,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399404,6 +400302,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926048191/tm261494-1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1860543/000110465926048191/tm261494-1_def14a.htm"
         }
       ],
       "validation": [
@@ -399412,6 +400320,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926048191/tm261494-1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399429,7 +400347,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399453,6 +400373,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000012/ffiv-20260126.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1048695/000104869526000012/ffiv-20260126.htm"
         }
       ],
       "validation": [
@@ -399461,6 +400391,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000012/ffiv-20260126.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399478,7 +400418,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399502,6 +400444,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm"
         }
       ],
       "validation": [
@@ -399510,6 +400462,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1970622/000121390026047155/ea0287130-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399527,7 +400489,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399551,6 +400515,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2025410/000119312526194138/d317955ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/2025410/000119312526194138/d317955ddef14a.htm"
         }
       ],
       "validation": [
@@ -399559,6 +400533,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2025410/000119312526194138/d317955ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399576,7 +400560,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399600,6 +400586,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000077/mrcy-20260917.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1049521/000104952126000077/mrcy-20260917.htm"
         }
       ],
       "validation": [
@@ -399608,6 +400604,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1049521/000104952126000077/mrcy-20260917.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399625,7 +400631,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399649,6 +400657,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2023554/000130817926000423/sndk-20261005.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/2023554/000130817926000423/sndk-20261005.htm"
         }
       ],
       "validation": [
@@ -399657,6 +400675,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/2023554/000130817926000423/sndk-20261005.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399674,7 +400702,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399698,6 +400728,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm"
         }
       ],
       "validation": [
@@ -399706,6 +400746,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399825,7 +400875,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399849,6 +400901,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm"
         }
       ],
       "validation": [
@@ -399857,6 +400919,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1091667/000114036126009220/ny20062718x1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399874,7 +400946,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399898,6 +400972,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1335258/000119312526174146/d43878ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1335258/000119312526174146/d43878ddef14a.htm"
         }
       ],
       "validation": [
@@ -399906,6 +400990,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1335258/000119312526174146/d43878ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399923,7 +401017,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399947,6 +401043,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/40533/000130817926000168/gd014595-def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/40533/000130817926000168/gd014595-def14a.htm"
         }
       ],
       "validation": [
@@ -399955,6 +401061,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/40533/000130817926000168/gd014595-def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -399972,7 +401088,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -399996,6 +401114,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm"
         }
       ],
       "validation": [
@@ -400004,6 +401132,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400119,7 +401257,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400143,6 +401283,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm"
         }
       ],
       "validation": [
@@ -400151,6 +401301,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400168,7 +401328,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400192,6 +401354,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm"
         }
       ],
       "validation": [
@@ -400200,6 +401372,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400217,7 +401399,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400241,6 +401425,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm"
         }
       ],
       "validation": [
@@ -400249,6 +401443,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/67887/000006788725000136/mog-20251218.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400266,7 +401470,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400290,6 +401496,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/40533/000130817926000168/gd014595-def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/40533/000130817926000168/gd014595-def14a.htm"
         }
       ],
       "validation": [
@@ -400298,6 +401514,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/40533/000130817926000168/gd014595-def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400315,7 +401541,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United Kingdom"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400339,6 +401567,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United Kingdom",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000013/vrsn-20260409.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1014473/000101447326000013/vrsn-20260409.htm"
         }
       ],
       "validation": [
@@ -400347,6 +401585,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000013/vrsn-20260409.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400364,7 +401612,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400388,6 +401638,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/811596/000119312526187425/kalu-20260428.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/811596/000119312526187425/kalu-20260428.htm"
         }
       ],
       "validation": [
@@ -400396,6 +401656,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/811596/000119312526187425/kalu-20260428.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400413,7 +401683,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400437,6 +401709,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1966983/000119312526207522/lac-20260501.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1966983/000119312526207522/lac-20260501.htm"
         }
       ],
       "validation": [
@@ -400445,6 +401727,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1966983/000119312526207522/lac-20260501.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400462,7 +401754,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400486,6 +401780,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/30305/000130817926000067/dco014947-def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/30305/000130817926000067/dco014947-def14a.htm"
         }
       ],
       "validation": [
@@ -400494,6 +401798,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/30305/000130817926000067/dco014947-def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400511,7 +401825,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400535,6 +401851,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/46619/000114036126003023/ny20057747x1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/46619/000114036126003023/ny20057747x1_def14a.htm"
         }
       ],
       "validation": [
@@ -400543,6 +401869,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/46619/000114036126003023/ny20057747x1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400560,7 +401896,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400584,6 +401922,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/4127/000110465926039476/tm261577-5_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/4127/000110465926039476/tm261577-5_def14a.htm"
         }
       ],
       "validation": [
@@ -400592,6 +401940,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/4127/000110465926039476/tm261577-5_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400609,7 +401967,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400633,6 +401993,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926048191/tm261494-1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1860543/000110465926048191/tm261494-1_def14a.htm"
         }
       ],
       "validation": [
@@ -400641,6 +402011,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1860543/000110465926048191/tm261494-1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400658,7 +402038,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400682,6 +402064,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm"
         }
       ],
       "validation": [
@@ -400690,6 +402082,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1227654/000130817926000019/cmp014557_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400707,7 +402109,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "South Korea"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400731,6 +402135,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "South Korea",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/24741/000120677426000148/glw4500541-def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/24741/000120677426000148/glw4500541-def14a.htm"
         }
       ],
       "validation": [
@@ -400739,6 +402153,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/24741/000120677426000148/glw4500541-def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400805,7 +402229,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400833,6 +402259,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1973266/000119312526173833/d913980ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1973266/000119312526173833/d913980ddef14a.htm"
         }
       ],
       "validation": [
@@ -400841,6 +402277,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1973266/000119312526173833/d913980ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -400907,7 +402353,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -400935,6 +402383,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1571996/000119312526226734/d132444ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1571996/000119312526226734/d132444ddef14a.htm"
         }
       ],
       "validation": [
@@ -400943,6 +402401,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1571996/000119312526226734/d132444ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -401009,7 +402477,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -401033,6 +402503,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/217346/000155278126000084/e26011_txt-def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/217346/000155278126000084/e26011_txt-def14a.htm"
         }
       ],
       "validation": [
@@ -401041,6 +402521,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/217346/000155278126000084/e26011_txt-def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -401058,7 +402548,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -401082,6 +402574,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/73309/000119312526127739/d21430ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/73309/000119312526127739/d21430ddef14a.htm"
         }
       ],
       "validation": [
@@ -401090,6 +402592,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/73309/000119312526127739/d21430ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -401107,7 +402619,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -401155,6 +402669,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1691303/000169130326000007/hcc-20260310.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1691303/000169130326000007/hcc-20260310.htm"
         }
       ],
       "validation": [
@@ -401163,6 +402687,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1691303/000169130326000007/hcc-20260310.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -401180,7 +402714,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -401208,6 +402744,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/857005/000110465925124170/tm2526581-1_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/857005/000110465925124170/tm2526581-1_def14a.htm"
         }
       ],
       "validation": [
@@ -401216,6 +402762,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/857005/000110465925124170/tm2526581-1_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -401282,7 +402838,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -401670,6 +403228,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526115997/aa-20260319.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1675149/000119312526115997/aa-20260319.htm"
         }
       ],
       "validation": [
@@ -401678,6 +403246,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526115997/aa-20260319.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -401856,7 +403434,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -401880,6 +403460,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000014/hii-20260320.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1501585/000150158526000014/hii-20260320.htm"
         }
       ],
       "validation": [
@@ -401888,6 +403478,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1501585/000150158526000014/hii-20260320.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -401905,7 +403505,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -401993,6 +403595,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm"
         }
       ],
       "validation": [
@@ -402001,6 +403613,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -402018,7 +403640,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -402058,6 +403682,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm"
         }
       ],
       "validation": [
@@ -402066,6 +403700,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1750/000114036126031078/ny20075753x771_def14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -402132,7 +403776,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -402156,6 +403802,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000026/nxpi-20260427.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1413447/000141344726000026/nxpi-20260427.htm"
         }
       ],
       "validation": [
@@ -402164,6 +403820,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000026/nxpi-20260427.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -402181,7 +403847,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -402205,6 +403873,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/882835/000119312526145481/d204543ddef14a.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/882835/000119312526145481/d204543ddef14a.htm"
         }
       ],
       "validation": [
@@ -402213,6 +403891,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/882835/000119312526145481/d204543ddef14a.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -402230,7 +403918,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -402254,6 +403944,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm"
         }
       ],
       "validation": [
@@ -402262,6 +403962,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -402279,7 +403989,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -402303,6 +404015,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm"
         }
       ],
       "validation": [
@@ -402311,6 +404033,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
@@ -402328,7 +404060,9 @@
         "edf": null,
         "ishares": null,
         "crunchbase": null,
-        "infonodes": null,
+        "infonodes": {
+          "country": "United States"
+        },
         "wikidata": null,
         "sec": {
           "release": "2026-10-17",
@@ -402356,6 +404090,16 @@
           "old": null,
           "new": null,
           "description": "Investor added: filer of a 5% or more holding in SEC release 2026-10-17; one node per filer (S6), no group link"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.country",
+          "old": null,
+          "new": "United States",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%). Source: https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm"
         }
       ],
       "validation": [
@@ -402364,6 +404108,16 @@
           "description": "Created by the SEC release 2026-10-17 import (B5); only the name comes from the source, no country or other data",
           "author": "import_sec_ownership.py",
           "datestamp": "2026-11-18"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "country"
+          ],
+          "description": "Country of the holder's address as given in the SEC proxy statement (table of holders of more than 5%).",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1687187/000121390026047772/ea0286044-01.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-23"
         }
       ],
       "tags": []
