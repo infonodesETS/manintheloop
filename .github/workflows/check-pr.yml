@@ -59,6 +59,8 @@
 # history e validation, giro import, svuotamento, import (database e fogli finti, senza rete; 2026-12-20).
 # scripts/checks/test_site_sec_reti.py, quote SEC >=5% nella rete e nella mappa (#307): archi propri, investimenti
 # invariati, current: false, parametro sec nell'URL, testi nelle 4 lingue (pagine provate con node; 2026-12-22).
+# scripts/checks/test_site_paese.py, Paese di una scheda (docs/web/countries.js): ordine delle fonti, iShares per ultimo,
+# voci iShares discordi, ogni location riconosciuta (provato con node sui dati veri in sola lettura; 2026-12-23).
 # Parte solo se la PR tocca il sito (docs/), gli script, rawdata/edf_calls.json
 # (sorgente della copia servita dal sito) o questo file
 # (decisione di Nelson, 2026-11-27): le PR di sola documentazione
@@ -178,6 +180,9 @@ jobs:
       - name: Prova delle quote SEC nella rete e nella mappa (serve node)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_site_sec_reti.py
+      - name: Prova del Paese di una scheda (ordine delle fonti, iShares; serve node)
+        if: ${{ !cancelled() }}
+        run: python3 -B -I scripts/checks/test_site_paese.py
       - name: Prova di github_aperti.py (contenuti di PR e issue)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_github_aperti.py
