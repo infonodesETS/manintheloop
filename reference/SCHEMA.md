@@ -231,7 +231,7 @@ Added in B1 (decisions S1, S4, S7 in `reference/S1…S7`). **Reference to the so
 
 ### `sources.infonodes`
 
-`null` at initial import.
+`null` at initial import. A block may hold only some of the keys: `import_classifications.py` and, since 2026-12-23, `patch_set_infonodes.py` (field `country`) create it with only the field they write when it was `null`.
 
 ```json
 {

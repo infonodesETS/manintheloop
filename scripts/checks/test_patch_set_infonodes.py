@@ -9,6 +9,7 @@ file invariato): fonte che non è un URL http(s); Paese mai usato dalle schede a
 ritirata; grafia corretta da patch_normalize_infonodes_country.py, anche se una scheda attiva la usa; campo già
 pieno; scheda ritirata, inesistente o senza sources.infonodes; campo non ammesso; --apply senza --history-letta.
 Le grafie rifiutate sono le stesse della tabella di patch_normalize_infonodes_country.py.
+Dal 2026-12-23 country su una scheda con sources.infonodes null crea il blocco con il solo country.
 Regressione: tax_id e website rifiutano ancora un valore che è già su un'altra scheda attiva.
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_patch_set_infonodes.py
@@ -123,10 +124,24 @@ class TestPatchSetInfonodes(unittest.TestCase):
     def test_altri_rifiuti(self):
         self.rifiuto("ha gia un valore", "IV-0002", "country", "Poland")
         self.rifiuto("scheda ritirata", "IV-0005", "country", "Sweden")
-        self.rifiuto("non ha sources.infonodes", "IV-0006", "country", "Sweden")
+        self.rifiuto("non ha sources.infonodes", "IV-0006", "tax_id", "SE9")
+        self.rifiuto("non ha sources.infonodes", "IV-0006", "website", "https://example.net/")
         self.rifiuto("non esiste", "IV-9999", "country", "Sweden")
         self.rifiuto("campo non ammesso", "IV-0001", "sector", "Sweden")
         self.rifiuto("--history-letta", "IV-0001", "country", "Sweden", opzioni=("--apply",))
+
+    def test_country_su_infonodes_null(self):
+        prima = self.md5()
+        code, out = self.run_patch("IV-0006", "country", "Sweden")  # dry-run: niente scritto
+        self.assertEqual(code, 0, out)
+        self.assertEqual(prima, self.md5())
+        dopo = self.applica("IV-0006", "country", "Sweden")
+        e = dopo["IV-0006"]
+        self.assertEqual(e["sources"]["infonodes"], {"country": "Sweden"})
+        self.assertEqual((e["history"][0]["old"], e["history"][0]["new"]), (None, "Sweden"))
+        self.assertEqual(e["validation"][0]["status"], "infonodes_field_set")
+        for x in FAKE_DB["entities"][:5]:
+            self.assertEqual(dopo[x["id"]], x)
 
     def test_unicita_di_tax_id_e_website(self):
         self.rifiuto("IV-0002", "IV-0001", "tax_id", "SE1")
