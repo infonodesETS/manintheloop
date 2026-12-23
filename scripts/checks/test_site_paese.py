@@ -64,6 +64,14 @@ class Casi(unittest.TestCase):
         ("wikidata prima di iShares", {"wikidata": {"country": "Canada"}, "ishares": ish("Japan")}, "Canada", "Canada"),
         ("la sede Crunchbase, se letta, prima di iShares",
          {"crunchbase": {"headquarters": "Toronto, Ontario, Canada"}, "ishares": ish("Japan")}, "Japan", "Canada"),
+        ("infonodes prima di edf, wikidata e sede Crunchbase",
+         {"infonodes": {"country": "Italy"}, "edf": {"country": "France"}, "wikidata": {"country": "Spain"},
+          "crunchbase": {"headquarters": "Toronto, Ontario, Canada"}}, "Italy", "Italy"),
+        ("edf prima di wikidata e sede Crunchbase",
+         {"edf": {"country": "France"}, "wikidata": {"country": "Spain"},
+          "crunchbase": {"headquarters": "Toronto, Ontario, Canada"}}, "France", "France"),
+        ("wikidata prima della sede Crunchbase",
+         {"wikidata": {"country": "Spain"}, "crunchbase": {"headquarters": "Toronto, Ontario, Canada"}}, "Spain", "Spain"),
         ("più voci concordi", {"ishares": ish("China", "China")}, "China", "China"),
         ("grafie diverse dello stesso Paese",
          {"ishares": ish("Korea (South)", "South Korea")}, "South Korea", "South Korea"),
@@ -81,6 +89,12 @@ class Casi(unittest.TestCase):
             with self.subTest(desc):
                 self.assertEqual(g_senza, senza, "senza useHeadquarters")
                 self.assertEqual(g_con, con, "con useHeadquarters")
+
+
+class Codici(unittest.TestCase):
+    def test_codici_iso(self):
+        got = run([], ["Qatar", "Korea (South)", "People's Republic of China"])["locations"]
+        self.assertEqual(got, [["Qatar", 634], ["South Korea", 410], ["China", 156]])
 
 
 class DatiVeri(unittest.TestCase):
