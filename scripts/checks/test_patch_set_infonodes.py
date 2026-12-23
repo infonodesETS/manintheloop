@@ -42,6 +42,8 @@ FAKE_DB = {"_schema": "3.0", "_updated": "2026-01-01", "relationships": [], "ent
     _card("IV-0004", _inf("USA")),
     _card("IV-0005", _inf("Atlantis"), ritirata=True),
     _card("IV-0006", None),
+    {"id": "EDF-0001", "name": "Project", "type": "edf_project", "sources": {"edf_project": {}}, "history": [],
+     "validation": []},
 ]}
 
 
@@ -126,6 +128,7 @@ class TestPatchSetInfonodes(unittest.TestCase):
         self.rifiuto("scheda ritirata", "IV-0005", "country", "Sweden")
         self.rifiuto("non ha sources.infonodes", "IV-0006", "tax_id", "SE9")
         self.rifiuto("non ha sources.infonodes", "IV-0006", "website", "https://example.net/")
+        self.rifiuto("non ha sources.infonodes", "EDF-0001", "country", "Sweden")  # chiave assente, non null
         self.rifiuto("non esiste", "IV-9999", "country", "Sweden")
         self.rifiuto("campo non ammesso", "IV-0001", "sector", "Sweden")
         self.rifiuto("--history-letta", "IV-0001", "country", "Sweden", opzioni=("--apply",))

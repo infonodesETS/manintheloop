@@ -10,7 +10,7 @@ svuota con patch_clear_infonodes.py (che conserva il vecchio valore nella histor
 ATTIVA ha gia lo stesso valore (segno di duplicato o di scheda di gruppo: da guardare a mano, non da forzare).
 country (dal 2026-12-20): la fonte deve essere un URL http(s); il valore deve essere un nome di Paese gia usato dalle
 schede attive, non una forma corretta da patch_normalize_infonodes_country.py; il controllo di unicita non vale.
-Solo per country (dal 2026-12-23): se sources.infonodes e null (gestori IV- nati dall'import SEC) il blocco nasce con
+Solo per country (dal 2026-12-23): se sources.infonodes e null esplicito (gestori IV- nati dall'import SEC; non le EDF-, che non hanno la chiave) il blocco nasce con
 il solo campo country, come fa import_classifications.py; per tax_id e website una scheda senza blocco resta rifiutata.
 
 Scrive: history (append-only) {field: "sources.infonodes.<campo>", old: null, new: valore, source_ref, ...} e una sola
@@ -83,7 +83,8 @@ def main():
     if retired(e):
         sys.exit("ERRORE: %s e una scheda ritirata." % a.entity)
     inf = (e.get("sources") or {}).get("infonodes")
-    nuovo_blocco = inf is None and a.field == "country" and isinstance(e.get("sources"), dict)
+    nuovo_blocco = (a.field == "country" and isinstance(e.get("sources"), dict)
+                    and "infonodes" in e["sources"] and inf is None)  # null esplicito: non le EDF-, che non hanno la chiave
     if nuovo_blocco:  # 2026-12-23: gestori IV- dell'import SEC, nati con sources.infonodes null
         inf = {}
     if not isinstance(inf, dict):
