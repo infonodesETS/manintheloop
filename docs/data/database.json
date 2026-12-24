@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-23",
+  "_updated": "2026-12-24",
   "entities": [
     {
       "id": "IN-0001",
@@ -100973,7 +100973,23 @@
           "wikipedia_url": null,
           "website": "https://www.abeking.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Abeking & Rasmussen",
+          "description": "shipyard in Lemwerder, Lower Saxony, Germany",
+          "aliases": [],
+          "instance_of": [
+            "business",
+            "shipyard"
+          ],
+          "country": "Germany",
+          "inception": "1907-10-01",
+          "headquarters": "Lemwerder",
+          "official_website": "http://www.abeking.com/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Abeking%20%26%20Rasmussen"
+        }
       },
       "history": [
         {
@@ -101081,6 +101097,15 @@
           "old": null,
           "new": "Q318326",
           "description": "wikidata_id set via search: label='Abeking & Rasmussen', description='shipyard in Lemwerder, Lower Saxony, Germany'. Search name used: 'Abeking & Rasmussen Schiffs- Und Yachtwerft'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q318326)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q318326)"
         }
       ],
       "validation": [
@@ -101131,6 +101156,12 @@
           "description": "QID Q318326 set by search_missing_qids.py: Wikidata item of Abeking & Rasmussen, shipyard in Lemwerder, Germany. Decisive evidence: read on 2026-12-23, the item carries the German Lobby Register ID R002102 (P10301), whose page on lobbyregister.bundestag.de is headed 'ABEKING & RASMUSSEN Schiffs- und Yachtwerft SE', the legal name of PIC 946618248 (edf_orgs.json, Lemwerder, www.abeking.com); the item's headquarters Lemwerder and website abeking.com are those of the PIC. Weak point: the commercial register number HRB 210774 and LEI 529900LPV0ORXGGNGX88 (GLEIF) are not on the item; a second item built from French Sirene data, Q131798775 (SIREN 524489168, name ending in AG), describes the same shipyard company.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q318326). label='Abeking & Rasmussen'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -105216,7 +105247,28 @@
           "website": "https://www.airbus-group.com",
           "defence_tech": "unclear"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Airbus Defence and Space GmbH",
+          "description": "German company",
+          "aliases": [
+            "RUT Beteiligungs- und Verwaltungs GmbH",
+            "EADS Beteiligungs- und Verwaltungs GmbH",
+            "DaimlerChrysler Aerospace GmbH",
+            "EADS Deutschland GmbH",
+            "Airbus Defence and Space (Germany)"
+          ],
+          "instance_of": [
+            "foreign subsidiary company"
+          ],
+          "country": "Germany",
+          "inception": "1994-10-25",
+          "headquarters": "Taufkirchen",
+          "official_website": null,
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -105372,6 +105424,15 @@
           "old": null,
           "new": "Q134303142",
           "description": "wikidata_id set via search: label='Airbus Defence and Space GmbH', description='German company'. Search name used: 'Airbus Defence And Space GmbH'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q134303142)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q134303142)"
         }
       ],
       "validation": [
@@ -105465,6 +105526,12 @@
           "description": "QID Q134303142 set by search_missing_qids.py: Wikidata item of Airbus Defence and Space GmbH, the German company (Taufkirchen), not the division Q15529123 removed from this card on 2026-11-19. Decisive evidence: read on 2026-12-23, the item carries P5785 999991819, the PIC of this card (edf_orgs.json organization_name AIRBUS DEFENCE AND SPACE GMBH), and LEI 529900OFZBZWJFOYDZ63, whose GLEIF record gives AIRBUS DEFENCE AND SPACE GMBH, Taufkirchen, registered as HRB 107648. Weak point: the PIC statement on Wikidata was not checked against the EU Participant Portal; the item has no sitelinks and names the division Q15529123 as parent organization.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q134303142). label='Airbus Defence and Space GmbH'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -105551,7 +105618,32 @@
           "website": "https://www.airbus.com",
           "defence_tech": "unclear"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Airbus Defence and Space S.A.",
+          "description": "Spanish aerospace manufacturer, later subsidiary of EADS and Airbus",
+          "aliases": [
+            "Construcciones Aeronáuticas S.A.",
+            "Construcciones Aeronáuticas SA",
+            "CASA",
+            "EADS Construcciones Aeronáuticas S.A.",
+            "EADS Construcciones Aeronáuticas SA",
+            "EADS-CASA",
+            "Airbus Defence and Space SA",
+            "Airbus Defence and Space España"
+          ],
+          "instance_of": [
+            "aerospace manufacturer",
+            "subsidiary company"
+          ],
+          "country": "Spain",
+          "inception": "1923-03-03",
+          "headquarters": "Getafe",
+          "official_website": null,
+          "isin": null,
+          "employees": 8717,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/CASA%20%28aircraft%20manufacturer%29"
+        }
       },
       "history": [
         {
@@ -105707,6 +105799,15 @@
           "old": null,
           "new": "Q1128353",
           "description": "wikidata_id set via search: label='Airbus Defence and Space S.A.', description='Spanish aerospace manufacturer, later subsidiary of EADS and Airbus'. Search name used: 'Airbus Defence And Space SA'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1128353)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1128353)"
         }
       ],
       "validation": [
@@ -105800,6 +105901,12 @@
           "description": "QID Q1128353 set by search_missing_qids.py: Wikidata item of Airbus Defence and Space S.A., the Spanish company formerly named Construcciones Aeronauticas S.A. (CASA) and EADS Construcciones Aeronauticas S.A., not the division Q15529123 removed from this card on 2026-11-19. Decisive evidence: read on 2026-12-23, the item carries the EU VAT number ESA28006104 (P3608) and the official name Airbus Defence and Space S.A.; GLEIF record 529900U1P1JEV71EBO44 gives AIRBUS DEFENCE AND SPACE SA, registered as A28006104, with the other name EADS CONSTRUCCIONES AERONAUTICAS SA; it is the legal name of PIC 999699558 (edf_orgs.json, Getafe), and Getafe is the preferred headquarters on the item. Weak point: the PIC is linked to the tax number by name only; the item mostly describes the history of CASA before the renaming (inception 1923).",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1128353). label='Airbus Defence and Space S.A.'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -105886,7 +105993,24 @@
           "website": "https://www.airbusdefenceandspace.com",
           "defence_tech": "unclear"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Airbus Defence and Space France",
+          "description": "French subsidiary of Airbus Defence and Space",
+          "aliases": [
+            "AIRBUS DEFENCE AND SPACE SAS"
+          ],
+          "instance_of": [
+            "subsidiary company"
+          ],
+          "country": "France",
+          "inception": "1993-12-17",
+          "headquarters": "Toulouse",
+          "official_website": null,
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -106042,6 +106166,15 @@
           "old": null,
           "new": "Q118465008",
           "description": "wikidata_id set via search: label='Airbus Defence and Space France', description='French subsidiary of Airbus Defence and Space'. Search name used: 'Airbus Defence And Space SAS'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q118465008)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q118465008)"
         }
       ],
       "validation": [
@@ -106135,6 +106268,12 @@
           "description": "QID Q118465008 set by search_missing_qids.py: Wikidata item of Airbus Defence and Space SAS, the French company (Toulouse), not the division Q15529123 removed from this card on 2026-11-19. Decisive evidence: read on 2026-12-23, the item carries SIREN 393341516 (P1616) and LEI 529900Y4XPC9XGDHPO82; the French Sirene register and GLEIF give AIRBUS DEFENCE AND SPACE SAS, Toulouse, the legal name and city of PIC 999809265 (edf_orgs.json). Weak point: the PIC is linked to the SIREN by name and city only; the item has no sitelinks and its label is Airbus Defence and Space France.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q118465008). label='Airbus Defence and Space France'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -117721,7 +117860,24 @@
           "wikipedia_url": null,
           "website": "http://www.bpti.eu/"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Baltic Institute of Advanced Technology",
+          "description": "facility in Vilnius, Lithuania",
+          "aliases": [
+            "BPTI"
+          ],
+          "instance_of": [
+            "facility"
+          ],
+          "country": "Lithuania",
+          "inception": "2008",
+          "headquarters": null,
+          "official_website": "http://bpti.lt/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -117802,6 +117958,15 @@
           "old": null,
           "new": "Q50040106",
           "description": "wikidata_id set via search: label='Baltic Institute of Advanced Technology', description='facility in Vilnius, Lithuania'. Search name used: 'Baltijos Pazangiu Technologiju Institutas'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q50040106)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q50040106)"
         }
       ],
       "validation": [
@@ -117828,6 +117993,12 @@
           "description": "QID Q50040106 set by search_missing_qids.py: Wikidata item of the Baltic Institute of Advanced Technology (Baltijos pažangių technologijų institutas, BPTI), Vilnius. Decisive evidence: read on 2026-12-23, the item's Lithuanian label is the legal name of PIC 968727943 (edf_orgs.json, Vilnius); its website bpti.lt names Baltijos pažangių technologijų institutas (BPTI) in Vilnius, and bpti.eu, the EDF website of the PIC, names The Baltic Institute of Advanced Technology (BPTI). Weak point: the item's website domain differs from the EDF website; no registry identifier links the item to the PIC.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q50040106). label='Baltic Institute of Advanced Technology'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -131430,7 +131601,26 @@
           "wikipedia_url": null,
           "website": "http://www.cyric.eu"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Cyprus Research and Innovation Center",
+          "description": "Cypriot company; operates the IoT hardware store shopioT for businesses and integrators",
+          "aliases": [
+            "CYRIC",
+            "CyRIC IoT",
+            "shopioT"
+          ],
+          "instance_of": [
+            "business"
+          ],
+          "country": "Cyprus",
+          "inception": null,
+          "headquarters": "Nicosia",
+          "official_website": "https://www.cyric.eu/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -131529,6 +131719,15 @@
           "old": null,
           "new": "Q30256188",
           "description": "wikidata_id set via search: label='Cyprus Research and Innovation Center', description='Cypriot company; operates the IoT hardware store shopioT for businesses and int. Search name used: 'CyRIC Cyprus Research And Innovation Center'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q30256188)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q30256188)"
         }
       ],
       "validation": [
@@ -131567,6 +131766,12 @@
           "description": "QID Q30256188 set by search_missing_qids.py: Wikidata item of the Cyprus Research and Innovation Center (CyRIC), Nicosia. Decisive evidence: read on 2026-12-23, the item's label is the legal name of PIC 952429809 without the acronym and LTD (edf_orgs.json organization_name CY.R.I.C CYPRUS RESEARCH AND INNOVATION CENTER LTD, LEFKOSIA), its website cyric.eu is the EDF website of the PIC and its headquarters is Nicosia; the ROR record 01ha10g31 gives the acronym CyRIC, the same website and Nicosia. Weak point: no PIC and no registry number; the website was added to the item on 2026-12-18 from the ROR record, so the two are one source; a second website, shopiot.eu, was added on 2026-12-20.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q30256188). label='Cyprus Research and Innovation Center'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -140853,7 +141058,25 @@
           "wikipedia_url": null,
           "website": "https://www.rma.ac.be"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Royal Military Academy",
+          "description": "Military university of Belgium",
+          "aliases": [
+            "RMA"
+          ],
+          "instance_of": [
+            "military academy",
+            "university"
+          ],
+          "country": "Belgium",
+          "inception": "1834-02-07",
+          "headquarters": "Brussels",
+          "official_website": "https://www.rma.ac.be/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Royal%20Military%20Academy%20%28Belgium%29"
+        }
       },
       "history": [
         {
@@ -141023,6 +141246,15 @@
           "old": null,
           "new": "Q1515214",
           "description": "wikidata_id set via search: label='Royal Military Academy', description='Military university of Belgium'. Search name used: \"Patrimoine de l'Ecole royale militaire\". Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1515214)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1515214)"
         }
       ],
       "validation": [
@@ -141055,6 +141287,12 @@
           "description": "QID Q1515214 set by search_missing_qids.py: Wikidata item of the Royal Military Academy of Belgium (École royale militaire), Brussels. Decisive evidence: read on 2026-12-23, the item carries the Belgian enterprise number 0209460513 (P3376), which the Crossroads Bank for Enterprises gives for Patrimoine de l'Ecole royale militaire / Vermogen van de Koninklijke Militaire School, the legal name of PIC 999831575 (edf_orgs.json); the item's website rma.ac.be is the EDF website of the PIC. Weak point: the item describes the academy, while the registered entity is its patrimony with legal personality.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1515214). label='Royal Military Academy'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -172904,7 +173142,22 @@
           "wikipedia_url": null,
           "website": "https://www.isd.gr"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Integrated Systems Development (Greece)",
+          "description": "company in Marousi, Greece",
+          "aliases": [],
+          "instance_of": [
+            "business"
+          ],
+          "country": "Greece",
+          "inception": null,
+          "headquarters": "Marousi",
+          "official_website": null,
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -172994,6 +173247,15 @@
           "old": null,
           "new": "Q30290210",
           "description": "wikidata_id set via search: label='Integrated Systems Development (Greece)', description='company in Marousi, Greece'. Search name used: 'Isd Ae'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q30290210)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q30290210)"
         }
       ],
       "validation": [
@@ -173026,6 +173288,12 @@
           "description": "QID Q30290210 set by search_missing_qids.py: Wikidata item of Integrated Systems Development (ISD), company in Marousi, Greece. Decisive evidence: the item carries ROR 02wghjg14; the ROR record (reopened on 2026-12-23) gives the acronym ISD, the website https://www.isd.gr/ and the location Marousi, that is the EDF website and city of PIC 997607656 (edf_orgs.json organization_name ISD LYSEIS OLOKRIROMENON SYSTIMATONANONYMOS ETAIREIA, MAROUSSI, www.isd.gr); Marousi is also the item's headquarters. Weak point: the website is only in the ROR record, not on the item; the item has no registry number and its label is not the legal name.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q30290210). label='Integrated Systems Development (Greece)'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -216017,7 +216285,25 @@
           "wikipedia_url": null,
           "website": "https://www.saab.com"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Kockums",
+          "description": "shipyard in Malmö, Sweden",
+          "aliases": [
+            "Kockums Mekaniska Verkstad AB",
+            "SAAB Kockums AB"
+          ],
+          "instance_of": [
+            "shipyard"
+          ],
+          "country": "Sweden",
+          "inception": "1840",
+          "headquarters": "Malmö",
+          "official_website": "https://www.saab.com/",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Saab%20Kockums"
+        }
       },
       "history": [
         {
@@ -216143,6 +216429,15 @@
           "old": null,
           "new": "Q1408079",
           "description": "wikidata_id set via search: label='Kockums', description='shipyard in Malmö, Sweden'. Search name used: 'Saab Kockums'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q1408079)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q1408079)"
         }
       ],
       "validation": [
@@ -216181,6 +216476,12 @@
           "description": "QID Q1408079 set by search_missing_qids.py: Wikidata item of Kockums, today Saab Kockums AB, shipyard company in Malmo, Sweden. Decisive evidence: read on 2026-12-23, the item has the alias SAAB Kockums AB, the legal form aktiebolag, the owner Saab, the headquarters Malmo and the website saab.com, that is the city and website of PIC 998683871 (edf_orgs.json organization_name SAAB KOCKUMS AKTIEBOLAG, Malmo, www.saab.com); its English Wikipedia article is titled Saab Kockums and describes Saab Kockums AB. Weak point: the item is typed as a shipyard with inception 1840 and covers the history before the present company; the registration number 556205-5623 and LEI 549300PWJZ31RPYPZI53 that GLEIF gives for Saab Kockums Aktiebolag are not on any Wikidata item.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q1408079). label='Kockums'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -224438,7 +224739,25 @@
           "wikipedia_url": null,
           "website": "https://www.ilot.lukasiewicz.gov.pl"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Institute of Aviation, Warsaw",
+          "description": "research institute",
+          "aliases": [
+            "Warsaw Institute of Aviation",
+            "Institute of Aviation"
+          ],
+          "instance_of": [
+            "research institute"
+          ],
+          "country": "Poland",
+          "inception": "1926-08-01",
+          "headquarters": null,
+          "official_website": "http://ilot.edu.pl",
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": "https://en.wikipedia.org/wiki/Institute%20of%20Aviation%20%28Poland%29"
+        }
       },
       "history": [
         {
@@ -224519,6 +224838,15 @@
           "old": null,
           "new": "Q6039917",
           "description": "wikidata_id set via search: label='Institute of Aviation, Warsaw', description='research institute'. Search name used: 'Siec Badawcza Lukasiewicz Instytut Lotnictwa'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q6039917)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q6039917)"
         }
       ],
       "validation": [
@@ -224545,6 +224873,12 @@
           "description": "QID Q6039917 set by search_missing_qids.py: Wikidata item of the Institute of Aviation (Instytut Lotnictwa), Warsaw, today part of the Lukasiewicz Research Network. Decisive evidence: the item carries ROR 003g5mn55; the ROR record (reopened on 2026-12-23) gives the label Sieć Badawcza Łukasiewicz - Instytut Lotnictwa, the website https://ilot.lukasiewicz.gov.pl and the location Warsaw, that is the legal name, website and city of PIC 892488077 (edf_orgs.json). Weak point: the item has no PIC and no registry number (GLEIF record 259400F1DKX1FXAH4U51 gives 0000862006, found on no item); its website (P856) is the older domain ilot.edu.pl.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q6039917). label='Institute of Aviation, Warsaw'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -242368,7 +242702,22 @@
           "website": "https://www.thalesaleniaspace.com",
           "defence_tech": "no"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Thales Alenia Space France",
+          "description": "subsidiary company in France",
+          "aliases": [],
+          "instance_of": [
+            "subsidiary company"
+          ],
+          "country": "France",
+          "inception": "1997-12-04",
+          "headquarters": "Toulouse",
+          "official_website": null,
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -242540,6 +242889,15 @@
           "old": null,
           "new": "Q131652019",
           "description": "wikidata_id set via search: label='Thales Alenia Space France', description='subsidiary company in France'. Search name used: 'Thales Alenia Space France'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q131652019)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q131652019)"
         }
       ],
       "validation": [
@@ -242632,6 +242990,12 @@
           "description": "QID Q131652019 set by search_missing_qids.py: Wikidata item of THALES ALENIA SPACE FRANCE, the French company (Toulouse), not the group item Q128356 removed from this card on 2026-12-04. Decisive evidence: read on 2026-12-23, the item carries SIREN 414725101 (P1616), which the French Sirene register gives to THALES ALENIA SPACE FRANCE, head office in Toulouse: the SIREN already recorded on this card on 2026-12-04, and the legal name and city of PIC 999908205 (edf_orgs.json). Weak point: the item was built from Sirene data and has no sitelinks; the PIC is linked to the SIREN by name and city only.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q131652019). label='Thales Alenia Space France'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
@@ -260194,7 +260558,22 @@
           "website": "https://www.xenics.com",
           "defence_tech": "no"
         },
-        "wikidata": null
+        "wikidata": {
+          "retrieved_at": "2026-12-24",
+          "label": "Xenics (Belgium)",
+          "description": "company in Leuven, Belgium",
+          "aliases": [],
+          "instance_of": [
+            "business"
+          ],
+          "country": "Belgium",
+          "inception": null,
+          "headquarters": "Leuven",
+          "official_website": null,
+          "isin": null,
+          "employees": null,
+          "wikipedia_url": null
+        }
       },
       "history": [
         {
@@ -260294,6 +260673,15 @@
           "old": null,
           "new": "Q30285526",
           "description": "wikidata_id set via search: label='Xenics (Belgium)', description='company in Leuven, Belgium'. Search name used: 'Xenics'. Human-reviewed via qid_candidates.json before applying."
+        },
+        {
+          "date": "2026-12-24",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": null,
+          "new": "sources.wikidata populated (Q30285526)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q30285526)"
         }
       ],
       "validation": [
@@ -260342,6 +260730,12 @@
           "description": "QID Q30285526 set by search_missing_qids.py: Wikidata item of Xenics, Leuven, today Exosens Imaging Belgium NV (enterprise number 0473.044.848). Decisive evidence: the Belgian official gazette (company annexes, read on 2026-12-23) lists the same number 473.044.848 as XENICS NV, then EXOSENS ADVANCED IMAGING BELGIUM NV (June 2026), the legal name of PIC 996151880 (edf_orgs.json, Leuven, www.xenics.com), then EXOSENS IMAGING BELGIUM NV; the item carries ROR 02nj1s179, whose record gives the website https://www.xenics.com/, Leuven and the year 2000, and the Crossroads Bank for Enterprises gives the start date 16 October 2000 and a seat in Leuven. Weak point: the item carries no registry number and no website of its own (the website is in the ROR record); its label Xenics (Belgium) is the former name.",
           "author": "nelsonmau (proposed by Claude agent Maldini, approved 2026-12-23)",
           "datestamp": "2026-12-23"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q30285526). label='Xenics (Belgium)'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-24"
         }
       ],
       "tags": []
