@@ -8,6 +8,9 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-24 · #352 · Sito: etichette della scheda di ricerca in italiano, inglese, francese e spagnolo
+- 2026-12-24 · #351 · Dati: blocco Wikidata su 12 schede EDF con il QID nuovo
+- 2026-12-23 · #350 · docs: chiusura della seconda sessione del 2026-12-23 (#345-#349 registrate, ripartenza)
 - 2026-12-23 · #349 · Dati: 15 QID di enti EDF e 9 schede senza elemento Wikidata
 - 2026-12-23 · #348 · Dati: Paese di MMG (IN-0238), Australia
 - 2026-12-23 · #347 · Sito: Paese di una scheda anche dal blocco iShares, come ultima scelta
