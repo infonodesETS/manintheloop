@@ -48,17 +48,33 @@ function fmtFunding(n) {
   return `$${n.toLocaleString()}`;
 }
 function row(lbl, val) {
-  return `<div class="cs-row"><span class="cs-row-lbl">${lbl}</span><span class="cs-row-val">${val}</span></div>`;
+  return `<div class="cs-row"><span class="cs-row-lbl">${lab(lbl)}</span><span class="cs-row-val">${val}</span></div>`;
 }
-const NA = '<span class="cs-na-inline">Not available in the source</span>';
+// Etichetta scritta in inglese nel codice, mostrata nella lingua del sito: la chiave in web/i18n.js è «lab.» più il
+// testo inglese (labKey). Un testo senza chiave (nomi propri: Wikidata, PIC, ISIN) resta com'è; un testo già tradotto
+// con tx() passa invariato. Prova: scripts/checks/test_site_etichette.py.
+const labKey = s => 'lab.' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+function lab(text) {
+  const s = String(text ?? '');
+  if (s.startsWith('<span data-tx=')) return s;
+  const key = labKey(s);
+  return window.t(key) === key ? esc(s) : tx(key);
+}
+// Lo stesso per gli attributi (title), che non possono contenere HTML.
+function labText(text) {
+  const key = labKey(text), v = window.t(key);
+  return esc(v === key ? text : v);
+}
+// Funzione, non costante: il modulo parte prima che la lingua sia letta dall'indirizzo.
+const NA = () => `<span class="cs-na-inline">${lab('Not available in the source')}</span>`;
 function na(v) {
-  if (v == null || v === '' || (Array.isArray(v) && v.length === 0)) return NA;
+  if (v == null || v === '' || (Array.isArray(v) && v.length === 0)) return NA();
   return null;
 }
 function fmtNative(obj) {
-  if (!obj || typeof obj !== 'object') return NA;
+  if (!obj || typeof obj !== 'object') return NA();
   const { amount, currency } = obj;
-  if (amount == null) return NA;
+  if (amount == null) return NA();
   const n = Number(amount);
   const fmt = isNaN(n) ? String(amount) : n.toLocaleString();
   return esc(`${currency ? currency + ' ' : ''}${fmt}`);
@@ -397,7 +413,7 @@ function renderAc(raw) {
   }).filter(x => x.s > 0).sort((a,b) => a.item.name.localeCompare(b.item.name));
 
   if (!scored.length) {
-    acEl.innerHTML = `<div class="cs-ac-empty">No results for "<strong>${esc(raw)}</strong>"</div>`;
+    acEl.innerHTML = `<div class="cs-ac-empty">${lab('No results for')} "<strong>${esc(raw)}</strong>"</div>`;
     acEl.classList.add('open');
     acList = [];
     return;
@@ -434,7 +450,7 @@ function renderAc(raw) {
       html += `<div class="cs-ac-item" role="option" data-idx="${acList.length}">
         <span class="cs-ac-name">${highlight(item.name, raw)}</span>
         ${item.country ? `<span class="cs-ac-country">${esc(item.country)}</span>` : ''}
-        ${item.kind === 'investor' && portSize ? `<span class="cs-ac-country">${portSize} co.</span>` : ''}
+        ${item.kind === 'investor' && portSize ? `<span class="cs-ac-country">${tx('org.n_companies', { n: portSize })}</span>` : ''}
         ${item.kind !== 'investor' ? sourceFlagsHtml(item, true) : ''}
         ${badge}
       </div>`;
@@ -447,7 +463,7 @@ function renderAc(raw) {
   renderGroup('EDF only', edfOnly,   groupLimit ?? 12);
   renderGroup('Investors', investors, groupLimit ?? 6);
 
-  const countLabel = `<div class="cs-ac-count">${acList.length} result${acList.length !== 1 ? 's' : ''}</div>`;
+  const countLabel = `<div class="cs-ac-count">${txN('org.n_results', acList.length)}</div>`;
   acEl.innerHTML = countLabel + html;
   acEl.classList.add('open');
   acEl.querySelectorAll('.cs-ac-item').forEach(el => {
@@ -582,7 +598,7 @@ function renderAcB(raw) {
   }).filter(x => x.s > 0).sort((a,b) => a.item.name.localeCompare(b.item.name));
 
   if (!scored.length) {
-    acElB.innerHTML = `<div class="cs-ac-empty">No results for "<strong>${esc(raw)}</strong>"</div>`;
+    acElB.innerHTML = `<div class="cs-ac-empty">${lab('No results for')} "<strong>${esc(raw)}</strong>"</div>`;
     acElB.classList.add('open');
     acListB = [];
     return;
@@ -674,8 +690,8 @@ function buildProfileColHtml(item, colId) {
   if (item.kind !== 'investor') {
     const hasEdf = item.kind === 'merged' || item.kind === 'edf-only';
     euHtml = hasEdf
-      ? `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" class="eu-flag"><span class="eu-status-funded">Funded by European Commission</span>`
-      : `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" class="eu-flag eu-flag--inactive"><span class="eu-status-unfunded">Not funded by European Commission</span>`;
+      ? `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" class="eu-flag"><span class="eu-status-funded">${lab('Funded by European Commission')}</span>`
+      : `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" class="eu-flag eu-flag--inactive"><span class="eu-status-unfunded">${lab('Not funded by European Commission')}</span>`;
   }
 
   const srcFlagsHtml = item.kind !== 'investor' ? sourceFlagsHtml(item) : '';
@@ -709,7 +725,7 @@ function buildProfileColHtml(item, colId) {
     if (wd?.employees) stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees' });
     if (item.country)  stats.push({ v: item.country, l: 'Country' });
     statsHtml = stats.map(s =>
-      `<div class="cs-stat"><div class="cs-stat-val">${esc(String(s.v))}</div><div class="cs-stat-lbl">${s.l}</div></div>`
+      `<div class="cs-stat"><div class="cs-stat-val">${esc(String(s.v))}</div><div class="cs-stat-lbl">${lab(s.l)}</div></div>`
     ).join('');
   } else {
     const sec = secStats(e?.id);   // quote SEC separate dagli investimenti, come la scheda singola
@@ -725,7 +741,7 @@ function buildProfileColHtml(item, colId) {
       if (org.project_count > 0) stats.push({ v: org.project_count, l: 'EDF Projects', cls: 'edf-stat' });
     }
     statsHtml = stats.map(s =>
-      `<div class="cs-stat${s.cls ? ' '+s.cls : ''}"><div class="cs-stat-val">${s.v ?? '—'}</div><div class="cs-stat-lbl">${s.l}</div></div>`
+      `<div class="cs-stat${s.cls ? ' '+s.cls : ''}"><div class="cs-stat-val">${s.v ?? '—'}</div><div class="cs-stat-lbl">${lab(s.l)}</div></div>`
     ).join('');
   }
 
@@ -775,7 +791,7 @@ function buildProfileColHtml(item, colId) {
     if (cb) cards.push(makeCard('cb', 'Crunchbase', cbCardBody(cb)));
     if (org) {
       const projRels = (REL_MAP[item.dbEntity?.id] || []).filter(r => r.role === 'edf_participant');
-      cards.push(makeCard('edf', 'European Defence Fund', edfCardBody(item), `${projRels.length || org.project_count || 0} project${(projRels.length || org.project_count || 0) !== 1 ? 's' : ''}`, `card-edf-${colId}`));
+      cards.push(makeCard('edf', 'European Defence Fund', edfCardBody(item), txN('org.n_projects', projRels.length || org.project_count || 0), `card-edf-${colId}`));
     }
   }
 
@@ -786,7 +802,7 @@ function buildProfileColHtml(item, colId) {
   if (val?.length) cards.push(makeCard('val', 'Validation', valCardBody(val), val.length));
 
   return `
-    <div class="cs-cmp-col-title">Entity ${colId.toUpperCase()}</div>
+    <div class="cs-cmp-col-title">${tx('org.entity_col', { c: colId.toUpperCase() })}</div>
     <div class="cs-hdr-card">
       <div class="cs-hdr-main">
         <div class="cs-hdr-name">${esc(item.name)}</div>
@@ -857,20 +873,20 @@ function renderProfile(item) {
   badges += categoryBadge(e, 'fund');
   badges += defenceTechBadge(e);
   if (item.kind !== 'db-only' && org?.pic)
-    badges += `<span class="cs-hdr-id" title="EU Participant ID (PIC)">PIC ${esc(org.pic)}</span>`;
+    badges += `<span class="cs-hdr-id" title="${labText('EU Participant ID (PIC)')}">PIC ${esc(org.pic)}</span>`;
   if (e?.id)
-    badges += `<span class="cs-hdr-id" title="Database ID">${esc(e.id)}</span>`;
+    badges += `<span class="cs-hdr-id" title="${labText('Database ID')}">${esc(e.id)}</span>`;
   if (item.kind === 'merged' && org?.match_method)
-    badges += `<span class="cs-hdr-id cs-hdr-id--match" title="Match method">${esc(org.match_method)} / ${esc(org.match_confidence)}</span>`;
+    badges += `<span class="cs-hdr-id cs-hdr-id--match" title="${labText('Match method')}">${esc(org.match_method)} / ${esc(org.match_confidence)}</span>`;
   document.getElementById('cs-badges').innerHTML = badges;
   document.getElementById('cs-src-flags').innerHTML = sourceFlagsHtml(item);
 
   const hasEdf = item.kind === 'merged' || item.kind === 'edf-only';
   const euEl = document.getElementById('cs-eu-status');
   if (hasEdf) {
-    euEl.innerHTML = `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag"><span class="eu-status-funded">Funded by European Commission</span>`;
+    euEl.innerHTML = `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag"><span class="eu-status-funded">${lab('Funded by European Commission')}</span>`;
   } else {
-    euEl.innerHTML = `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag eu-flag--inactive"><span class="eu-status-unfunded">Not funded by European Commission</span>`;
+    euEl.innerHTML = `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag eu-flag--inactive"><span class="eu-status-unfunded">${lab('Not funded by European Commission')}</span>`;
   }
   const dtechEl = document.getElementById('cs-dtech');
   dtechEl.innerHTML = defenceTechRowHtml(e);
@@ -910,7 +926,7 @@ function renderProfile(item) {
   document.getElementById('cs-stats').innerHTML = stats.map(s =>
     `<div class="cs-stat${s.cls ? ' '+s.cls : ''}${s.anchor ? ' cs-stat--link' : ''}" ${s.anchor ? `data-anchor="${s.anchor}"` : ''}>
       <div class="cs-stat-val">${s.v ?? '—'}</div>
-      <div class="cs-stat-lbl">${s.l}</div>
+      <div class="cs-stat-lbl">${lab(s.l)}</div>
     </div>`
   ).join('');
   document.getElementById('cs-stats').querySelectorAll('.cs-stat--link').forEach(el => {
@@ -962,7 +978,7 @@ function renderInvestorProfile(item) {
   document.getElementById('cs-stats').innerHTML = stats.map(s =>
     `<div class="cs-stat${s.cls ? ' '+s.cls : ''}">
       <div class="cs-stat-val">${esc(String(s.v))}</div>
-      <div class="cs-stat-lbl">${s.l}</div>
+      <div class="cs-stat-lbl">${lab(s.l)}</div>
     </div>`
   ).join('');
 
@@ -1036,7 +1052,7 @@ function makeCard(cls, title, bodyHtml, count, id) {
   const idAttr = id ? ` id="${id}"` : '';
   return `<div class="cs-card cs-card-${cls}"${idAttr}>
     <div class="cs-card-hdr">
-      <div class="cs-card-title"><span>${title}</span>${countHtml}</div>
+      <div class="cs-card-title"><span>${lab(title)}</span>${countHtml}</div>
       <span class="cs-card-toggle">▾</span>
     </div>
     <div class="cs-card-body">${bodyHtml}</div>
@@ -1049,7 +1065,7 @@ function makeGraphCard(entityId, relCount) {
     { color: '#64a0ff', label: 'EDF project' },
     { color: '#ffaa55', label: 'Investor' },
     { color: '#aaffdd', label: 'Company' },
-  ].map(d => `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${d.color}"></span>${d.label}</span>`).join('');
+  ].map(d => `<span class="graph-legend-item"><span class="graph-legend-dot" style="background:${d.color}"></span>${lab(d.label)}</span>`).join('');
 
   const links = secLinks(entityId);
   const hasPerson = links.some(l => l.other.id.startsWith('PER-'));
@@ -1058,12 +1074,12 @@ function makeGraphCard(entityId, relCount) {
     + (hasPerson ? `<span class="graph-legend-item"><span class="graph-legend-dot graph-legend-dot--person"></span>${tx('org.legend_person')}</span>` : '');
   const more = links.length > SEC_TOP
     ? `<button type="button" class="graph-more-btn" aria-expanded="false">${secMoreLabel(links.length, false)}</button>` : '';
-  const count = links.length ? secGraphCount(entityId, false) : `${relCount} connections`;
-  const note = 'Click a node to navigate · scroll to zoom · drag to pan';
+  const count = links.length ? secGraphCount(entityId, false) : txN('org.n_connections', relCount);
+  const note = lab('Click a node to navigate · scroll to zoom · drag to pan');
 
   return `<div class="cs-card cs-card-graph" id="card-graph">
     <div class="cs-card-hdr">
-      <div class="cs-card-title"><span>Network</span><span class="cs-card-count">${count}</span></div>
+      <div class="cs-card-title"><span>${lab('Network')}</span><span class="cs-card-count">${count}</span></div>
       <span class="cs-card-toggle">▾</span>
     </div>
     <div class="cs-card-body">
@@ -1078,30 +1094,30 @@ function infCardBody(inf, e) {
   let h = '';
   if (e?.id)          h += row('DB ID', `<code>${esc(e.id)}</code>`);
   if (e?.type)        h += row('Type', esc(e.type));
-  h += row('Sector',      e?.sector      ? esc(e.sector)      : NA);
-  h += row('Wikidata ID', e?.wikidata_id ? `<code>${esc(e.wikidata_id)}</code>` : NA);
+  h += row('Sector',      e?.sector      ? esc(e.sector)      : NA());
+  h += row('Wikidata ID', e?.wikidata_id ? `<code>${esc(e.wikidata_id)}</code>` : NA());
   h += row('Roles', e?.roles?.length
     ? `<span class="cs-tag-list">${e.roles.map(r => `<span class="cs-tag">${esc(r)}</span>`).join('')}</span>`
-    : NA);
+    : NA());
   h += row('Tags', e?.tags?.length
     ? `<span class="cs-tag-list">${e.tags.map(t => `<span class="cs-tag">${esc(t)}</span>`).join('')}</span>`
-    : NA);
-  h += row('Country',   inf.country   ? esc(inf.country)   : NA);
-  h += row('Focus',     inf.main_focus ? esc(inf.main_focus) : NA);
-  h += row('Tax ID',    inf.tax_id    ? `<code>${esc(inf.tax_id)}</code>` : NA);
+    : NA());
+  h += row('Country',   inf.country   ? esc(inf.country)   : NA());
+  h += row('Focus',     inf.main_focus ? esc(inf.main_focus) : NA());
+  h += row('Tax ID',    inf.tax_id    ? `<code>${esc(inf.tax_id)}</code>` : NA());
   h += row('Website',   inf.website
     ? `<a class="cs-ext-link" href="${esc(inf.website)}" target="_blank">${esc(inf.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))} ↗</a>`
-    : NA);
+    : NA());
   h += row('Wikipedia', inf.wikipedia_url
     ? `<a class="cs-ext-link cs-wd" href="${esc(inf.wikipedia_url)}" target="_blank">Wikipedia ↗</a>`
-    : NA);
-  if (inf.extracted_at) h += `<div class="cs-src-ts">Extracted: ${esc(inf.extracted_at)}</div>`;
+    : NA());
+  if (inf.extracted_at) h += `<div class="cs-src-ts">${tx('org.extracted', { d: inf.extracted_at })}</div>`;
   return h || '<div class="cs-na">No Infonodes data.</div>';
 }
 
 function isCardBody(arr) {
   let h = `<table class="is-table"><thead><tr>
-    <th>ETF</th><th>Ticker</th><th>Weight</th><th>Sector</th><th>Location</th><th>Exchange</th><th>Currency</th><th>GICS</th><th>Source file</th>
+    <th>ETF</th><th>Ticker</th><th>${lab('Weight')}</th><th>${lab('Sector')}</th><th>${lab('Location')}</th><th>${lab('Exchange')}</th><th>${lab('Currency')}</th><th>GICS</th><th>${lab('Source file')}</th>
   </tr></thead><tbody>`;
   for (const s of arr) {
     h += `<tr>
@@ -1117,7 +1133,7 @@ function isCardBody(arr) {
     </tr>`;
   }
   h += `</tbody></table>`;
-  if (arr[0]?.extracted_at) h += `<div class="cs-src-ts">Extracted: ${esc(arr[0].extracted_at)}</div>`;
+  if (arr[0]?.extracted_at) h += `<div class="cs-src-ts">${tx('org.extracted', { d: arr[0].extracted_at })}</div>`;
   return h;
 }
 
@@ -1127,93 +1143,93 @@ function wdCardBody(wd) {
   if (wd.description)    h += `<div class="cs-src-desc">${esc(wd.description)}</div>`;
   h += row('Also known as', wd.aliases?.length
     ? `<span class="cs-tag-list">${wd.aliases.map(a => `<span class="cs-tag">${esc(a)}</span>`).join('')}</span>`
-    : NA);
+    : NA());
   h += row('Instance of', wd.instance_of?.length
     ? (Array.isArray(wd.instance_of) ? wd.instance_of : [wd.instance_of]).map(v => esc(v)).join(', ')
-    : NA);
-  h += row('Country',   wd.country    ? esc(wd.country)  : NA);
-  h += row('Founded',   wd.inception  ? esc(String(wd.inception).slice(0,4)) : NA);
-  h += row('HQ',        wd.headquarters ? esc(wd.headquarters) : NA);
-  h += row('Employees', wd.employees  ? Number(wd.employees).toLocaleString() : NA);
-  h += row('ISIN',      wd.isin       ? `<code>${esc(wd.isin)}</code>` : NA);
+    : NA());
+  h += row('Country',   wd.country    ? esc(wd.country)  : NA());
+  h += row('Founded',   wd.inception  ? esc(String(wd.inception).slice(0,4)) : NA());
+  h += row('HQ',        wd.headquarters ? esc(wd.headquarters) : NA());
+  h += row('Employees', wd.employees  ? Number(wd.employees).toLocaleString() : NA());
+  h += row('ISIN',      wd.isin       ? `<code>${esc(wd.isin)}</code>` : NA());
   h += row('Website',   wd.official_website
     ? `<a class="cs-ext-link" href="${esc(wd.official_website)}" target="_blank">${esc(wd.official_website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))} ↗</a>`
-    : NA);
+    : NA());
   h += row('Wikipedia', wd.wikipedia_url
     ? `<a class="cs-ext-link cs-wd" href="${esc(wd.wikipedia_url)}" target="_blank">Wikipedia ↗</a>`
-    : NA);
-  if (wd.retrieved_at) h += `<div class="cs-src-ts">Retrieved: ${esc(wd.retrieved_at)}</div>`;
+    : NA());
+  if (wd.retrieved_at) h += `<div class="cs-src-ts">${tx('org.retrieved', { d: wd.retrieved_at })}</div>`;
   return h || '<div class="cs-na">No Wikidata properties.</div>';
 }
 
 function cbCardBody(cb) {
   let h = '';
 
-  h += `<div class="cb-group">Identity &amp; Status</div>`;
+  h += `<div class="cb-group">${lab('Identity & Status')}</div>`;
   if (cb.description_full || cb.description)
     h += `<div class="cs-src-desc">${esc(cb.description_full || cb.description)}</div>`;
-  h += row('Status',       cb.operating_status ? esc(cb.operating_status) : NA);
-  h += row('Stage',        cb.stage            ? esc(cb.stage)            : NA);
-  h += row('Company type', cb.company_type     ? esc(cb.company_type)     : NA);
-  h += row('Founded',      cb.founded_date     ? esc(String(cb.founded_date).slice(0,10)) : NA);
-  h += row('HQ',           cb.headquarters     ? esc(cb.headquarters)     : NA);
-  h += row('Regions',      cb.headquarters_regions ? esc(cb.headquarters_regions) : NA);
-  h += row('Revenue',      cb.revenue_range    ? esc(cb.revenue_range)    : NA);
-  h += row('CB Rank',      cb.cb_rank          ? `#${cb.cb_rank}`         : NA);
-  h += row('Domain',       cb.domain           ? `<code>${esc(cb.domain)}</code>` : NA);
+  h += row('Status',       cb.operating_status ? esc(cb.operating_status) : NA());
+  h += row('Stage',        cb.stage            ? esc(cb.stage)            : NA());
+  h += row('Company type', cb.company_type     ? esc(cb.company_type)     : NA());
+  h += row('Founded',      cb.founded_date     ? esc(String(cb.founded_date).slice(0,10)) : NA());
+  h += row('HQ',           cb.headquarters     ? esc(cb.headquarters)     : NA());
+  h += row('Regions',      cb.headquarters_regions ? esc(cb.headquarters_regions) : NA());
+  h += row('Revenue',      cb.revenue_range    ? esc(cb.revenue_range)    : NA());
+  h += row('CB Rank',      cb.cb_rank          ? `#${cb.cb_rank}`         : NA());
+  h += row('Domain',       cb.domain           ? `<code>${esc(cb.domain)}</code>` : NA());
   h += row('Website',      cb.website
     ? `<a class="cs-ext-link" href="${esc(cb.website)}" target="_blank">${esc(cb.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))} ↗</a>`
-    : NA);
+    : NA());
   h += row('Profile',      cb.profile_url
     ? `<a class="cs-ext-link cs-cb" href="${esc(cb.profile_url)}" target="_blank">Crunchbase ↗</a>`
-    : NA);
-  h += row('Source file',  cb.source_file      ? `<code>${esc(cb.source_file)}</code>` : NA);
+    : NA());
+  h += row('Source file',  cb.source_file      ? `<code>${esc(cb.source_file)}</code>` : NA());
 
-  h += `<div class="cb-group">Industry</div>`;
-  h += row('Primary',      cb.primary_industry     ? esc(cb.primary_industry) : NA);
+  h += `<div class="cb-group">${lab('Industry')}</div>`;
+  h += row('Primary',      cb.primary_industry     ? esc(cb.primary_industry) : NA());
   h += row('Industry URL', cb.primary_industry_url
     ? `<a class="cs-ext-link cs-cb" href="${esc(cb.primary_industry_url)}" target="_blank">${esc(cb.primary_industry_url)}</a>`
-    : NA);
+    : NA());
   h += row('Groups',     cb.industry_groups?.length
     ? `<span class="cs-tag-list">${cb.industry_groups.map(g=>`<span class="cs-tag">${esc(g)}</span>`).join('')}</span>`
-    : NA);
+    : NA());
   h += row('Industries', cb.industries?.length
     ? `<span class="cs-tag-list">${cb.industries.map(i=>`<span class="cs-tag">${esc(i)}</span>`).join('')}</span>`
-    : NA);
+    : NA());
 
-  h += `<div class="cb-group">Funding</div>`;
-  h += row('Status',         cb.funding_status          ? esc(cb.funding_status) : NA);
-  h += row('Total funding',  cb.total_funding_usd       ? fmtFunding(cb.total_funding_usd) : NA);
-  h += row('Equity funding', cb.total_equity_funding_usd ? fmtFunding(cb.total_equity_funding_usd) : NA);
+  h += `<div class="cb-group">${lab('Funding')}</div>`;
+  h += row('Status',         cb.funding_status          ? esc(cb.funding_status) : NA());
+  h += row('Total funding',  cb.total_funding_usd       ? fmtFunding(cb.total_funding_usd) : NA());
+  h += row('Equity funding', cb.total_equity_funding_usd ? fmtFunding(cb.total_equity_funding_usd) : NA());
   h += row('Native amount',  fmtNative(cb.total_funding_native));
-  h += row('Rounds',         cb.num_funding_rounds != null ? String(cb.num_funding_rounds) : NA);
-  h += row('Last round',     cb.last_funding_date       ? esc(String(cb.last_funding_date).slice(0,10)) : NA);
-  h += row('Last type',      cb.last_funding_type       ? esc(cb.last_funding_type) : NA);
-  h += row('Last amount',    cb.last_funding_amount_usd ? fmtFunding(cb.last_funding_amount_usd) : NA);
-  h += row('Investors',      cb.num_investors != null   ? String(cb.num_investors) : NA);
+  h += row('Rounds',         cb.num_funding_rounds != null ? String(cb.num_funding_rounds) : NA());
+  h += row('Last round',     cb.last_funding_date       ? esc(String(cb.last_funding_date).slice(0,10)) : NA());
+  h += row('Last type',      cb.last_funding_type       ? esc(cb.last_funding_type) : NA());
+  h += row('Last amount',    cb.last_funding_amount_usd ? fmtFunding(cb.last_funding_amount_usd) : NA());
+  h += row('Investors',      cb.num_investors != null   ? String(cb.num_investors) : NA());
   h += row('Top investors',  cb.top_investors?.length
     ? `<span class="cs-tag-list">${cb.top_investors.map(i=>`<button class="cs-tag cs-tag-investor" data-investor-name="${esc(i)}">${esc(i)}</button>`).join('')}</span>`
-    : NA);
-  h += row('Inv. stage',     cb.investment_stage        ? esc(cb.investment_stage) : NA);
-  h += row('Inv. type',      cb.investor_type           ? esc(cb.investor_type)    : NA);
+    : NA());
+  h += row('Inv. stage',     cb.investment_stage        ? esc(cb.investment_stage) : NA());
+  h += row('Inv. type',      cb.investor_type           ? esc(cb.investor_type)    : NA());
 
-  h += `<div class="cb-group">Team &amp; IP</div>`;
+  h += `<div class="cb-group">${lab('Team & IP')}</div>`;
   h += row('Founders', cb.founders?.length
     ? `<span class="cs-tag-list">${cb.founders.map(f=>`<span class="cs-tag">${esc(f)}</span>`).join('')}</span>`
-    : NA);
+    : NA());
   h += row('Board', cb.board?.length
     ? `<span class="cs-tag-list">${cb.board.map(b=>`<span class="cs-tag">${esc(b)}</span>`).join('')}</span>`
-    : NA);
-  h += row('Patents', cb.patents_granted != null ? String(cb.patents_granted) : NA);
+    : NA());
+  h += row('Patents', cb.patents_granted != null ? String(cb.patents_granted) : NA());
 
-  h += `<div class="cb-group">Acquisition</div>`;
+  h += `<div class="cb-group">${lab('Acquisition')}</div>`;
   h += row('Acquired by', cb.acquired_by
     ? (cb.acquired_by_url
         ? `<a class="cs-ext-link cs-cb" href="${esc(cb.acquired_by_url)}" target="_blank">${esc(cb.acquired_by)}</a>`
         : esc(cb.acquired_by))
-    : NA);
+    : NA());
 
-  if (cb.extracted_at) h += `<div class="cs-src-ts">Extracted: ${esc(cb.extracted_at)}</div>`;
+  if (cb.extracted_at) h += `<div class="cs-src-ts">${tx('org.extracted', { d: cb.extracted_at })}</div>`;
   return h || '<div class="cs-na">No Crunchbase data.</div>';
 }
 
@@ -1222,35 +1238,35 @@ function edfCardBody(item) {
   const edb = item.dbEntity?.sources?.edf || {};
   let h = `<div class="edf-identity-block">`;
   if (org.organization_name !== item.name) h += row('Legal name', esc(org.organization_name));
-  h += row('PIC',          org.pic         ? `<code>${esc(String(org.pic))}</code>` : NA);
+  h += row('PIC',          org.pic         ? `<code>${esc(String(org.pic))}</code>` : NA());
   const euUrl = edb.eu_url;
   h += row('EU portal',    euUrl
-    ? `<a class="cs-ext-link" href="${esc(euUrl)}" target="_blank">EC org page ↗</a>`
-    : NA);
+    ? `<a class="cs-ext-link" href="${esc(euUrl)}" target="_blank">${lab('EC org page')} ↗</a>`
+    : NA());
   h += row('Country',      (org.country || org.city)
     ? esc(org.country || '') + (org.city ? ` — ${esc(org.city)}` : '')
-    : NA);
-  h += row('Country code', org.country_code  ? `<code>${esc(org.country_code)}</code>` : NA);
-  h += row('Activity type',org.activity_type ? esc(org.activity_type) : NA);
-  h += row('Org type',     org.type_code     ? esc(org.type_code)     : NA);
+    : NA());
+  h += row('Country code', org.country_code  ? `<code>${esc(org.country_code)}</code>` : NA());
+  h += row('Activity type',org.activity_type ? esc(org.activity_type) : NA());
+  h += row('Org type',     org.type_code     ? esc(org.type_code)     : NA());
   const sme = edb.sme;
-  h += row('SME',          sme != null ? (sme ? 'Yes' : 'No') : NA);
+  h += row('SME',          sme != null ? lab(sme ? 'Yes' : 'No') : NA());
   const euFmt = fmtEur(org.total_eu_contribution);
-  h += row('EU contribution', euFmt ? `<span class="edf-contrib">${euFmt}</span>` : NA);
-  h += row('Calls',        org.call_count        != null ? String(org.call_count)        : NA);
-  h += row('Coordinated',  org.coordinator_count != null ? String(org.coordinator_count) : NA);
+  h += row('EU contribution', euFmt ? `<span class="edf-contrib">${euFmt}</span>` : NA());
+  h += row('Calls',        org.call_count        != null ? String(org.call_count)        : NA());
+  h += row('Coordinated',  org.coordinator_count != null ? String(org.coordinator_count) : NA());
   h += row('Match',        `${esc(org.match_method || '—')} / ${esc(org.match_confidence || '—')}`);
   const sf = edb.source_file;
-  h += row('Source file',  sf ? `<code>${esc(sf)}</code>` : NA);
+  h += row('Source file',  sf ? `<code>${esc(sf)}</code>` : NA());
   const ext = edb.extracted_at;
-  h += ext ? `<div class="cs-src-ts">Extracted: ${esc(ext)}</div>` : '';
+  h += ext ? `<div class="cs-src-ts">${tx('org.extracted', { d: ext })}</div>` : '';
   h += `</div>`;
 
   const projRels = (REL_MAP[item.dbEntity?.id] || []).filter(r => r.role === 'edf_participant');
   if (projRels.length) {
     h += edfProjectListHtml(projRels);
   } else {
-    h += `<div class="cs-na">No funded projects in this dataset.</div>`;
+    h += `<div class="cs-na">${lab('No funded projects in this dataset.')}</div>`;
   }
   return h;
 }
@@ -1270,11 +1286,11 @@ function edfProjectListHtml(projRels) {
       <div class="edf-proj-meta">
         <span>${esc(ps.call_id || '')}</span>
         ${role ? `<span class="edf-proj-role ${role}">${esc(role)}</span>` : ''}
-        ${eu ? `<span>share: <span class="edf-contrib">${eu}</span></span>` : ''}
+        ${eu ? `<span>${lab('share')}: <span class="edf-contrib">${eu}</span></span>` : ''}
         ${ps.start_date ? `<span>${esc(ps.start_date)}${ps.end_date ? ' → '+esc(ps.end_date) : ''}</span>` : ''}
-        ${ps.url ? `<a href="${esc(ps.url)}" target="_blank" class="edf-proj-link">EU Portal ↗</a>` : ''}
+        ${ps.url ? `<a href="${esc(ps.url)}" target="_blank" class="edf-proj-link">${lab('EU portal')} ↗</a>` : ''}
       </div>
-      ${memberRels.length ? `<button class="edf-load-btn" data-edf-proj-id="${esc(proj.id)}" data-part-idx="${i}">Show ${memberRels.length} co-participant${memberRels.length !== 1 ? 's' : ''}</button>` : ''}
+      ${memberRels.length ? `<button class="edf-load-btn" data-edf-proj-id="${esc(proj.id)}" data-part-idx="${i}">${txN('org.show_copart', memberRels.length)}</button>` : ''}
       <ul class="edf-participants" id="edf-parts-${i}"></ul>
     </li>`;
   });
@@ -1383,7 +1399,7 @@ function valCardBody(val) {
       ${v.author || v.datestamp ? `<div class="hist-meta">${v.author ? `<span class="hist-source">${esc(v.author)}</span>` : ''}${v.datestamp ? `<span class="hist-date">${esc(v.datestamp)}</span>` : ''}</div>` : ''}
     </div>`;
   }
-  return h || '<div class="cs-na">No validation entries.</div>';
+  return h || `<div class="cs-na">${lab('No validation entries.')}</div>`;
 }
 
 function findInvestorByName(name) {
@@ -1440,19 +1456,19 @@ function ownershipBody(list, side) {
     if (!other) continue;
     const parts = [];
     if (rel.classe) parts.push(esc(rel.classe));
-    if (rel.pct != null)      parts.push(`<strong>${esc(fmtPct(rel.pct))}</strong> of this class`);   // «Percent of class», Item 403 di Regulation S-K
+    if (rel.pct != null)      parts.push(`<strong>${esc(fmtPct(rel.pct))}</strong> ${lab('of this class')}`);   // «Percent of class», Item 403 di Regulation S-K
     const group = ownGroup(rel);
     const multiClass = new Set(group.map(r => r.classe)).size > 1;
-    if (rel.pct_voti != null) parts.push(`<strong>${esc(fmtPct(rel.pct_voti))}</strong> of votes${multiClass ? ' (all classes)' : ''}`);
+    if (rel.pct_voti != null) parts.push(`<strong>${esc(fmtPct(rel.pct_voti))}</strong> ${lab('of votes')}${multiClass ? ` (${lab('all classes')})` : ''}`);
     const joint = group.filter(r => r.classe === rel.classe && r.source !== rel.source).map(r => ENTITY_MAP[r.source]?.name || r.source);
-    if (joint.length) parts.push(`joint position with ${esc(joint.join(', '))}, counted once`);
-    if (rel.as_of) parts.push(`as of <span class="cs-own-date">${esc(rel.as_of)}</span>${rel.as_of_origine ? ` (${ORIGIN[rel.as_of_origine] || esc(rel.as_of_origine)})` : ''}`);
+    if (joint.length) parts.push(tx('org.joint', { names: joint.join(', ') }));
+    if (rel.as_of) parts.push(`${lab('as of')} <span class="cs-own-date">${esc(rel.as_of)}</span>${rel.as_of_origine ? ` (${lab(ORIGIN[rel.as_of_origine] || rel.as_of_origine)})` : ''}`);
     const name = other.id.startsWith('PER-')
       ? `<span class="cs-portfolio-name">${esc(other.name)}</span>`
       : `<button class="cs-portfolio-btn" data-id="${esc(other.id)}">${esc(other.name)}</button>`;
     h += `<li class="cs-portfolio-item"><div class="cs-elist-item-main">${name}
       <div class="cs-elist-meta">${parts.join(' · ')}</div>
-      <div class="cs-portfolio-inds">SEC release ${esc(rel.release || '')} · ${esc(rel.source_ref || '')}</div>
+      <div class="cs-portfolio-inds">${lab('SEC release')} ${esc(rel.release || '')} · ${esc(rel.source_ref || '')}</div>
     </div></li>`;
   }
   return h + `</ul>`;
@@ -1483,6 +1499,10 @@ const SEC_TOP = 20;
 // Testo tradotto che si aggiorna al cambio di lingua anche quando contiene numeri.
 function tx(key, vars = {}) {
   return `<span data-tx="${esc(key)}" data-tx-vars="${esc(JSON.stringify(vars))}">${esc(window.t(key, vars))}</span>`;
+}
+// Con un numero: la chiave «<key>_one» quando il numero è 1.
+function txN(key, n) {
+  return tx(n === 1 ? key + '_one' : key, { n });
 }
 document.addEventListener('mitl-lang-change', () => {
   document.querySelectorAll('[data-tx]').forEach(el => {
@@ -1747,7 +1767,7 @@ function renderCards(item) {
   const cb = e?.sources?.crunchbase;
   if (cb) cards.push(makeCard('cb', 'Crunchbase', cbCardBody(cb)));
 
-  if (org) cards.push(makeCard('edf', 'European Defence Fund', edfCardBody(item), `${org.project_count || 0} project${(org.project_count || 0) !== 1 ? 's' : ''}`, 'card-edf'));
+  if (org) cards.push(makeCard('edf', 'European Defence Fund', edfCardBody(item), txN('org.n_projects', org.project_count || 0), 'card-edf'));
 
   const hist = e?.history;
   if (hist?.length) cards.push(makeCard('hist', 'Change History', histCardBody(hist), hist.length));
@@ -1825,7 +1845,7 @@ function renderEdfProjects(pic) {
         ${eu ? `<span>org share: <span class="edf-contrib">${eu}</span></span>` : ''}
         ${totalEu ? `<span>project total: ${esc(totalEu)}</span>` : ''}
         ${start ? `<span>${start}${end ? ' → '+end : ''}</span>` : ''}
-        ${proj.url ? `<a href="${esc(proj.url)}" target="_blank" class="edf-proj-link">EU Portal ↗</a>` : ''}
+        ${proj.url ? `<a href="${esc(proj.url)}" target="_blank" class="edf-proj-link">${lab('EU portal')} ↗</a>` : ''}
       </div>
       ${partCount > 0 ? `<button class="edf-load-btn" data-proj-idx="${i}">Load ${partCount} participant${partCount !== 1 ? 's' : ''}</button>` : ''}
       <ul class="edf-participants" id="edf-parts-${i}"></ul>
@@ -1885,7 +1905,7 @@ function wireEdfParticipantBtns(container) {
         partsEl.classList.remove('open');
         partsEl.innerHTML = '';
         const n = (REL_MAP[projId] || []).filter(r => r.role === 'edf_member').length;
-        btn.textContent = `Show ${n} co-participant${n !== 1 ? 's' : ''}`;
+        btn.innerHTML = txN('org.show_copart', n);
         return;
       }
       const memberRels = (REL_MAP[projId] || []).filter(r => r.role === 'edf_member');
@@ -1904,7 +1924,7 @@ function wireEdfParticipantBtns(container) {
       }
       partsEl.innerHTML = html;
       partsEl.classList.add('open');
-      btn.textContent = 'Hide co-participants';
+      btn.innerHTML = tx('org.hide_copart');
       partsEl.querySelectorAll('.cs-portfolio-btn').forEach(b => {
         b.addEventListener('click', () => {
           const targetItem = REGISTRY.find(r => r.dbEntity?.id === b.dataset.id || r.id === b.dataset.id);
@@ -1934,15 +1954,15 @@ function renderEdfProjectProfile(item) {
   document.getElementById('cs-dtech').innerHTML = '';
   document.getElementById('cs-dtech').hidden = true;
   document.getElementById('cs-eu-status').innerHTML =
-    `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag"><span class="eu-status-funded">European Defence Fund project</span>`;
+    `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_Europe.svg" aria-hidden="true" class="eu-flag"><span class="eu-status-funded">${lab('European Defence Fund project')}</span>`;
 
   document.getElementById('cs-desc').textContent  = ps.objective || '';
   document.getElementById('cs-desc').style.display = ps.objective ? '' : 'none';
 
   let links = '';
   const netUrl = `networks.html?edf=1&inv=0&selected=${encodeURIComponent(e.id)}&selectedName=${encodeURIComponent(e.name || '')}`;
-  links += `<a class="cs-ext-link" href="${netUrl}">Network ↗</a>`;
-  if (ps.url) links += `<a class="cs-ext-link" href="${esc(ps.url)}" target="_blank">EU Portal ↗</a>`;
+  links += `<a class="cs-ext-link" href="${netUrl}">${lab('Network')} ↗</a>`;
+  if (ps.url) links += `<a class="cs-ext-link" href="${esc(ps.url)}" target="_blank">${lab('EU portal')} ↗</a>`;
   document.getElementById('cs-links').innerHTML = links;
 
   const memberRels = (REL_MAP[e?.id] || []).filter(r => r.role === 'edf_member');
@@ -1957,7 +1977,7 @@ function renderEdfProjectProfile(item) {
   document.getElementById('cs-stats').innerHTML = stats.map(s =>
     `<div class="cs-stat${s.cls ? ' '+s.cls : ''}">
       <div class="cs-stat-val">${esc(String(s.v ?? '—'))}</div>
-      <div class="cs-stat-lbl">${s.l}</div>
+      <div class="cs-stat-lbl">${lab(s.l)}</div>
     </div>`
   ).join('');
 
@@ -1973,7 +1993,7 @@ function renderEdfProjectProfile(item) {
   if (ps.overall_budget)  dh += row('Overall budget',    fmtEur(parseFloat(ps.overall_budget)) || esc(ps.overall_budget));
   if (ps.eu_contribution) dh += row('EU contribution',   `<span class="edf-contrib">${fmtEur(parseFloat(ps.eu_contribution)) || esc(ps.eu_contribution)}</span>`);
   if (ps.project_id)      dh += row('Project ID',        `<code>${esc(ps.project_id)}</code>`);
-  if (ps.url)             dh += row('EU Portal',         `<a class="cs-ext-link" href="${esc(ps.url)}" target="_blank">Open ↗</a>`);
+  if (ps.url)             dh += row('EU Portal',         `<a class="cs-ext-link" href="${esc(ps.url)}" target="_blank">${lab('Open')} ↗</a>`);
   cards.push(makeCard('edf', 'Project details', dh));
 
   // Participants card
@@ -2126,8 +2146,8 @@ async function init() {
     const totalOrgs   = DB.entities.filter(e => !e.id.startsWith('PER-')).length;   // le persone non sono organizzazioni
     const totalCo     = DB.entities.filter(e => e.type === 'company').length;
     const totalInv    = DB.entities.filter(e => e.id.startsWith('IV-')).length;
-    document.querySelector('.cs-hero-prompt').textContent =
-      `${totalOrgs.toLocaleString()} orgs · ${totalCo.toLocaleString()} companies · ${totalInv.toLocaleString()} investors`;
+    document.querySelector('.cs-hero-prompt').innerHTML =
+      tx('org.hero_counts', { o: totalOrgs.toLocaleString(), c: totalCo.toLocaleString(), i: totalInv.toLocaleString() });
 
     // ── Routing — restore state from URL on load and on back/forward
     let initialItem      = Router.resolve(REGISTRY, ENTITY_MAP);
@@ -2172,7 +2192,7 @@ async function init() {
 
   } catch (err) {
     document.getElementById('cs-loading').innerHTML =
-      `<div class="cs-error">Error loading data: ${esc(String(err))}</div>`;
+      `<div class="cs-error">${lab('Error loading data')}: ${esc(String(err))}</div>`;
     console.error(err);
   }
 }
