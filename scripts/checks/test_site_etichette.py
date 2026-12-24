@@ -10,7 +10,9 @@ Le etichette sono scritte in inglese nel codice; la chiave è «lab.» più il t
   3. ogni chiave org.* usata da app.js e search.html esista; txN() abbia anche la forma «_one»;
   4. lab() e NA() veri, presi da app.js, diano il testo della lingua scelta e lascino intatti i nomi propri,
      i testi già tradotti e l'escape HTML;
-  5. nella mappa (docs/index.html) la data di fondazione di Wikidata sia ridotta all'anno.
+  5. nella mappa (docs/index.html) la data di fondazione di Wikidata sia ridotta all'anno;
+  6. ogni chiave map.* e lab.* usata dalla mappa ci sia nelle 4 lingue, con «_one» dove si conta (tCount), e nel
+     pannello non resti testo inglese scritto direttamente nel codice (2026-12-24).
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_site_etichette.py
 (exit 0 se tutto passa, 1 altrimenti; serve node)
@@ -70,7 +72,7 @@ class Etichette(unittest.TestCase):
         self.assertNotIn(lab_key("Etichetta nuova"), TR["it"])
 
     def test_quattro_lingue(self):
-        chiavi = {k for l in LINGUE for k in TR[l] if k.startswith(("lab.", "org."))}
+        chiavi = {k for l in LINGUE for k in TR[l] if k.startswith(("lab.", "org.", "map."))}
         for k in sorted(chiavi):
             segni = set()
             for l in LINGUE:
@@ -104,6 +106,21 @@ class Etichette(unittest.TestCase):
             self.assertEqual((isin, html, due), ("ISIN", "A&lt;b", f))
             self.assertNotIn("<", attr)
         self.assertEqual(len({r[l][0] for l in LINGUE}), 4, "NA() deve seguire la lingua")
+
+    def test_mappa_chiavi(self):
+        usate = set(re.findall(r"\bt\('((?:map|lab)\.[a-z_]+)'", INDEX))
+        usate |= set(re.findall(r"(?:data-i18n=\"|[a-z]:)(map\.[a-z_]+)", INDEX))
+        contate = set(re.findall(r"\btCount\('(map\.[a-z_]+)'", INDEX))
+        self.assertGreater(len(contate), 8)
+        usate |= contate | {k + "_one" for k in contate}
+        self.assertEqual(sorted(k for k in usate if k not in TR["it"]), [])
+
+    def test_mappa_senza_inglese_nel_codice(self):
+        a = INDEX.index("function setDefaultPanelContent()")
+        js = "\n".join(r for r in INDEX[a:INDEX.index("function drawArcs(")].splitlines() if not r.strip().startswith("//"))
+        for parola in ("Investor$", "Portfolio Compan", "total funding", "headquartered", "Capital Flowing", "Open profile",
+                       "← Back", "No investments", "est. $", "more</div>", "Organizations", ">From<", ">To<", "Totale<"):
+            self.assertNotIn(parola, js)
 
     def test_mappa_solo_anno(self):
         riga = next(x for x in INDEX.splitlines() if "const founded =" in x)
