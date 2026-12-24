@@ -66,7 +66,7 @@ Le sei categorie, con le sue definizioni (testo esatto in inglese, esempi suoi):
 - **P2, vocabolario:** `public_body` sostituito da `public_fund` e `government_agency` in `validate.py`, `import_classifications.py`, `i18n.js` e `SCHEMA.md` (PR 1 bis, codice); i 54 enti riclassificati con un import (PR 2 bis), con un esito scritto per i casi incerti (per esempio `IV-0104` Cardiff Capital Region, `IV-0134` CDFI Fund, `IV-0159` Office of Strategic Capital, `IV-0468` Riksgälden).
 - **P3, rete:** la voce «Investor / Fund» diventa «Investor» con le sei categorie sotto, più «non ancora classificati» finché i lotti non sono finiti. «Gov Agencies» resta per le schede che non sono investitori (ministeri ed enti dei progetti EDF); gli investitori di `type` `government_agency` passano sotto «Investor» con la loro categoria.
 - **P4, lotti:** classificazione dei 497 a lotti per Paese, cominciando dall'Italia (20), poi Francia, Germania, Regno Unito, Stati Uniti e il resto; un agente propone, un secondo rifà, la regola di autonomia del 2026-12-04 decide cosa si applica.
-- **P5, tempi:** la divisione nella rete (PR 5) si pubblica dopo il primo lotto, con la voce «non ancora classificati» che si riduce a ogni lotto. Da chiedere a Davide.
+- **P5, tempi (chiusa da Davide il 2026-12-22, [#292](https://github.com/infonodesETS/manintheloop/issues/292#issuecomment-7944773307): «A questo punto direi che è meglio pubblicare tutto insieme»):** la divisione nella rete (PR 5) si pubblica una volta sola, dopo tutti i lotti dei 497. La voce provvisoria «non ancora classificati» di P3 non serve più. Proposta di prima: pubblicare dopo il primo lotto.
 - **Connect Maryland (2026-12-22, Nelson):** `IV-0136` si unisce in `IV-0371` (Maryland DHCD), dopo aver riaperto la fonte.
 - **P6, defence tech:** prima la PR 3 (giudizi di Jon), poi il lotto delle 55 (PR 7) valutato da noi, poi Numeri chiave (PR 8). Le 196 restano «non valutate» salvo una richiesta di Davide.
 
@@ -92,7 +92,7 @@ Le sei categorie, con le sue definizioni (testo esatto in inglese, esempi suoi):
 1. **Numeri chiave aspetta il lotto delle aziende mai valutate (PR 7)?** La risposta non lo dice. Finché Nelson non decide, la PR 8 resta dopo la PR 7, come nel piano.
 2. **Chiuso il 2026-12-20:** `public_body` si assegna agli investitori senza categoria che rientrano nella regola di Davide (ministeri, autorità, agenzie, università pubbliche). I giudizi di Jon restano come li ha scritti, anche su banche e fondi pubblici; chi non rientra in modo chiaro resta «investor». Gli enti non stanno nel foglio: sono in `enti-pubblici.csv`, importato insieme al foglio (PR 2).
 3. **Chiuso il 2026-12-20: lo strumento che svuota i due campi c'è**, `scripts/clear_classifications.py` (`UPDATE_PROTOCOL.md`, *Manual classifications*). Per annullare un import il giudizio va tolto anche dal foglio, altrimenti l'import successivo lo riscrive.
-4. **La divisione degli investitori si pubblica subito?** È la nostra lettura della risposta (sezione 1). Da confermare prima della PR 5.
+4. **Chiuso il 2026-12-22 (Davide, #292):** la divisione degli investitori si pubblica tutta insieme, dopo i lotti (sezione 1 bis, P5).
 
 **2026-12-21 (Nelson):** il foglio non verrà più ampliato: non arriveranno altri giudizi su investitori e aziende. Le parti di questo piano che aspettano altri giudizi (righe da rileggere, lotto delle 55 aziende, 196 non valutate) restano ferme finché non si decide se classificare noi. Domande a Davide nella #292 (commento del 2026-12-21): strada per i 497 investitori senza categoria (divisione subito, classificazione nostra, o tutte e due a lotti), rapporto fra «ente pubblico» e «Gov Agencies», Numeri chiave con 43 aziende o dopo una nostra valutazione delle 55.
 
@@ -260,7 +260,7 @@ Ogni PR parte da `main` aggiornato, su un branch suo. Le PR di sito partono dopo
   - Revisione di Fuser: 12 schede, 1280 e 390 px, tema chiaro e scuro, 4 lingue, confronto, suggerimenti e stampa; altre pagine uguali a `main`. In tema chiaro i badge hanno poco contrasto, tutti, non solo questo (`ROADMAP.md`).
 
 ### PR 5: sito, categorie nella rete (#290, seconda parte)
-- **Dipende da:** PR 2, punto aperto 4 (pubblicare subito la divisione: da confermare).
+- **Dipende da:** PR 2 e tutti i lotti dei 497 investitori senza categoria (Davide, 2026-12-22: sezione 1 bis, P5).
 - **File:** `docs/networks.html` (`buildElements`, `updateStats`, `updateFocusStats`, legenda, pannello di dettaglio), `docs/web/i18n.js`.
 - **Risultato:** «Investor / Fund» resta come totale, con le categorie sotto, «ente pubblico» compresa, e per ultima la voce generica «investor» per chi non ne ha una. `updateFocusStats` oggi non conta il tipo `bank`, `buildElements` sì: si allinea qui.
 - **Rollback:** revert. Con la PR 5 fusa e verificata si chiude la #290.
