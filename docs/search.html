@@ -482,32 +482,32 @@
   <!-- ── Hero / search ── -->
   <div id="cs-hero">
     <div class="cs-hero-prompt">MAN IN THE LOOP</div>
-    <div class="cs-hero-title">DEFENCE ORG SEARCH<span class="cs-cursor"></span></div>
+    <div class="cs-hero-title"><span data-i18n="org.hero_title">DEFENCE ORG SEARCH</span><span class="cs-cursor"></span></div>
 
     <div class="cs-search-row">
       <div class="cs-search-wrap">
-        <input id="cs-search" type="text" placeholder="Search organisations…" autocomplete="off" spellcheck="false">
-        <button id="cs-clear" title="Clear search" aria-label="Clear search">×</button>
+        <input id="cs-search" type="text" placeholder="Search organisations…" data-i18n-attr="placeholder:org.search_ph" autocomplete="off" spellcheck="false">
+        <button id="cs-clear" title="Clear search" aria-label="Clear search" data-i18n-attr="title:org.clear,aria-label:org.clear">×</button>
         <div id="cs-ac" role="listbox"></div>
       </div>
       <label class="cs-cmp-label" id="cs-cmp-label">
-        <input type="checkbox" id="cs-cmp-chk"> Compare with
+        <input type="checkbox" id="cs-cmp-chk"> <span data-i18n="org.compare_with">Compare with</span>
       </label>
     </div>
 
     <div class="cs-cmp-second" id="cs-cmp-second">
       <div class="cs-search-wrap">
-        <input id="cs-search-b" type="text" placeholder="Second organisation…" autocomplete="off" spellcheck="false">
-        <button id="cs-clear-b" title="Clear" aria-label="Clear" style="display:none">×</button>
+        <input id="cs-search-b" type="text" placeholder="Second organisation…" data-i18n-attr="placeholder:org.search_ph_b" autocomplete="off" spellcheck="false">
+        <button id="cs-clear-b" title="Clear" aria-label="Clear" data-i18n-attr="title:org.clear,aria-label:org.clear" style="display:none">×</button>
         <div id="cs-ac-b" role="listbox"></div>
       </div>
-      <button id="cs-cmp-btn" disabled>Compare →</button>
+      <button id="cs-cmp-btn" data-i18n="org.compare_btn" disabled>Compare →</button>
     </div>
 
 
     <div class="cs-hero-foot">
       <span class="cs-showing" id="cs-showing"></span>
-      <button id="cs-back">← back</button>
+      <button id="cs-back" data-i18n="org.back">← back</button>
     </div>
   </div>
 
@@ -541,12 +541,12 @@
   <div id="cs-compare"></div>
 
   <!-- Loading indicator -->
-  <div id="cs-loading">Loading data…</div>
+  <div id="cs-loading" data-i18n="org.loading">Loading data…</div>
 
 </div>
 
 <!-- ── Floating PDF export (visible only when a profile is open) ── -->
-<button id="cs-export-pdf" data-i18n="common.print" title="Scarica la scheda come PDF">Stampa</button>
+<button id="cs-export-pdf" data-i18n="common.print" data-i18n-attr="title:org.pdf_title" title="Scarica la scheda come PDF">Stampa</button>
 
 <script src="web/cytoscape.min.js"></script>
 <script src="web/search-normalize.js"></script>
@@ -576,7 +576,7 @@
   }
 
   async function exportPdf(){
-    if (!window.html2canvas || !window.jspdf){ alert('Librerie non ancora caricate, riprova tra un istante.'); return; }
+    if (!window.html2canvas || !window.jspdf){ alert(t('org.pdf_wait')); return; }
     const prev = btn.textContent;
     btn.disabled = true; btn.textContent = '…';
     // Neutralise the entry animation (cs-fadeUp leaves the card at opacity:0 /
@@ -608,7 +608,7 @@
       left -= ph;
       while (left > 0){ pos -= ph; pdf.addPage(); pdf.addImage(imgData, 'JPEG', 0, pos, imgW, imgH); left -= ph; }
       pdf.save(fileName());
-    } catch (e){ console.error(e); alert('Generazione PDF non riuscita.'); }
+    } catch (e){ console.error(e); alert(t('org.pdf_fail')); }
     finally {
       profile.style.opacity = ''; profile.style.transform = ''; profile.style.animation = '';
       btn.disabled = false; btn.textContent = prev;
