@@ -261,11 +261,11 @@
         </label>
         <span class="map-arc-legend" title="Arc direction: faint = investor country · bright = company country">arc: faint→investor · bright→company</span>
         <button class="tnav-btn map-ctrl-btn" id="map-reset-zoom-btn" data-i18n="map.reset_zoom">Reset zoom</button>
-        <button class="tnav-btn map-ctrl-btn" id="map-export-btn" data-i18n="common.print" title="Salva la mappa corrente come immagine PNG">Stampa</button>
+        <button class="tnav-btn map-ctrl-btn" id="map-export-btn" data-i18n="common.print" data-i18n-attr="title:map.export_tip" title="Salva la mappa corrente come immagine PNG">Stampa</button>
       </div>
       <div id="map-filter-bar" class="map-filter-bar" style="display:none">
-        <span>Filtering by: <strong id="map-filter-label"></strong></span>
-        <button id="map-clear-filter-btn" class="map-filter-clear">✕ Clear</button>
+        <span><span data-i18n="map.filtering">Filtro attivo:</span> <strong id="map-filter-label"></strong></span>
+        <button id="map-clear-filter-btn" class="map-filter-clear" data-i18n="map.clear">✕ Togli</button>
       </div>
       <div id="map-loading">
         <div class="spin"></div>
@@ -662,6 +662,15 @@ document.addEventListener('click', (e) => {
 });
 
 // ── Panel content ─────────────────────────────────────────────────────────────
+// Legenda degli archi senza selezione. Non è un data-i18n: con un Paese o un arco selezionato il suo posto
+// lo prendono i pulsanti in / out / both o i due Paesi.
+function setArcLegendDefault() {
+  const el = document.querySelector('.map-arc-legend');
+  if (!el) return;
+  el.textContent = t('map.arc_legend');
+  el.title = t('map.arc_legend_tip');
+}
+
 function setDefaultPanelContent() {
   const header  = document.getElementById('map-panel-header');
   const titleEl = document.getElementById('map-panel-title');
@@ -682,6 +691,7 @@ function setDefaultPanelContent() {
   // Investment mode: show title + current content
   header.style.display = '';
   titleEl.textContent  = t('map.investments_title');
+  setArcLegendDefault();
 
   const edf = mapState.edfOnly;
   const allCos = Object.values(entityMap).filter(e => e.id?.startsWith('IN-'));
@@ -748,8 +758,7 @@ function closeMapPanel(skipHistory = false) {
   const arcLegend = document.querySelector('.map-arc-legend');
   if (arcLegend) {
     arcLegend.classList.remove('arc-filter');
-    arcLegend.textContent = 'arc: faint→investor · bright→company';
-    arcLegend.title = 'Arc direction: faint = investor country · bright = company country';
+    setArcLegendDefault();
   }
   mapState.activeFilter = null;
   mapState.selectedIso  = null;
@@ -922,15 +931,15 @@ function showMapCountry(iso, skipHistory = false) {
     return WD_TO_ISO[getCountry(e)] === iso;
   }).length;
 
-  const coStr       = cd.companies.length === 1 ? '1 company' : `${cd.companies.length} companies`;
-  const localInvStr = localInvestorCount > 0 ? ` · ${localInvestorCount} local investor${localInvestorCount !== 1 ? 's' : ''}` : '';
+  const coStr       = tCount('map.p_companies', cd.companies.length);
+  const localInvStr = localInvestorCount > 0 ? ` · ${tCount('map.p_local_inv', localInvestorCount)}` : '';
   const cbInvCos    = cd.companies.filter(c => (mapState.liveInvCount?.[c.id] || 0) > 0).length;
-  const cbInvStr    = cbInvCos > 0 && !localInvestorCount ? ` · ${cbInvCos} with investors` : '';
-  let introText = `${coStr}${localInvStr}${cbInvStr} headquartered in ${esc(cd.name)}.`;
+  const cbInvStr    = cbInvCos > 0 && !localInvestorCount ? ` · ${t('map.p_with_inv', { n: cbInvCos })}` : '';
+  let introText = esc(t('map.p_based_in', { list: `${coStr}${localInvStr}${cbInvStr}`, c: cd.name }));
   if (flowInArr.length || flowOutArr.length) {
     const parts = [];
-    if (flowInArr.length)  parts.push(`↓ ${flowInArr.length} foreign investor${flowInArr.length !== 1 ? 's' : ''} funding companies here`);
-    if (flowOutArr.length) parts.push(`↑ ${flowOutArr.length} from ${esc(cd.name)} investing abroad`);
+    if (flowInArr.length)  parts.push(`↓ ${esc(tCount('map.p_foreign_inv', flowInArr.length))}`);
+    if (flowOutArr.length) parts.push(`↑ ${esc(tCount('map.p_abroad', flowOutArr.length, { c: cd.name }))}`);
     introText += `<br>${parts.join(' · ')}`;
   }
 
@@ -942,7 +951,7 @@ function showMapCountry(iso, skipHistory = false) {
     <div class="map-co-item clickable" data-action="filterMapByEntity" data-id="${esc(id)}">
       <button class="map-entity-name">${esc(name)}</button>
       <span class="map-item-id">${id}</span>
-    </div>`).join('') + (arr.length > 25 ? `<div class="map-item-more">+${arr.length - 25} more</div>` : '');
+    </div>`).join('') + (arr.length > 25 ? `<div class="map-item-more">${t('map.p_more', { n: arr.length - 25 })}</div>` : '');
 
   const updateArcVis = () => {
     const showIn  = !flowInArr.length  || document.getElementById('map-flow-in-list')?.style.display !== 'none';
@@ -963,29 +972,29 @@ function showMapCountry(iso, skipHistory = false) {
   document.getElementById('map-panel-body').innerHTML = `
     <a class="tnav-btn map-cta-btn" href="reports/countries/index.html?country=${encodeURIComponent(cd.name)}${themeParam()}">${t('map.go_to_country_report')}</a>
     <p class="map-intro-text" style="margin-bottom:10px">${introText}</p>
-    <div class="map-sector-row"><span class="map-sector-lbl">Sectors:</span> ${sectorSummary}</div>
+    <div class="map-sector-row"><span class="map-sector-lbl">${t('map.p_sectors')}</span> ${sectorSummary}</div>
     ${flowInArr.length ? `<div class="sl-panel-section">
-      <div class="sl-section-lbl map-section-hd map-flow-in-hd">↓ Capital Flowing In (${flowInArr.length})
+      <div class="sl-section-lbl map-section-hd map-flow-in-hd">↓ ${t('map.p_flow_in', { n: flowInArr.length })}
         <button id="map-flow-in-btn" class="map-expand-btn">▼</button>
       </div>
       <div id="map-flow-in-list">${renderInvList([...flowInArr].sort((a, b) => a[1].localeCompare(b[1])))}</div>
-    </div>` : '<div class="map-no-flow">↓ No inbound cross-border investments recorded</div>'}
+    </div>` : `<div class="map-no-flow">↓ ${t('map.p_no_in')}</div>`}
     ${flowOutArr.length ? `<div class="sl-panel-section">
-      <div class="sl-section-lbl map-section-hd map-flow-out-hd">↑ Capital Flowing Out (${flowOutArr.length})
+      <div class="sl-section-lbl map-section-hd map-flow-out-hd">↑ ${t('map.p_flow_out', { n: flowOutArr.length })}
         <button id="map-flow-out-btn" class="map-expand-btn">▼</button>
       </div>
       <div id="map-flow-out-list">${renderInvList([...flowOutArr].sort((a, b) => a[1].localeCompare(b[1])))}</div>
-    </div>` : '<div class="map-no-flow">↑ No outbound cross-border investments recorded</div>'}
+    </div>` : `<div class="map-no-flow">↑ ${t('map.p_no_out')}</div>`}
     ${secFlows(secIn, 'sec.flow_in')}${secFlows(secOut, 'sec.flow_out')}
     <div class="sl-panel-section">
       <div class="sl-section-lbl map-section-hd">
-        <span id="map-co-count">${cd.companies.length}</span> Organizations
+        <span id="map-co-count">${cd.companies.length}</span> ${t('map.p_orgs')}
         <button id="map-toggle-co" class="map-expand-btn">▼</button>
       </div>
       <div id="map-companies-list">
         ${[...cd.companies].sort((a, b) => a.name.localeCompare(b.name)).map(c => {
           const invCount = mapState.liveInvCount?.[c.id] || 0;
-          const invBadge = invCount ? `<span class="map-item-id" title="${invCount} investors">↓${invCount}</span>` : '';
+          const invBadge = invCount ? `<span class="map-item-id" title="${tCount('map.p_investors', invCount)}">↓${invCount}</span>` : '';
           return `
           <div class="map-co-item clickable" data-action="filterMapByEntity" data-id="${esc(c.id)}"${c.sources?.edf ? ' data-edf="1"' : ''}>
             <button class="map-entity-name">${esc(c.name)}</button>
@@ -1094,7 +1103,7 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
   if (arcLegend) {
     arcLegend.classList.remove('arc-filter');
     arcLegend.innerHTML = `<span class="arc-legend-swatch arc-legend-out"></span>${esc(srcName)}→${esc(tgtName)} &nbsp;<span class="arc-legend-swatch arc-legend-in"></span>${esc(tgtName)}→${esc(srcName)}`;
-    arcLegend.title = 'Blu = ' + srcName + ' → ' + tgtName + ' · Rosso = ' + tgtName + ' → ' + srcName;
+    arcLegend.title = t('map.arc_pair_tip', { a: srcName, b: tgtName });
   }
 
   document.getElementById('map-panel-header').style.display = '';
@@ -1116,11 +1125,11 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
     return `
       <div class="sl-panel-section">
         <div class="sl-section-lbl map-section-hd ${colorClass}" style="margin-bottom:6px">
-          ${headFn ? headFn(invCount, pairs.length) : `${dirLabel} (${invCount} investor${invCount !== 1 ? 's' : ''} · ${pairs.length} connection${pairs.length !== 1 ? 's' : ''})`}
+          ${headFn ? headFn(invCount, pairs.length) : `${dirLabel} (${tCount('map.p_investors', invCount)} · ${tCount('map.p_links', pairs.length)})`}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:6px;border-radius:3px;overflow:hidden;border:1px solid #d3d8d8">
-          <div style="font-size:var(--fs-xs);color:#1a1a1a;font-weight:var(--fw-bold);padding:5px 8px;text-transform:uppercase;letter-spacing:.5px;background:#d3d8d8">From</div>
-          <div style="font-size:var(--fs-xs);color:#1a1a1a;font-weight:var(--fw-bold);padding:5px 8px;text-transform:uppercase;letter-spacing:.5px;background:#d3d8d8;border-left:1px solid #d3d8d8">To</div>
+          <div style="font-size:var(--fs-xs);color:#1a1a1a;font-weight:var(--fw-bold);padding:5px 8px;text-transform:uppercase;letter-spacing:.5px;background:#d3d8d8">${t('map.p_from')}</div>
+          <div style="font-size:var(--fs-xs);color:#1a1a1a;font-weight:var(--fw-bold);padding:5px 8px;text-transform:uppercase;letter-spacing:.5px;background:#d3d8d8;border-left:1px solid #d3d8d8">${t('map.p_to')}</div>
           ${sorted.map(({ inv, comps }) => {
             const compList = [...comps.values()];
             return `
@@ -1137,10 +1146,10 @@ function showArcDetail(srcIso, tgtIso, skipHistory = false) {
 
   document.getElementById('map-panel-body').innerHTML = `
     <div class="sl-panel-section">
-      <p class="map-intro-text"><strong>${total}</strong> cross-border investment connection${total !== 1 ? 's' : ''} between ${esc(srcName)} and ${esc(tgtName)}.</p>
+      <p class="map-intro-text"><strong>${total}</strong> ${esc(tCount('map.p_connections', total, { a: srcName, b: tgtName }))}</p>
     </div>
-    ${renderSection(relsAB, `${esc(srcName)} → ${esc(tgtName)}`, 'map-flow-out-hd', `No investments from ${esc(srcName)} into ${esc(tgtName)}`)}
-    ${renderSection(relsBA, `${esc(tgtName)} → ${esc(srcName)}`, 'map-flow-in-hd', `No investments from ${esc(tgtName)} into ${esc(srcName)}`)}
+    ${renderSection(relsAB, `${esc(srcName)} → ${esc(tgtName)}`, 'map-flow-out-hd', esc(t('map.p_no_between', { a: srcName, b: tgtName })))}
+    ${renderSection(relsBA, `${esc(tgtName)} → ${esc(srcName)}`, 'map-flow-in-hd', esc(t('map.p_no_between', { a: tgtName, b: srcName })))}
     ${mapState.showSec && (secAB.length || secBA.length) ? `
     <div class="sl-panel-section">
       <p class="map-intro-text">${esc(secArcTotal(secAB.length + secBA.length, srcName, tgtName))}</p>
@@ -1246,7 +1255,7 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
 
     const invSection = () => {
       if (inv.length) {
-        return `<div class="sl-section-lbl" style="margin-top:12px">${inv.length} Investor${inv.length !== 1 ? 's' : ''}</div>
+        return `<div class="sl-section-lbl" style="margin-top:12px">${tCount('map.p_investors', inv.length)}</div>
           ${inv.map(iv => `<div class="map-co-item clickable" data-action="filterMapByEntity" data-id="${esc(iv.id)}">
             <button class="map-entity-name">${esc(iv.name)}</button>
             <span class="map-item-id">${esc(iv.id)}</span>
@@ -1255,16 +1264,16 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
       if (cbInvestors.length) {
         const shown = cbInvestors.slice(0, 10);
         const more  = cbInvestors.length - shown.length;
-        return `<div class="sl-section-lbl map-flow-in-hd" style="margin-top:12px">↓ ${cbInvestors.length} Investor${cbInvestors.length !== 1 ? 's' : ''} <span class="map-item-id" style="font-size:10px;margin-left:4px">via Crunchbase</span></div>
+        return `<div class="sl-section-lbl map-flow-in-hd" style="margin-top:12px">↓ ${tCount('map.p_investors', cbInvestors.length)} <span class="map-item-id" style="font-size:10px;margin-left:4px">${t('map.p_via_cb')}</span></div>
           ${shown.map(name => `<div class="map-co-item"><span>${esc(name)}</span></div>`).join('')}
-          ${more > 0 ? `<div class="map-item-more">+${more} more</div>` : ''}`;
+          ${more > 0 ? `<div class="map-item-more">${t('map.p_more', { n: more })}</div>` : ''}`;
       }
       return '';
     };
 
     const portfolio = relationships.filter(r => r.source === entityId && r.type !== 'edf_participation').map(r => entityMap[r.target]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
     const portfolioSection = () => portfolio.length ? `
-      <div class="sl-section-lbl" style="margin-top:12px">${portfolio.length} Portfolio Compan${portfolio.length !== 1 ? 'ies' : 'y'}</div>
+      <div class="sl-section-lbl" style="margin-top:12px">${tCount('map.p_portfolio', portfolio.length)}</div>
       ${portfolio.map(c => `<div class="map-co-item clickable" data-action="filterMapByEntity" data-id="${esc(c.id)}">
         <button class="map-entity-name">${esc(c.name)}</button>
         ${sectorBadge(c.sector)}
@@ -1277,10 +1286,10 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
         ${city ? `<span class="map-item-id">${esc(city)}</span>` : ''}
       </div>
       <div class="map-detail-meta" style="margin-top:2px">
-        ${funding ? `<span class="map-item-id">${funding} total funding</span>` : ''}
+        ${funding ? `<span class="map-item-id">${esc(t('map.p_funding', { v: funding }))}</span>` : ''}
         ${stage   ? `<span class="map-item-id">${esc(stage)}</span>` : ''}
-        ${rounds  ? `<span class="map-item-id">${rounds} round${rounds !== 1 ? 's' : ''}</span>` : ''}
-        ${founded ? `<span class="map-item-id">est. ${founded}</span>` : ''}
+        ${rounds  ? `<span class="map-item-id">${tCount('map.p_rounds', rounds)}</span>` : ''}
+        ${founded ? `<span class="map-item-id">${t('map.p_founded', { y: founded })}</span>` : ''}
       </div>
       ${cb.description ? `<p class="map-intro-text" style="margin-top:8px;font-size:var(--fs-sm)">${esc(cb.description)}</p>` : ''}
       ${invSection()}
@@ -1292,7 +1301,7 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
     detail = `
       <div class="sl-section-lbl">${esc(ent.name)}</div>
       <div class="map-item-id" style="margin-bottom:10px">${esc(ent.type || '')}</div>
-      ${portfolio.length ? `<div class="sl-section-lbl">${portfolio.length} Portfolio Companies</div>
+      ${portfolio.length ? `<div class="sl-section-lbl">${tCount('map.p_portfolio', portfolio.length)}</div>
         ${portfolio.map(c => `<div class="map-co-item clickable" data-action="filterMapByEntity" data-id="${esc(c.id)}">
           <button class="map-entity-name">${esc(c.name)}</button>
           ${sectorBadge(c.sector)}
@@ -1304,8 +1313,8 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
   panelBody.innerHTML = `
     <div class="sl-panel-section">
       <div class="map-detail-header" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <button id="map-back-btn" class="edfmap-back-btn">← Back</button>
-        <a class="edfmap-back-btn" href="search.html?organization=${encodeURIComponent(ent.id)}&organizationName=${encodeURIComponent(ent.name)}${themeParam()}" style="margin-left:auto;text-decoration:none">Open profile →</a>
+        <button id="map-back-btn" class="edfmap-back-btn">${t('map.p_back')}</button>
+        <a class="edfmap-back-btn" href="search.html?organization=${encodeURIComponent(ent.id)}&organizationName=${encodeURIComponent(ent.name)}${themeParam()}" style="margin-left:auto;text-decoration:none">${t('map.p_profile')}</a>
       </div>
       ${detail}
     </div>
@@ -1429,7 +1438,7 @@ function showEdfCountry(iso) {
       <div class="sl-section-lbl">EDF — ${esc(cd.name)}</div>
       <div>${rows}</div>
       <div class="edf-fund-total">
-        <span>Totale</span>
+        <span>${t('map.p_total')}</span>
         <span>${fmtEur(cd.totalFunding)}</span>
       </div>
     </div>`;
@@ -1854,7 +1863,7 @@ function buildMapView(db) {
     .then(world => drawMap(world))
     .catch(err => {
       document.getElementById('map-loading').innerHTML =
-        `<span style="color:var(--error)">Failed to load map: ${esc(err.message)}</span>`;
+        `<span style="color:var(--error)">${t('lab.error_loading_data')}: ${esc(err.message)}</span>`;
     });
 }
 
@@ -1925,7 +1934,7 @@ async function init() {
 
   } catch (err) {
     document.getElementById('map-loading').innerHTML =
-      `<span style="color:var(--error)">Error: ${esc(String(err))}</span>`;
+      `<span style="color:var(--error)">${t('lab.error_loading_data')}: ${esc(String(err))}</span>`;
     console.error(err);
   }
 }
@@ -1933,9 +1942,10 @@ async function init() {
 init();
 
 document.addEventListener('mitl-lang-change', () => {
-  if (mapState.built && !mapState.selectedIso && !mapState.activeFilter && !mapState.selectedArc) {
-    setDefaultPanelContent();
-  }
+  if (!mapState.built) return;
+  if (mapState.mode === 'edf' && mapState.selectedIso) showEdfCountry(mapState.selectedIso);
+  else if (mapState.selectedIso || mapState.activeFilter || mapState.selectedArc) restoreMapState(history.state || {});
+  else setDefaultPanelContent();
 });
 </script>
 
