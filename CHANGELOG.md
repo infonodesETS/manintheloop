@@ -8,6 +8,11 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-23 · #349 · Dati: 15 QID di enti EDF e 9 schede senza elemento Wikidata
+- 2026-12-23 · #348 · Dati: Paese di MMG (IN-0238), Australia
+- 2026-12-23 · #347 · Sito: Paese di una scheda anche dal blocco iShares, come ultima scelta
+- 2026-12-23 · #346 · docs: branch remoti fusi cancellati da Nelson (2026-12-23)
+- 2026-12-23 · #345 · docs: chiusura della sessione del 2026-12-23 (#342-#344 registrate, ripartenza)
 - 2026-12-23 · #344 · dati: Paese degli ultimi 15 gestori con quote SEC; Paesi piccoli nella mappa
 - 2026-12-23 · #343 · dati: Paese di 80 gestori con quote SEC, dall'indirizzo nel proxy
 - 2026-12-22 · #342 · docs: registro di #340 e #341, ripartenza aggiornata
