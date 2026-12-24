@@ -8,6 +8,8 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-24 · #354 · Sito: testi del pannello della mappa nelle quattro lingue
+- 2026-12-24 · #353 · docs: chiusura della sessione del 2026-12-24 (#350-#352 registrate, ripartenza)
 - 2026-12-24 · #352 · Sito: etichette della scheda di ricerca in italiano, inglese, francese e spagnolo
 - 2026-12-24 · #351 · Dati: blocco Wikidata su 12 schede EDF con il QID nuovo
 - 2026-12-23 · #350 · docs: chiusura della seconda sessione del 2026-12-23 (#345-#349 registrate, ripartenza)
