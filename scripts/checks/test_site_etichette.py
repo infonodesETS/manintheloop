@@ -138,6 +138,10 @@ class Etichette(unittest.TestCase):
                 "return [foundedYear(e,wd),mappa(e,{founded_date:b},wd)]})))")
         # [testata, mappa]: il nostro anno viene prima; «unclear» non mostra nulla; senza, resta tutto come prima
         self.assertEqual(node(code), [["1946", "1946"], [None, None], ["1988", "1981"], ["1988", "1988"], [None, None]])
+        # i quattro numeri in alto (scheda e confronto, aziende e investitori) e la riga del riquadro Infonodes
+        self.assertEqual(len(re.findall(r"if \(foundedYear\(e, wd\)\) +stats\.push\(\{ v: foundedYear\(e, wd\), +l: 'Founded'", APP)), 4)
+        inf = re.search(r"^function infCardBody\(.*?^\}", APP, re.M | re.S).group(0)
+        self.assertIn("inf.founded === 'unclear' ? tx('org.founded_unclear') : esc(inf.founded)", inf)
         self.assertNotIn("l: 'Founded'", "\n".join(r for r in APP.splitlines() if "wd.inception" in r))
 
 

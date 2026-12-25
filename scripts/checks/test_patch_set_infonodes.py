@@ -178,6 +178,17 @@ class TestPatchSetInfonodes(unittest.TestCase):
         self.applica("IV-0002", "founded", "1946")  # lo stesso anno su due schede e ammesso
         self.rifiuto("ha gia un valore", "IV-0001", "founded", "1947")
 
+    def test_founded_si_svuota(self):
+        self.applica("IV-0001", "founded", "1946")
+        clear = os.path.join(ROOT, "scripts", "patch_clear_infonodes.py")
+        p = subprocess.run([sys.executable, "-B", "-I", clear, "IV-0001", "founded", "--why", "Test.", "--history-letta",
+                            "--apply", "--db", self.db], capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        with open(self.db, encoding="utf-8") as f:
+            e = json.load(f)["entities"][0]
+        self.assertIsNone(e["sources"]["infonodes"]["founded"])
+        self.assertEqual((e["history"][-1]["old"], e["history"][-1]["new"]), ("1946", None))
+
     def test_founded_rifiuti(self):
         for v in ("46", "1946-13", "1990-02-30", "2999", "late 1800s", "1946 ca.", "0000"):
             self.rifiuto("founded deve essere", "IV-0001", "founded", v)
