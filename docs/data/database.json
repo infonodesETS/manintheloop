@@ -1,6 +1,6 @@
 {
   "_schema": "3.0",
-  "_updated": "2026-12-24",
+  "_updated": "2026-12-25",
   "entities": [
     {
       "id": "IN-0001",
@@ -35129,7 +35129,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Guangdong HEC Technology L",
+      "name": "Guangdong HEC Technology Holdings",
       "sector": null,
       "wikidata_id": null,
       "sources": {
@@ -35178,6 +35178,15 @@
           "old": null,
           "new": "https://www.hec.cn/en",
           "description": "Official website added via web research"
+        },
+        {
+          "date": "2026-12-25",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Guangdong HEC Technology L",
+          "new_value": "Guangdong HEC Technology Holdings",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row 'GUANGDONG HEC TECHNOLOGY L' (ticker 600673). Source, reopened on 2026-12-25: https://www.hec.cn/en/dongyangguangdongxiang/jituandongtai/712.html 'Guangdong HEC Technology Holdings Co., Ltd.'; weak point: iShares and stock data pages write 'Holding'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25."
         }
       ],
       "validation": [
@@ -35192,6 +35201,12 @@
           "description": "Official website added via web research (sources.infonodes.website)",
           "author": "manual_web_enrichment",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Guangdong HEC Technology L' -> 'Guangdong HEC Technology Holdings'. iShares CSV PICK row 'GUANGDONG HEC TECHNOLOGY L' (ticker 600673). Source, reopened on 2026-12-25: https://www.hec.cn/en/dongyangguangdongxiang/jituandongtai/712.html 'Guangdong HEC Technology Holdings Co., Ltd.'; weak point: iShares and stock data pages write 'Holding'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -44232,7 +44247,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Kardemir Karabuk Demir Celik Sanay",
+      "name": "Kardemir Karabuk Demir Celik Sanayi Ve Ticaret",
       "sector": null,
       "wikidata_id": "Q6100799",
       "sources": {
@@ -44394,6 +44409,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q6100799)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q6100799)"
+        },
+        {
+          "date": "2026-12-25",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Kardemir Karabuk Demir Celik Sanay",
+          "new_value": "Kardemir Karabuk Demir Celik Sanayi Ve Ticaret",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row cut at 34 characters (ticker KRDMD.E). Source: https://www.kardemir.com/dosyalar/yatirimci/3/11112024/2024111109533609_yatirimci_3_11112024.pdf 'KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş.'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25."
         }
       ],
       "validation": [
@@ -44444,6 +44468,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q6100799). label='Kardemir'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Kardemir Karabuk Demir Celik Sanay' -> 'Kardemir Karabuk Demir Celik Sanayi Ve Ticaret'. iShares CSV PICK row cut at 34 characters (ticker KRDMD.E). Source: https://www.kardemir.com/dosyalar/yatirimci/3/11112024/2024111109533609_yatirimci_3_11112024.pdf 'KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş.'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -48624,7 +48654,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Logitech SA",
+      "name": "Logitech International",
       "sector": null,
       "wikidata_id": "Q223127",
       "sources": {
@@ -48812,6 +48842,15 @@
           "old": null,
           "new": "sources.wikidata populated (Q223127)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q223127)"
+        },
+        {
+          "date": "2026-12-25",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Logitech SA",
+          "new_value": "Logitech International",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV IXN row 'LOGITECH SA' (ticker LOGN). Source: https://www.sec.gov/Archives/edgar/data/1032975/000103297526000021/R1.htm 'LOGITECH INTERNATIONAL S.A.'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25."
         }
       ],
       "validation": [
@@ -48886,6 +48925,12 @@
           "description": "Headquarters field_conflict of 2026-04-24 reviewed: Wikidata 'Lausanne' matches GLEIF LEI record 549300SN6PRK6IJJC215 (LOGITECH INTERNATIONAL S.A., the LEI given on Wikidata and found by the ISIN CH0025751329; registration ISSUED, last updated 2026-10-26, retrieved 2026-12-02), which gives the headquarters address \"EPFL- QUARTIER DE L'INNOVATION, DANIEL BOREL INNOVATION CENTER, LAUSANNE, CH\" and the legal address \"ROUTE DE PAMPIGNY 20, APPLES, HAUTEMORGES, CH\". Crunchbase 'San Jose, California, United States' matches the second address on the cover of the annual report on Form 10-K of Logitech International S.A. for the fiscal year ended 2026-03-31 (https://www.sec.gov/Archives/edgar/data/1032975/000103297526000021/logi-20260331.htm, read 2026-12-02 through a search engine copy), which gives \"Logitech International S.A. EPFL - Quartier de l'Innovation 1015 Lausanne, Switzerland c/o Logitech Inc. 3930 North First Street San Jose, California 95134\" as address of principal executive offices. No field changed. This does not confirm that the headquarters is current.",
           "author": "nelsonmau (proposed by Claude, approved 2026-12-02)",
           "datestamp": "2026-12-02"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Logitech SA' -> 'Logitech International'. iShares CSV IXN row 'LOGITECH SA' (ticker LOGN). Source: https://www.sec.gov/Archives/edgar/data/1032975/000103297526000021/R1.htm 'LOGITECH INTERNATIONAL S.A.'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -91480,7 +91525,7 @@
       "roles": [
         "manufacturer"
       ],
-      "name": "Usinas Siderurgicas DE Minas Gerai",
+      "name": "Usinas Siderurgicas De Minas Gerais",
       "sector": null,
       "wikidata_id": "Q1540745",
       "sources": {
@@ -91600,6 +91645,15 @@
           "old": "1956-01-01",
           "new": "1956",
           "description": "Inception rewritten by the precision of P571 on Wikidata (Q1540745, time +1956-01-01T00:00:00Z, precision 9): the previous value had been written as YYYY-01-01 by enrich_wikidata.py before 2026-12-22, when the precision was ignored. Only this field changed; the rest of the block and its retrieved_at are unchanged. Raw Wikidata answer read on 2026-12-22."
+        },
+        {
+          "date": "2026-12-25",
+          "action": "field_corrected",
+          "field": "name",
+          "old_value": "Usinas Siderurgicas DE Minas Gerai",
+          "new_value": "Usinas Siderurgicas De Minas Gerais",
+          "author": "patch_rename_entity.py",
+          "note": "iShares CSV PICK row cut at 34 characters (ticker USIM5). Source: https://www.rad.cvm.gov.br/ENETWeb/frmDownloadDocumento.aspx?CodigoInstituicao=1&Tela=ext&descTipo=IPE&numProtocolo=1477332 'Usinas Siderúrgicas de Minas Gerais S.A.'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25."
         }
       ],
       "validation": [
@@ -91644,6 +91698,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q1540745). label='Usiminas'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Name corrected: 'Usinas Siderurgicas DE Minas Gerai' -> 'Usinas Siderurgicas De Minas Gerais'. iShares CSV PICK row cut at 34 characters (ticker USIM5). Source: https://www.rad.cvm.gov.br/ENETWeb/frmDownloadDocumento.aspx?CodigoInstituicao=1&Tela=ext&descTipo=IPE&numProtocolo=1477332 'Usinas Siderúrgicas de Minas Gerais S.A.'. Name without the legal form, as in the iShares name batches of December 2026. Proposed by Claude (agents Simone and Serena, 2026-12-12), chosen by Nelson on 2026-12-25.",
+          "author": "patch_rename_entity.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
