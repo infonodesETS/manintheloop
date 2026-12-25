@@ -11,6 +11,8 @@ pieno; scheda ritirata, inesistente o senza sources.infonodes; campo non ammesso
 Le grafie rifiutate sono le stesse della tabella di patch_normalize_infonodes_country.py.
 Dal 2026-12-23 i Paesi di COUNTRIES_ADDED sono ammessi anche se nessuna scheda li usa, e devono essere in
 WD_TO_ISO di docs/web/countries.js. Dal 2026-12-23 country su una scheda con sources.infonodes null crea il blocco con il solo country.
+Campo founded (2026-12-25): formati ammessi e rifiutati, fonte http(s), stesso anno su più schede, stessa regola di
+validate.py.
 Regressione: tax_id e website rifiutano ancora un valore che è già su un'altra scheda attiva.
 
 Uso (dalla radice del repo):  python3 -B -I scripts/checks/test_patch_set_infonodes.py
@@ -162,6 +164,48 @@ class TestPatchSetInfonodes(unittest.TestCase):
     def test_unicita_di_tax_id_e_website(self):
         self.rifiuto("IV-0002", "IV-0001", "tax_id", "SE1")
         self.rifiuto("IV-0002", "IV-0001", "website", "http://example.com")
+
+    def test_founded(self):
+        for v in ("1946", "1946-04", "1946-04-27", "unclear"):
+            self.setUp()
+            e = self.applica("IV-0001", "founded", v)["IV-0001"]
+            self.assertEqual(e["sources"]["infonodes"], dict(_inf(), founded=v))
+            self.assertEqual((e["history"][0]["field"], e["history"][0]["new"], e["validation"][0]["fields_set"]),
+                             ("sources.infonodes.founded", v, ["founded"]))
+            self.tearDown()
+        self.setUp()
+        self.applica("IV-0001", "founded", "1946")
+        self.applica("IV-0002", "founded", "1946")  # lo stesso anno su due schede e ammesso
+        self.rifiuto("ha gia un valore", "IV-0001", "founded", "1947")
+
+    def test_founded_si_svuota(self):
+        self.applica("IV-0001", "founded", "1946")
+        clear = os.path.join(ROOT, "scripts", "patch_clear_infonodes.py")
+        p = subprocess.run([sys.executable, "-B", "-I", clear, "IV-0001", "founded", "--why", "Test.", "--history-letta",
+                            "--apply", "--db", self.db], capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        with open(self.db, encoding="utf-8") as f:
+            e = json.load(f)["entities"][0]
+        self.assertIsNone(e["sources"]["infonodes"]["founded"])
+        self.assertEqual((e["history"][-1]["old"], e["history"][-1]["new"]), ("1946", None))
+
+    def test_founded_rifiuti(self):
+        for v in ("46", "1946-13", "1990-02-30", "2999", "late 1800s", "1946 ca.", "0000"):
+            self.rifiuto("founded deve essere", "IV-0001", "founded", v)
+        self.rifiuto("deve essere un URL", "IV-0001", "founded", "1946", source="annual report")
+        self.rifiuto("non ha sources.infonodes", "IV-0006", "founded", "1946")
+
+    def test_founded_stessa_regola_di_validate(self):
+        corpi = []
+        for p in (PATCH, os.path.join(ROOT, "scripts", "validate.py")):
+            with open(p, encoding="utf-8") as f:
+                fn = next(n for n in ast.parse(f.read()).body if isinstance(n, ast.FunctionDef) and n.name == "founded_ok")
+            spazio = {}
+            fn.returns, fn.args.args[0].annotation = None, None
+            exec(compile(ast.Module([fn], []), p, "exec"), {"re": re, "date": __import__("datetime").date}, spazio)
+            corpi.append(spazio["founded_ok"])
+        for v in ("1946", "1946-04", "1946-04-27", "unclear", "46", "1946-13", "1990-02-30", "2999", "", "Unclear", "0000", "1946-4"):
+            self.assertEqual(corpi[0](v), corpi[1](v), v)
 
 
 if __name__ == "__main__":
