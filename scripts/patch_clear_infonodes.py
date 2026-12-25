@@ -17,7 +17,7 @@ from datetime import date
 
 AUTHOR = "patch_clear_infonodes.py"
 TODAY = date.today().isoformat()
-ALLOWED = {"wikipedia_url", "main_focus", "tax_id", "website", "sector", "country"}
+ALLOWED = {"wikipedia_url", "main_focus", "tax_id", "website", "sector", "country", "founded"}
 
 
 def main():

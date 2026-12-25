@@ -721,7 +721,7 @@ function buildProfileColHtml(item, colId) {
     const sec = secStats(e?.id);
     const stats = sec.length ? [...sec] : [{ v: portfolio.length, l: 'Portfolio' }];
     if (!sec.length || portfolio.length) stats.push({ v: leads.length, l: 'Lead rounds' });
-    if (wd?.inception) stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded' });
+    if (foundedYear(e, wd)) stats.push({ v: foundedYear(e, wd), l: 'Founded' });
     if (wd?.employees) stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees' });
     if (item.country)  stats.push({ v: item.country, l: 'Country' });
     statsHtml = stats.map(s =>
@@ -734,7 +734,7 @@ function buildProfileColHtml(item, colId) {
     const dualRolePortfolio = (REL_MAP[e?.id] || []).filter(r => r.role === 'investor').length;
     if (dualRolePortfolio && !sec.length) stats.push({ v: dualRolePortfolio, l: 'Portfolio', cls: '' });
     if (wd?.employees)         stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees', cls: '' });
-    if (wd?.inception)         stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded', cls: '' });
+    if (foundedYear(e, wd))    stats.push({ v: foundedYear(e, wd), l: 'Founded', cls: '' });
     if (org) {
       const eu = fmtEur(org.total_eu_contribution);
       if (eu) stats.push({ v: eu, l: 'EU Contribution', cls: 'edf-stat' });
@@ -915,7 +915,7 @@ function renderProfile(item) {
   const stats = [...secStats(e?.id)];
   if (cb?.total_funding_usd)   stats.push({ v: fmtFunding(cb.total_funding_usd), l: 'Total Funding', cls: '' });
   if (wd?.employees)           stats.push({ v: Number(wd.employees).toLocaleString(),  l: 'Employees', cls: '' });
-  if (wd?.inception)           stats.push({ v: String(wd.inception).slice(0,4),        l: 'Founded', cls: '' });
+  if (foundedYear(e, wd))      stats.push({ v: foundedYear(e, wd),                     l: 'Founded', cls: '' });
   if (org) {
     const eu = fmtEur(org.total_eu_contribution);
     if (eu) stats.push({ v: eu, l: 'EU Contribution', cls: 'edf-stat' });
@@ -972,7 +972,7 @@ function renderInvestorProfile(item) {
   const sec = secStats(e?.id);
   const stats = sec.length ? [...sec] : [{ v: portfolio.length, l: 'Portfolio', cls: '' }];
   if (!sec.length || portfolio.length) stats.push({ v: leads.length, l: 'Lead rounds', cls: '' });
-  if (wd?.inception)  stats.push({ v: String(wd.inception).slice(0,4), l: 'Founded', cls: '' });
+  if (foundedYear(e, wd)) stats.push({ v: foundedYear(e, wd), l: 'Founded', cls: '' });
   if (wd?.employees)  stats.push({ v: Number(wd.employees).toLocaleString(), l: 'Employees', cls: '' });
   if (item.country)   stats.push({ v: item.country, l: 'Country', cls: '' });
   document.getElementById('cs-stats').innerHTML = stats.map(s =>
@@ -1090,6 +1090,14 @@ function makeGraphCard(entityId, relCount) {
   </div>`;
 }
 
+// Anno di fondazione in testata: prima il nostro (sources.infonodes.founded, con la fonte nella cronologia), poi
+// Wikidata. «unclear» = guardato, senza un anno affidabile: nessun anno, neanche quello di Wikidata (2026-12-25).
+function foundedYear(e, wd) {
+  const own = e?.sources?.infonodes?.founded;
+  if (own) return own === 'unclear' ? null : String(own).slice(0,4);
+  return wd?.inception ? String(wd.inception).slice(0,4) : null;
+}
+
 function infCardBody(inf, e) {
   let h = '';
   if (e?.id)          h += row('DB ID', `<code>${esc(e.id)}</code>`);
@@ -1103,6 +1111,7 @@ function infCardBody(inf, e) {
     ? `<span class="cs-tag-list">${e.tags.map(t => `<span class="cs-tag">${esc(t)}</span>`).join('')}</span>`
     : NA());
   h += row('Country',   inf.country   ? esc(inf.country)   : NA());
+  if (inf.founded) h += row('Founded', inf.founded === 'unclear' ? tx('org.founded_unclear') : esc(inf.founded));
   h += row('Focus',     inf.main_focus ? esc(inf.main_focus) : NA());
   h += row('Tax ID',    inf.tax_id    ? `<code>${esc(inf.tax_id)}</code>` : NA());
   h += row('Website',   inf.website

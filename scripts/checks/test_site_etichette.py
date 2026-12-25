@@ -10,7 +10,8 @@ Le etichette sono scritte in inglese nel codice; la chiave è «lab.» più il t
   3. ogni chiave org.* usata da app.js e search.html esista; txN() abbia anche la forma «_one»;
   4. lab() e NA() veri, presi da app.js, diano il testo della lingua scelta e lascino intatti i nomi propri,
      i testi già tradotti e l'escape HTML;
-  5. nella mappa (docs/index.html) la data di fondazione di Wikidata sia ridotta all'anno;
+  5. nella mappa (docs/index.html) la data di fondazione di Wikidata sia ridotta all'anno, e in testata e mappa
+     sources.infonodes.founded venga prima delle altre fonti (2026-12-25);
   6. ogni chiave map.* e lab.* usata dalla mappa ci sia nelle 4 lingue, con «_one» dove si conta (tCount), e nel
      pannello non resti testo inglese scritto direttamente nel codice (2026-12-24).
 
@@ -125,6 +126,19 @@ class Etichette(unittest.TestCase):
     def test_mappa_solo_anno(self):
         riga = next(x for x in INDEX.splitlines() if "const founded =" in x)
         self.assertIn("String(wd.inception).slice(0,4)", riga)
+
+    def test_fondazione_prima_la_nostra(self):
+        fn = re.search(r"^function foundedYear\(.*?^\}", APP, re.M | re.S).group(0)
+        righe = [x.strip() for x in INDEX.splitlines() if re.match(r"\s+const (own|founded) +=", x)]
+        self.assertEqual(len(righe), 2)
+        code = (fn + ";const mappa=(ent,cb,wd)=>{" + "\n".join(righe) + "\nreturn founded};"
+                "const c=[['1946-04-27','1988','1981-01-01'],['unclear','1808','1981-01-01'],[null,'1988','1981-01-01'],"
+                "[undefined,'1988',null],[undefined,null,null]];"
+                "process.stdout.write(JSON.stringify(c.map(([f,w,b])=>{const e={sources:{infonodes:{founded:f}}},wd={inception:w};"
+                "return [foundedYear(e,wd),mappa(e,{founded_date:b},wd)]})))")
+        # [testata, mappa]: il nostro anno viene prima; «unclear» non mostra nulla; senza, resta tutto come prima
+        self.assertEqual(node(code), [["1946", "1946"], [None, None], ["1988", "1981"], ["1988", "1988"], [None, None]])
+        self.assertNotIn("l: 'Founded'", "\n".join(r for r in APP.splitlines() if "wd.inception" in r))
 
 
 if __name__ == "__main__":

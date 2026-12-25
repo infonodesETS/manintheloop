@@ -36,6 +36,7 @@ import json
 import re
 import os
 import sys
+from datetime import date
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATABASE_PATH = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, "docs", "data", "database.json")
@@ -124,6 +125,7 @@ SOURCE_BLOCKS = {   # each block is null or an object (ishares: null or a list);
                         eu_contribution=(N, Z), overall_budget=(N, Z)),
     "infonodes": dict({k: (S, Z) for k in ("country", "extracted_at", "main_focus", "sector", "tax_id", "website",
                                            "wikipedia_url")},
+                      founded=(S, Z),   # patch_set_infonodes.py; format in check_founded
                       headquarters=(S,),   # only IN-1249 (AMD), set by hand: see reference/SCHEMA.md
                       investor_category=(S, Z), defence_tech=(S, Z)),   # import_classifications.py; values below
     "ishares": {k: (S, N, Z) for k in ("extracted_at", "etf_name", "etf_ticker", "gics_code", "gics_sector",
@@ -180,6 +182,26 @@ def check_keys(where: str, obj: dict, allowed: dict, required=()) -> list[str]:
     return out
 
 
+def founded_ok(v) -> bool:
+    """sources.infonodes.founded: YYYY, YYYY-MM or YYYY-MM-DD, a real date not in the future, or 'unclear'."""
+    if v == "unclear":
+        return True
+    if not isinstance(v, str) or not re.fullmatch(r"[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?", v):
+        return False
+    try:
+        return date.fromisoformat(v + "-01-01"[len(v) - 4:] if len(v) < 10 else v) <= date.today()
+    except ValueError:
+        return False
+
+
+def check_founded(e: dict) -> list[str]:
+    inf = e["sources"].get("infonodes") if isinstance(e.get("sources"), dict) else None
+    v = inf.get("founded") if isinstance(inf, dict) else None
+    if isinstance(v, str) and not founded_ok(v):   # another type is reported by check_keys
+        return [f"{e.get('id')} sources.infonodes.founded: '{v}' is not YYYY, YYYY-MM, YYYY-MM-DD or 'unclear'"]
+    return []
+
+
 def check_classifications(e: dict) -> list[str]:
     """Values of the manual classifications of one entity and the entities that can carry them (retired ones included)."""
     inf = e["sources"].get("infonodes") if isinstance(e.get("sources"), dict) else None
@@ -220,6 +242,7 @@ def check_structure(db: dict) -> tuple[list[str], list[str]]:
             elif blk is not None:
                 errs.append(f"{eid} sources.{b}: {type_of(blk)}, expected {'list' if b == 'ishares' else 'object'} or null")
         errs += check_classifications(e)
+        errs += check_founded(e)
         for f, date_keys in (("history", ("date", "datestamp")), ("validation", ("datestamp", "date"))):
             for j, h in enumerate(e.get(f) or []) if isinstance(e.get(f), list) else []:
                 if not isinstance(h, dict) or not any(isinstance(h.get(k), str) for k in date_keys):

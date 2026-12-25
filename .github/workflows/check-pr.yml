@@ -194,7 +194,7 @@ jobs:
       - name: Prova dell'abbinamento iShares (schede rinominate) e dei nomi EDF
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_ishares_abbinamento.py
-      - name: Prova di patch_set_infonodes.py (Paese, codice fiscale, sito)
+      - name: Prova di patch_set_infonodes.py (Paese, codice fiscale, sito, fondazione)
         if: ${{ !cancelled() }}
         run: python3 -B -I scripts/checks/test_patch_set_infonodes.py
       - name: Prova di import_classifications.py (categoria degli investitori, defence tech)

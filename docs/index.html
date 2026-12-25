@@ -1251,7 +1251,8 @@ function filterMapByEntity(entityId, fromIso, skipHistory = false) {
     const stage   = cb.funding_status || cb.stage || null;
     const rounds  = cb.num_funding_rounds || null;
     const city    = cb.headquarters || wd.headquarters || null;
-    const founded = cb.founded_date ? cb.founded_date.slice(0,4) : (wd.inception ? String(wd.inception).slice(0,4) : null);
+    const own     = ent.sources?.infonodes?.founded;   // il nostro anno viene prima; «unclear» = nessun anno (2026-12-25)
+    const founded = own ? (own === 'unclear' ? null : String(own).slice(0,4)) : cb.founded_date ? cb.founded_date.slice(0,4) : (wd.inception ? String(wd.inception).slice(0,4) : null);
 
     const invSection = () => {
       if (inv.length) {

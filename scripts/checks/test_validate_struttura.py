@@ -124,6 +124,13 @@ CASI = [
      "sources.infonodes.defence_tech: only on IN- entities of type company"),
     ("defence_tech con un valore non ammesso su una ritirata",
      lambda db: classifica(db, "defence_tech", "maybe", ritirata=True), "'maybe' is not one of"),
+    ("founded con un formato non ammesso",
+     lambda db: classifica(db, "founded", "late 1800s"), "sources.infonodes.founded: 'late 1800s' is not YYYY"),
+    ("founded con una data che non esiste",
+     lambda db: classifica(db, "founded", "1990-02-30"), "sources.infonodes.founded: '1990-02-30' is not YYYY"),
+    ("founded nel futuro", lambda db: classifica(db, "founded", "2999"), "sources.infonodes.founded: '2999' is not YYYY"),
+    ("founded scritto come numero",
+     lambda db: classifica(db, "founded", 1946), "sources.infonodes.founded: number, expected string or null"),
 ]
 
 
@@ -132,6 +139,8 @@ def classificazioni_ammesse(db):
         classifica(db, "investor_category", v, "IV-", "fund", "investor")
     for v in ("yes", "no", "unclear", None):
         classifica(db, "defence_tech", v)
+    for v in ("1946", "1946-04", "1946-04-27", "unclear", None):
+        classifica(db, "founded", v)
     classifica(db, "defence_tech", "no", ritirata=True)   # la lascia così un'unione: nessun errore
 
 
