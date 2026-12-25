@@ -8,6 +8,11 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-25 · #359 · Dati: date di fondazione secondo l'origine dichiarata (10 schede)
+- 2026-12-25 · #358 · Codice: campo per l'anno di fondazione dichiarato dall'organizzazione
+- 2026-12-25 · #357 · Dati: altre 4 controllate EDF senza un elemento Wikidata proprio
+- 2026-12-25 · #356 · Dati: 12 controllate EDF senza un elemento Wikidata proprio
+- 2026-12-25 · #355 · Dati: 4 nomi iShares decisi da Nelson
 - 2026-12-24 · #354 · Sito: testi del pannello della mappa nelle quattro lingue
 - 2026-12-24 · #353 · docs: chiusura della sessione del 2026-12-24 (#350-#352 registrate, ripartenza)
 - 2026-12-24 · #352 · Sito: etichette della scheda di ricerca in italiano, inglese, francese e spagnolo
