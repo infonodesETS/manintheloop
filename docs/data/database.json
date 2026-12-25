@@ -14982,7 +14982,8 @@
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
-          "website": "https://www.cap.cl"
+          "website": "https://www.cap.cl",
+          "founded": "1946-04-27"
         },
         "wikidata": {
           "retrieved_at": "2026-06-03",
@@ -15086,6 +15087,16 @@
           "new_value": "CAP",
           "author": "patch_rename_entity.py",
           "note": "iShares CSV PICK row 'CAP SA' (ticker CAP, Santiago Stock Exchange). Source: https://www.cap.cl/app/uploads/2025/03/memoria_cap_s_a__2019.pdf 'CAP S.A.'. Name without the legal form: the form SA is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-25",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.founded",
+          "old": null,
+          "new": "1946-04-27",
+          "source_ref": "https://www.cap.cl/app/uploads/2025/03/Memoria-Integrada-Grupo-CAP-2024.pdf",
+          "description": "The annual report says 'CAP S.A. se constituyó por escritura pública del 27 de abril de 1946'. Wikidata gives 1988 first, imported from French Wikipedia, with no primary source found for it, and 1946. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson. Source: https://www.cap.cl/app/uploads/2025/03/Memoria-Integrada-Grupo-CAP-2024.pdf"
         }
       ],
       "validation": [
@@ -15142,6 +15153,16 @@
           "description": "Name corrected: 'CAP SA' -> 'CAP'. iShares CSV PICK row 'CAP SA' (ticker CAP, Santiago Stock Exchange). Source: https://www.cap.cl/app/uploads/2025/03/memoria_cap_s_a__2019.pdf 'CAP S.A.'. Name without the legal form: the form SA is dropped. Proposed by Claude (agent Simone), reviewed by Claude (agent Serena); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-12"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "founded"
+          ],
+          "description": "The annual report says 'CAP S.A. se constituyó por escritura pública del 27 de abril de 1946'. Wikidata gives 1988 first, imported from French Wikipedia, with no primary source found for it, and 1946. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson.",
+          "source_ref": "https://www.cap.cl/app/uploads/2025/03/Memoria-Integrada-Grupo-CAP-2024.pdf",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -70581,7 +70602,8 @@
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
-          "website": "https://www.ropertech.com"
+          "website": "https://www.ropertech.com",
+          "founded": "unclear"
         },
         "wikidata": {
           "retrieved_at": "2026-06-03",
@@ -70676,6 +70698,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q16932392)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q16932392)"
+        },
+        {
+          "date": "2026-12-25",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.founded",
+          "old": null,
+          "new": "unclear",
+          "source_ref": "https://web.archive.org/web/20060517021029/http://www.roperind.com/?history",
+          "description": "The company only says 'George D. Roper founded the Company in the late 1800s'. No year with a reliable source: Wikidata gives 1808 and 1800 without one, 1890 is only on Wikipedia, and 1981-12-17 is the incorporation of today's company in Delaware. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson. Source: https://web.archive.org/web/20060517021029/http://www.roperind.com/?history"
         }
       ],
       "validation": [
@@ -70732,6 +70764,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q16932392). label='Roper Technologies'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "founded"
+          ],
+          "description": "The company only says 'George D. Roper founded the Company in the late 1800s'. No year with a reliable source: Wikidata gives 1808 and 1800 without one, 1890 is only on Wikipedia, and 1981-12-17 is the incorporation of today's company in Delaware. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson.",
+          "source_ref": "https://web.archive.org/web/20060517021029/http://www.roperind.com/?history",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -130893,9 +130935,9 @@
           "website": "https://www.crytur.com"
         },
         "wikidata": {
-          "retrieved_at": "2026-06-03",
-          "label": "Crytur (Czech Republic)",
-          "description": "company in Turnov, Czech Republic",
+          "retrieved_at": "2026-12-25",
+          "label": "Crytur",
+          "description": "Czech company",
           "aliases": [
             "CRYTUR"
           ],
@@ -130904,7 +130946,7 @@
             "enterprise"
           ],
           "country": "Czech Republic",
-          "inception": "1943-01-01",
+          "inception": "1998-11-24",
           "headquarters": "Turnov",
           "official_website": "http://www.crytur.com/",
           "isin": null,
@@ -131045,6 +131087,33 @@
           "new_value": "Crytur Sro",
           "author": "patch_rename_entity.py",
           "note": "EDF raw name 'CRYTUR SPOL SRO' (edf_orgs.json organization_name, PIC 952502559); SPOL SRO is the s.r.o. legal form in its long abbreviation (spol. s r.o.); written Sro as on the 12 other Czech cards with Sro. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04."
+        },
+        {
+          "date": "2026-12-25",
+          "source": "wikidata",
+          "author": "enrich_wikidata.py",
+          "field": "sources.wikidata",
+          "old": {
+            "retrieved_at": "2026-06-03",
+            "label": "Crytur (Czech Republic)",
+            "description": "company in Turnov, Czech Republic",
+            "aliases": [
+              "CRYTUR"
+            ],
+            "instance_of": [
+              "business",
+              "enterprise"
+            ],
+            "country": "Czech Republic",
+            "inception": "1943-01-01",
+            "headquarters": "Turnov",
+            "official_website": "http://www.crytur.com/",
+            "isin": null,
+            "employees": null,
+            "wikipedia_url": null
+          },
+          "new": "sources.wikidata populated (Q30258584)",
+          "description": "Wikidata entity data fetched via wbgetentities API (Q30258584); previous sources.wikidata block (retrieved_at 2026-06-03) replaced and kept whole in old"
         }
       ],
       "validation": [
@@ -131107,6 +131176,18 @@
           "description": "Name corrected: 'Crytur Spol Sro' -> 'Crytur Sro'. EDF raw name 'CRYTUR SPOL SRO' (edf_orgs.json organization_name, PIC 952502559); SPOL SRO is the s.r.o. legal form in its long abbreviation (spol. s r.o.); written Sro as on the 12 other Czech cards with Sro. Proposed by Claude (agent Dotto), reviewed by independent agents (Brontolo, Gongolo); applied under Nelson's autonomy rule of 2026-12-04.",
           "author": "patch_rename_entity.py",
           "datestamp": "2026-12-11"
+        },
+        {
+          "status": "wikidata_enriched",
+          "description": "sources.wikidata populated from Wikidata API (Q30258584). label='Crytur'",
+          "author": "enrich_wikidata.py",
+          "datestamp": "2026-12-25"
+        },
+        {
+          "status": "confirmed",
+          "description": "Founding date changed from 1943 to 1998-11-24 by re-reading Wikidata (criterion approved by Nelson on 2026-12-25: the origin the organisation declares). Decisive evidence: Wikidata gives only 1998-11-24, the date in the Czech register (ARES, company 25296558); the company website of 2001 said 'In the 1998 new firm CRYTUR Ltd. was created'. Weak point: Medium certainty: 1943 is the founding of a research institute from which the company history starts, and the present website speaks of a tradition reaching back to 1935.",
+          "author": "nelsonmau (proposed by Claude, agent Costacurta; approved by Nelson on 2026-12-25)",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -178662,6 +178743,12 @@
           "description": "sources.wikidata populated from Wikidata API (Q571665). label='KNDS France'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "confirmed",
+          "description": "Founding year 2006 kept (origin declared by the organisation, criterion approved by Nelson on 2026-12-25). Decisive evidence: The former Nexter website (https://web.archive.org/web/20141105232532/http://www.nexter-group.fr:80/en/company-history) says, for December 1, 2006, 'The core business of Giat Industries is spun off to create the Nexter Group'. Weak point: The French register dates this legal entity (SIREN 379706344) to 1990-09-28, and the group claims an older legacy.",
+          "author": "nelsonmau (proposed by Claude, agent Costacurta; approved by Nelson on 2026-12-25)",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -209915,6 +210002,12 @@
           "description": "Official website added from EDF edf_orgs.json web_link field",
           "author": "import_edf_websites.py",
           "datestamp": "2026-04-12"
+        },
+        {
+          "status": "confirmed_no_entry",
+          "description": "Searched on Wikidata on 2026-12-25. No Wikidata item for the present company was found; Q7394779 (STN Atlas) describes STN ATLAS Elektronik GmbH before its 2003 division into a land systems and a naval company (the latter is IN-1151, Q176856) and was not linked. Decisive evidence: No item holds PIC 999966696 (P5785), LEI 529900A2ZMZEA0XFYA02 or registry number HRB 9659 (from GLEIF); label, alias and full-text searches, website domain and group links returned no item under the present name. Weak point: The 2002 imprint of STN ATLAS gives Amtsgericht Bremen HRB 9659, the same number as this company in GLEIF, so it is probably the same legal person under a former name; no document stating the change of name was found.",
+          "author": "nelsonmau (proposed by Claude, agent Costacurta; approved by Nelson on 2026-12-25)",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -247793,6 +247886,12 @@
           "datestamp": "2026-12-22",
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-1148"
+        },
+        {
+          "status": "confirmed",
+          "description": "Founding year 2011 kept (origin of the organisation, criterion approved by Nelson on 2026-12-25). Decisive evidence: French Wikipedia (https://fr.wikipedia.org/wiki/Thales_SIX_GTS_France) says 'Son périmètre actuel trouve son origine dans le regroupement, réalisé en 2011'. Weak point: Low certainty: no statement by Thales was read; the French register dates this legal entity (SIREN 383470937) to 1991-10-18.",
+          "author": "nelsonmau (proposed by Claude, agent Costacurta; approved by Nelson on 2026-12-25)",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -312258,7 +312357,8 @@
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
-          "website": null
+          "website": null,
+          "founded": "1978-09-13"
         },
         "wikidata": {
           "retrieved_at": "2026-06-03",
@@ -312324,6 +312424,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q1023867)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1023867)"
+        },
+        {
+          "date": "2026-12-25",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.founded",
+          "old": null,
+          "new": "1978-09-13",
+          "source_ref": "https://www.cmacgm-group.com/en/news-media/september-13-1978-september-13-2022-44-years-passion",
+          "description": "The company says 'September 13, 1978 – September 13, 2022: 44 years of entrepreneurial history'. Wikidata gives 1999 first, the year CGM merged with CMA, and 1978. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson. Source: https://www.cmacgm-group.com/en/news-media/september-13-1978-september-13-2022-44-years-passion"
         }
       ],
       "validation": [
@@ -312350,6 +312460,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q1023867). label='CMA CGM'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "founded"
+          ],
+          "description": "The company says 'September 13, 1978 – September 13, 2022: 44 years of entrepreneurial history'. Wikidata gives 1999 first, the year CGM merged with CMA, and 1978. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson.",
+          "source_ref": "https://www.cmacgm-group.com/en/news-media/september-13-1978-september-13-2022-44-years-passion",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -340525,7 +340645,8 @@
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
-          "website": null
+          "website": null,
+          "founded": "1903"
         },
         "wikidata": {
           "retrieved_at": "2026-06-03",
@@ -340591,6 +340712,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q1529234)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q1529234)"
+        },
+        {
+          "date": "2026-12-25",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.founded",
+          "old": null,
+          "new": "1903",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1024478/000102447826000048/rok-20260930.htm",
+          "description": "The annual report says 'The Company continues the business founded as the Allen-Bradley Company in 1903.' Wikidata gives 2001 first, the year of the present name, and 1903. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson. Source: https://www.sec.gov/Archives/edgar/data/1024478/000102447826000048/rok-20260930.htm"
         }
       ],
       "validation": [
@@ -340617,6 +340748,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q1529234). label='Rockwell Automation'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "founded"
+          ],
+          "description": "The annual report says 'The Company continues the business founded as the Allen-Bradley Company in 1903.' Wikidata gives 2001 first, the year of the present name, and 1903. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson.",
+          "source_ref": "https://www.sec.gov/Archives/edgar/data/1024478/000102447826000048/rok-20260930.htm",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -349264,7 +349405,8 @@
           "tax_id": null,
           "main_focus": null,
           "wikipedia_url": null,
-          "website": null
+          "website": null,
+          "founded": "1862-06-25"
         },
         "wikidata": {
           "retrieved_at": "2026-06-03",
@@ -349334,6 +349476,16 @@
           "old": null,
           "new": "sources.wikidata populated (Q193199)",
           "description": "Wikidata entity data fetched via wbgetentities API (Q193199)"
+        },
+        {
+          "date": "2026-12-25",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.founded",
+          "old": null,
+          "new": "1862-06-25",
+          "source_ref": "https://www.ubs.com/global/en/our-firm/our-history/_jcr_content/root/contentarea/mainpar/toplevelgrid_2100328/col_1/innergrid/col_1/linklistnewlook/actionbutton.577853541.file/PS9jb250ZW50L2RhbS9hc3NldHMvY2MvYWJvdXQtdWJzL2RvYy9tb3JlLXRoYW4tMTYwLXllYXJzLWVuLnBkZg==/more-than-160-years-en.pdf",
+          "description": "The company history says 'The first foundation stone was laid for today’s UBS when, on 25 June 1862, the bank came officially into being'. Wikidata gives 1854 first, an agreement among six Basel banking houses, and 1862. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson. Source: https://www.ubs.com/global/en/our-firm/our-history/_jcr_content/root/contentarea/mainpar/toplevelgrid_2100328/col_1/innergrid/col_1/linklistnewlook/actionbutton.577853541.file/PS9jb250ZW50L2RhbS9hc3NldHMvY2MvYWJvdXQtdWJzL2RvYy9tb3JlLXRoYW4tMTYwLXllYXJzLWVuLnBkZg==/more-than-160-years-en.pdf"
         }
       ],
       "validation": [
@@ -349360,6 +349512,16 @@
           "description": "sources.wikidata populated from Wikidata API (Q193199). label='UBS'",
           "author": "enrich_wikidata.py",
           "datestamp": "2026-06-03"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "founded"
+          ],
+          "description": "The company history says 'The first foundation stone was laid for today’s UBS when, on 25 June 1862, the bank came officially into being'. Wikidata gives 1854 first, an agreement among six Basel banking houses, and 1862. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson.",
+          "source_ref": "https://www.ubs.com/global/en/our-firm/our-history/_jcr_content/root/contentarea/mainpar/toplevelgrid_2100328/col_1/innergrid/col_1/linklistnewlook/actionbutton.577853541.file/PS9jb250ZW50L2RhbS9hc3NldHMvY2MvYWJvdXQtdWJzL2RvYy9tb3JlLXRoYW4tMTYwLXllYXJzLWVuLnBkZg==/more-than-160-years-en.pdf",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
@@ -363365,7 +363527,8 @@
         ],
         "crunchbase": null,
         "infonodes": {
-          "defence_tech": "yes"
+          "defence_tech": "yes",
+          "founded": "1917"
         },
         "wikidata": {
           "retrieved_at": "2026-06-18",
@@ -363431,6 +363594,16 @@
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-1359",
           "evidence_url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-and-merlin-announce-autonomy-core-initiative-advanced-aviation"
+        },
+        {
+          "date": "2026-12-25",
+          "source": "manual",
+          "author": "patch_set_infonodes.py",
+          "field": "sources.infonodes.founded",
+          "old": null,
+          "new": "1917",
+          "source_ref": "https://www.geaerospace.com/company/about-us/history",
+          "description": "The company starts its own history when 'the United States entered World War I in 1917' and the government searched for a company to develop an airplane engine booster. Weak point: the page does not say 'founded in 1917'. Wikidata gives 1892-04-15 (read on 2026-12-25; the block stored on this card still has 1917-01-01), the incorporation of the General Electric Company. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson. Source: https://www.geaerospace.com/company/about-us/history"
         }
       ],
       "validation": [
@@ -363462,6 +363635,16 @@
           "author": "info.nodes",
           "source_ref": "classificazioni/2026-12-22/aziende.csv#IN-1359",
           "evidence_url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-and-merlin-announce-autonomy-core-initiative-advanced-aviation"
+        },
+        {
+          "status": "infonodes_field_set",
+          "fields_set": [
+            "founded"
+          ],
+          "description": "The company starts its own history when 'the United States entered World War I in 1917' and the government searched for a company to develop an airplane engine booster. Weak point: the page does not say 'founded in 1917'. Wikidata gives 1892-04-15 (read on 2026-12-25; the block stored on this card still has 1917-01-01), the incorporation of the General Electric Company. Criterion approved by Nelson on 2026-12-25: the origin the organisation declares, not the incorporation of today's legal entity. Proposed by Claude (agents Tassotti and Maldini, judgement of Costacurta), approved by Nelson.",
+          "source_ref": "https://www.geaerospace.com/company/about-us/history",
+          "author": "patch_set_infonodes.py",
+          "datestamp": "2026-12-25"
         }
       ],
       "tags": []
