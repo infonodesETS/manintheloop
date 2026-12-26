@@ -112,6 +112,11 @@ MANUAL_ALIASES: dict[str, str] = {
     # Names chosen by Nelson on 2026-12-13 (proposals of Fuser)
     "BUENAVENTURA ADR REPRESENTING": "IN-0060",  # Buenaventura (ADR, NYSE BVN)
     "FERBASA PREF": "IN-0129",  # Ferbasa (preferred, FESA4)
+    # Cards renamed before the aliases existed: until 2026-12-26 their rows were found by ticker and exchange only
+    "ALUMINUM OF CHINA": "IN-0020",  # Chalco: one key for both listings, 2600 (Hong Kong) and 601600 (Shanghai)
+    "APPLIED MATERIAL": "IN-0033",  # Applied Materials ("APPLIED MATERIAL INC" in the CSV)
+    "ERICSSON B": "IN-0123",  # Ericsson, the parent company (not IN-0655 Ericsson AB, a subsidiary)
+    "META PLATFORMS CLASS A": "IN-0228",  # Meta Platforms
 }
 
 

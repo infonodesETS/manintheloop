@@ -16,27 +16,43 @@ scripts/list_retired.py) are skipped by every audit: no entry is written on them
 and Audit D does not count them in the groups of shared wikidata_id. A retired card
 stays as it was when it was retired.
 
-Usage (from the repo root; the database path is fixed, relative to the current directory):
-    python3 scripts/audit_quality.py [--dry-run]
+Usage:
+    python3 scripts/audit_quality.py [--db PATH]            # dry run (default): report only
+    python3 scripts/audit_quality.py [--db PATH] --apply    # also writes the validation[] entries
 
 Flags:
-    --dry-run   Print report only; do not modify database.json
+    --apply     Write the new validation[] entries (until 2026-12-26 this was the default, and an unknown
+                argument was ignored: on 2026-12-25 a run meant to be read-only wrote 227 entries)
+    --dry-run   Same as no flag; kept for the commands already written in the documents
+    --db PATH   Database to read (and to write with --apply); default: docs/data/database.json of this repo
 
 Output:
-    Prints a summary report.
-    Writes validation[] entries to database.json (unless --dry-run).
+    Prints a summary report. With --apply and no new entry the file is not rewritten.
 """
 
+import argparse
 import json
-import sys
+import os
 from datetime import date
 from collections import defaultdict
 
-DRY_RUN = "--dry-run" in sys.argv
-TODAY = date.today().isoformat()
-DB_PATH = "docs/data/database.json"
+DEFAULT_DB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "data", "database.json")
 
-db = json.load(open(DB_PATH))
+parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 allow_abbrev=False)
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--apply", action="store_true", help="write the new validation[] entries")
+mode.add_argument("--dry-run", action="store_true", help="report only (default)")
+parser.add_argument("--db", default=DEFAULT_DB, metavar="PATH", help="database file (default: %(default)s)")
+args = parser.parse_args()
+if not os.path.isfile(args.db):
+    parser.error(f"database not found: {args.db}")
+
+TODAY = date.today().isoformat()
+DB_PATH = args.db
+
+with open(DB_PATH, encoding="utf-8") as f:
+    db = json.load(f)
 
 
 def is_retired(entity):
@@ -249,12 +265,15 @@ for qid, group in qid_groups.items():
 # Write DB and report
 # ---------------------------------------------------------------------------
 
-if not DRY_RUN:
+n_new = sum(b_counts.values()) + c_counts["field_conflict_entries"] + d_counts["flagged"]
+if args.apply and n_new:
     with open(DB_PATH, "w", encoding="utf-8") as f:
         json.dump(db, f, indent=2, ensure_ascii=False)
-    print(f"Written: {DB_PATH}")
+    print(f"Written: {DB_PATH} ({n_new} new validation entries)")
+elif args.apply:
+    print("Nothing to do.")
 else:
-    print("DRY RUN — no changes written.\n")
+    print(f"DRY RUN — no changes written ({n_new} new validation entries with --apply).\n")
 
 print(f"Retired cards skipped (entity_retired): {n_retired}")
 print()
