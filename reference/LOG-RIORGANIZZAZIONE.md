@@ -1950,3 +1950,9 @@ Tutto in sola lettura (nessuna modifica a repo, GitHub o servizi). Script e risu
 - **Decisioni di Nelson:** B5 chiusa; F6.6 (script in sottocartelle) e F6.7 (Discussions) tolte dal piano; F6.8: cancellati `archivio/locale-2026-11-10` (`9a76648`, copia in `manintheloop.bundle` del backup) e lo stash `f03-modifiche-piano-status` (`c1af24b`); il backup del 2026-11-10 resta, perché contiene 71 file di `old_version` mai entrati in git e la copia del foglio di controllo B3.
 - **Andrea:** nessuna release ripubblicata né commenti dopo il 2026-12-14 (PR, tag, release e commenti controllati con l'API). Aveva scritto che bastano un paio di giorni dopo la decisione, più mezza giornata; non ha dato una data.
 - **#360** (chiusura del 2026-12-25) in `main`; i sei branch remoti delle PR #355-#360 cancellati da Nelson.
+
+### 2026-12-26, dopo la chiusura: stato della #138 corretto, mail ad Andrea e Davide (branch `docs/chiusura-sessione-2026-12-26-b`)
+
+- **#364** (chiusura) in `main`; i quattro branch remoti delle PR #361-#364 cancellati da Nelson.
+- **#138:** `STATUS.md` e il piano la davano in attesa di Andrea. Nello scambio di mail Andrea l'aveva approvata il 2026-12-06 («mi sembra una buona PR, da fondere»). Il suo commento su GitHub della stessa sera (11 consiglieri da correggere nella release del 2026-11-21) riguarda la firma delle diciture e l'import, non il merge. Prova di merge con `main` senza scrivere: nessun conflitto; il branch è indietro di 871 commit, controlli da rilanciare.
+- **Mail di Nelson ad Andrea e Davide:** punto della situazione e cose da fare con owner e link; via libera ad Andrea per la release ripubblicata, con richiesta di una data.

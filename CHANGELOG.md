@@ -8,6 +8,7 @@ Una riga per ogni lavoro entrato in `main` (una pull request fusa), dalla più r
 
 ## 2026-12
 
+- 2026-12-26 · #364 · docs: chiusura della giornata del 2026-12-26 (B5 chiusa, #361-#363, ripartenza)
 - 2026-12-26 · #361 · Indice MARLA rigenerato (2026-12-26)
 - 2026-12-26 · #363 · audit_quality.py: dry-run di default, scrittura solo con --apply
 - 2026-12-26 · #362 · iShares: alias di Chalco, Applied Materials, Ericsson e Meta
