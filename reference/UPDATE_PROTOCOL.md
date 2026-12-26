@@ -372,7 +372,7 @@ The following scripts support `--dry-run` and should always be previewed that wa
 | `enrich_wikidata.py` | `--dry-run` | Fetches from Wikidata, prints what would be written |
 | `import_edf_websites.py` | `--dry-run` | Prints website assignments without writing |
 | `fetch_wikidata_websites.py` | `--dry-run` (`--db PATH` for a copy) | Prints P856 lookups without writing (SPARQL queries are still sent); skips retired cards (`entity_retired`) since 2026-12-09 |
-| `audit_quality.py` | `--dry-run` | Prints audit report without writing |
+| `audit_quality.py` | default (no `--apply`; `--db PATH` for a copy) | Prints audit report without writing |
 | `import_classifications.py` | default (no `--apply`) | Prints the rows that stop and the md5 of the report; `--rapporto FILE` writes the report to read; `--apply` also requires `--rapporto-md5` |
 | `clear_classifications.py` | default (no `--apply`) | Prints the cards whose judgement would be removed, with the old value, and the rows that stop |
 | `merge_entities.py` | default (no `--apply`) | Previews the merge (history and validation of both cards, absorbed blocks, redirected relationships, PICs); `--apply` also requires `--why` and `--history-letta`. `dedup_entities.py --merge` is legacy: do not use it (see *Merging a duplicate entity*) |

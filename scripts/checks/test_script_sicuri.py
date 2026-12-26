@@ -4,8 +4,8 @@ Automatic test, no network, of the command line of three scripts that until 2026
 docs/data/database.json on every run, ignoring their arguments (on 2026-12-10 a `--help` of
 import_edf_projects.py made the import): scripts/import_edf_projects.py, scripts/patch_edf_objectives.py,
 scripts/patch_country_from_cb_hq.py; of scripts/patch_normalize_infonodes_country.py (2026-12-11, PR #200),
-written with the same rules; and of scripts/patch_edf_amounts.py (PR #200, point 6), written on the
-same model.
+written with the same rules; of scripts/patch_edf_amounts.py (PR #200, point 6), written on the
+same model; and of scripts/audit_quality.py, which until 2026-12-26 wrote unless --dry-run was given.
 
 The scripts have fixed paths (docs/data/database.json, docs/data/edf_orgs.json, rawdata/edf_calls.json under
 the folder above scripts/), so, as in test_import_edf_projects.py, the test copies them into a fake root in a
@@ -28,7 +28,7 @@ import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SCRIPTS = ("import_edf_projects.py", "patch_edf_objectives.py", "patch_country_from_cb_hq.py",
-           "patch_normalize_infonodes_country.py", "patch_edf_amounts.py")
+           "patch_normalize_infonodes_country.py", "patch_edf_amounts.py", "audit_quality.py")
 NORM = "patch_normalize_infonodes_country.py"
 NORM_APPLY = ("--history-letta", "--why", "Same country, one spelling (test).", "--author", "test (approved)", "--apply")
 OBJECTIVE = "A long enough objective for a fake project, with accents (défense, sécurité) " * 2
@@ -266,6 +266,39 @@ class TestScriptSicuri(unittest.TestCase):
         p = self.run_script("patch_edf_amounts.py", "--apply")      # idempotent
         self.assertIn("Nothing to do.", p.stdout)
         self.assertEqual(db, self.written())
+
+    def test_audit_quality_apply_and_db(self):
+        # --db: only the given file is written, the default database stays as it is
+        copy = os.path.join(self.tmp.name, "copy.json")
+        shutil.copy(self.db, copy)
+        before = self.snapshot()
+        p = self.run_script("audit_quality.py", "--db", copy)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("DRY RUN", p.stdout)
+        self.assertEqual(md5(copy), md5(self.db))
+        p = self.run_script("audit_quality.py", "--db", copy, "--apply")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertNotEqual(md5(copy), md5(self.db))
+        self.assertEqual(before, self.snapshot())
+        # a missing file is an error, and nothing is created
+        p = self.run_script("audit_quality.py", "--db", copy + ".no", "--apply")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertFalse(os.path.exists(copy + ".no"))
+        # default database: same result as on the copy, one new entry, the rest unchanged
+        p = self.run_script("audit_quality.py", "--apply")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(md5(copy), md5(self.db))
+        db = self.written()
+        for e, old in zip(db["entities"], FAKE_DB["entities"]):
+            if e["id"] == "IN-0001":
+                self.assertEqual([v["status"] for v in e["validation"]], ["reconciliation_documented"])
+                e = {**e, "validation": []}
+            self.assertEqual(e, old)
+        # second run: nothing to do, file not rewritten
+        snap = self.snapshot()
+        p = self.run_script("audit_quality.py", "--apply")
+        self.assertIn("Nothing to do.", p.stdout)
+        self.assertEqual(snap, self.snapshot())
 
     def test_patch_edf_amounts_refuses_unclear_values(self):
         for bad in ("1,000.50", " 5", "5 000", "-5", "abc"):
